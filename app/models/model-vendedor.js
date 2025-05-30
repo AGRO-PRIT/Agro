@@ -9,7 +9,7 @@ const VendedorModel = {
       const [rows] = await pool.query(query, [usuarioId]);
       return rows.length > 0 ? rows[0] : null;
     } catch (error) {
-      console.error("Erro ao buscar vendedor por UsuarioId:", error);
+      console.error("Erro ao buscar vendedor:", error);
       throw error;
     }
   },
