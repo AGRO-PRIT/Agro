@@ -7,6 +7,9 @@ const guestMiddleware = require('../middlewares/guestMiddleware');
 const autenticar = require('../models/autenticator-middleware');
 const usuariosController = require("../controllers/usuariosController");
 const vendedoresController = require("../controllers/vendedoresController")
+const clienteController = require('../controllers/clienteController');
+
+
 
 // Middleware para verificar se o usuário está autenticado
 function verificarAutenticacao(req, res, next) {
@@ -272,74 +275,136 @@ router.post('/finalizar-carrinho-cartao', function(req, res) {
     res.redirect('/finalizar-carrinho-cartao');
 });
 
-// Rotas de autenticação (mantidas apenas uma vez)
-router.get('/cadastre-se', guestMiddleware, (req, res) => {
-  res.render("pages/cadastre-se", {
-  dados: null,
-  erro: null
-});
+// // Rotas de autenticação (mantidas apenas uma vez)
+// router.get('/cadastre-se', guestMiddleware, (req, res) => {
+//   res.render("pages/cadastre-se", {
+//     dados: {},
+//     erro: null,
+//     sucesso: req.flash('sucesso') || null
+//   });
+// });
+
+// router.post('/cadastrar', usuariosController.cadastrarUsuarioNormal); // Sem autologin
 
 
-});
+// router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
 
-router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
-
-router.post('/cadastrar', usuariosController.cadastrarUsuarioNormal); // Sem autologin
-
-router.get("/login", (req, res) => {
-    res.render("pages/login", {
-        erro: null,
-        sucesso: req.flash('sucesso') // Adiciona esta linha para mostrar mensagens de sucesso
-    });
-});
 
 // router.get("/login", (req, res) => {
 //     res.render("pages/login", {
-//         erro: null, // Inicializa sem erro
+//         erro: null,
+//         sucesso: req.flash('sucesso') // Adiciona esta linha para mostrar mensagens de sucesso
+//     });
+// });
+
+// // router.get("/login", (req, res) => {
+// //     res.render("pages/login", {
+// //         erro: null, // Inicializa sem erro
+// //         sucesso: null
+// //     });
+// // });
+
+// router.post("/login", usuariosController.autenticarUsuario);
+
+// // Rota de perfil (protegida)
+// router.get("/contaConsumidor", verificarAutenticacao, (req, res) => {
+//   res.render("pages/Conta-consumidor/contaConsumidor", { usuario: req.session.usuario });
+// });
+
+// router.post("/contaConsumidor", verificarAutenticacao, (req, res) => {
+//   res.redirect("/contaConsumidor");
+// });
+
+// // Rota de logout
+// router.get("/logout", usuariosController.logout);
+// router.post("/logout", usuariosController.logout);
+
+
+
+// router.get('/loginV', (req, res) => {
+//     res.render("pages/loginV", {
+//         erro: null,
+//         sucesso: req.flash('sucesso') || null
+//     });
+// });
+
+// router.post('/loginV', vendedoresController.autenticarVendedor);
+
+// router.get('/cadastre-seV', (req, res) => {
+//     res.render("pages/cadastre-seV", {
+//         dados: {},
+//         erros: null,
 //         sucesso: null
 //     });
 // });
 
-router.post("/login", usuariosController.autenticarUsuario);
+// router.get("/contaVendedor", verificarVendedor, (req, res) => {
+//     res.render("pages/Conta-vendedor/contaVendedor");
+// });
 
-// Rota de perfil (protegida)
-router.get("/contaConsumidor", verificarAutenticacao, (req, res) => {
-  res.render("pages/Conta-consumidor/contaConsumidor", { usuario: req.session.usuario });
+
+
+
+
+// Rotas Públicas
+router.get('/cadastre-se', guestMiddleware, (req, res) => {
+  res.render("pages/cadastre-se", {
+    dados: {},
+    erro: null,
+    sucesso: req.flash('sucesso')
+  });
 });
 
-router.post("/contaConsumidor", verificarAutenticacao, (req, res) => {
-  res.redirect("/contaConsumidor");
+router.get('/cadastre-seV', guestMiddleware, (req, res) => {
+  res.render("/cadastre-seV", {
+    dados: {},
+    erro: null,
+    sucesso: req.flash('sucesso')
+  });
 });
 
-// Rota de logout
-router.get("/logout", usuariosController.logout);
-router.post("/logout", usuariosController.logout);
+// Cadastro Cliente (cria Usuario + registro na tabela Clientes)
+router.post('/cadastrar', clienteController.cadastrarCliente);
 
+// Cadastro Vendedor (cria Usuario + registro na tabela Vendedores)
+// router.post('/cadastrarVendedor', guestMiddleware, vendedoresController.cadastrarVendedor);
 
-
-router.get('/loginV', (req, res) => {
-    res.render("pages/loginV", {
-        erro: null,
-        sucesso: req.flash('sucesso') || null
-    });
+// Login Único (verifica nas 3 tabelas)
+router.get('/login', guestMiddleware, (req, res) => {
+  res.render("pages/login", {
+    erro: null,
+    sucesso: req.flash('sucesso')
+  });
 });
 
-router.post('/loginV', vendedoresController.autenticarVendedor);
+router.post('/login', guestMiddleware, usuariosController.autenticarUsuario);
 
-router.get('/cadastre-seV', (req, res) => {
-    res.render("pages/cadastre-seV", {
-        dados: {},
-        erros: null,
-        sucesso: null
-    });
+// Rotas Protegidas Cliente
+router.get('/contaConsumidor', (req, res) => {
+  if (!req.session.usuario) return res.redirect('/login');
+  if (req.session.usuario.isVendedor) return res.redirect('/contaVendedor');
+  
+  res.render("/contaConsumidor", {
+    usuario: req.session.usuario
+  });
 });
 
-router.get("/contaVendedor", verificarVendedor, (req, res) => {
-    res.render("pages/Conta-vendedor/contaVendedor");
+// Rotas Protegidas Vendedor
+router.get('/contaVendedor', (req, res) => {
+  if (!req.session.usuario) return res.redirect('/loginV');
+  if (!req.session.usuario.isVendedor) return res.redirect('/contaConsumidor');
+  
+  res.render("/contaVendedor", {
+    usuario: req.session.usuario
+  });
 });
 
+// Logout (comum para ambos)
+router.get('/logout', usuariosController.logout);
 
-router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
+
+
+
 
 // Proteja a rota contaVendedor
 // router.get("/contaVendedor", (req, res) => {

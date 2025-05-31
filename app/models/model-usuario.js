@@ -12,17 +12,21 @@ const UsuarioModel = {
   regrasValidacao: [
     body("email")
       .isEmail()
-      .withMessage("E-mail inválido!"),
+      .withMessage("E-mail inválido!")
+      .normalizeEmail(),
     body("nome_completo")
+      .trim()
       .isLength({ min: 5, max: 100 })
       .withMessage("Nome deve conter de 5 a 100 caracteres!"),
     body("senha")
       .isLength({ min: 6 })
       .withMessage("A senha deve ter pelo menos 6 caracteres!")
+      .matches(/^(?=.*[A-Za-z])(?=.*\d).{6,}$/)
+      .withMessage("Senha deve conter letras e números")
   ],
 
   // Buscar usuário por ID
-  findId: async (id) => {
+  encontrarPorId: async (id) => {
     try {
       const query = "SELECT * FROM Usuarios WHERE id = ?";
       const [rows] = await pool.query(query, [id]);
@@ -45,28 +49,30 @@ const UsuarioModel = {
     }
   },
 
-  // Verificar se email já existe
-  findByEmail: async (email) => {
-    try {
-      const query = "SELECT * FROM Usuarios WHERE Email = ?";
-      const [rows] = await pool.query(query, [email]);
-      return rows.length > 0 ? rows[0] : null;
-    } catch (error) {
-      console.error("Erro ao verificar email:", error);
-      throw error;
-    }
-  },
+  // // Verificar se email já existe
+  // findByEmail: async (email) => {
+  //   try {
+  //     const query = "SELECT * FROM Usuarios WHERE Email = ?";
+  //     const [rows] = await pool.query(query, [email]);
+  //     return rows.length > 0 ? rows[0] : null;
+  //   } catch (error) {
+  //     console.error("Erro ao verificar email:", error);
+  //     throw error;
+  //   }
+  // },
 
   // Criar novo usuário
   create: async (userData) => {
     try {
       const { NomeCompleto, Email, Senha, Telefone, DataNascimento, LogradouroId } = userData;
 
+      const SenhaHash  = await bcrypt.hash(Senha, 10);
+
       // Preparar os dados para inserção
       const data = {
         NomeCompleto,
         Email,
-        SenhaHash: Senha, // Já deve estar com hash
+        Senha: SenhaHash ,
         Telefone: Telefone || null,
         DataNascimento: DataNascimento ? moment(DataNascimento).format('YYYY-MM-DD') : null,
         LogradouroId: LogradouroId || null
@@ -90,7 +96,7 @@ const UsuarioModel = {
   // Atualizar usuário
   atualizar: async (id, userData) => {
     try {
-      const { nome_completo, email, telefone, data_nascimento, logradouro_id, cpf } = userData;
+      const { nome_completo, email, telefone, data_nascimento, logradouro_id } = userData;
 
       // Preparar os dados para atualização
       const data = {
@@ -99,7 +105,6 @@ const UsuarioModel = {
         Telefone: telefone || null,
         DataNascimento: data_nascimento ? moment(data_nascimento).format('YYYY-MM-DD') : null,
         LogradouroId: logradouro_id || null,
-        Cpf: cpf ? formatCPF(cpf) : null
       };
 
       // Construir a query dinamicamente
@@ -164,13 +169,13 @@ const UsuarioModel = {
   },
 
   // Alterar senha do usuário
-  alterarSenha: async (id, novaSenha) => {
+  alterarSenha: async (id, NovaSenha) => { // PascalCase para consistência
     try {
-      // Hash da nova senha
-      const senhaHash = await bcrypt.hash(novaSenha, 10);
+      const SenhaHash = await bcrypt.hash(NovaSenha, 10);
       
-      const query = "UPDATE Usuarios SET SenhaHash = ? WHERE id = ?";
-      const [result] = await pool.query(query, [senhaHash, id]);
+      // Corrigido para usar 'Senha' que é o nome do campo na tabela
+      const query = "UPDATE Usuarios SET Senha = ? WHERE id = ?";
+      const [result] = await pool.query(query, [SenhaHash, id]);
       
       return result.affectedRows > 0;
     } catch (error) {

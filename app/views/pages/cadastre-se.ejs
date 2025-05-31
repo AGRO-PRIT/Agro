@@ -14,11 +14,14 @@
             color: red;
             display: none;
         }
+         .input-error {
+            border: 1px solid red !important;
+        }
     </style>
 </head>
 <body> 
 
-    <main class="bodydoPerfil">  
+    <!-- <main class="bodydoPerfil">  
         <section class="container">
             <section class="banner">
                       <a href="/contaEscolha" class="voltar"> <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar"></a>
@@ -58,7 +61,110 @@
                 </form>
             </section>
         </section>
-    </main>
+    </main> -->
+
+
+    <main class="bodydoPerfil">  
+    <section class="container">
+        <section class="banner">
+            <a href="/contaEscolha" class="voltar"> <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar"></a>
+            <h1>Seja <br> Bem-vindo </h1>
+            <a href="/"><img src="imagens/logo.png" class="imagem" alt="logo da agroBox"></a>
+        </section>
+        <section class="cantinhoLogo">
+            <form class="cadastro-form" action="/cadastrar" method="POST">
+                <h1>Cadastre-se</h1>
+                
+                <!-- Mensagem de erro geral -->
+                <% if (erro && erro.geral) { %>
+                    <div class="error-message" style="margin-bottom: 1rem;"><%= erro.geral %></div>
+                <% } %>
+                
+                <!-- Campo Nome Completo -->
+                <section class="input-group">
+                    <h3>Nome Completo</h3>
+                    <input 
+                        type="text" 
+                        name="nome_completo"  
+                        placeholder="Ex: João da Silva" 
+                        value="<%= (dados && dados.nome_completo) || '' %>" 
+                        class="<%= (erro && erro.nome_completo) ? 'input-error' : '' %>"
+                        required
+                    >
+                    <% if (erro && erro.nome_completo) { %>
+                        <p class="error-message"><%= erro.nome_completo %></p>
+                    <% } %>
+                </section>
+                
+                <!-- Campo Email -->
+                <section class="input-group">
+                    <h3>Seu e-mail</h3>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        placeholder="Ex: seuemail@gmail.com" 
+                        value="<%= (dados && dados.email) || '' %>" 
+                        class="<%= (erro && erro.email) ? 'input-error' : '' %>"
+                        required
+                    >
+                    <% if (erro && erro.email) { %>
+                        <p class="error-message"><%= erro.email %></p>
+                    <% } %>
+                </section>
+                
+                <!-- Campo Senha -->
+                <section class="input-group">   
+                    <h3>Sua senha</h3>
+                    <input 
+                        type="password" 
+                        name="senha" 
+                        placeholder="Senha" 
+                        class="<%= (erro && erro.senha) ? 'input-error' : '' %>"
+                        required
+                    >
+                    <% if (erro && erro.senha) { %>
+                        <p class="error-message"><%= erro.senha %></p>
+                    <% } %>
+                </section>
+                
+                <!-- Campo Confirmar Senha -->
+                <section class="input-group">
+                    <h3>Confirmar senha</h3>
+                    <input 
+                        type="password" 
+                        name="confirm-senha" 
+                        placeholder="Confirmar Senha" 
+                        class="<%= (erro && erro['confirm-senha']) ? 'input-error' : '' %>"
+                        required
+                    >
+                    <% if (erro && erro['confirm-senha']) { %>
+                        <p class="error-message"><%= erro['confirm-senha'] %></p>
+                    <% } %>
+                </section>
+                
+                <!-- Campo CPF (adicionei pois é necessário para cliente) -->
+                <section class="input-group">
+                    <h3>CPF</h3>
+                    <input 
+                        type="text" 
+                        name="cpf" 
+                        placeholder="000.000.000-00" 
+                        value="<%= (dados && dados.cpf) || '' %>"
+                        class="<%= (erro && erro.cpf) ? 'input-error' : '' %>"
+                        required
+                    >
+                    <% if (erro && erro.cpf) { %>
+                        <p class="error-message"><%= erro.cpf %></p>
+                    <% } %>
+                </section>
+                
+                <button type="submit" class="entrar">Cadastrar</button>
+                <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro" href="/login"> Acesse aqui!</a></p>
+            </form>
+        </section>
+    </section>
+</main>
+
 
     <main class="bodydoPerfilMobile">  
         <section class="containerMobile">
