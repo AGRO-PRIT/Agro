@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const errosBackend = JSON.parse(document.querySelector('form').dataset.erros || {});
     const forms = document.querySelectorAll('form');
 
     forms.forEach(form => {
@@ -35,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
 
-        form.addEventListener('submit', async function(event) {
+        form.addEventListener('submit', function(event) {
             let valid = true;
 
     
@@ -95,30 +94,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
         
-           if (valid) {
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (!response.ok) {
-                    const data = await response.json();
-                    if (data.erros) {
-                        displayBackendErrors(data.erros); // Mostra erros do back-end
-                        valid = false;
-                    }
-                }
-            } catch (error) {
-                console.error('Erro:', error);
-                valid = false;
+            if (!valid) {
+                event.preventDefault();
             }
-        }
-
-        if (!valid) event.preventDefault();
+        });
     });
-});
 
     
     function formatCPF(event) {
@@ -167,15 +147,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function showError(input, message) {
-  if (input) {
-    input.textContent = message;
-    input.style.display = 'block';
-    // Adiciona classe de erro no input correspondente
-    const inputName = input.getAttribute('name').replace('-error', '');
-    const inputElement = document.querySelector(`[name="${inputName}"]`);
-    if (inputElement) inputElement.classList.add('input-error');
-  }
-}
+        if (input) {
+            input.textContent = message;
+            input.style.display = 'block';
+        }
+    }
 
     function hideError(input) {
         if (input) {

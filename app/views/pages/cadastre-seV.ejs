@@ -17,10 +17,7 @@
     </style>
 </head>
 <body> 
-<!-- 
-     <% if (typeof dados === 'undefined') { %>
-        <% dados = {}; %>
-    <% } %> -->
+
     <main class="bodydoPerfil">  
        
         <section class="container">
@@ -33,97 +30,48 @@
                 <form class="cadastro-form" action="/cadastrarVendedor" method="POST">
                     <h1>Cadastre-se</h1>
 
-                      <!-- Mensagem de erro geral -->
-                <% if (erro && erro.geral) { %>
-                    <p class="error-message" style="margin-bottom: 1rem;"><%= erro.geral %></p>
-                <% } %>
+                    <% if (erro) { %>
+                    <div class="error-message-login">
+                        <p><%= erro %></p>
+                    </div>
+                    <% } %>
 
                      <section class="input-group">
                          <h3>Nome Completo</h3>
-                        
-
-                        <input 
-                        type="text" 
-                        name="nome_completo"  
-                        placeholder="Ex: João da Silva" 
-                        value="<%= (dados && dados.nome_completo) || '' %>" 
-                        class="<%= (erro && erro.nome_completo) ? 'input-error' : '' %>"
-                        required
-                    >
-                    <% if (erro && erro.nome_completo) { %>
-                        <p class="error-message"><%= erro.nome_completo %></p>
-                    <% } %>
+                        <input type="text" name="nome_completo" placeholder="Ex: João da Silva">
+                         <p class="error-message" name="nome-error">O nome deve ter até 100 caracteres</p>
                          </section>
 
-                        
 
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu CNPJ</h3>
-                         <input 
-                        type="text" 
-                        name="cnpj" 
-                        placeholder="Ex: 00000000000000" 
-                        value="<%= (dados && dados.cnpj) || '' %>"
-                        class="<%= (erro && erro.cnpj) ? 'input-error' : '' %>"
-                        required
-                    >
-                    <% if (erro && erro.cnpj) { %>
-                        <p class="error-message"><%= erro.cnpj %></p>
-                    <% } %>
+                        <input type="text" name="cnpj" placeholder="Ex: 00000000000000">
+                        <p class="error-message" name="cnpj-error">Por favor, insira um CNPJ válido.</p>
                     </section>
-
                     <!-- <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu CPF</h3>
                         <input type="text" name="cpf" placeholder="Ex: 00000000000">
                         <p class="error-message" name="cpf-error">Por favor, insira um CPF válido.</p>
                     </section> -->
-
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
-
                         <h3>Seu e-mail</h3>
-                        <input 
-                        type="email" 
-                        name="email" 
-                        placeholder="Ex: seuemail@gmail.com" 
-                        value="<%= (dados && dados.email) || '' %>" 
-                        class="<%= (erro && erro.email) ? 'input-error' : '' %>"
-                        required
-                    >
-                    <% if (erro && erro.email) { %>
-                        <p class="error-message"><%= erro.email %></p>
-                    <% } %>
+                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com">
+                        <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>
-
                     <section class="input-group">   
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>
-                        <input 
-                        type="password" 
-                        name="senha" 
-                        placeholder="Senha" 
-                        class="<%= (erro && erro.senha) ? 'input-error' : '' %>"
-                        required
-                    >
-                    <% if (erro && erro.senha) { %>
-                        <p class="error-message"><%= erro.senha %></p>
-                    <% } %>
+                        <input type="password" name="senha" placeholder="Senha">
+                        <p class="error-message" name="senha-error">A senha deve ter pelo menos 6 caracteres.</p>
                     </section>
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Confirmar senha</h3>
-                         <input 
-                        type="password" 
-                        name="confirm-senha" 
-                        placeholder="Confirmar Senha" 
-                        class="<%= (erro && erro['confirm-senha']) ? 'input-error' : '' %>"
-                        required
-                    >
-                    <% if (erro && erro['confirm-senha']) { %>
-                        <p class="error-message"><%= erro['confirm-senha'] %></p>
-                    <% } %>
+                        <input type="password" name="confirm-senha" placeholder="Senha">
+                        <p class="error-message" name="confirm-senha-error">As senhas não correspondem.</p>
                     </section>  
                     <button type="submit" class="entrar">Cadastrar</button>
                     <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro" action="/loginV" method="POST" href="/loginV"> Acesse aqui!</a></p>

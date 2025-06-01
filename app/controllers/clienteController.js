@@ -1,5 +1,5 @@
 
-// controllers/clientesController.js
+// controllers/vendedoresController.js
 const UsuarioModel = require('../models/model-usuario');
 const ClienteModel = require('../models/model-cliente');
 const bcrypt = require('bcryptjs');
@@ -8,99 +8,90 @@ const { body } = require('express-validator');
 
 module.exports = {
   // Regras de validação para o formulário
- regrasValidacao: [
-    body('email')
-      .isEmail().withMessage('E-mail inválido')
-      .normalizeEmail(),
-    
+  regrasValidacao: [
+    body('email').isEmail().withMessage('E-mail inválido!'),
     body('nome_completo')
-      .trim()
-      .isLength({ min: 4, max: 255 }).withMessage('Nome deve ter 4 a 255 caracteres')
-      .matches(/^[\p{L}\s']+$/u).withMessage('Use apenas letras e espaços')
-      .custom(value => {
-        const partes = value.trim().split(/\s+/);
-        if (partes.length < 2 || partes.some(p => p.length < 2)) {
-          throw new Error('Insira nome e sobrenome');
-        }
-        return true;
-      }),
-
+      .isLength({ min: 5, max: 100 })
+      .withMessage('Nome deve conter de 5 a 100 caracteres!'),
     body('senha')
-      .trim()
-      .isLength({ min: 6 }).withMessage('Senha deve ter 6+ caracteres')
-      .matches(/\d/).withMessage('Senha precisa conter 1 número')
-      .matches(/[A-Za-z]/).withMessage('Senha precisa conter letras'),
-
-    body('confirm-senha')
-      .custom((value, { req }) => value === req.body.senha)
-      .withMessage('As senhas não coincidem'),
-    
-    body('cpf')
-      .notEmpty().withMessage('CPF é obrigatório')
-      .custom(async (cpf) => {
-        if (await ClienteModel.verificarCPFExistente(cpf)) {
-          throw new Error('CPF já cadastrado');
-        }
-      })
+      .isLength({ min: 6 })
+      .withMessage('A senha deve ter pelo menos 6 caracteres!'),
+    body('cnpj')
+      .notEmpty()
+      .withMessage('CNPJ é obrigatório para vendedores')
   ],
 
-  // Cadastrar novo cliente
+  // Cadastrar novo vendedor
   cadastrarCliente: async (req, res) => {
-     const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    // Transforma array de erros em objeto { campo: mensagem }
-    const errosFormatados = {};
-    errors.array().forEach((error) => {
-      errosFormatados[error.param] = error.msg;
-    });
-
-    return res.render("pages/cadastre-se", {
-      dados: req.body,
-      erro: errosFormatados,  
-      sucesso: null
-    });
-  }
-
     try {
 
       const { nome_completo, email, senha, cpf } = req.body;
 
+      // Validar os dados de entrada
+      // const errors = validationResult(req);
+
+      // if (!errors.isEmpty()) {
+      //   return res.render("pages/cadastre-seV", {
+      //     dados: req.body,
+      //     erros: errors.array(),
+      //     sucesso: null
+      //   });
+      // }
+
+      // Validação adicional do nome completo
+      if (!nome_completo || nome_completo.trim().split(' ').length < 2) {
+        return res.render("pages/cadastre-se", {
+          dados: req.body,
+          erros: [{ msg: "Por favor, insira seu nome completo (nome e sobrenome)." }],
+          sucesso: null
+        });
+      }
+      
       // Verificar se email já existe
-      const usuarioExistente = await UsuarioModel.buscarPorEmail(email);
+      const usuarioExistente = await UsuarioModel.findByEmail(email);
       if (usuarioExistente) {
         return res.render("pages/cadastre-se", {
           dados: req.body,
-          erro: "Este email já está cadastrado",
+          erros: [{ msg: "Este email já está cadastrado" }],
           sucesso: null
         });
       }
       
       // Hash da senha
-       const usuarioId = await UsuarioModel.create({
+      const senhaHash = await bcrypt.hash(senha, 10);
+      
+      // Criar o usuário
+      const usuarioId = await UsuarioModel.create({
         NomeCompleto: nome_completo,
         Email: email,
-        Senha: await bcrypt.hash(senha, 10)
+        Senha: senhaHash
       });
+      
 
+       if (!usuarioId) {
+        throw new Error("Falha ao criar usuário");
+      }
 
-      await ClienteModel.criar({
+      // Criar o cliente (apenas com CPF)
+      await ClienteModel.create({
         UsuarioId: usuarioId,
         CPF: cpf
       });
-
-      req.flash('sucesso', 'Cadastro realizado! Faça login para continuar.');
+      
+      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
+      res.redirect("/login");
       return res.redirect("/login");
-
     } catch (error) {
       console.error("Erro ao cadastrar cliente:", error);
       return res.render("pages/cadastre-se", {
         dados: req.body,
-          erro: { geral: error.message || "Erro ao cadastrar. Tente novamente." },
+        erros: [{ msg: "Erro ao cadastrar cliente. Tente novamente." }],
         sucesso: null
       });
     }
   },
-  // Autenticar cliente
+
+  // Autenticar vendedor
   autenticarCliente: async (req, res) => {
     try {
       const { email, senha } = req.body;
@@ -113,17 +104,27 @@ module.exports = {
         });
       }
       
-       const usuario = await UsuarioModel.buscarPorEmail(email);
-      const senhaValida = usuario ? await bcrypt.compare(senha, usuario.Senha) : false;
+      // Buscar usuário
+      const usuario = await UsuarioModel.buscarPorEmail(email);
       
-      if (!usuario || !senhaValida) {
+      if (!usuario) {
         return res.render("pages/login", {
-          erro: "Credenciais inválidas",
+          erro: "Email ou senha incorretos",
+          sucesso: null
+        });
+      }
+      
+      // Verificar senha
+      const senhaCorreta = await bcrypt.compare(senha, usuario.SenhaHash);
+      
+      if (!senhaCorreta) {
+        return res.render("pages/login", {
+          erro: "Email ou senha incorretos",
           sucesso: null
         });
       }
 
-      // Verificar se é clientes
+      // Verificar se é vendedor
       const cliente = await ClienteModel.buscarPorUsuarioId(usuario.id);
       
       if (!cliente) {
@@ -133,28 +134,23 @@ module.exports = {
         });
       }
 
-      req.session.regenerate(() => {
-        req.session.usuario = {
-          id: usuario.id,
-          email: usuario.Email,
-          nome: usuario.NomeCompleto,
-          isCliente: true,
-          clienteId: cliente.id
-        };
-        return res.redirect("/contaConsumidor");
-      });
+      // Criar sessão
+      req.session.usuario = {
+        id: usuario.id,
+        email: usuario.Email,
+        nome: usuario.NomeCompleto,
+        isCliente: true,
+        clienteId: cliente.id
+      };
 
+      // Redirecionar para conta do cliente
+      return res.redirect("/contaConsumidor");
     } catch (error) {
-      console.error("Erro na autenticação:", error);
-      return res.render("pages/login", {
-        erro: "Erro no servidor. Tente novamente mais tarde.",
+      console.error("Erro no login:", error);
+      res.render("pages/login", {
+        erro: "Erro interno. Tente novamente mais tarde.",
         sucesso: null
       });
     }
-  },
- logout: (req, res) => {
-    req.session.destroy(() => {
-      res.redirect('/login');
-    });
   }
 };
