@@ -67,7 +67,7 @@ module.exports = {
 
 cadastrarUsuarioNormal: async (req, res) => {
     try {
-      const { nome_completo, email, senha } = req.body;
+      const { nome_completo, email, senha, data_nascimento } = req.body;
       
       // Verificar se email já existe
       const usuarioExistente = await UsuarioModel.findByEmail(email);
@@ -87,14 +87,14 @@ cadastrarUsuarioNormal: async (req, res) => {
         });
       }
 
-      // Hash da senha
-      const senhaHash = await bcrypt.hash(senha, 10);
+
       
       // Criar o usuário
       await UsuarioModel.create({
         NomeCompleto: nome_completo,
         Email: email,
-        Senha: senhaHash
+         Senha: await bcrypt.hash(senha, 10),
+         DataNascimento: data_nascimento
       });
       
       // Redirecionar para login com mensagem de sucesso
@@ -124,7 +124,7 @@ autenticarUsuario: async (req, res) => {
             });
         }
         
-        const senhaCorreta = await bcrypt.compare(senha, usuario.SenhaHash);
+        const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
         
         if (!senhaCorreta) {
             return res.render("pages/login", {

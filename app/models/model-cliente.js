@@ -1,11 +1,11 @@
 // models/model-cliente.js
 const pool = require("../../config/pool-conexoes");
 
-const VendedorModel = {
+const ClienteModel = {
   // Buscar vendedor por ID de usuário
   buscarPorUsuarioId: async (usuarioId) => {
     try {
-      const query = "SELECT * FROM Clientes WHERE UsuarioId = ?";
+      const query = "SELECT * FROM Cliente WHERE UsuarioId = ?";
       const [rows] = await pool.query(query, [usuarioId]);
       return rows.length > 0 ? rows[0] : null;
     } catch (error) {
@@ -14,13 +14,13 @@ const VendedorModel = {
     }
   },
 
-  // Criar novo vendedor
+  // Criar novo cliente
   create: async (clienteData) => {
     try {
       const { UsuarioId, CPF } = clienteData;
 
       const query = `
-        INSERT INTO Clientes (UsuarioId, CPF)
+        INSERT INTO Cliente (UsuarioId, CPF)
         VALUES (?, ?)
       `;
       

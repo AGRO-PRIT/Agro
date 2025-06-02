@@ -82,8 +82,8 @@ app.use((req, res, next) => {
 const guestMiddleware = require('./app/middlewares/guestMiddleware');
 
 // Aplicar o middleware de guest às rotas específicas
-app.use('/login', guestMiddleware);
-app.use('/cadastre-se', guestMiddleware);
+// app.use('/login', guestMiddleware);
+// app.use('/cadastre-se', guestMiddleware);
 
 // Importar e usar as rotas
 const rotas = require('./app/routes/router');
