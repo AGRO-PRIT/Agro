@@ -69,6 +69,7 @@ module.exports = {
         NomeCompleto: nome_completo,
         Email: email,
         Senha: await bcrypt.hash(senha, 10),
+
         DataNascimento: data_nascimento
       });
       
@@ -77,14 +78,14 @@ module.exports = {
         throw new Error("Falha ao criar usuário");
       }
 
+      
       // Criar o cliente (apenas com CPF)
       await ClienteModel.create({
         UsuarioId: usuarioId,
         CPF: cpf
       });
       
-      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
-      res.redirect("/login");
+      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');;
       return res.redirect("/login");
     } catch (error) {
       console.error("Erro ao cadastrar cliente:", error);
