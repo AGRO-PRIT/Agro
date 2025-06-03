@@ -29,15 +29,19 @@
                 <form class="cadastro-form" action="/cadastrar" method="POST">
                     <h1>Cadastre-se</h1>
                      
-                    
-                    <section class="input-group">
-                        <i class="fas far-enveloper"></i>
-                         <section class="input-group">
-                         <h3>Nome Completo</h3>
+                <section class="linha-dupla">
+                    <section class="input-group1">
+                        <h3>Nome Completo</h3>
                         <input type="text" name="nome_completo" placeholder="Ex: João da Silva">
-                         <p class="error-message" name="nome-error">O nome deve ter até 100 caracteres</p>
-                         </section>
-                        <h3>Seu e-mail</h3>
+                        <p class="error-message" name="nome-error">O nome deve ter até 100 caracteres</p>
+                    </section>
+                    <section class="input-group2">
+                        <h3>Data de Nascimento</h3>
+                        <input type="date" name="data_nascimento">
+                    </section>
+                </section>
+                    <section class="input-group">
+                        <h3>Insira seu e-mail</h3>
                         <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required>
                         <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>

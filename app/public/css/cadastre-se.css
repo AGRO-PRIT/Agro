@@ -34,6 +34,46 @@
     justify-content: center;
 }
 
+.linha-dupla {
+  display: flex;
+}
+.input-group2 {
+    margin-left: 20px;
+}
+
+.input-group1, .input-group2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group1 h3, .input-group2 h3 {
+  font-size: 14px;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.input-group1 input, .input-group2 input {
+    padding-right:10px;
+    outline: none;  
+    text-indent: 10px;
+    margin-bottom: 4px;
+    font-size: 15px;
+    height: 40px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border-color: #493a31;
+    border: 1px solid #493a31;
+}
+
+input[type="date"] {
+  font-family: inherit;
+  color: #999999;
+  text-align: left;
+}
+
+
 .container {
     width: 950px;
     height: 600px;
