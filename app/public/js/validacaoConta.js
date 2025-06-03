@@ -2,13 +2,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const forms = document.querySelectorAll('form');
 
     forms.forEach(form => {
-        const nomeInput = form.querySelector('input[name="nome"]');
+        const nomeInput = form.querySelector('input[name="nome_completo"]');
         const cpfInput = form.querySelector('input[name="cpf"]');
         const telefoneInput = form.querySelector('input[name="telefone"]');
         const emailInput = form.querySelector('input[name="email"]');
         const passwordInput = form.querySelector('input[name="senha"]');
         const cnpjInput = form.querySelector('input[name="cnpj"]');
-        const confirmPasswordInput = form.querySelector('input[name="confirm-senha"]');
+        const confirmPasswordInput = form.querySelector('input[name="confirm-senha"]');    
+        const dataNascimentoInput = form.querySelector('input[name="data_nascimento"]');
+
 
         const nomeError = form.querySelector('.error-message[name="nome-error"]');
         const cpfError = form.querySelector('.error-message[name="cpf-error"]');
@@ -17,6 +19,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const senhaError = form.querySelector('.error-message[name="senha-error"]');
         const cnpjError = form.querySelector('.error-message[name="cnpj-error"]');
         const confirmPasswordError = form.querySelector('.error-message[name="confirm-senha-error"]');
+        const dataNascimentoError = form.querySelector('.error-message[name="data-nascimento-error"]');
+
 
         if (cpfInput) {
             cpfInput.addEventListener('input', formatCPF);
@@ -93,6 +97,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 hideError(cnpjError);
             }
 
+            if (dataNascimentoInput && !validateDataNascimento(dataNascimentoInput.value)) {
+                valid = false;
+                showError(dataNascimentoError, 'Por favor, insira uma data de nascimento válida.');
+            } else if (dataNascimentoError) {
+                hideError(dataNascimentoError);
+            }
+
+
         
             if (!valid) {
                 event.preventDefault();
@@ -146,6 +158,25 @@ document.addEventListener('DOMContentLoaded', function() {
         return cnpj.length === 14;
     }
 
+    function validateDataNascimento(data) {
+    if (!data) return false;
+
+    const nascimento = new Date(data);
+    const hoje = new Date();
+
+    const idade = hoje.getFullYear() - nascimento.getFullYear();
+    const mes = hoje.getMonth() - nascimento.getMonth();
+    const dia = hoje.getDate() - nascimento.getDate();
+
+    // Ajusta a idade se ainda não fez aniversário este ano
+    if (mes < 0 || (mes === 0 && dia < 0)) {
+        idade--;
+    }
+
+    return idade >= 18;
+    }
+
+
     function showError(input, message) {
         if (input) {
             input.textContent = message;
@@ -159,3 +190,5 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
+
+

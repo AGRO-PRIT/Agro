@@ -66,7 +66,7 @@ const UsuarioModel = {
       const data = {
         NomeCompleto,
         Email,
-        SenhaHash: Senha, // Já deve estar com hash
+        Senha,
         Telefone: Telefone || null,
         DataNascimento: DataNascimento ? moment(DataNascimento).format('YYYY-MM-DD') : null,
         LogradouroId: LogradouroId || null
@@ -90,7 +90,7 @@ const UsuarioModel = {
   // Atualizar usuário
   atualizar: async (id, userData) => {
     try {
-      const { nome_completo, email, telefone, data_nascimento, logradouro_id, cpf } = userData;
+      const { nome_completo, email, telefone, data_nascimento, logradouro_id } = userData;
 
       // Preparar os dados para atualização
       const data = {
@@ -98,8 +98,7 @@ const UsuarioModel = {
         Email: email,
         Telefone: telefone || null,
         DataNascimento: data_nascimento ? moment(data_nascimento).format('YYYY-MM-DD') : null,
-        LogradouroId: logradouro_id || null,
-        Cpf: cpf ? formatCPF(cpf) : null
+        LogradouroId: logradouro_id || null
       };
 
       // Construir a query dinamicamente
@@ -167,10 +166,10 @@ const UsuarioModel = {
   alterarSenha: async (id, novaSenha) => {
     try {
       // Hash da nova senha
-      const senhaHash = await bcrypt.hash(novaSenha, 10);
+      const Senha = await bcrypt.hash(novaSenha, 10);
       
-      const query = "UPDATE Usuarios SET SenhaHash = ? WHERE id = ?";
-      const [result] = await pool.query(query, [senhaHash, id]);
+      const query = "UPDATE Usuarios SET Senha = ? WHERE id = ?";
+      const [result] = await pool.query(query, [Senha, id]);
       
       return result.affectedRows > 0;
     } catch (error) {

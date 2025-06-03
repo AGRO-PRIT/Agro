@@ -30,6 +30,12 @@
                 <form class="cadastro-form" action="/cadastrarVendedor" method="POST">
                     <h1>Cadastre-se</h1>
 
+                    <% if (erro) { %>
+                    <div class="error-message-login">
+                        <p><%= erro %></p>
+                    </div>
+                    <% } %>
+
                      <section class="input-group">
                          <h3>Nome Completo</h3>
                         <input type="text" name="nome_completo" placeholder="Ex: João da Silva">
@@ -43,6 +49,7 @@
                         <input type="text" name="cnpj" placeholder="Ex: 00000000000000">
                         <p class="error-message" name="cnpj-error">Por favor, insira um CNPJ válido.</p>
                     </section>
+                    
                     <!-- <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu CPF</h3>
@@ -55,6 +62,14 @@
                         <input type="email" name="email" placeholder="Ex: seuemail@gmail.com">
                         <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>
+
+                    <section class="input-group">   
+                        <i class="fas far-calendar"></i>
+                        <h3>Data de Nascimento</h3>
+                        <input type="date" name="data_nascimento" required>
+                        <p class="error-message" name="data-nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
+                    </section>
+
                     <section class="input-group">   
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>

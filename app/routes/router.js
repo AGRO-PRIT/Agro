@@ -7,14 +7,26 @@ const guestMiddleware = require('../middlewares/guestMiddleware');
 const autenticar = require('../models/autenticator-middleware');
 const usuariosController = require("../controllers/usuariosController");
 const vendedoresController = require("../controllers/vendedoresController")
+const clientesController = require("../controllers/clientesController")
 
 // Middleware para verificar se o usuário está autenticado
-function verificarAutenticacao(req, res, next) {
-  if (req.session && req.session.usuario) {
-    return next();
-  }
-  res.redirect("/login");
+// function verificarAutenticacao(req, res, next) {
+//   if (req.session && req.session.usuario) {
+//     return next();
+//   }
+//   res.redirect("/login");
+// }
+
+function verificarCliente(req, res, next) {
+    if (req.session.usuario && req.session.usuario.isCliente) {
+        return next();
+    }
+    res.redirect("/login");
 }
+
+
+
+
 function verificarVendedor(req, res, next) {
     if (req.session.usuario && req.session.usuario.isVendedor) {
         return next();
@@ -55,15 +67,15 @@ router.get('/home', function(req, res) {
 
 // REMOVIDO: Rota duplicada para /cadastre-se
 
-router.get('/cadastre-seV', function(req, res) {
-    res.render('pages/cadastre-seV');
-});
+// router.get('/cadastre-seV', function(req, res) {
+//     res.render('pages/cadastre-seV');
+// });
 
-// REMOVIDO: Rota duplicada para /login
+// // REMOVIDO: Rota duplicada para /login
 
-router.get('/loginV', function(req, res) {
-    res.render('pages/loginV');
-});
+// router.get('/loginV', function(req, res) {
+//     res.render('pages/loginV');
+// });
 
 // router.post('/loginV', function(req, res) {
 //     res.redirect('/loginV');
@@ -149,13 +161,13 @@ router.get('/proteinas', function(req, res) {
 });
 
 /* PERFIL*/  /* VENDEDOR!*/
-router.get('/contaVendedor', function(req, res) {
-    res.render('pages/Conta-vendedor/contaVendedor');
-});
+// router.get('/contaVendedor', function(req, res) {
+//     res.render('pages/Conta-vendedor/contaVendedor');
+// });
 
-router.post('/contaVendedor', function(req, res) {
-    res.redirect('/contaVendedor');
-});
+// router.post('/contaVendedor', function(req, res) {
+//     res.redirect('/contaVendedor');
+// });
 
 router.get('/avaliacoes', function(req, res) {
     res.render('pages/Conta-vendedor/avaliacoes'); 
@@ -272,54 +284,16 @@ router.post('/finalizar-carrinho-cartao', function(req, res) {
     res.redirect('/finalizar-carrinho-cartao');
 });
 
-// Rotas de autenticação (mantidas apenas uma vez)
-router.get('/cadastre-se', guestMiddleware, (req, res) => {
-    res.render('pages/cadastre-se');
+
+
+router.get('/cadastre-se', (req, res) => {
+  res.render("pages/cadastre-se", { 
+  dados: {},
+  dados: null,
+  erro: null
+});
 });
 
-router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
-
-router.post('/cadastrar', usuariosController.cadastrarUsuarioNormal); // Sem autologin
-
-router.get("/login", (req, res) => {
-    res.render("pages/login", {
-        erro: null,
-        sucesso: req.flash('sucesso') // Adiciona esta linha para mostrar mensagens de sucesso
-    });
-});
-
-// router.get("/login", (req, res) => {
-//     res.render("pages/login", {
-//         erro: null, // Inicializa sem erro
-//         sucesso: null
-//     });
-// });
-
-router.post("/login", usuariosController.autenticarUsuario);
-
-// Rota de perfil (protegida)
-router.get("/contaConsumidor", verificarAutenticacao, (req, res) => {
-  res.render("pages/Conta-consumidor/contaConsumidor", { usuario: req.session.usuario });
-});
-
-router.post("/contaConsumidor", verificarAutenticacao, (req, res) => {
-  res.redirect("/contaConsumidor");
-});
-
-// Rota de logout
-router.get("/logout", usuariosController.logout);
-router.post("/logout", usuariosController.logout);
-
-
-
-router.get('/loginV', (req, res) => {
-    res.render("pages/loginV", {
-        erro: null,
-        sucesso: req.flash('sucesso') || null
-    });
-});
-
-router.post('/loginV', vendedoresController.autenticarVendedor);
 
 router.get('/cadastre-seV', (req, res) => {
     res.render("pages/cadastre-seV", {
@@ -329,12 +303,53 @@ router.get('/cadastre-seV', (req, res) => {
     });
 });
 
+
+router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
+
+router.post('/cadastrar', clientesController.cadastrarCliente);
+
+
+router.get('/loginV', (req, res) => {
+    res.render("pages/loginV", {
+        erro: null,
+        sucesso: req.flash('sucesso') || null
+    });
+});
+
+
+router.get("/login", (req, res) => {
+    res.render("pages/login", {
+        erro: null,
+        sucesso: req.flash('sucesso') || null
+    });
+});
+
+router.post('/loginV', vendedoresController.autenticarVendedor);
+
+
+router.post("/login", clientesController.autenticarCliente);
+
+
 router.get("/contaVendedor", verificarVendedor, (req, res) => {
     res.render("pages/Conta-vendedor/contaVendedor");
 });
 
+router.get("/contaConsumidor", verificarCliente, (req, res) => {
+  res.render("pages/Conta-consumidor/contaConsumidor");
+});
 
-router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
+
+// Rota de logout
+router.get("/logout", usuariosController.logout);
+router.post("/logout", usuariosController.logout);
+
+
+
+
+
+
+
+
 
 // Proteja a rota contaVendedor
 // router.get("/contaVendedor", (req, res) => {

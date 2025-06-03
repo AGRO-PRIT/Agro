@@ -1,110 +1,3 @@
-// // controllers/vendedoresController.js
-// const UsuarioModel = require('../models/model-usuario');
-// const VendedorModel = require('../models/model-vendedor'); // Você precisará criar este modelo
-// const bcrypt = require('bcryptjs');
-
-// module.exports = {
-//   // Cadastrar novo vendedor
-//   cadastrarVendedor: async (req, res) => {
-//     try {
-//       const { nome_completo, email, senha, cnpj } = req.body;
-      
-//       // Verificar se email já existe
-//       const usuarioExistente = await UsuarioModel.findByEmail(email);
-//       if (usuarioExistente) {
-//         return res.render("pages/cadastre-seV", {
-//           dados: req.body,
-//           erros: [{ msg: "Este email já está cadastrado" }],
-//           sucesso: null
-//         });
-//       }
-      
-//       // Validações adicionais (CNPJ, CPF, etc.)
-      
-//       // Hash da senha
-//       const senhaHash = await bcrypt.hash(senha, 10);
-      
-//       // Criar o usuário primeiro
-//       const usuarioId = await UsuarioModel.create({
-//         NomeCompleto: nome_completo,
-//         Email: email,
-//         Senha: senhaHash
-//       });
-      
-//       // Depois criar o vendedor
-//       await VendedorModel.create({
-//         UsuarioId: usuarioId,
-//         CNPJ: cnpj
-//       });
-      
-//       // Redirecionar para loginV com mensagem de sucesso
-//       req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
-//       res.redirect("/loginV");
-//     } catch (e) {
-//       console.error(e);
-//       res.render("pages/cadastre-seV", {
-//         dados: req.body,
-//         erros: [{ msg: "Erro ao cadastrar vendedor. Tente novamente." }],
-//         sucesso: null
-//       });
-//     }
-//   },
-
-//   // Autenticar vendedor
-//   autenticarVendedor: async (req, res) => {
-//     try {
-//       const { email, senha } = req.body;
-      
-//       // Buscar usuário
-//       const usuario = await UsuarioModel.buscarPorEmail(email);
-      
-//       if (!usuario) {
-//         return res.render("pages/loginV", {
-//           erro: "Email ou senha incorretos",
-//           sucesso: null
-//         });
-//       }
-      
-//       // Verificar senha
-//       const senhaCorreta = await bcrypt.compare(senha, usuario.SenhaHash);
-      
-//       if (!senhaCorreta) {
-//         return res.render("pages/loginV", {
-//           erro: "Email ou senha incorretos",
-//           sucesso: null
-//         });
-//       }
-
-//       // Verificar se é vendedor
-//       const vendedor = await VendedorModel.buscarPorUsuarioId(usuario.id);
-      
-//       if (!vendedor) {
-//         return res.render("pages/loginV", {
-//           erro: "Esta conta não está cadastrada como vendedor",
-//           sucesso: null
-//         });
-//       }
-
-//       // Se tudo ok, criar sessão
-//       req.session.usuario = {
-//         id: usuario.id,
-//         email: usuario.Email,
-//         nome: usuario.NomeCompleto,
-//         isVendedor: true, // Flag para identificar vendedor
-//         vendedorId: vendedor.id // ID na tabela Vendedores
-//       };
-
-//       res.redirect("/contaVendedor");
-//     } catch (error) {
-//       console.error("Erro no login:", error);
-//       res.render("pages/loginV", {
-//         erro: "Erro interno. Tente novamente mais tarde.",
-//         sucesso: null
-//       });
-//     }
-//   }
-// };
-
 
 // controllers/vendedoresController.js
 const UsuarioModel = require('../models/model-usuario');
@@ -125,14 +18,20 @@ module.exports = {
       .withMessage('A senha deve ter pelo menos 6 caracteres!'),
     body('cnpj')
       .notEmpty()
-      .withMessage('CNPJ é obrigatório para vendedores')
+      .withMessage('CNPJ é obrigatório para vendedores'), 
+    body('data_nascimento')
+      .notEmpty()
+      .withMessage('Data de nascimento é obrigatória')
+      .isDate()
+      .withMessage('Data de nascimento inválida'),
+
   ],
 
   // Cadastrar novo vendedor
   cadastrarVendedor: async (req, res) => {
     try {
 
-      const { nome_completo, email, senha, cnpj } = req.body;
+      const { nome_completo, email, senha, cnpj, data_nascimento  } = req.body;
 
       // Validar os dados de entrada
       // const errors = validationResult(req);
@@ -164,14 +63,13 @@ module.exports = {
         });
       }
       
-      // Hash da senha
-      const senhaHash = await bcrypt.hash(senha, 10);
       
       // Criar o usuário
       const usuarioId = await UsuarioModel.create({
         NomeCompleto: nome_completo,
         Email: email,
-        Senha: senhaHash
+        Senha: await bcrypt.hash(senha, 10),
+        DataNascimento: data_nascimento
       });
       
 
@@ -223,7 +121,7 @@ module.exports = {
       }
       
       // Verificar senha
-      const senhaCorreta = await bcrypt.compare(senha, usuario.SenhaHash);
+      const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       
       if (!senhaCorreta) {
         return res.render("pages/loginV", {

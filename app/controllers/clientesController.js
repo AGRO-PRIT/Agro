@@ -1,5 +1,5 @@
 
-// controllers/vendedoresController.js
+// controllers/clienteController.js
 const UsuarioModel = require('../models/model-usuario');
 const ClienteModel = require('../models/model-cliente');
 const bcrypt = require('bcryptjs');
@@ -16,16 +16,21 @@ module.exports = {
     body('senha')
       .isLength({ min: 6 })
       .withMessage('A senha deve ter pelo menos 6 caracteres!'),
-    body('cnpj')
+    body('cpf')
       .notEmpty()
-      .withMessage('CNPJ é obrigatório para vendedores')
+      .withMessage('CPF é obrigatório para vendedores'),
+    body('data_nascimento')
+      .notEmpty()
+      .withMessage('Data de nascimento é obrigatória')
+      .isDate()
+      .withMessage('Data de nascimento inválida'),
   ],
 
   // Cadastrar novo vendedor
   cadastrarCliente: async (req, res) => {
     try {
 
-      const { nome_completo, email, senha, cpf } = req.body;
+      const { nome_completo, email, senha, cpf, data_nascimento  } = req.body;
 
       // Validar os dados de entrada
       // const errors = validationResult(req);
@@ -57,14 +62,15 @@ module.exports = {
         });
       }
       
-      // Hash da senha
-      const senhaHash = await bcrypt.hash(senha, 10);
+     
       
       // Criar o usuário
       const usuarioId = await UsuarioModel.create({
         NomeCompleto: nome_completo,
         Email: email,
-        Senha: senhaHash
+        Senha: await bcrypt.hash(senha, 10),
+
+        DataNascimento: data_nascimento
       });
       
 
@@ -72,14 +78,14 @@ module.exports = {
         throw new Error("Falha ao criar usuário");
       }
 
+      
       // Criar o cliente (apenas com CPF)
       await ClienteModel.create({
         UsuarioId: usuarioId,
         CPF: cpf
       });
       
-      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
-      res.redirect("/login");
+      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');;
       return res.redirect("/login");
     } catch (error) {
       console.error("Erro ao cadastrar cliente:", error);
@@ -115,7 +121,7 @@ module.exports = {
       }
       
       // Verificar senha
-      const senhaCorreta = await bcrypt.compare(senha, usuario.SenhaHash);
+      const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       
       if (!senhaCorreta) {
         return res.render("pages/login", {
