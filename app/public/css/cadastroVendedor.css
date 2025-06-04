@@ -240,4 +240,8 @@ opacity: 0.5;
     .text-cadastro{
         color: var(--laranja);
     }
+    .input-group2{
+        margin-left: 0;
+    }
+
 }
