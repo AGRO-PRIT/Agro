@@ -63,6 +63,15 @@ module.exports = {
         });
       }
       
+
+        const cnpjExistente = await VendedorModel.buscarPorCNPJ(cnpj);
+      if (cnpjExistente) {
+        return res.render("pages/cadastre-seV", {
+          dados: req.body,
+          erros: [{ msg: "Este CNPJ já está cadastrado em nossa base de dados" }],
+          sucesso: null
+        });
+      }
       
       // Criar o usuário
       const usuarioId = await UsuarioModel.create({
@@ -77,26 +86,37 @@ module.exports = {
         throw new Error("Falha ao criar usuário");
       }
 
-      // Criar o vendedor (apenas com CNPJ)
-      await VendedorModel.create({
-        UsuarioId: usuarioId,
-        CNPJ: cnpj
-      });
+      try {
+            await VendedorModel.create({
+                UsuarioId: usuarioId,
+                CNPJ: cnpj
+            });
+        } catch (error) {
+            // Se falhar aqui, precisamos remover o usuário criado para evitar inconsistência
+            await UsuarioModel.remover(usuarioId);
+            throw error; // Re-lança o erro para ser capturado no catch externo
+        }
       
       // Redirecionar para login com mensagem de sucesso
       req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
-      res.redirect("/loginV");
       return res.redirect("/loginV");
     } catch (error) {
       console.error("Erro ao cadastrar vendedor:", error);
-      return res.render("pages/cadastre-seV", {
-        dados: req.body,
-        erros: [{ msg: "Erro ao cadastrar vendedor. Tente novamente." }],
-        sucesso: null
-      });
+     if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('vendedores.CNPJ')) {
+            return res.render("pages/cadastre-seV", {
+                dados: req.body,
+                erros: [{ msg: "Este CNPJ já está cadastrado em nossa base de dados" }],
+                sucesso: null
+            });
+        }
+        
+       return res.render("pages/cadastre-seV", {
+            dados: req.body,
+            erros: [{ msg: error.message || "Erro ao cadastrar vendedor. Tente novamente." }],
+            sucesso: null
+        });
     }
-  },
-
+},
   // Autenticar vendedor
   autenticarVendedor: async (req, res) => {
     try {
@@ -114,21 +134,22 @@ module.exports = {
       const usuario = await UsuarioModel.buscarPorEmail(email);
       
       if (!usuario) {
-        return res.render("pages/loginV", {
-          erro: "Email ou senha incorretos",
-          sucesso: null
-        });
-      }
-      
+            return res.render("pages/loginV", {
+                dados: { email }, // Mantém o email preenchido
+                erros: [{ msg: "Email não cadastrado. Verifique ou crie uma conta." }],
+                sucesso: null
+            });
+        }
       // Verificar senha
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       
       if (!senhaCorreta) {
-        return res.render("pages/loginV", {
-          erro: "Email ou senha incorretos",
-          sucesso: null
-        });
-      }
+            return res.render("pages/loginV", {
+                dados: { email }, // Mantém o email preenchido
+                erros: [{ msg: "Senha incorreta. Tente novamente." }],
+                sucesso: null
+            });
+        }
 
       // Verificar se é vendedor
       const vendedor = await VendedorModel.buscarPorUsuarioId(usuario.id);

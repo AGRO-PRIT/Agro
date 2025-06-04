@@ -290,7 +290,7 @@ router.get('/cadastre-se', (req, res) => {
   res.render("pages/cadastre-se", { 
   dados: {},
   dados: null,
-  erro: null
+  erro: {}
 });
 });
 
@@ -298,8 +298,8 @@ router.get('/cadastre-se', (req, res) => {
 router.get('/cadastre-seV', (req, res) => {
     res.render("pages/cadastre-seV", {
         dados: {},
-        erros: null,
-        sucesso: null
+        dados: null,
+        erro: {}
     });
 });
 

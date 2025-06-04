@@ -14,6 +14,19 @@ const VendedorModel = {
     }
   },
 
+  buscarPorCNPJ: async (cnpj) => {
+    try {
+      
+      const query = "SELECT * FROM Vendedores WHERE CNPJ = ?";
+      const [rows] = await pool.query(query, [cnpj]);
+      return rows.length > 0 ? rows[0] : null;
+    } catch (error) {
+      console.error("Erro ao buscar Vendedor por CNPJ:", error);
+      throw error;
+    }
+  },
+
+
   // Criar novo vendedor
   create: async (vendedorData) => {
     try {

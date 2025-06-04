@@ -14,6 +14,17 @@ const ClienteModel = {
     }
   },
 
+  buscarPorCPF: async (cpf) => {
+    try {
+      const query = "SELECT * FROM Cliente WHERE CPF = ?";
+      const [rows] = await pool.query(query, [cpf]);
+      return rows.length > 0 ? rows[0] : null;
+    } catch (error) {
+      console.error("Erro ao buscar Cliente por CPF:", error);
+      throw error;
+    }
+  },
+
   // Criar novo cliente
   create: async (clienteData) => {
     try {
