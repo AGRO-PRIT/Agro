@@ -50,11 +50,12 @@ body {
 
 .logo {
     padding-top: 5px;
+    max-height: 100%;
 }
 
 .logo img {
     display: block;
-    height: 90px;
+    height: 65px;
     margin-left: 80px;
     
 }
@@ -281,7 +282,92 @@ body {
     margin-right: 7px;
 }
 
+/* PERFIL HOVER */
 
+.perfil{
+    position: relative;
+     display: inline-block;
+}
+
+.perfil .links {
+    list-style: none;
+    display: flex;
+}
+
+.perfil li {
+    font-weight: 550;
+    margin-left: 21px;  
+    list-style-type: none;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.perfil ul li{
+    line-height: 50px;
+}
+
+ .text-perfil::after {
+ content: "\23F7";
+}
+
+.perfil a {
+    text-decoration: none;
+    color: gray;
+}
+
+.perfil .dropdown-menu-Perfil a {
+    text-decoration: none;
+    padding: 19px 40px 15px 20px;
+}
+
+.links{
+    display: flex;
+    gap: 30px;
+}
+
+.perfil:hover .dropdown-menu-Perfil{
+    display: block;
+}
+
+.btn-logout{
+    text-decoration: none;
+    color: var(--laranja);
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+      justify-content: space-between;
+    letter-spacing: 1px;
+    font-size: 17px;
+    line-height: 1.8;
+    padding: 30px 40px 5px 20px;
+}
+
+.dropdown-menu-Perfil{
+    position: absolute; 
+    top: 100%; 
+    background-color: var(--branco);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    justify-content: space-between;
+    letter-spacing: 1px;
+    font-size: 17px;
+    line-height: 0.7;
+    box-shadow: 0px 4px 14px 0px rgba(0,0,0,0.1);
+    display: none;
+    border-radius: 5%;
+    z-index: 1000;
+    min-width: 160px; 
+}
+
+.dropdown-menu-Perfil a {
+    font-weight: 550;
+    display: block;
+}
+
+.dropdown-menu-Perfil a:hover{
+    text-decoration: none;
+}
 
 /* <!-- COMEÇO CARRINHO DE COMPRAS -->  */
 
@@ -647,8 +733,8 @@ body {
 }
 
 .logo img { 
-    height: 47px;
-    width: 80px;
+    height: 35px;
+    width: 55px;
     margin: 0;
 }
 

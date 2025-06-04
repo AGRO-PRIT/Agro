@@ -45,15 +45,26 @@
         <p class="text-perfil"><%= (usuario && usuario.id) ? 'Minha Conta' : 'Entrar' %></p>
     </a>
 
-     <form action="/logout" method="POST" class="form-logout">
-            <button type="submit" class="btn-logout">Sair</button>
-        </form>
+     <ul class="links">
+    <li class="subnav-listPerfil"> 
+            
+        <section class="dropdown-menu-Perfil">
+            <a id="link-Perfil" class="perfilL" href="/contaConsumidor">Perfil</a> 
+            <a href="/pedidos">Pedidos</a>  
+            <a href="/configuracoes">Configurações</a>
 
-    <% if (usuario && usuario.id) { %>
+            <form action="/logout" method="POST" class="form-logout">
+                <button type="submit" class="btn-logout">Sair</button>
+            </form>
+        </section>
+        </li>
+    </ul>
+    <!-- <% if (usuario && usuario.id) { %>
         <form action="/logout" method="POST" class="form-logout">
             <button type="submit" class="btn-logout">Sair</button>
         </form>
-    <% } %>
+    <% } %> -->
+
 </section>
         
 
