@@ -53,9 +53,14 @@
             <a href="/pedidos">Pedidos</a>  
             <a href="/configuracoes">Configurações</a>
 
-            <form action="/logout" method="POST" class="form-logout">
+            <!-- <form action="/logout" method="POST" class="form-logout">
                 <button type="submit" class="btn-logout">Sair</button>
-            </form>
+            </form> -->
+            <% if (usuario && usuario.id) { %>
+        <form action="/logout" method="POST" class="form-logout">
+            <button type="submit" class="btn-logout">Sair</button>
+        </form>
+    <% } %>
         </section>
         </li>
     </ul>

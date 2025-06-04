@@ -129,7 +129,8 @@ module.exports = {
       // Validação básica dos campos
       if (!email || !senha) {
         return res.render("pages/login", {
-          erro: "Email e senha são obrigatórios",
+          dados: req.body,
+          erros: [{ msg: "Email e senha são obrigatórios" }],
           sucesso: null
         });
       }
@@ -139,7 +140,8 @@ module.exports = {
       
       if (!usuario) {
         return res.render("pages/login", {
-          erro: "Email ou senha incorretos",
+          dados: req.body,
+          erros: [{ msg: "Email ou senha incorretos" }],
           sucesso: null
         });
       }
@@ -149,7 +151,8 @@ module.exports = {
       
       if (!senhaCorreta) {
         return res.render("pages/login", {
-          erro: "Email ou senha incorretos",
+          dados: req.body,
+          erros: [{ msg: "Email ou senha incorretos" }],
           sucesso: null
         });
       }
@@ -159,7 +162,8 @@ module.exports = {
       
       if (!cliente) {
         return res.render("pages/login", {
-          erro: "Esta conta não está cadastrada como cliente",
+          dados: req.body,
+          erros: [{ msg: "Esta conta não está cadastrada como vendedor" }],
           sucesso: null
         });
       }
@@ -178,7 +182,8 @@ module.exports = {
     } catch (error) {
       console.error("Erro no login:", error);
       res.render("pages/login", {
-        erro: "Erro interno. Tente novamente mais tarde.",
+        dados: req.body,
+        erros: [{ msg: error.message || "Erro interno. Tente novamente mais tarde." }],
         sucesso: null
       });
     }

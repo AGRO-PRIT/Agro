@@ -10,6 +10,25 @@
     <link rel="stylesheet" href="css/perfil.css">
     <link rel="stylesheet" href="css/LoginsMobile.css">
     
+    <style>
+       .error-message {
+            color: red;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .server-error {
+            color: red;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            padding: 10px;
+
+        }
+    </style>
+
 
 </head>
 <body>
@@ -25,10 +44,27 @@
             <section class="cantinhoLogo">
                <form class="cadastro-form" action="/loginV" method="POST">
                     <h1>Fazer login</h1>
+
+                    <% const errors = typeof erros !== 'undefined' ? erros : []; %>
+                        <% if (errors.length > 0) { %>
+                            <div class="server-error">
+                        <% errors.forEach(function(erro) { %>
+                        <p><%= erro.msg %></p>
+                    <% }); %>
+                        </div>
+                    <% } %>
+
+                    
+                    <% if (sucesso) { %>
+                        <div class="alert alert-success">
+                            <p><%= sucesso %></p>
+                        </div>
+                    <% } %>
+
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Entre com e-mail ou usuário</h3>
-                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com">
+                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required value="<%= dados && dados.email ? dados.email : '' %>">
                         <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>
                     <section class="input-group">   
@@ -59,12 +95,28 @@
             </section>
 
             <section class="cantinhoLogo">
-                <form  action="/contaVendedor" method="POST">
+                <form  action="/loginV" method="POST">
                     <h1>Login</h1>
+
+                    <% if (errors.length > 0) { %>
+                            <div class="server-error">
+                        <% errors.forEach(function(erro) { %>
+                        <p><%= erro.msg %></p>
+                    <% }); %>
+                        </div>
+                    <% } %>
+
+                    
+                    <% if (sucesso) { %>
+                        <div class="alert alert-success">
+                            <p><%= sucesso %></p>
+                        </div>
+                    <% } %>
+
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Entre com e-mail ou usuário</h3>
-                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com">
+                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required value="<%= dados && dados.email ? dados.email : '' %>">
                         <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>
                     <section class="input-group">   

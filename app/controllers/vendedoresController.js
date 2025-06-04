@@ -122,10 +122,13 @@ module.exports = {
     try {
       const { email, senha } = req.body;
       
+      
+
       // Validação básica dos campos
       if (!email || !senha) {
         return res.render("pages/loginV", {
-          erro: "Email e senha são obrigatórios",
+          dados: req.body,
+           erros: [{ msg: "Email e senha são obrigatórios" }],
           sucesso: null
         });
       }
@@ -135,8 +138,8 @@ module.exports = {
       
       if (!usuario) {
             return res.render("pages/loginV", {
-                dados: { email }, // Mantém o email preenchido
-                erros: [{ msg: "Email não cadastrado. Verifique ou crie uma conta." }],
+                dados: req.body,
+                erros: [{ msg: "Email ou senha incorretos" }],
                 sucesso: null
             });
         }
@@ -144,9 +147,9 @@ module.exports = {
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       
       if (!senhaCorreta) {
-            return res.render("pages/loginV", {
-                dados: { email }, // Mantém o email preenchido
-                erros: [{ msg: "Senha incorreta. Tente novamente." }],
+            return res.render("pages/loginV", { 
+                dados: req.body,
+                erros: [{ msg: "Email ou senha incorretos" }],
                 sucesso: null
             });
         }
@@ -155,8 +158,9 @@ module.exports = {
       const vendedor = await VendedorModel.buscarPorUsuarioId(usuario.id);
       
       if (!vendedor) {
-        return res.render("pages/loginV", {
-          erro: "Esta conta não está cadastrada como vendedor",
+        return res.render("pages/loginV", { 
+          dados: req.body,
+          erros: [{ msg: "Esta conta não está cadastrada como vendedor" }],
           sucesso: null
         });
       }
@@ -175,7 +179,8 @@ module.exports = {
     } catch (error) {
       console.error("Erro no login:", error);
       res.render("pages/loginV", {
-        erro: "Erro interno. Tente novamente mais tarde.",
+        dados: req.body,
+        erros: [{ msg: error.message || "Erro interno. Tente novamente mais tarde." }],
         sucesso: null
       });
     }
