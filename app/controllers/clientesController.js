@@ -18,7 +18,7 @@ module.exports = {
       .withMessage('A senha deve ter pelo menos 6 caracteres!'),
     body('cpf')
       .notEmpty()
-      .withMessage('CPF é obrigatório para vendedores'),
+      .withMessage('CPF é obrigatório para clientes'),
     body('data_nascimento')
       .notEmpty()
       .withMessage('Data de nascimento é obrigatória')
@@ -26,7 +26,7 @@ module.exports = {
       .withMessage('Data de nascimento inválida'),
   ],
 
-  // Cadastrar novo vendedor
+  // Cadastrar novo cliente
   cadastrarCliente: async (req, res) => {
     try {
 
@@ -62,6 +62,14 @@ module.exports = {
         });
       }
       
+  const cpfExistente = await ClienteModel.buscarPorCPF(cpf);
+      if (cpfExistente) {
+        return res.render("pages/cadastre-se", {
+          dados: req.body,
+          erros: [{ msg: "Este CPF já está cadastrado em nossa base de dados" }],
+          sucesso: null
+        });
+      }
      
       
       // Criar o usuário
@@ -75,27 +83,43 @@ module.exports = {
       
 
        if (!usuarioId) {
-        throw new Error("Falha ao criar usuário");
-      }
+            throw new Error("Falha ao criar usuário");
+        }
 
-      
-      // Criar o cliente (apenas com CPF)
-      await ClienteModel.create({
-        UsuarioId: usuarioId,
-        CPF: cpf
-      });
-      
-      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');;
-      return res.redirect("/login");
+        // 5. Criar o cliente (apenas com CPF)
+        try {
+            await ClienteModel.create({
+                UsuarioId: usuarioId,
+                CPF: cpf
+            });
+        } catch (error) {
+            // Se falhar aqui, precisamos remover o usuário criado para evitar inconsistência
+            await UsuarioModel.remover(usuarioId);
+            throw error; // Re-lança o erro para ser capturado no catch externo
+        }
+
+        req.flash('sucesso', 'Cadastro realizado com sucesso! Faça login para continuar.');
+        return res.redirect("/login");
+
     } catch (error) {
-      console.error("Erro ao cadastrar cliente:", error);
-      return res.render("pages/cadastre-se", {
-        dados: req.body,
-        erros: [{ msg: "Erro ao cadastrar cliente. Tente novamente." }],
-        sucesso: null
-      });
+        console.error("Erro ao cadastrar cliente:", error);
+        
+        // Tratamento específico para erro de CPF duplicado
+        if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('cliente.CPF')) {
+            return res.render("pages/cadastre-se", {
+                dados: req.body,
+                erros: [{ msg: "Este CPF já está cadastrado em nossa base de dados" }],
+                sucesso: null
+            });
+        }
+        
+        return res.render("pages/cadastre-se", {
+            dados: req.body,
+            erros: [{ msg: error.message || "Erro ao cadastrar cliente. Tente novamente." }],
+            sucesso: null
+        });
     }
-  },
+},
 
   // Autenticar vendedor
   autenticarCliente: async (req, res) => {
@@ -105,7 +129,8 @@ module.exports = {
       // Validação básica dos campos
       if (!email || !senha) {
         return res.render("pages/login", {
-          erro: "Email e senha são obrigatórios",
+          dados: req.body,
+          erros: [{ msg: "Email e senha são obrigatórios" }],
           sucesso: null
         });
       }
@@ -115,7 +140,8 @@ module.exports = {
       
       if (!usuario) {
         return res.render("pages/login", {
-          erro: "Email ou senha incorretos",
+          dados: req.body,
+          erros: [{ msg: "Email ou senha incorretos" }],
           sucesso: null
         });
       }
@@ -125,7 +151,8 @@ module.exports = {
       
       if (!senhaCorreta) {
         return res.render("pages/login", {
-          erro: "Email ou senha incorretos",
+          dados: req.body,
+          erros: [{ msg: "Email ou senha incorretos" }],
           sucesso: null
         });
       }
@@ -135,7 +162,8 @@ module.exports = {
       
       if (!cliente) {
         return res.render("pages/login", {
-          erro: "Esta conta não está cadastrada como cliente",
+          dados: req.body,
+          erros: [{ msg: "Esta conta não está cadastrada como vendedor" }],
           sucesso: null
         });
       }
@@ -154,7 +182,8 @@ module.exports = {
     } catch (error) {
       console.error("Erro no login:", error);
       res.render("pages/login", {
-        erro: "Erro interno. Tente novamente mais tarde.",
+        dados: req.body,
+        erros: [{ msg: error.message || "Erro interno. Tente novamente mais tarde." }],
         sucesso: null
       });
     }

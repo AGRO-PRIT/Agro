@@ -162,6 +162,17 @@ const UsuarioModel = {
     }
   },
 
+  remover: async (usuarioId) => {
+    try {
+        const query = "DELETE FROM Usuario WHERE id = ?";
+        await pool.query(query, [usuarioId]);
+        return true;
+    } catch (error) {
+        console.error("Erro ao remover usuário:", error);
+        throw error;
+    }
+},
+
   // Alterar senha do usuário
   alterarSenha: async (id, novaSenha) => {
     try {

@@ -289,8 +289,7 @@ router.post('/finalizar-carrinho-cartao', function(req, res) {
 router.get('/cadastre-se', (req, res) => {
   res.render("pages/cadastre-se", { 
   dados: {},
-  dados: null,
-  erro: null
+  erro: {}
 });
 });
 
@@ -298,8 +297,7 @@ router.get('/cadastre-se', (req, res) => {
 router.get('/cadastre-seV', (req, res) => {
     res.render("pages/cadastre-seV", {
         dados: {},
-        erros: null,
-        sucesso: null
+        erro: {}
     });
 });
 
@@ -311,7 +309,8 @@ router.post('/cadastrar', clientesController.cadastrarCliente);
 
 router.get('/loginV', (req, res) => {
     res.render("pages/loginV", {
-        erro: null,
+        dados: {},
+        erro: {},
         sucesso: req.flash('sucesso') || null
     });
 });
@@ -319,7 +318,8 @@ router.get('/loginV', (req, res) => {
 
 router.get("/login", (req, res) => {
     res.render("pages/login", {
-        erro: null,
+        dados: {},
+        erro: {},
         sucesso: req.flash('sucesso') || null
     });
 });

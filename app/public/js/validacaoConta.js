@@ -99,12 +99,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (dataNascimentoInput && !validateDataNascimento(dataNascimentoInput.value)) {
                 valid = false;
-                showError(dataNascimentoError, 'Por favor, insira uma data de nascimento válida.');
+                showError(dataNascimentoError, 'Você deve ter 18 anos ou mais para se cadastrar.');
             } else if (dataNascimentoError) {
                 hideError(dataNascimentoError);
             }
-
-
+            
         
             if (!valid) {
                 event.preventDefault();
@@ -163,19 +162,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const nascimento = new Date(data);
     const hoje = new Date();
-
-    const idade = hoje.getFullYear() - nascimento.getFullYear();
-    const mes = hoje.getMonth() - nascimento.getMonth();
-    const dia = hoje.getDate() - nascimento.getDate();
-
-    // Ajusta a idade se ainda não fez aniversário este ano
-    if (mes < 0 || (mes === 0 && dia < 0)) {
-        idade--;
-    }
-
-    return idade >= 18;
-    }
-
+    
+    // Verifica se a data é válida
+    if (isNaN(nascimento.getTime())) return false;
+    
+    // Calcula a data limite (hoje - 18 anos)
+    const dataLimite = new Date(
+        hoje.getFullYear() - 18,
+        hoje.getMonth(),
+        hoje.getDate() + 1 // Mesmo ajuste do back-end
+    );
+    
+    return nascimento <= dataLimite;
+}
 
     function showError(input, message) {
         if (input) {
