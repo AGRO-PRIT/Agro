@@ -101,18 +101,20 @@
                 <form class="cadastro-form" action="/cadastrarVendedor" method="POST">
                     <h1>Cadastre-se</h1>
 
-                    <section class="input-group">
-                         <h3>Nome Completo</h3>
-                        <input type="text" name="nome_completo" placeholder="Ex: João da Silva">
-                         <p class="error-message" name="nome-error">O nome deve ter até 100 caracteres</p>
-                         </section>
-
-                    <section class="input-group">
+                <section class="linha-dupla">
+                    <section class="input-group1">
                         <i class="fas far-enveloper"></i>
-                        <h3>Seu CNPJ</h3>
-                        <input type="text" name="cnpj" placeholder="Ex: 00000000000000">
-                        <p class="error-message" name="cnpj-error">Por favor, insira um CNPJ válido.</p>
+                        <h3>Nome Completo</h3>
+                        <input type="text" name="nome_completo" placeholder="Ex: João da Silva">
+                        <p class="error-message" name="nome-error">O nome deve ter até 100 caracteres</p>
                     </section>
+                    <section class="input-group2">
+                        <i class="fas far-calendar"></i>
+                        <h3>Data de Nascimento</h3>
+                        <input type="date" name="data_nascimento" required>
+                        <p class="error-message" name="data_nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
+                    </section>
+                </section>
                     <!-- <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu CPF</h3>

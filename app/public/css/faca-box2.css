@@ -99,3 +99,94 @@
     font-weight: 400;
 }
 
+
+
+
+/* Celulares Menores */
+
+@media(max-width: 375px ) {
+
+}
+
+/* Celulares */
+
+@media(max-width: 767px){
+
+.titulo-faca-box2{
+    font-size: xx-large;
+}
+
+.TotalBoxs{
+    flex-direction: column;
+    gap: 70px;
+}
+
+.TipoBoxHead img{
+    width: 100px;
+    height: 100px;
+}
+
+.TipoBoxHead{
+    height: 190px;
+    width: 250px;
+}
+
+.selectionBox{
+    width: 180px;
+}
+
+.TipoBoxBody{
+    height: 150px;
+    width: 250px;
+}
+
+.TextBoxTipo{
+    font-size: medium;
+}
+
+}
+
+
+/* Tablets */
+
+@media(min-width: 768px) and (max-width: 1024px){
+
+.titulo-faca-box2{
+    font-size: xx-large;
+}
+
+.TotalBoxs{
+    gap: 20px;
+}
+
+.TipoBoxHead img{
+    width: 100px;
+    height: 100px;
+}
+
+.TipoBoxHead{
+    height: 190px;
+    width: 220px;
+}
+
+.selectionBox{
+    width: 180px;
+}
+
+.TipoBoxBody{
+    height: 150px;
+     width: 220px;
+}
+
+.TextBoxTipo{
+    font-size: medium;
+}
+}
+
+
+/*  Desktops */
+
+@media(min-width: 1024px){
+    
+}
+

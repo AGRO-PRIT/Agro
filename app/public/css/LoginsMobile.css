@@ -80,8 +80,28 @@
     font-size: xx-large;
 }
 
+.cadastro-form .input-group1 h3, .input-group2 h3{
+ font-size: 0.85em;
+}
+
 .cadastro-form h3{
     color: var(--marrom);
+}
+
+.input-group1, .input-group2{
+    width: 140px;
+    background-color: var(--branco);
+}
+
+
+.input-group1 input{
+    width: 90%;
+    background-color: var(--branco);
+}
+
+.input-group2 input{
+    width: 80%;
+    background-color: var(--branco);
 }
 
 .input-group input{

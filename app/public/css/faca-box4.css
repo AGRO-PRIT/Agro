@@ -220,6 +220,9 @@
     align-items: center;
 }
 
+.PagamentoTotalBox{
+    height: 550px;
+}
 
 }
 
@@ -244,11 +247,11 @@
         width: 70%;
         height: 20px;
         margin: 10px auto;
-        font-size: 5px;
+        font-size: 0.7em;
     }
     
     .PagamentoTotalBox{
-        width: 85%;
+        width: 75%;
         height: auto;
         padding: 20px;
     
@@ -269,13 +272,13 @@
     
     .InteriorEnderecos{
         width: 95%;
-        margin: 10px auto;
+        margin: 30px auto;
         padding: 10px;
     }
     
     .card2{
         width: 100%;
-        font-size: 0.5em;
+
         margin: 0 auto;
     
     }
@@ -290,7 +293,6 @@
     }
     
     .editionTittle{
-        font-size: 0.5em;
         margin-left: auto;
     }
     
@@ -302,11 +304,6 @@
         margin-bottom: 5px;
     }
     
-    .editionTittle{
-        font-size: 1em;
-    }
-    
-    
     .EnderecosTotalBox{
         padding: 10px;
         height: auto;
@@ -316,13 +313,15 @@
         width: 90%;
         margin: 0 auto;
         display: flex;
-        font-size: 10px;
         height: auto;
         padding: 7px;
         justify-content: center;
         align-items: center;
     }
 
+    .titulo-faca-box{
+          font-size: xx-large;
+    }
     
 }
 
@@ -340,6 +339,7 @@
     .titulo-faca-box{
         width: 100%;
         margin: 20px auto;  
+        font-size: xx-large;
     }
     
     .selecaoEnderess{
@@ -347,13 +347,10 @@
     }
 
     .card-image{
-
         display: flex;
         justify-content: center;
         margin: 0 auto;
     }
-    
-
     
     .InteriorEnderecos{
         width: 95%;
@@ -383,8 +380,6 @@
     .tituloprimarioAddress{
         margin-bottom: 5px;
     }
-    
-    
     
     .EnderecosTotalBox{
         padding: 10px;
