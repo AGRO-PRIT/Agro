@@ -12,33 +12,33 @@ document.addEventListener('DOMContentLoaded', () => {
         formulario.style.display = 'flex';
     });
 
-    // Função para formatar o telefone
-    function formatTelefone(event) {
+    // Função para formatar o celular
+    function formatCelular(event) {
         const value = event.target.value.replace(/\D/g, '');
         event.target.value = value.replace(/(\d{2})(\d)/, '($1) $2')
                                   .replace(/(\d{4,5})(\d{4})$/, '$1-$2');
     }
 
-    const numeroTelefoneInput = document.getElementById('numeroTelefoneEndereco');
-    numeroTelefoneInput.addEventListener('input', formatTelefone);
+    const numeroCelularInput = document.getElementById('numeroCelularEndereco');
+    numeroCelularInput.addEventListener('input', formatCelular);
 
-    // Limitar o número de caracteres no campo de telefone
-    numeroTelefoneInput.setAttribute('maxlength', '15');
+    // Limitar o número de caracteres no campo de celular
+    numeroCelularInput.setAttribute('maxlength', '15');
 
     novoEnderecoForm.addEventListener('submit', (event) => {
         event.preventDefault();
         
         const nomeCompletoEndereco = document.getElementById('nomeCompletoEndereco').value;
-        const numeroTelefoneEndereco = document.getElementById('numeroTelefoneEndereco').value;
+        const numeroCelularEndereco = document.getElementById('numeroCelularEndereco').value;
         const RuaEndereco = document.getElementById('RuaEndereco').value;
         const bairroEndereco = document.getElementById('bairroEndereco').value;
         const cidadeEndereco = document.getElementById('cidadeEndereco').value;
         const estadoEndereco = document.getElementById('estadoEndereco').value;
         const numeroEndereco = document.getElementById('numeroEndereco').value;
 
-        // Validação do número de telefone
-        if (numeroTelefoneEndereco.length !== 15) {
-            alert('Número de telefone inválido. Use o formato (XX) XXXXX-XXXX.');
+        // Validação do número de celular
+        if (numeroCelularEndereco.length !== 15) {
+            alert('Número de celular inválido. Use o formato (XX) XXXXX-XXXX.');
             return;
         }
 
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         novoEndereco.innerHTML = `
         <section class="container-enderecos" >
             <section class="interiorEnderecos">
-                <h2><strong>${nomeCompletoEndereco}</strong> | ${numeroTelefoneEndereco}</h2>
+                <h2><strong>${nomeCompletoEndereco}</strong> | ${numeroCelularEndereco}</h2>
                 <h2>${RuaEndereco}, ${numeroEndereco} - ${bairroEndereco}</h2>
                 <h2>${cidadeEndereco}, ${estadoEndereco}</h2>
             </section>

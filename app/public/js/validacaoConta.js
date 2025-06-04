@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     forms.forEach(form => {
         const nomeInput = form.querySelector('input[name="nome_completo"]');
         const cpfInput = form.querySelector('input[name="cpf"]');
-        const telefoneInput = form.querySelector('input[name="telefone"]');
+        const celularInput = form.querySelector('input[name="celular"]');
         const emailInput = form.querySelector('input[name="email"]');
         const passwordInput = form.querySelector('input[name="senha"]');
         const cnpjInput = form.querySelector('input[name="cnpj"]');
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const nomeError = form.querySelector('.error-message[name="nome-error"]');
         const cpfError = form.querySelector('.error-message[name="cpf-error"]');
-        const telefoneError = form.querySelector('.error-message[name="telefone-error"]');
+        const celularError = form.querySelector('.error-message[name="celular-error"]');
         const emailError = form.querySelector('.error-message[name="email-error"]');
         const senhaError = form.querySelector('.error-message[name="senha-error"]');
         const cnpjError = form.querySelector('.error-message[name="cnpj-error"]');
@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded', function() {
             cpfInput.setAttribute('maxlength', '14');
         }
 
-        if (telefoneInput) {
-            telefoneInput.addEventListener('input', formatTelefone);
-            telefoneInput.setAttribute('maxlength', '15');
+        if (celularInput) {
+            celularInput.addEventListener('input', formatCelular);
+            celularInput.setAttribute('maxlength', '15');
         }
 
         if (cnpjInput) {
@@ -58,11 +58,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
         
-            if (telefoneInput && !validateTelefone(telefoneInput.value)) {
+            if (celularInput && !validateCelular(celularInput.value)) {
                 valid = false;
-                showError(telefoneError, 'Telefone inválido. Por favor, insira um telefone válido.');
-            } else if (telefoneError) {
-                hideError(telefoneError);
+                showError(celularError, 'Celular inválido. Por favor, insira um celular válido.');
+            } else if (celularError) {
+                hideError(celularError);
             }
 
     
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     
-    function formatTelefone(event) {
+    function formatCelular(event) {
         const value = event.target.value.replace(/\D/g, '');
         event.target.value = value.replace(/(\d{2})(\d)/, '($1) $2')
                                   .replace(/(\d{4,5})(\d{4})$/, '$1-$2');
@@ -143,8 +143,8 @@ document.addEventListener('DOMContentLoaded', function() {
         return cpf.length === 14; 
     }
 
-    function validateTelefone(telefone) {
-        return telefone.length === 15; 
+    function validateCelular(celular) {
+        return celular.length === 15; 
     }
 
     function validateEmail(email) {

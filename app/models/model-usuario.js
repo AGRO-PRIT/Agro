@@ -60,14 +60,14 @@ const UsuarioModel = {
   // Criar novo usuário
   create: async (userData) => {
     try {
-      const { NomeCompleto, Email, Senha, Telefone, DataNascimento, LogradouroId } = userData;
+      const { NomeCompleto, Email, Senha, Celular, DataNascimento, LogradouroId } = userData;
 
       // Preparar os dados para inserção
       const data = {
         NomeCompleto,
         Email,
         Senha,
-        Telefone: Telefone || null,
+        Celular: Celular || null,
         DataNascimento: DataNascimento ? moment(DataNascimento).format('YYYY-MM-DD') : null,
         LogradouroId: LogradouroId || null
       };
@@ -90,13 +90,13 @@ const UsuarioModel = {
   // Atualizar usuário
   atualizar: async (id, userData) => {
     try {
-      const { nome_completo, email, telefone, data_nascimento, logradouro_id } = userData;
+      const { nome_completo, email, Celular, data_nascimento, logradouro_id } = userData;
 
       // Preparar os dados para atualização
       const data = {
         NomeCompleto: nome_completo,
         Email: email,
-        Telefone: telefone || null,
+        Celular: Celular || null,
         DataNascimento: data_nascimento ? moment(data_nascimento).format('YYYY-MM-DD') : null,
         LogradouroId: logradouro_id || null
       };
