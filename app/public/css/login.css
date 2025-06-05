@@ -12,10 +12,25 @@
 
 }
 
-.error-message {
-  color: var(--vermelho);
-  display: none;
-}
+ .error-message {
+            color: var(--vermelho);
+            font-size: 1rem;
+            margin-top: 5px;
+            display: none;
+            text-align: center;
+       
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .server-error {
+            color: var(--vermelho);
+            font-size: 1rem;
+            padding: 10px;
+            text-align: center; 
+        }
+
+
 
 .bodydoPerfil {
     margin-top: 100px;
@@ -25,8 +40,8 @@
 }
 
 .container {
-    width: 950px;
-    height: 600px;
+    width: 1000px;
+    height: 700px;
     background-color: var(--corprincipal);
     display: flex;
     justify-content: space-between;
@@ -137,7 +152,7 @@
     font-size: 19px;
 }
 
-.cadastro-form p{
+.cadastro-form input p{
     margin-top: 5px;
     margin-bottom: 7px;
     color: var(--cortexto);

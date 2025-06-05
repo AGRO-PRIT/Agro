@@ -9,26 +9,6 @@
     <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="css/perfil.css">
     <link rel="stylesheet" href="css/LoginsMobile.css">
-    
-    <style>
-       .error-message {
-            color: red;
-            font-size: 0.8rem;
-            margin-top: 5px;
-            display: none;
-        }
-        .input-group {
-            margin-bottom: 15px;
-        }
-        .server-error {
-            color: red;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            padding: 10px;
-
-        }
-    </style>
-
 </head>
 
 <body>
@@ -50,18 +30,18 @@
                       <!-- Mensagens de erro do servidor -->
                     <% const errors = typeof erros !== 'undefined' ? erros : []; %>
                         <% if (errors.length > 0) { %>
-                            <div class="server-error">
+                            <section class="server-error">
                         <% errors.forEach(function(erro) { %>
                         <p><%= erro.msg %></p>
                     <% }); %>
-                        </div>
+                        </section>
                     <% } %>
 
                     
-                    <% if (sucesso) { %>
-                        <div class="alert alert-success">
+                    <% if (sucesso) { %>    
+                        <section class="alert alert-success">
                             <p><%= sucesso %></p>
-                        </div>
+                        </section>
                     <% } %>
                     
                     <section class="input-group">
@@ -104,18 +84,18 @@
                     <h1>Login</h1>
 
                      <% if (errors.length > 0) { %>
-                            <div class="server-error">
+                            <section class="server-error">
                         <% errors.forEach(function(erro) { %>
                         <p><%= erro.msg %></p>
                     <% }); %>
-                        </div>
+                        </section>
                     <% } %>
 
                     
                     <% if (sucesso) { %>
-                        <div class="alert alert-success">
+                        <section class="alert alert-success">
                             <p><%= sucesso %></p>
-                        </div>
+                        </section>
                     <% } %>
                    
                     <section class="input-group">

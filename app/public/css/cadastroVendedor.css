@@ -12,9 +12,27 @@
 
 }
 
+.input-group {
+    margin-bottom: 5px;
+    width: 100%;    
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 150px; /* limite mínimo */
+}
+
 .error-message {
-  color: var(--vermelho);
-  display: none;
+    display: none;
+    font-size: 0.75em !important;
+    color: var(--cortexto);
+    width: 100%;
+  max-width: 160px;
+  word-wrap: break-word;
+}
+
+.server-error {
+    color: red;
+    font-size: 0.9rem;
 }
 
 .bodydoPerfilMobile {
@@ -31,18 +49,27 @@
      justify-content: center;
 }
 
-
 .linha-dupla {
-  display: flex;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+
+.input-group1 {
+  align-items: flex-start;
+ 
 }
 .input-group2 {
-    margin-left: 20px;
+  align-items: flex-end;
 }
 
 .input-group1, .input-group2 {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .input-group1 h3, .input-group2 h3 {
@@ -55,7 +82,7 @@
 .input-group1 input, .input-group2 input {
     padding-right:10px;
     outline: none;  
-    text-indent: 10px;
+    text-indent: 5px;
     margin-bottom: 4px;
     font-size: 15px;
     height: 40px;
@@ -73,8 +100,8 @@ input[type="date"] {
 
 
 .container {
-    width: 950px;
-    height: 600px;
+    width: 1000px;
+    height: 700px;
     background-color: var(--corprincipal);
     display: flex;
     justify-content: space-between;
@@ -124,10 +151,9 @@ input[type="date"] {
 .input-group input { 
     outline: none;  
     text-indent: 10px;
-    margin-bottom: 4px;
     font-size: 15px;
     height: 40px;
-    width: 390px;
+    width: 420px;
     margin-top: 5px;
     border-radius: 8px;
     border-color: #493a31;
@@ -189,7 +215,7 @@ input[type="date"] {
     font-size: 19px;
 }
 
-.cadastro-form p{
+.cadastro-form input p{
     margin-top: 5px;
     margin-bottom: 7px;
     color: var(--cortexto);

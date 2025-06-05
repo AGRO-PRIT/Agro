@@ -81,7 +81,7 @@
 }
 
 .cadastro-form .input-group1 h3, .input-group2 h3{
- font-size: 0.85em;
+ font-size: 0.75em;
 }
 
 .cadastro-form h3{
@@ -89,10 +89,26 @@
 }
 
 .input-group1, .input-group2{
-    width: 140px;
+    width: 135px;
     background-color: var(--branco);
 }
 
+.linha-dupla{
+    display: flex;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.input-group1 input, .input-group2 input{
+    font-size: 0.7em;
+}
+
+.input-group input{
+    font-size: 0.7em;
+    text-indent: 5px;
+}
 
 .input-group1 input{
     width: 90%;
@@ -176,6 +192,8 @@
     padding-bottom: 100px;
 }
 
+
+
 .banner{
     width: 45%;
     font-size: x-large;
@@ -196,7 +214,7 @@
 }
 
 .input-group input{
-    width: 90%;
+    width: 100%;
 }
 
 .container{

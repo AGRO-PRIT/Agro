@@ -112,7 +112,7 @@
 
 .seta {
     margin: auto;
-    width: 1100px;
+
     position: relative;
 }
 
@@ -263,7 +263,7 @@
 
 .carousel-control, .carousel-control2 {
     position: absolute;
-    top: 50%;
+    top: 40%;
     transform: translateY(50%);
     background-color: transparent;
     color: var(--marrom);
@@ -465,6 +465,7 @@
 .geralResumo, .boxEscolhida{
     align-items: center;
     text-align: center;
+    margin-left: 50px;
 }
 
 .quantityAndPrice{
@@ -497,6 +498,42 @@
     text-align: center;
     padding: 10px;
     height: auto;
+}
+
+.titulo-faca-box{
+    font-size: xx-large;
+}
+
+.titulos-sectionBox{
+    font-size: 1.2em;
+}
+
+.titulos-sectionBox2{
+    font-size: 1.2em;
+}
+
+.TodosCarrosel{
+    display: block;
+    margin-left: 0;
+}
+
+.geralResumo, .boxEscolhida{
+    margin: 0 auto;
+}
+
+.proximoBox{
+    height: 30px;
+    margin-bottom: 30px;
+}
+
+.resumoBox{
+    width: 290px;
+    height: 370px;
+}
+
+.geralFiltroBox{
+    display: none;
+
 }
 
 }

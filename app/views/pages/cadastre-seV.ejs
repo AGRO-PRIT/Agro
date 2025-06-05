@@ -9,25 +9,6 @@
     <link rel="stylesheet" href="css/agro.css">
     <link rel="stylesheet" href="css/cadastroVendedor.css">
     <link rel="stylesheet" href="css/LoginsMobile.css">
-    <style>
-        .error-message {
-            color: red;
-            font-size: 0.8rem;
-            margin-top: 5px;
-            display: none;
-        }
-        .input-group {
-            margin-bottom: 15px;
-        }
-        .server-error {
-            color: red;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            padding: 10px;
-
-        }
-
-    </style>
 </head>
 <body> 
 
@@ -46,22 +27,22 @@
                     
                      <!-- Mensagens de erro do servidor -->
                     <% const errors = typeof erros !== 'undefined' ? erros : []; %>
-<% if (errors.length > 0) { %>
-    <div class="server-error">
-        <% errors.forEach(function(erro) { %>
-            <p><%= erro.msg %></p>
-        <% }); %>
-    </div>
-<% } %>
+                    <% if (errors.length > 0) { %>
+                    <section class="server-error">
+                    <% errors.forEach(function(erro) { %>
+                    <p><%= erro.msg %></p>
+                    <% }); %>
+                    </section>
+                    <% } %>
                     
                     <% if (sucesso) { %>
-                        <div class="alert alert-success">
+                        <section class="alert alert-success">
                             <p><%= sucesso %></p>
-                        </div>
+                        </section>
                     <% } %>
 
 
-                     <section class="linha-dupla">
+                <section class="linha-dupla">
                     <section class="input-group1">
                         <i class="fas far-enveloper"></i>
                         <h3>Nome Completo</h3>
@@ -128,29 +109,38 @@
                 <form class="cadastro-form" action="/cadastrarVendedor" method="POST">
                     <h1>Cadastre-se</h1>
 
-                    
-                    
-<% if (errors.length > 0) { %>
-    <div class="server-error">
-        <% errors.forEach(function(erro) { %>
-            <p><%= erro.msg %></p>
-        <% }); %>
-    </div>
-<% } %>
-                    
-                    <% if (sucesso) { %>
-                        <div class="alert alert-success">
-                            <p><%= sucesso %></p>
-                        </div>
-                    <% } %>
+                
+                        <% if (errors.length > 0) { %>
+                        <section class="server-error">
+                            <% errors.forEach(function(erro) { %>
+                                <p><%= erro.msg %></p>
+                            <% }); %>
+                        </section>
+                        <% } %>
+
+                        <% if (sucesso) { %>
+                            <section class="alert alert-success">
+                                <p><%= sucesso %></p>
+                            </section>
+                        <% } %>
 
 
-                    <section class="input-group">
-                         <h3>Nome Completo</h3>
+                <section class="linha-dupla">
+                    <section class="input-group1">
+                        <i class="fas far-enveloper"></i>
+                        <h3>Nome Completo</h3>
                         <input type="text" name="nome_completo" placeholder="Ex: João da Silva" value="<%= dados && dados.nome_completo ? dados.nome_completo : '' %>">
                         <p class="error-message" name="nome-error">O nome deve ter até 100 caracteres</p>
-                         </section>
-
+                    </section>
+                    
+                    <section class="input-group2">
+                        <i class="fas far-calendar"></i>
+                        <h3>Data de Nascimento</h3>
+                       <input type="date" name="data_nascimento" required 
+                        value="<%= dados && dados.data_nascimento ? dados.data_nascimento : '' %>">
+                        <p class="error-message" name="data-nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
+                    </section>
+                </section>
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu CNPJ</h3>
@@ -159,13 +149,6 @@
 
                     </section>
 
-                    <section class="input-group">
-                        <i class="fas far-calendar"></i>
-                        <h3>Data de Nascimento</h3>
-                        <input type="date" name="data_nascimento" required 
-                        value="<%= dados && dados.data_nascimento ? dados.data_nascimento : '' %>">
-                        <p class="error-message" name="data-nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
-                    </section>
                     
                  
 

@@ -30,8 +30,8 @@
 }
 
 .container {
-    width: 950px;
-    height: 600px;
+    width: 1000px;
+    height: 700px;
     background-color: var(--corprincipal);
     display: flex;
     justify-content: space-between;
@@ -85,7 +85,7 @@
     margin-bottom: 4px;
     font-size: 15px;
     height: 40px;
-    width: 390px;
+    width: 420px;
     margin-top: 5px;
     border-radius: 8px;
     border-color: #493a31;
