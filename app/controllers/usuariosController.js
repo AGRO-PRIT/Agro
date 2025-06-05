@@ -134,6 +134,8 @@ autenticarUsuario: async (req, res) => {
 
 
 
+
+
   // Logout
   logout: (req, res) => {
     req.session.destroy(() => {
