@@ -1436,9 +1436,32 @@
 
 /* PERFIL CELULAR */
 
+.menu li p{
+    display: none;
+}
+
+.page-container .minhaConta h1, .produtosSection h1, .vendas h1, .avaliacoes h1, .configuracoes h1{
+    font-size: x-large;
+    
+}
+
+.edit-button2{
+        width: 100px;
+        height: 29px;
+        font-size: 0.7em;
+}
+
+.details h2{
+    font-size: 1.2em;
+}
+
+.sobre-perfil h2{
+    margin-top: 0px;
+    font-size: 1.2em;
+}
+
 
 .geral-perfil{
-    margin: 0 auto;
     width: 90%;
 }
 
@@ -1524,7 +1547,70 @@
 
 .tituloProduto{
     margin-left: 5%;
-    font-size: 25px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    font-size: larger;
+}
+
+.box-produto{
+    width: 140px;
+}
+.nome-produto{
+    font-size: 0.62em;
+}
+
+/* FORMS PERFIL CELULAR */
+.modal-content-Perfil{
+    width: 85%;
+    height: 60%;
+}
+.perfilFlex{
+    font-size: 0.65em;
+}
+
+#descriptionboxPerfil, #nomeUsuario{
+    font-size: 0.65em;
+    margin-top: 10px;
+}
+
+.rascunho{
+    padding: 0;
+}
+
+#nomeUsuario{
+    height: 30px;
+    margin-top: 10px;
+}
+
+.perfilFlex, .perfilFlex2{
+font-size: 0.65em;
+
+}
+
+.publicar, .rascunho{
+    font-size: 0.55em;
+    width: 100px;
+    height: 30px;
+}
+
+/*  */
+.nome-vendedor{
+    margin-bottom: 0;
+}
+
+.valor-produto{
+    font-size: 1em;
+    margin-bottom: 0;
+}
+
+
+
+.box-produto img{
+    height: 90px;
+}
+
+.itens-produto{
+    grid-template-columns: repeat(2, 1fr);
 }
 
 /*  */

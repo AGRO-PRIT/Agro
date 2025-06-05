@@ -521,6 +521,7 @@
     margin: 0 auto;
 }
 
+
 .proximoBox{
     height: 30px;
     margin-bottom: 30px;
@@ -534,6 +535,10 @@
 .geralFiltroBox{
     display: none;
 
+}
+
+.carousel-container, .carousel-container2{
+    display: none;
 }
 
 }
