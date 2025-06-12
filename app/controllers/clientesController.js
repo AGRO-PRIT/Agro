@@ -5,14 +5,16 @@ const ClienteModel = require('../models/model-cliente');
 const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 const { body } = require('express-validator');
+const { application } = require('express');
 
 module.exports = {
   // Regras de validação para o formulário
   regrasValidacao: [
-    body('email').isEmail().withMessage('E-mail inválido!'),
-    body('nome_completo')
+     body('nome_completo')
       .isLength({ min: 5, max: 100 })
       .withMessage('Nome deve conter de 5 a 100 caracteres!'),
+    body('email').isEmail().withMessage('E-mail inválido!'),
+   
     body('senha')
       .isLength({ min: 6 })
       .withMessage('A senha deve ter pelo menos 6 caracteres!'),
@@ -118,6 +120,120 @@ module.exports = {
             erros: [{ msg: error.message || "Erro ao cadastrar cliente. Tente novamente." }],
             sucesso: null
         });
+    }
+},
+
+// Adicionar este método ao clientesController.js
+// Adicione essas regras de validação no início do controller (junto com as outras)
+regrasValidacaoEdicao: [
+    body('nome_completo')
+        .isLength({ min: 5, max: 100 })
+        .withMessage('Nome deve conter de 5 a 100 caracteres!'),
+    body('email').isEmail().withMessage('E-mail inválido!'),
+    body('cpf')
+        .notEmpty()
+        .withMessage('CPF é obrigatório')
+        .isLength({ min: 11, max: 14 })
+        .withMessage('CPF inválido'),
+    body('data_nascimento')
+        .notEmpty()
+        .withMessage('Data de nascimento é obrigatória')
+        .isDate()
+        .withMessage('Data de nascimento inválida')
+],
+
+// Atualize o método editarCliente
+editarCliente: async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { nome_completo, email, celular, data_nascimento, cpf } = req.body;
+
+        // Validar os dados de entrada
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            req.flash('erro', errors.array());
+            return res.redirect("/configuracoes");
+        }
+
+        // Verificar se o CPF já existe (exceto para o próprio usuário)
+        const clienteExistente = await ClienteModel.buscarPorCPF(cpf);
+        if (clienteExistente && clienteExistente.id !== parseInt(id)) {
+            req.flash('erro', 'Este CPF já está cadastrado para outro cliente');
+            return res.redirect("/configuracoes");
+        }
+
+        // Verificar se o email já existe (exceto para o próprio usuário)
+        const usuarioExistente = await UsuarioModel.findByEmail(email);
+        if (usuarioExistente && usuarioExistente.id !== req.session.usuario.id) {
+            req.flash('erro', 'Este email já está cadastrado');
+            return res.redirect("/configuracoes");
+        }
+
+        // Atualizar informações do usuário
+        await UsuarioModel.atualizar(req.session.usuario.id, {
+            nome_completo,
+            email,
+            Celular: celular,
+            data_nascimento
+        });
+
+        // Atualizar informações específicas do cliente
+        await ClienteModel.atualizar(id, { CPF: cpf });
+
+        req.flash('sucesso', 'Informações atualizadas com sucesso!');
+        return res.redirect("/configuracoes");
+    } catch (error) {
+        console.error("Erro ao editar cliente:", error);
+        req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
+        return res.redirect("/configuracoes");
+    }
+},
+
+// Adicione este método para exibir a página de configurações
+// exibirConfiguracoes: async (req, res) => {
+//     try {
+//         // 1. Buscar dados do usuário
+//         const usuario = await UsuarioModel.findId(req.session.usuario.id);
+        
+//         // 2. Buscar dados do cliente
+//         const cliente = await ClienteModel.buscarPorUsuarioId(req.session.usuario.id);
+        
+//         // 3. Renderizar a página com os dados
+//         res.render("pages/configuracoes", {
+//             usuario,
+//             cliente,
+//             erros: req.flash('erro'),
+//             sucesso: req.flash('sucesso')
+//         });
+//     } catch (error) {
+//         console.error("Erro ao carregar configurações:", error);
+//         res.redirect("/contaConsumidor");
+//     }
+// },
+
+exibirConfiguracoes: async (req, res) => {
+    try {
+        // 1. Buscar dados do usuário
+        const usuario = await UsuarioModel.findId(req.session.usuario.id);
+        
+        // 2. Buscar dados do cliente
+        const cliente = await ClienteModel.buscarPorUsuarioId(req.session.usuario.id);
+        
+        // 3. Combinar os dados (opcional)
+        const dadosUsuario = {
+            ...usuario,
+            CPF: cliente ? cliente.CPF : null
+        };
+        
+        // 4. Renderizar a página com os dados
+        res.render("pages/Conta-consumidor/configuracoes", {
+            usuario: dadosUsuario, // Passa os dados combinados
+            erros: req.flash('erro') || [],
+            sucesso: req.flash('sucesso') || []
+        });
+    } catch (error) {
+        console.error("Erro ao carregar configurações:", error);
+        res.redirect("/contaConsumidor");
     }
 },
 

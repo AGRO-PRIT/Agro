@@ -117,6 +117,37 @@ module.exports = {
         });
     }
 },
+
+// Adicionar este método ao vendedoresController.js
+editarVendedor: async (req, res) => {
+    try {
+        const { id } = req.params; // ID do vendedor
+        const { nome_completo, email, celular, data_nascimento, cnpj, razao_social, nome_fantasia } = req.body;
+
+        // Atualizar informações do usuário
+        await UsuarioModel.atualizar(req.session.usuario.id, {
+            nome_completo,
+            email,
+            Celular: celular,
+            data_nascimento
+        });
+
+        // Atualizar informações específicas do vendedor
+        await VendedorModel.atualizar(id, {
+            CNPJ: cnpj,
+            RazaoSocial: razao_social,
+            NomeFantasia: nome_fantasia
+        });
+
+        req.flash('sucesso', 'Informações atualizadas com sucesso!');
+        return res.redirect("/contaVendedor");
+    } catch (error) {
+        console.error("Erro ao editar vendedor:", error);
+        req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
+        return res.redirect("/configuracoesV");
+    }
+},
+
   // Autenticar vendedor
   autenticarVendedor: async (req, res) => {
     try {

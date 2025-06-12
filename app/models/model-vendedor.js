@@ -27,6 +27,23 @@ const VendedorModel = {
   },
 
 
+  // Adicionar este método ao model-vendedor.js
+atualizar: async (id, vendedorData) => {
+    try {
+        const { CNPJ, RazaoSocial, NomeFantasia } = vendedorData;
+        const query = `
+            UPDATE Vendedores 
+            SET CNPJ = ?, RazaoSocial = ?, NomeFantasia = ? 
+            WHERE id = ?
+        `;
+        const [result] = await pool.query(query, [CNPJ, RazaoSocial, NomeFantasia, id]);
+        return result.affectedRows > 0;
+    } catch (error) {
+        console.error("Erro ao atualizar vendedor:", error);
+        throw error;
+    }
+},
+
   // Criar novo vendedor
   create: async (vendedorData) => {
     try {

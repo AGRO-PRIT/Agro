@@ -25,6 +25,37 @@ const ClienteModel = {
     }
   },
 
+   // Adicionar este método ao model-cliente.js
+
+// Atualizar cliente pelo UsuarioId
+atualizar: async (usuarioId, clienteData) => {
+    try {
+        const { CPF } = clienteData;
+
+        if (!CPF || CPF.length < 11) {
+            throw new Error('CPF inválido');
+        }
+
+        const query = "UPDATE Cliente SET CPF = ? WHERE UsuarioId = ?";
+        const [result] = await pool.query(query, [CPF, usuarioId]);
+
+        if (result.affectedRows === 0) {
+            throw new Error('Cliente não encontrado');
+        }
+
+        return true;
+    } catch (error) {
+        console.error("Erro ao atualizar cliente:", error);
+
+        if (error.code === 'ER_DUP_ENTRY') {
+            throw new Error('Este CPF já está cadastrado para outro cliente');
+        }
+
+        throw error;
+    }
+},
+
+
   // Criar novo cliente
   create: async (clienteData) => {
     try {

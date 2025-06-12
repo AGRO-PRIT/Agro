@@ -164,7 +164,7 @@ const UsuarioModel = {
 
   remover: async (usuarioId) => {
     try {
-        const query = "DELETE FROM Usuario WHERE id = ?";
+        const query = "DELETE FROM Usuarios WHERE id = ?";
         await pool.query(query, [usuarioId]);
         return true;
     } catch (error) {

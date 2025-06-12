@@ -173,9 +173,6 @@ router.get('/avaliacoes', function(req, res) {
     res.render('pages/Conta-vendedor/avaliacoes'); 
 });
 
-router.get('/configuracoesV', function(req, res) {
-    res.render('pages/Conta-vendedor/configuracoesV'); 
-});
 
 router.get('/produtosContaV', function(req, res) {
     res.render('pages/Conta-vendedor/produtosContaV'); 
@@ -221,9 +218,7 @@ router.get('/enderecos', function(req, res) {
     res.render('pages/Conta-consumidor/enderecos'); 
 });
 
-router.get('/configuracoes', function(req, res) {
-    res.render('pages/Conta-consumidor/configuracoes');
-});
+
 
 // pedidos
 router.get('/aPagar', function(req, res) {
@@ -344,12 +339,38 @@ router.get("/logout", usuariosController.logout);
 router.post("/logout", usuariosController.logout);
 
 
+//editar
+router.get('/configuracoesV', function(req, res) {
+    res.render('pages/Conta-vendedor/configuracoesV', {
+        dados: {},
+        erros: {},
+        sucesso: req.flash('sucesso') || null
+    });
+});
+
+router.get('/configuracoes', function(req, res) {
+    res.render('pages/Conta-consumidor/configuracoes', {
+        dados: {},
+        erros: {},
+        sucesso: req.flash('sucesso') || null
+    });
+});
+
+// Para cliente
 
 
+// Para vendedor
+router.post('/configuracoesV', vendedoresController.editarVendedor);
 
 
+router.get('/configuracoes', clientesController.exibirConfiguracoes);
 
-
+router.get('/configuracoes', verificarCliente, clientesController.exibirConfiguracoes);
+router.post('/clientes/editar/:id', 
+    verificarCliente,
+    clientesController.regrasValidacaoEdicao,
+    clientesController.editarCliente
+);
 
 // Proteja a rota contaVendedor
 // router.get("/contaVendedor", (req, res) => {
@@ -365,3 +386,25 @@ router.post("/logout", usuariosController.logout);
 
 
 module.exports = router;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
