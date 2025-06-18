@@ -185,3 +185,19 @@ ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE `Perfil`
 ADD FOREIGN KEY(`UsuarioId`) REFERENCES `Usuarios`(`id`)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
+
+
+
+
+--  parte de inserção de categorias que eu coloquei
+INSERT INTO Categorias (TituloCategoria) VALUES
+('Frutas'),
+('Verduras'),
+('Legumes'),
+('Grãos'),
+('Cereais'),
+('Laticínios'),
+('Ervas'),
+('Raízes'),
+('Bebidas Naturais'),
+('Produtos Integrais');

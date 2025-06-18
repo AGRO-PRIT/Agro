@@ -8,6 +8,7 @@ const autenticar = require('../models/autenticator-middleware');
 const usuariosController = require("../controllers/usuariosController");
 const vendedoresController = require("../controllers/vendedoresController")
 const clientesController = require("../controllers/clientesController")
+const produtosController = require('../controllers/produtosController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -378,6 +379,38 @@ router.post('/clientes/editar/:id',
     clientesController.editarCliente
 );
 
+
+
+
+// Listar produtos do vendedor
+router.get('/', 
+  isAuthenticated,
+  produtosController.listarProdutos
+);
+
+// Listar categorias
+router.get('/categorias', 
+  produtosController.listarCategorias
+);
+
+// Cadastrar novo produto
+router.post('/',
+  isAuthenticated,
+  produtosController.criarProduto
+);
+
+// Atualizar produto
+router.put('/:id',
+  isAuthenticated,
+  produtosController.atualizarProduto
+);
+
+// Deletar produto
+router.delete('/:id',
+  isAuthenticated,
+  produtosController.deletarProduto
+);
+
 // Proteja a rota contaVendedor
 // router.get("/contaVendedor", (req, res) => {
 //     if (!req.session.usuario || !req.session.usuario.isVendedor) {
@@ -387,9 +420,6 @@ router.post('/clientes/editar/:id',
 //         usuario: req.session.usuario 
 //     });
 // });
-
-
-
 
 module.exports = router;
 
