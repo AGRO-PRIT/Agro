@@ -40,7 +40,7 @@
 </section> -->
 
 <section class="perfil">
-    <a class="links-nav" href="<%= (usuario && usuario.id) ? '/contaConsumidor' : '/contaEscolha' %>">
+    <a class="links-nav" href="<% if (!usuario || !usuario.id) { %>/contaEscolha<% } else if (usuario.vendedorId) { %>/contaVendedor<% } else if (usuario.clienteId) { %>/contaConsumidor<% } else { %>/contaEscolha<% } %>">
         <img src="imagens/icon_conta.png" alt="Icone de usuario">
         <p class="text-perfil"><%= (usuario && usuario.id) ? 'Minha Conta' : 'Entrar' %></p>
     </a>
@@ -49,8 +49,10 @@
     <li class="subnav-listPerfil"> 
             
         <section class="dropdown-menu-Perfil">
-            <a id="link-Perfil" class="perfilL" href="<%= (usuario && usuario.id) ? '/contaConsumidor' : '/contaEscolha' %>"><%= (usuario && usuario.id) ? 'Perfil' : 'Entrar' %></a> 
-            <a href="/pedidos">Pedidos</a>  
+            <a id="link-Perfil" class="perfilL" 
+                href="<% if (!usuario || !usuario.id) { %>/contaEscolha<% } else if (usuario.vendedorId) { %>/contaVendedor<% } else if (usuario.clienteId) { %>/contaConsumidor<% } else { %>/contaEscolha<% } %>">
+                <%= (usuario && usuario.id) ? 'Perfil' : 'Entrar' %>
+            </a>       <a href="/pedidos">Pedidos</a>  
             <a href="/configuracoes">Configurações</a>
 
             <!-- <form action="/logout" method="POST" class="form-logout">
