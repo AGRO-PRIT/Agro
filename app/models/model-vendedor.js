@@ -28,21 +28,33 @@ const VendedorModel = {
 
 
   // Adicionar este método ao model-vendedor.js
-atualizar: async (id, vendedorData) => {
-    try {
-        const { CNPJ, RazaoSocial, NomeFantasia } = vendedorData;
-        const query = `
-            UPDATE Vendedores 
-            SET CNPJ = ?, RazaoSocial = ?, NomeFantasia = ? 
-            WHERE id = ?
-        `;
-        const [result] = await pool.query(query, [CNPJ, RazaoSocial, NomeFantasia, id]);
-        return result.affectedRows > 0;
-    } catch (error) {
-        console.error("Erro ao atualizar vendedor:", error);
-        throw error;
-    }
+atualizar: async (usuarioId, vendedorData) => {
+    try {
+        const { CNPJ } = vendedorData;
+
+        if (!CNPJ || CNPJ.length < 14) {
+            throw new Error('CNPJ inválido');
+        }
+
+        const query = "UPDATE Vendedores SET CNPJ = ? WHERE UsuarioId = ?";
+        const [result] = await pool.query(query, [CNPJ, usuarioId]);
+
+        if (result.affectedRows === 0) {
+            throw new Error('Vendedor não encontrado');
+        }
+
+        return true;
+    } catch (error) {
+        console.error("Erro ao atualizar Vendedor:", error);
+
+        if (error.code === 'ER_DUP_ENTRY') {
+            throw new Error('Este CNPJ já está cadastrado para outro Vendedor');
+        }
+
+        throw error;
+    }
 },
+
 
   // Criar novo vendedor
   create: async (vendedorData) => {

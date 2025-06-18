@@ -360,8 +360,14 @@ router.get('/configuracoes', function(req, res) {
 
 
 // Para vendedor
-router.post('/configuracoesV', vendedoresController.editarVendedor);
+router.get('/configuracoesV', vendedoresController.exibirConfiguracoes);
 
+router.get('/configuracoesV', verificarVendedor, vendedoresController.exibirConfiguracoes);
+router.post('/vendedores/editar/:id', 
+    verificarVendedor,
+    vendedoresController.regrasValidacaoEdicao,
+    vendedoresController.editarVendedor
+);
 
 router.get('/configuracoes', clientesController.exibirConfiguracoes);
 

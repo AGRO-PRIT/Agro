@@ -119,10 +119,46 @@ module.exports = {
 },
 
 // Adicionar este método ao vendedoresController.js
+regrasValidacaoEdicao: [
+    body('nome_completo')
+        .isLength({ min: 5, max: 100 })
+        .withMessage('Nome deve conter de 5 a 100 caracteres!'),
+    body('email').isEmail().withMessage('E-mail inválido!'),
+    body('cnpj')
+        .notEmpty()
+        .withMessage('CNPJ é obrigatório')
+        .isLength({ min: 14, max: 18 })
+        .withMessage('CNPJ inválido'),
+    body('data_nascimento')
+        .notEmpty()
+        .withMessage('Data de nascimento é obrigatória')
+        .isDate()
+        .withMessage('Data de nascimento inválida')
+],
+
+
 editarVendedor: async (req, res) => {
     try {
         const { id } = req.params; // ID do vendedor
         const { nome_completo, email, celular, data_nascimento, cnpj, razao_social, nome_fantasia } = req.body;
+
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            req.flash('erro', errors.array());
+            return res.redirect("/configuracoesV");
+        }
+
+        const vendedorExistente = await VendedorModel.buscarPorCNPJ(cnpj);
+        if (vendedorExistente && vendedorExistente.id !== parseInt(id)) {
+            req.flash('erro', 'Este CNPJ já está cadastrado para outro vendedor.');
+            return res.redirect("/configuracoesV");
+        }
+
+        const usuarioExistente = await UsuarioModel.findByEmail(email);
+        if (usuarioExistente && usuarioExistente.id !== req.session.usuario.id) {
+            req.flash('erro', 'Este email já está cadastrado');
+            return res.redirect("/configuracoes");
+        }
 
         // Atualizar informações do usuário
         await UsuarioModel.atualizar(req.session.usuario.id, {
@@ -145,6 +181,32 @@ editarVendedor: async (req, res) => {
         console.error("Erro ao editar vendedor:", error);
         req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
         return res.redirect("/configuracoesV");
+    }
+},
+
+exibirConfiguracoes: async (req, res) => {
+    try {
+        // 1. Buscar dados do usuário
+        const usuario = await UsuarioModel.findId(req.session.usuario.id);
+        
+        // 2. Buscar dados do cliente
+        const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
+        
+        // 3. Combinar os dados (opcional)
+        const dadosUsuario = {
+            ...usuario,
+            CNPJ: vendedor ? vendedor.CNPJ : null
+        };
+        
+        // 4. Renderizar a página com os dados
+        res.render("pages/Conta-vendedor/configuracoesV", {
+            usuario: dadosUsuario, // Passa os dados combinados
+            erros: req.flash('erro') || [],
+            sucesso: req.flash('sucesso') || []
+        });
+    } catch (error) {
+        console.error("Erro ao carregar configurações:", error);
+        res.redirect("/contaVendedor");
     }
 },
 
