@@ -384,7 +384,7 @@ router.post('/clientes/editar/:id',
 
 // Listar produtos do vendedor
 router.get('/', 
-  isAuthenticated,
+//   isAuthenticated,
   produtosController.listarProdutos
 );
 
@@ -395,19 +395,19 @@ router.get('/categorias',
 
 // Cadastrar novo produto
 router.post('/',
-  isAuthenticated,
+//   isAuthenticated,
   produtosController.criarProduto
 );
 
 // Atualizar produto
 router.put('/:id',
-  isAuthenticated,
+//   isAuthenticated,
   produtosController.atualizarProduto
 );
 
 // Deletar produto
 router.delete('/:id',
-  isAuthenticated,
+//   isAuthenticated,
   produtosController.deletarProduto
 );
 
