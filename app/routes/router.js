@@ -411,6 +411,25 @@ router.delete('/:id',
   produtosController.deletarProduto
 );
 
+
+// Configuração para armazenar na pasta /app/public/images/perfil/
+// const uploadFile = require('./util/uploader')("app/public/images/perfil/");
+
+// // router.get("/perfil", verificaUsuAutorizado([1, 2, 3], 'pages/restrito'), 
+// //     async function (req, res) {
+// //         usuarioController.mostrarPerfil(req, res);
+// //     }
+// // );
+
+// router.post("/perfil", 
+//     uploadFile("imagem_perfil_usu"), // nome do campo file no formulário
+//     usuarioController.regrasValidacaoPerfil,
+//     verificaUsuAutorizado([1, 2, 3], 'pages/restrito'),
+//     async function (req, res) {
+//         usuarioController.gravarPerfil(req, res);
+//     }
+// );
+
 // Proteja a rota contaVendedor
 // router.get("/contaVendedor", (req, res) => {
 //     if (!req.session.usuario || !req.session.usuario.isVendedor) {

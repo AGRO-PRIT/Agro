@@ -52,8 +52,12 @@
             <a id="link-Perfil" class="perfilL" 
                 href="<% if (!usuario || !usuario.id) { %>/contaEscolha<% } else if (usuario.vendedorId) { %>/contaVendedor<% } else if (usuario.clienteId) { %>/contaConsumidor<% } else { %>/contaEscolha<% } %>">
                 <%= (usuario && usuario.id) ? 'Perfil' : 'Entrar' %>
-            </a>       <a href="/pedidos">Pedidos</a>  
-            <a href="/configuracoes">Configurações</a>
+            </a> 
+
+            <% if (usuario && usuario.id) { %>
+                <a href="/pedidos">Pedidos</a>  
+                <a href="/configuracoes">Configurações</a>
+            <% } %>
 
             <!-- <form action="/logout" method="POST" class="form-logout">
                 <button type="submit" class="btn-logout">Sair</button>
