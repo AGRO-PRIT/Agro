@@ -273,13 +273,13 @@ exibirConfiguracoes: async (req, res) => {
         });
       }
 
-      // Verificar se é vendedor
+      // Verificar se é consumidor
       const cliente = await ClienteModel.buscarPorUsuarioId(usuario.id);
       
       if (!cliente) {
         return res.render("pages/login", {
           dados: req.body,
-          erros: [{ msg: "Esta conta não está cadastrada como vendedor" }],
+          erros: [{ msg: "Esta conta não está cadastrada como consumidor" }],
           sucesso: null
         });
       }
