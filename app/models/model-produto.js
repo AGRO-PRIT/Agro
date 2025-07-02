@@ -1,11 +1,17 @@
 const pool = require("../../config/pool-conexoes");
+const { removeImg } = require("../utils/removeImg");
 
 const ProdutoModel = {
   // Buscar produto por ID
   buscarPorId: async (id) => {
     try {
       const query = `
-        SELECT p.*, c.TituloCategoria 
+        SELECT p.*, c.TituloCategoria,
+        CASE 
+          WHEN p.ImgProduto IS NOT NULL THEN 'banco'
+          WHEN p.ImgPath IS NOT NULL THEN 'pasta'
+          ELSE null
+        END as tipo_imagem
         FROM Produtos p 
         JOIN Categorias c ON p.CategoriaId = c.id 
         WHERE p.id = ?

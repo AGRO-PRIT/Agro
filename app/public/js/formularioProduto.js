@@ -75,6 +75,50 @@ novoProdutoForm.addEventListener('submit', async (event) => {
 
 
 
+// document.getElementById('novoProdutoForm').addEventListener('submit', async function(e) {
+//     e.preventDefault();
+    
+//     const formData = new FormData();
+//     formData.append('nomeProduto', document.getElementById('nomeProduto').value);
+//     formData.append('precoProduto', document.getElementById('precoProduto').value);
+//     formData.append('categoriaProduto', document.getElementById('categoriaProduto').value);
+//     formData.append('quantityProduto', document.getElementById('quantityProduto').value);
+//     formData.append('descriptionboxProduto', document.getElementById('descriptionboxProduto').value);
+    
+//     const imageInput = document.getElementById('imageProdutoInput');
+//     if (imageInput.files[0]) {
+//         formData.append('imageProduto', imageInput.files[0]);
+//     }
+
+//     try {
+//         const response = await fetch('/api/produtos', {
+//             method: 'POST',
+//             body: formData
+//         });
+
+//         if (response.ok) {
+//             alert('Produto cadastrado com sucesso!');
+//             location.reload();
+//         } else {
+//             const error = await response.json();
+//             alert('Erro: ' + error.message);
+//         }
+//     } catch (error) {
+//         console.error('Erro:', error);
+//         alert('Erro ao cadastrar produto');
+//     }
+// });
+
+
+
+
+
+
+
+
+
+
+
 // const botao = document.getElementById('adicionarProduto');
 // const formulario = document.getElementById('formularioProduto');
 // const novoProdutoForm = document.getElementById('novoProdutoForm');

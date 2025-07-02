@@ -9,6 +9,9 @@ const usuariosController = require("../controllers/usuariosController");
 const vendedoresController = require("../controllers/vendedoresController")
 const clientesController = require("../controllers/clientesController")
 const produtosController = require('../controllers/produtosController');
+const ProdutoModel = require('../models/model-produto');
+const VendedorModel = require('../models/model-vendedor');
+
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -17,6 +20,9 @@ const produtosController = require('../controllers/produtosController');
 //   }
 //   res.redirect("/login");
 // }
+
+
+
 
 function verificarCliente(req, res, next) {
     if (req.session.usuario && req.session.usuario.isCliente) {
@@ -175,9 +181,32 @@ router.get('/avaliacoes', function(req, res) {
 });
 
 
-router.get('/produtosContaV', function(req, res) {
-    res.render('pages/Conta-vendedor/produtosContaV'); 
+// router.get('/produtosContaV', function(req, res) {
+//     res.render('pages/Conta-vendedor/produtosContaV'); 
+// });
+
+
+
+router.get('/produtosContaV', verificarVendedor, async (req, res) => {
+    try {
+        // const vendedorId = req.session.usuario.id; // ou .VendedorId, depende de como está na sessão
+        // Exemplo fictício para pegar vendedorId a partir de usuarioId
+const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
+const vendedorId = vendedor.id;
+
+        const produtos = await ProdutoModel.buscarPorVendedor(vendedorId);
+        const categorias = await ProdutoModel.listarCategorias();
+
+        res.render('pages/Conta-vendedor/produtosContaV', {
+            produtos,
+            categorias
+        });
+    } catch (error) {
+        console.error('Erro ao carregar produtos e categorias:', error);
+        res.status(500).send('Erro interno ao carregar a página');
+    }
 });
+
 
 router.get('/vendas', function(req, res) {
     res.render('pages/Conta-vendedor/vendas'); 
@@ -409,6 +438,39 @@ router.put('/:id',
 router.delete('/:id',
 //   isAuthenticated,
   produtosController.deletarProduto
+);
+
+router.get('/imagem-produto/:id', async (req, res) => {
+  try {
+    const produto = await ProdutoModel.buscarPorId(req.params.id);
+    
+    
+    if (!produto) {
+      return res.status(404).send('Produto não encontrado');
+    }
+
+    if (produto.tipo_imagem === 'banco' && produto.ImgProduto) {
+      res.writeHead(200, {
+        'Content-Type': 'image/jpeg',
+        'Content-Length': produto.ImgProduto.length
+      });
+      
+      return res.end(produto.ImgProduto);
+    } else if (produto.tipo_imagem === 'pasta' && produto.ImgPath) {
+      return res.sendFile(path.join(__dirname, '../public/uploads/produtos', produto.ImgPath));
+    } else {
+      // Imagem padrão se não houver imagem
+      return res.sendFile(path.join(__dirname, '../public/imagens/sem-imagem.jpg'));
+    }
+  } catch (error) {
+    console.error('Erro ao buscar imagem:', error);
+    res.status(500).send('Erro ao buscar imagem');
+  }
+});
+
+router.post('/api/produtos', 
+    produtosController.uploadMiddleware, 
+    produtosController.criarProduto
 );
 
 

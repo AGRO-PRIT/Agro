@@ -32,7 +32,7 @@
                 <section class="modal-content-Produto">
                     
                     <span class="close">&times;</span>
-                    <form id="novoProdutoForm" class="novoProdutoForm">
+                   <form id="novoProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
                     <article class="produtoFlex">
                         <label for="nomeProduto">Nome do Produto</label> <br>
                         <input type="text" id="nomeProduto" placeholder="Digite aqui..."><br>
@@ -47,8 +47,8 @@
                         <label for="categoriaProduto">Categoria</label><br>
                         <select id="categoriaProduto" required>
                         <option value="">Selecione uma categoria</option>
-                        <% categorias.forEach(categoria => { %>
-                        <option value="<%= categoria.id %>"><%= categoria.TituloCategoria %></option>
+                        <% categorias.forEach(categorias => { %>
+                        <option value="<%= categorias.id %>"><%= categorias.TituloCategoria %></option>
                         <% }); %>
                         </select><br>
         
@@ -57,10 +57,10 @@
                     </article>
                     
                     <article class="produtoFlex2">
-                        <label for="imageProduto">Imagem do Produto</label>
-                        <article class="image-preview">
-                            <img src="imagens/imagemNaoLoad.png" id="imageProduto" alt="Imagem do Produto">
-                        </article>
+                        <label for="imageProdutoInput">Imagem do Produto</label>
+                        <input type="file" id="imageProdutoInput" name="imageProduto" accept="image/*" style="display: none;">
+                        <button type="button" onclick="document.getElementById('imageProdutoInput').click()">Selecionar Imagem</button>
+                        <img id="imagePreview" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
                         <button type="submit" class="publicar">Publicar</button>
                         <button type="button" class="rascunho">Salvar Rascunho</button>
                     </article>
@@ -69,23 +69,34 @@
                 </section>
             </section>  
         </article>
+
         <article class="tittlesFlex" id="listaProdutos">
             <h2 class="titleDetails">Detalhes</h2> 
             <h2 class="titleDetails">Vendas</h2> 
         </article>
-        <article class="produto-detalhes">
+
+        <pre><%= JSON.stringify(produtos, null, 2) %></pre>
+
+        <% produtos.forEach(produto => { %>
+            <article class="produto-detalhes">
             <article class="produto-image">
-                <img src="imagens/Frutas/melancia.png">
-            </article>
-            <section class="produto-info">
-                <h2 class="produto-nome">Nome do Produto</h2>
-                <p class="produto-preco">R$ 00,00</p>
-            </section>
-            <section class="produto-Units">
-            <span class="produto-vendas">000 unidades</span>
-            <button class="edit-button">EDITAR</button>
-            </section>
+            <img src="/imagem-produto/<%= produto.id %>">
         </article>
+            <section class="produto-info">
+            <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
+            <p class="produto-preco">R$ <%= produto.Valor.toFixed(2).replace('.', ',') %></p>
+            <p class="produto-quantidade"><%= produto.Quantidade %> unidades disponíveis</p>
+        </section>
+        <section class="produto-Units">
+            <button class="edit-button" onclick="editarProduto(produto.id)">EDITAR</button>
+            <button class="delete-button" onclick="deletarProduto(produto.id)">EXCLUIR</button>
+        </section>
+        </article>
+    <% }); %>
+
+
+        
+
     </section>
 </section>
 

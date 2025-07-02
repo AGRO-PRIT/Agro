@@ -69,7 +69,6 @@ exports.listarCategorias = async (req, res) => {
   }
 };
 
-// Cadastrar novo produto
 exports.criarProduto = [
   isVendedor,
   upload.single('imageProduto'),
@@ -82,14 +81,35 @@ exports.criarProduto = [
         });
       }
 
-      const produtoData = {
-        VendedorId: req.user.VendedorId,
-        DescricaoProduto: req.body.descriptionboxProduto,
-        NomeProduto: req.body.nomeProduto,
-        Valor: parseFloat(req.body.precoProduto),
-        CategoriaId: parseInt(req.body.categoriaProduto),
-        ImgProduto: req.file.filename
-      };
+      // Decida como armazenar (pasta ou banco)
+      const armazenarNoBanco = false; // ou true, conforme sua preferência
+      
+      let produtoData;
+      if (armazenarNoBanco) {
+        // Converter imagem para buffer
+        const imagemBuffer = fs.readFileSync(req.file.path);
+        produtoData = {
+          VendedorId: req.user.VendedorId,
+          DescricaoProduto: req.body.descriptionboxProduto,
+          NomeProduto: req.body.nomeProduto,
+          Valor: parseFloat(req.body.precoProduto),
+          CategoriaId: parseInt(req.body.categoriaProduto),
+          ImgProduto: imagemBuffer,
+          ImgPath: null
+        };
+        // Remove a imagem temporária
+        fs.unlinkSync(req.file.path);
+      } else {
+        produtoData = {
+          VendedorId: req.user.VendedorId,
+          DescricaoProduto: req.body.descriptionboxProduto,
+          NomeProduto: req.body.nomeProduto,
+          Valor: parseFloat(req.body.precoProduto),
+          CategoriaId: parseInt(req.body.categoriaProduto),
+          ImgProduto: null,
+          ImgPath: req.file.filename
+        };
+      }
 
       const produtoId = await ProdutoModel.criar(produtoData);
       const novoProduto = await ProdutoModel.buscarPorId(produtoId);
@@ -101,12 +121,9 @@ exports.criarProduto = [
       });
     } catch (error) {
       console.error("Erro ao criar produto:", error);
-      
-      // Remove a imagem se houve erro
       if (req.file) {
-        fs.unlinkSync(path.join(__dirname, '../../public/uploads/produtos', req.file.filename));
+        fs.unlinkSync(req.file.path);
       }
-
       res.status(500).json({ 
         success: false, 
         message: 'Erro ao criar produto' 
@@ -171,6 +188,7 @@ exports.atualizarProduto = [
 ];
 
 // Deletar produto
+// produtosController.js
 exports.deletarProduto = [
   isVendedor,
   async (req, res) => {
@@ -178,7 +196,6 @@ exports.deletarProduto = [
       const produtoId = req.params.id;
       const produto = await ProdutoModel.buscarPorId(produtoId);
 
-      // Verifica se o produto pertence ao vendedor
       if (!produto || produto.VendedorId !== req.user.VendedorId) {
         return res.status(404).json({ 
           success: false, 
@@ -188,9 +205,9 @@ exports.deletarProduto = [
 
       await ProdutoModel.deletar(produtoId);
 
-      // Remove a imagem associada
-      if (produto.ImgProduto) {
-        fs.unlinkSync(path.join(__dirname, '../../public/uploads/produtos', produto.ImgProduto));
+      // Remove a imagem associada se estiver na pasta
+      if (produto.tipo_imagem === 'pasta' && produto.ImgPath) {
+        removeImg('uploads/produtos/' + produto.ImgPath);
       }
 
       res.json({ 
