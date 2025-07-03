@@ -28,11 +28,11 @@
         <article class="section-flex">
             <h1 class="product-header">Meus Produtos</h1> 
             <button id="adicionarProduto" class="edit-button2">ADICIONAR PRODUTO</button>
-            <section id="formularioProduto" class="modal-Produto" style="display: none;">
+           <section id="formularioProduto" class="modal-Produto" style="display: none;">
                 <section class="modal-content-Produto">
                     
                     <span class="close">&times;</span>
-                   <form id="novoProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
+                    <form id="novoProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
                     <article class="produtoFlex">
                         <label for="nomeProduto">Nome do Produto</label> <br>
                         <input type="text" id="nomeProduto" placeholder="Digite aqui..."><br>
@@ -42,8 +42,7 @@
         
                         <label for="quantityProduto">Quantidade disponível</label>
                         <input type="number" id="quantityProduto" value="50"><br>
-
-                        <!-- Dentro do formulário #novoProdutoForm, após os outros campos -->
+        
                         <label for="categoriaProduto">Categoria</label><br>
                         <select id="categoriaProduto" required>
                         <option value="">Selecione uma categoria</option>
@@ -55,12 +54,14 @@
                         <label for="descriptionboxProduto">Insira uma descrição do seu produto</label><br>
                         <textarea id="descriptionboxProduto" placeholder="Digite aqui..."></textarea>
                     </article>
-                    
+
                     <article class="produtoFlex2">
-                        <label for="imageProdutoInput">Imagem do Produto</label>
+                        <label for="imageProduto">Imagem do Produto</label>
                         <input type="file" id="imageProdutoInput" name="imageProduto" accept="image/*" style="display: none;">
                         <button type="button" onclick="document.getElementById('imageProdutoInput').click()">Selecionar Imagem</button>
-                        <img id="imagePreview" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                        <article class="image-preview">
+                           <img id="imagePreview" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                        </article>
                         <button type="submit" class="publicar">Publicar</button>
                         <button type="button" class="rascunho">Salvar Rascunho</button>
                     </article>
@@ -70,35 +71,32 @@
             </section>  
         </article>
 
+
+
+
         <article class="tittlesFlex" id="listaProdutos">
             <h2 class="titleDetails">Detalhes</h2> 
             <h2 class="titleDetails">Vendas</h2> 
         </article>
-
-        <pre><%= JSON.stringify(produtos, null, 2) %></pre>
-
-        <% produtos.forEach(produto => { %>
-            <article class="produto-detalhes">
+         <% produtos.forEach(produto => { %>
+        <article class="produto-detalhes">
             <article class="produto-image">
-            <img src="/imagem-produto/<%= produto.id %>">
-        </article>
+                <img src="/imagens/produtos/<%= produtos.id %>">
+            </article>
             <section class="produto-info">
-            <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
-            <p class="produto-preco">R$ <%= produto.Valor.toFixed(2).replace('.', ',') %></p>
-            <p class="produto-quantidade"><%= produto.Quantidade %> unidades disponíveis</p>
-        </section>
-        <section class="produto-Units">
+                 <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
+                 <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
+            </section>
+            <section class="produto-Units">
+            <span class="produto-vendas"><%= produto.Quantidade %> unidades</span>
             <button class="edit-button" onclick="editarProduto(produto.id)">EDITAR</button>
             <button class="delete-button" onclick="deletarProduto(produto.id)">EXCLUIR</button>
-        </section>
+            </section>
         </article>
-    <% }); %>
-
-
-        
-
+        <% }); %>
     </section>
 </section>
+
 
 </main>
 
@@ -115,7 +113,6 @@
 <script src="js/perfil.js"> </script>
 <script src="js/imagens.js"> </script>
     
-
 
 
 

@@ -457,7 +457,7 @@ router.get('/imagem-produto/:id', async (req, res) => {
       
       return res.end(produto.ImgProduto);
     } else if (produto.tipo_imagem === 'pasta' && produto.ImgPath) {
-      return res.sendFile(path.join(__dirname, '../public/uploads/produtos', produto.ImgPath));
+      return res.sendFile(path.join(__dirname, '../public/imagens/produtos', produto.ImgPath));
     } else {
       // Imagem padrão se não houver imagem
       return res.sendFile(path.join(__dirname, '../public/imagens/sem-imagem.jpg'));
@@ -468,10 +468,33 @@ router.get('/imagem-produto/:id', async (req, res) => {
   }
 });
 
-router.post('/api/produtos', 
-    produtosController.uploadMiddleware, 
-    produtosController.criarProduto
-);
+// router.post('/produtosContaV', 
+//     produtosController.uploadMiddleware, 
+//     produtosController.criarProduto
+// );
+
+router.post('/produtosContaV', produtosController.criarProduto);
+
+
+router.get('/produtosContaV', verificarVendedor, async (req, res) => {
+    try {
+        // const vendedorId = req.session.usuario.id; // ou .VendedorId, depende de como está na sessão
+        // Exemplo fictício para pegar vendedorId a partir de usuarioId
+const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
+const vendedorId = vendedor.id;
+
+        const produtos = await ProdutoModel.buscarPorVendedor(vendedorId);
+        const categorias = await ProdutoModel.listarCategorias();
+
+        res.render('pages/Conta-vendedor/produtosContaV', {
+            produtos,
+            categorias
+        });
+    } catch (error) {
+        console.error('Erro ao carregar produtos e categorias:', error);
+        res.status(500).send('Erro interno ao carregar a página');
+    }
+});
 
 
 // Configuração para armazenar na pasta /app/public/images/perfil/
