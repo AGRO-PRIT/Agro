@@ -1,5 +1,7 @@
 
 
+
+const enderecosController = require("../controllers/enderecosController");
 var express = require('express');
 var router = express.Router();
 const path = require('path');
@@ -495,6 +497,21 @@ const vendedorId = vendedor.id;
         res.status(500).send('Erro interno ao carregar a página');
     }
 });
+
+
+
+// Endereços
+router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos);
+router.post('/enderecos', verificarCliente, enderecosController.adicionarEndereco);
+
+
+// router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos, (req, res) => {
+//     res.render('pages/Conta-consumidor/enderecos', {
+//         endereco: null,
+//         erros: null,
+//         sucesso: req.flash('sucesso') || null
+//     });
+// });
 
 
 // Configuração para armazenar na pasta /app/public/images/perfil/

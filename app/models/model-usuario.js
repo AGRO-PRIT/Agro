@@ -21,6 +21,18 @@ const UsuarioModel = {
       .withMessage("A senha deve ter pelo menos 6 caracteres!")
   ],
 
+
+atualizarLogradouro: async (usuarioId, logradouroId) => {
+  try {
+    const query = "UPDATE Usuarios SET LogradouroId = ? WHERE id = ?";
+    const [result] = await pool.query(query, [logradouroId, usuarioId]);
+    return result.affectedRows > 0;
+  } catch (error) {
+    console.error("Erro ao atualizar logradouro do usuário:", error);
+    throw error;
+  }
+},
+
   // Buscar usuário por ID
   findId: async (id) => {
     try {

@@ -5,6 +5,9 @@ const axios = require('axios');
 const helmet = require('helmet');
 const session = require('express-session');
 const flash = require('connect-flash');
+
+const path = require('path');
+
 //  const pool = require('./config/pool-conexoes'); // Corrigido: importando o pool de conexões
 require("dotenv").config(); // Corrigido: não precisa atribuir a uma variável
 
@@ -39,6 +42,9 @@ app.set('views', './app/views');
 // Middleware para parsing de dados
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
+
+app.use(express.static(path.join(__dirname, 'public')));
+
 
 // IMPORTANTE: Configuração da sessão ANTES das rotas
 // app.use(session({

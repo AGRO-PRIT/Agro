@@ -1,7 +1,7 @@
 const fs = require("fs");
 
 function removeImg(caminho) {
-    fs.unlink('app/public/' + caminho, function (err) {
+    fs.unlink('app/public/imagens/produtos/' + caminho, function (err) {
         if (err && err.code == 'ENOENT') {
             console.log("Arquivo não existe, não foi possível apagar!");
             return false;
