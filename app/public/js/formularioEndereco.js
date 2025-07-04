@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         try {
-            const response = await fetch('/enderecos/adicionar', {
+            const response = await fetch('/enderecos', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -186,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.getElementById('RuaEndereco').value = data.logradouro;
                     document.getElementById('bairroEndereco').value = data.bairro;
                     document.getElementById('cidadeEndereco').value = data.localidade;
+                    document.getElementById('complementoEndereco').value = data.complemento;
                     document.getElementById('estadoEndereco').value = data.uf;
                 } else {
                     mensagem.textContent = 'CEP não encontrado.';

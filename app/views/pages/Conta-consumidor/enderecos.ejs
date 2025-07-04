@@ -112,6 +112,7 @@
                                 <div class="inputs-row">
                                     <input type="text" class="cidadeEndereco" id="cidadeEndereco" placeholder="Cidade" required><br>
                                     <input type="text" class="estadoEndereco" id="estadoEndereco" placeholder="Estado" required><br>
+                                    <input type="text" class="complementoEndereco" id="complementoEndereco" placeholder="Complemento" required><br>
                                 </div>
                                 <div class="inputs-row">    
                                     <input type="text" class="RuaEndereco" id="RuaEndereco" placeholder="Rua/Avenida" required><br>
@@ -124,32 +125,18 @@
                     </section>     
                 </article>
 
-                <!-- <section class="EnderecosAdd" id="listaEnderecos">
-                    <% if (endereco) { %>
-                        <section class="container-enderecos">
-                            <section class="interiorEnderecos">
-                                <h2><strong><%= usuario.NomeCompleto %></strong> | <%= usuario.Celular %></h2>
-                                <h2><%= endereco.RuaEndereco %>, <%= endereco.Numero %> - <%= endereco.bairroEndereco %></h2>
-                                <h2><%= endereco.cidadeEndereco %>, <%= endereco.estadoEndereco %>, <%= endereco.CEP %></h2>
-                            </section>
-                            <button class="padron">PADRÃO</button>
-                            <article class="edition">
-                                <p>Editar | Excluir</p>
-                                <button class="btn-padron">Remover como padrão</button>
-                            </article>
-                        </section>
-                    <% } else { %>
-                        <p>Nenhum endereço cadastrado ainda.</p>
-                    <% } %>
-                </section> -->
-
-                <section class="EnderecosAdd" id="listaEnderecos">
-    <% if (endereco) { %>
+                
+<section class="EnderecosAdd" id="listaEnderecos">
+       <% if (typeof endereco !== 'undefined' && endereco && usuario) { %>
         <section class="container-enderecos">
             <section class="interiorEnderecos">
                 <h2><strong><%= usuario.NomeCompleto %></strong> | <%= usuario.Celular %></h2>
-                <h2><%= endereco.rua %>, <%= endereco.Numero %> <% if (endereco.Complemento) { %>- <%= endereco.Complemento %><% } %></h2>
-                <h2><%= endereco.bairro %>, <%= endereco.cidade %> - <%= endereco.estado %>, <%= endereco.CEP %></h2>
+                <% if (endereco.rua) { %>
+                    <h2><%= endereco.rua %>, <%= endereco.Numero %></h2>
+                    <h2><%= endereco.bairro %>, <%= endereco.cidade %> - <%= endereco.estado %></h2>
+                <% } else { %>
+                    <h2>CEP: <%= endereco.CEP %>, Número: <%= endereco.Numero %></h2>
+                <% } %>
             </section>
             <button class="padron">PADRÃO</button>
             <article class="edition">
