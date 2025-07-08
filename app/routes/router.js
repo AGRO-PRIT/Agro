@@ -246,9 +246,9 @@ router.get('/cartoes', function(req, res) {
     res.render('pages/Conta-consumidor/cartoes'); 
 });
 
-router.get('/enderecos', function(req, res) {
-    res.render('pages/Conta-consumidor/enderecos'); 
-});
+// router.get('/enderecos', function(req, res) {
+//     res.render('pages/Conta-consumidor/enderecos'); 
+// });
 
 
 

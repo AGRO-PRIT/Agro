@@ -5,6 +5,7 @@ const axios = require('axios');
 const helmet = require('helmet');
 const session = require('express-session');
 const flash = require('connect-flash');
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"; // <<< Adicione aqui para ignorar erro SSL temporariamente
 
 const path = require('path');
 
