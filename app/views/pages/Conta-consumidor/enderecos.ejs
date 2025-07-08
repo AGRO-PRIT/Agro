@@ -126,7 +126,7 @@
                 </article>
 
                 
-<section class="EnderecosAdd" id="listaEnderecos">
+<!-- <section class="EnderecosAdd" id="listaEnderecos">
        <% if (typeof endereco !== 'undefined' && endereco && usuario) { %>
         <section class="container-enderecos">
             <section class="interiorEnderecos">
@@ -147,6 +147,48 @@
     <% } else { %>
         <p>Nenhum endereço cadastrado ainda.</p>
     <% } %>
+</section> -->
+
+
+<section class="EnderecosAdd" id="listaEnderecos">
+  <% if (enderecos && enderecos.length > 0 && usuario) { %>
+
+      <% enderecos.forEach(function(endereco) { %>
+    <section class="container-enderecos">
+      <section class="interiorEnderecos">
+        <h2><strong><%= endereco.NomeDestinatario %></strong> | <%= endereco.CelularDestinatario %></h2>
+        <% if (endereco.rua) { %>
+          <h2><%= endereco.rua %>, <%= endereco.Numero %> </h2>
+          <h2>Complemento: <%= endereco.Complemento %></h2>
+          <h2><%= endereco.bairro %>, <%= endereco.cidade %> - <%= endereco.estado %></h2>
+        <% } else { %>
+          <h2>CEP: <%= endereco.CEP %>, Número: <%= endereco.Numero %></h2>
+        <% } %>
+      </section>
+      <button class="padron">PADRÃO</button>
+      <article class="edition">
+        <p>Editar | Excluir</p>
+        <button class="btn-padron">Remover como padrão</button>
+      </article>
+    </section>
+  <% }); %>
+
+    <% } else { %>
+    <p>Nenhum endereço cadastrado ainda.</p>
+  <% } %>
+</section>
+                <!-- <section class="container-enderecos">
+                    <section class="interiorEnderecos">
+                        <h2><strong>Casa do Usuario1 </strong> | (+55) 1100000000</h2>
+                        <h2>Rua Joaninha, 404 - Bairro do Kiko</h2>
+                        <h2>Carpazinha, São Paulo, 00000000</h2>
+                    </section>
+                    <button class="padron">PADRÃO</button>
+                    <article class="edition">
+                        <p>Editar | Excluir</p>
+                        <button class="btn-padron">Remover como padrão</button>
+                    </article>
+                </section> -->
 </section>
 
             </section>
@@ -165,3 +207,5 @@
 <script src="js/darkmode.js" defer></script>
 <script src="js/imagens.js"></script>
 <script src="js/formularioEndereco.js"></script>
+
+

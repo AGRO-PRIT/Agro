@@ -3,21 +3,21 @@ const pool = require("../../config/pool-conexoes");
 const LogradouroModel = {
   create: async (logradouroData) => {
     try {
-      const { Numero, CEP, Complemento } = logradouroData;
+      const { Numero, CEP, Complemento, UsuarioId, NomeDestinatario, CelularDestinatario } = logradouroData;
       
       const query = `
-        INSERT INTO Logradouro (Numero, CEP, Complemento) 
-        VALUES (?, ?, ?)
+        INSERT INTO Logradouro (Numero, CEP, Complemento, UsuarioId, NomeDestinatario, CelularDestinatario) 
+        VALUES (?, ?, ?, ?, ?, ?)
       `;
       
-      const [result] = await pool.query(query, [Numero, CEP, Complemento]);
+      const [result] = await pool.query(query, [Numero, CEP, Complemento, UsuarioId, NomeDestinatario, CelularDestinatario]);
       return result.insertId;
     } catch (error) {
       console.error("Erro ao criar logradouro:", error);
       throw error;
     }
   },
-
+  
   findById: async (id) => {
     try {
       const query = "SELECT * FROM Logradouro WHERE id = ?";
@@ -29,33 +29,25 @@ const LogradouroModel = {
     }
   },
 
-  findByUsuarioId: async (usuarioId) => {
-    try {
-      const query = `
-        SELECT l.* FROM Logradouro l
-        JOIN Usuarios u ON u.LogradouroId = l.id
-        WHERE u.id = ?
-      `;
-      const [rows] = await pool.query(query, [usuarioId]);
-      return rows;
-    } catch (error) {
-      console.error("Erro ao buscar logradouros do usuário:", error);
-      throw error;
-    }
-  },
+findByUsuarioId: async (usuarioId) => {
+  const query = "SELECT * FROM Logradouro WHERE UsuarioId = ?";
+  const [rows] = await pool.query(query, [usuarioId]);
+  return rows;  // retorna todos
+},
+
 
   // Atualizar logradouro
   update: async (id, logradouroData) => {
     try {
-      const { Numero, CEP, Complemento } = logradouroData;
+      const { Numero, CEP, Complemento,  NomeDestinatario, CelularDestinatario } = logradouroData;
       
       const query = `
         UPDATE Logradouro 
-        SET Numero = ?, CEP = ?, Complemento = ?
+        SET Numero = ?, CEP = ?, Complemento = ?, NomeDestinatario = ?, CelularDestinatario = ?
         WHERE id = ?
       `;
       
-      const [result] = await pool.query(query, [Numero, CEP, Complemento, id]);
+      const [result] = await pool.query(query, [Numero, CEP, Complemento, NomeDestinatario, CelularDestinatario, id]);
       return result.affectedRows > 0;
     } catch (error) {
       console.error("Erro ao atualizar logradouro:", error);

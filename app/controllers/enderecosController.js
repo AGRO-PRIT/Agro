@@ -31,57 +31,181 @@ const axios = require('axios');
 //       });
 //     }
 //   },
+
+
+
+
+
+
+
+
+
+
   
+// module.exports = {
+//   exibirEnderecos: async (req, res) => {
+//     try {
+//       const usuarioId = req.session.usuario.id;
+      
+//       // Busca o endereço pelo UsuarioId
+//       let endereco = await LogradouroModel.findByUsuarioId(usuarioId);
+
+//       if (endereco) {
+//         try {
+//           const viaCepResponse = await axios.get(`https://viacep.com.br/ws/${endereco.CEP}/json/`);
+//           const dadosCep = viaCepResponse.data;
+          
+//           endereco = {
+//             ...endereco,
+//             rua: dadosCep.logradouro,
+//             bairro: dadosCep.bairro,
+//             cidade: dadosCep.localidade,
+//             estado: dadosCep.uf
+//           };
+//         } catch (cepError) {
+//           console.error('Erro ao consultar ViaCEP:', cepError);
+//           // Mantém os dados básicos se a consulta ao ViaCEP falhar
+//         }
+//       }
+
+//       res.render('pages/Conta-consumidor/enderecos', {
+//         endereco: endereco,
+//         erros: null,
+//         sucesso: req.flash('sucesso') || null
+//       });
+//     } catch (error) {
+//       console.error('Erro ao carregar endereços:', error);
+//       res.render('pages/Conta-consumidor/enderecos', {
+//         endereco: null,
+//         erros: [{ msg: 'Erro ao carregar endereços' }],
+//         sucesso: null
+//       });
+//     }
+//   },
+
+//  adicionarEndereco: async (req, res) => {
+//   try {
+//     const usuarioId = req.session.usuario.id;
+//     const { CEPEndereco, numeroEndereco, complementoEndereco } = req.body;
+
+//     if (!CEPEndereco || !numeroEndereco) {
+//       return res.render('pages/Conta-consumidor/enderecos', {
+//         erros: [{ msg: 'CEP e Número são campos obrigatórios' }],
+//         sucesso: null
+//       });
+//     }
+
+//     // Sempre adiciona um novo endereço
+//     await LogradouroModel.create({
+//       Numero: numeroEndereco,
+//       CEP: CEPEndereco.replace(/\D/g, ''),
+//       Complemento: complementoEndereco || null,
+//       UsuarioId: usuarioId
+//     });
+
+//     req.flash('sucesso', 'Endereço adicionado com sucesso!');
+//     res.redirect('/enderecos');
+//   } catch (error) {
+//     console.error('Erro ao adicionar endereço:', error);
+//     res.render('pages/Conta-consumidor/enderecos', {
+//       erros: [{ msg: 'Erro ao adicionar endereço' }],
+//       sucesso: null
+//     });
+//   }
+// }
+// };
+
+
+
+
+
+
+
+
 module.exports = {
   exibirEnderecos: async (req, res) => {
     try {
       const usuarioId = req.session.usuario.id;
-      const usuario = await UsuarioModel.findId(usuarioId);
-      
-      // Inicializa endereco como null
-      let endereco = null;
 
-      if (usuario && usuario.LogradouroId) {
-        const logradouro = await LogradouroModel.findById(usuario.LogradouroId);
-        
-        if (logradouro) {
-          try {
-            const viaCepResponse = await axios.get(`https://viacep.com.br/ws/${logradouro.CEP}/json/`);
-            const dadosCep = viaCepResponse.data;
-            
-            endereco = {
-              ...logradouro,
-              rua: dadosCep.logradouro,
-              bairro: dadosCep.bairro,
-              cidade: dadosCep.localidade,
-              estado: dadosCep.uf
-            };
-          } catch (cepError) {
-            console.error('Erro ao consultar ViaCEP:', cepError);
-            // Se der erro na consulta do CEP, mostra pelo menos os dados básicos
-            endereco = logradouro;
-          }
+      // Busca TODOS os endereços do usuário
+      let enderecos = await LogradouroModel.findByUsuarioId(usuarioId);
+
+      // Consulta ViaCEP para cada endereço
+      for (let i = 0; i < enderecos.length; i++) {
+        try {
+          const viaCepResponse = await axios.get(`https://viacep.com.br/ws/${enderecos[i].CEP}/json/`);
+          const dadosCep = viaCepResponse.data;
+
+          enderecos[i] = {
+            ...enderecos[i],
+            rua: dadosCep.logradouro,
+            bairro: dadosCep.bairro,
+            cidade: dadosCep.localidade,
+            estado: dadosCep.uf
+          };
+        } catch (cepError) {
+          console.error('Erro no ViaCEP:', cepError);
         }
       }
 
       res.render('pages/Conta-consumidor/enderecos', {
-        usuario: usuario || null,
-        endereco: endereco, // Garante que endereco será definido (mesmo que null)
+        usuario: req.session.usuario,
+        enderecos: enderecos,
         erros: null,
         sucesso: req.flash('sucesso') || null
       });
     } catch (error) {
       console.error('Erro ao carregar endereços:', error);
       res.render('pages/Conta-consumidor/enderecos', {
-        usuario: null,
-        endereco: null,
+        usuario: req.session.usuario,
+        enderecos: [],
         erros: [{ msg: 'Erro ao carregar endereços' }],
         sucesso: null
       });
     }
   },
-  
-  
+
+  adicionarEndereco: async (req, res) => {
+    try {
+      const usuarioId = req.session.usuario.id;
+      const { CEPEndereco, numeroEndereco, complementoEndereco, nomeCompletoEndereco, numeroCelularEndereco } = req.body;
+
+      if (!CEPEndereco || !numeroEndereco) {
+        return res.render('pages/Conta-consumidor/enderecos', {
+          usuario: req.session.usuario,
+          enderecos: [],
+          erros: [{ msg: 'CEP e Número são campos obrigatórios' }],
+          sucesso: null
+        });
+      }
+
+      // SEM UPDATE! Apenas cria novo endereço:
+      await LogradouroModel.create({
+        Numero: numeroEndereco,
+        CEP: CEPEndereco.replace(/\D/g, ''),
+        Complemento: complementoEndereco || null,
+        NomeDestinatario: nomeCompletoEndereco || null,
+        CelularDestinatario: numeroCelularEndereco || null,
+        UsuarioId: usuarioId
+      });
+
+      req.flash('sucesso', 'Endereço adicionado com sucesso!');
+      res.redirect('/enderecos');
+    } catch (error) {
+      console.error('Erro ao adicionar endereço:', error);
+      res.render('pages/Conta-consumidor/enderecos', {
+        usuario: req.session.usuario,
+        enderecos: [],
+        erros: [{ msg: 'Erro ao adicionar endereço' }],
+        sucesso: null
+      });
+    }
+  }
+};
+
+
+
+
   // exibirEnderecos: async (req, res) => {
   //   try {
   //     const usuarioId = req.session.usuario.id;
@@ -120,48 +244,3 @@ module.exports = {
   //     });
   //   }
   // },
-
- adicionarEndereco: async (req, res) => {
-    try {
-      const usuarioId = req.session.usuario.id;
-      const { 
-        nomeCompletoEndereco, 
-        numeroCelularEndereco,
-        CEPEndereco,
-        numeroEndereco,
-        complementoEndereco
-      } = req.body;
-
-      // Validar dados
-      if (!nomeCompletoEndereco || !CEPEndereco || !numeroEndereco) {
-        return res.render('pages/Conta-consumidor/enderecos', {
-          erros: [{ msg: 'Preencha todos os campos obrigatórios' }],
-          sucesso: null
-        });
-      }
-
-      // Criar logradouro (apenas com CEP, número e complemento)
-      const logradouroId = await LogradouroModel.create({
-        Numero: numeroEndereco,
-        CEP: CEPEndereco.replace(/\D/g, ''),
-        Complemento: complementoEndereco || null
-      });
-
-      // Atualizar usuário
-      await UsuarioModel.atualizarLogradouro(usuarioId, logradouroId);
-      await UsuarioModel.atualizar(usuarioId, {
-        nome_completo: nomeCompletoEndereco,
-        Celular: numeroCelularEndereco
-      });
-
-      req.flash('sucesso', 'Endereço cadastrado com sucesso!');
-      res.redirect('/enderecos');
-    } catch (error) {
-      console.error('Erro ao cadastrar endereço:', error);
-      res.render('pages/Conta-consumidor/enderecos', {
-        erros: [{ msg: 'Erro ao cadastrar endereço' }],
-        sucesso: null
-      });
-    }
-  }
-};

@@ -22,16 +22,16 @@ const UsuarioModel = {
   ],
 
 
-atualizarLogradouro: async (usuarioId, logradouroId) => {
-  try {
-    const query = "UPDATE Usuarios SET LogradouroId = ? WHERE id = ?";
-    const [result] = await pool.query(query, [logradouroId, usuarioId]);
-    return result.affectedRows > 0;
-  } catch (error) {
-    console.error("Erro ao atualizar logradouro do usuário:", error);
-    throw error;
-  }
-},
+// atualizarLogradouro: async (usuarioId, logradouroId) => {
+//   try {
+//     const query = "UPDATE Usuarios SET LogradouroId = ? WHERE id = ?";
+//     const [result] = await pool.query(query, [logradouroId, usuarioId]);
+//     return result.affectedRows > 0;
+//   } catch (error) {
+//     console.error("Erro ao atualizar logradouro do usuário:", error);
+//     throw error;
+//   }
+// },
 
   // Buscar usuário por ID
   findId: async (id) => {
@@ -72,7 +72,7 @@ atualizarLogradouro: async (usuarioId, logradouroId) => {
   // Criar novo usuário
   create: async (userData) => {
     try {
-      const { NomeCompleto, Email, Senha, Celular, DataNascimento, LogradouroId } = userData;
+      const { NomeCompleto, Email, Senha, Celular, DataNascimento } = userData;
 
       // Preparar os dados para inserção
       const data = {
@@ -81,7 +81,6 @@ atualizarLogradouro: async (usuarioId, logradouroId) => {
         Senha,
         Celular: Celular || null,
         DataNascimento: DataNascimento ? moment(DataNascimento).format('YYYY-MM-DD') : null,
-        LogradouroId: LogradouroId || null
       };
 
       // Construir a query dinamicamente
@@ -102,7 +101,7 @@ atualizarLogradouro: async (usuarioId, logradouroId) => {
   // Atualizar usuário
   atualizar: async (id, userData) => {
     try {
-      const { nome_completo, email, Celular, data_nascimento, logradouro_id } = userData;
+      const { nome_completo, email, Celular, data_nascimento } = userData;
 
       // Preparar os dados para atualização
       const data = {
@@ -110,7 +109,6 @@ atualizarLogradouro: async (usuarioId, logradouroId) => {
         Email: email,
         Celular: Celular || null,
         DataNascimento: data_nascimento ? moment(data_nascimento).format('YYYY-MM-DD') : null,
-        LogradouroId: logradouro_id || null
       };
 
       // Construir a query dinamicamente
