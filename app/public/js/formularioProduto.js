@@ -81,6 +81,48 @@ const listaProdutos = document.getElementById('listaProdutos');
 const closeBtn = document.querySelector('.modal-content-Produto .close');
 const imagePreview = document.getElementById('imagePreview');
 const imageInput = document.getElementById('imageProdutoInput');
+const precoInput = document.getElementById('precoProduto');
+
+let valorFormatado = "";
+
+// precoInput.addEventListener("input", function (e) {
+//     let valor = e.target.value.replace(/\D/g, "");
+
+//     // Armazena o valor bruto para referência (máximo 11 dígitos)
+//     valorFormatado = valor.slice(0, 11);
+
+//     // Garante pelo menos 3 dígitos (ex: "1" => "001")
+//     while (valorFormatado.length < 3) valorFormatado = "0" + valorFormatado;
+
+//     const inteiro = valorFormatado.slice(0, -2);
+//     const centavos = valorFormatado.slice(-2);
+
+//     const inteiroComPonto = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+//     precoInput.value = `R$ ${inteiroComPonto},${centavos}`;
+// });
+
+precoInput.addEventListener("input", function (e) {
+    // Remove tudo que não for número
+    let valor = e.target.value.replace(/\D/g, "");
+
+    // Remove zeros à esquerda
+    valor = valor.replace(/^0+/, '');
+
+    // Garante pelo menos 3 dígitos (caso o valor seja pequeno)
+    if (valor.length < 3) {
+        valor = valor.padStart(3, '0');
+    }
+
+    const inteiro = valor.slice(0, -2);
+    const centavos = valor.slice(-2);
+
+    const inteiroComPonto = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    e.target.value = `R$ ${inteiroComPonto},${centavos}`;
+
+    // Salva para envio posterior
+    precoInput.dataset.valorNumerico = valor;
+});
 
 // Configuração do preview da imagem
 imageInput.addEventListener('change', function(e) {
@@ -102,18 +144,32 @@ botao.addEventListener('click', () => {
     formulario.style.display = 'flex';
 });
 
+
 novoProdutoForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    
-    // Validação básica dos campos
-    if (!validarFormulario()) {
-        return;
-    }
 
-    // Criar FormData para enviar os dados
+    if (!validarFormulario()) return;
+
+    // Converte valor do campo "preço" para decimal no formato 10,2
+    // let precoNumerico = precoBr
+    //     .replace("R$ ", "")     // remove "R$ "
+    //     .replace(/\./g, "")     // remove pontos de milhar
+    //     .replace(",", ".");     // troca vírgula por ponto
+
+    // Remove tudo exceto números e converte para decimal com ponto
+    // let precoNumerico = (
+    //     parseInt(valorFormatado) / 100
+    // ).toFixed(2);
+
+    let precoNumerico = (
+    parseInt(precoInput.dataset.valorNumerico || '0') / 100
+).toFixed(2);
+
+
     const formData = new FormData();
     formData.append('nomeProduto', document.getElementById('nomeProduto').value);
-    formData.append('precoProduto', document.getElementById('precoProduto').value);
+    formData.append('precoProduto', precoNumerico); 
+    // formData.append('precoProduto', document.getElementById('precoProduto').value);
     formData.append('quantityProduto', document.getElementById('quantityProduto').value);
     formData.append('descriptionboxProduto', document.getElementById('descriptionboxProduto').value);
     formData.append('categoriaProduto', document.getElementById('categoriaProduto').value);
@@ -157,7 +213,12 @@ function validarFormulario() {
         return false;
     }
 
-    if (!preco || isNaN(parseFloat(preco))) {
+    // if (!preco || isNaN(parseFloat(preco))) {
+    //     alert('Por favor, informe um preço válido');
+    //     return false;
+    // }
+
+     if (!preco || preco === 'R$ 0,00') {
         alert('Por favor, informe um preço válido');
         return false;
     }
