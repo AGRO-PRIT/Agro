@@ -81,7 +81,8 @@
          <% produtos.forEach(produto => { %>
         <article class="produto-detalhes">
             <article class="produto-image">
-                <img src="/imagens/produtos/<%= produtos.id %>">
+                <img src="/imagens/produtos/<%= produto.ImgPath %>">
+
             </article>
             <section class="produto-info">
                  <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
