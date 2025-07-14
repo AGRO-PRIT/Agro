@@ -243,39 +243,86 @@ exports.atualizarProduto = [
 
 // Deletar produto
 // produtosController.js
-exports.deletarProduto = [
-  async (req, res) => {
-    try {
-      const produtoId = req.params.id;
-      const produto = await ProdutoModel.buscarPorId(produtoId);
+// exports.deletarProduto = [
+//   async (req, res) => {
+//     try {
+//       const produtoId = req.params.id;
+//       const produto = await ProdutoModel.buscarPorId(produtoId);
 
-      if (!produto || produto.VendedorId !== req.user.VendedorId) {
-        return res.status(404).json({ 
-          success: false, 
-          message: 'Produto não encontrado ou não pertence ao vendedor' 
-        });
-      }
+//       if (!produto || produto.VendedorId !== req.user.VendedorId) {
+//         return res.status(404).json({ 
+//           success: false, 
+//           message: 'Produto não encontrado ou não pertence ao vendedor' 
+//         });
+//       }
 
-      await ProdutoModel.deletar(produtoId);
+//       await ProdutoModel.deletar(produtoId);
 
-      // Remove a imagem associada se estiver na pasta
-      if (produto.tipo_imagem === 'pasta' && produto.ImgPath) {
-        removeImg('imagens/produtos/' + produto.ImgPath);
-      }
+//       // Remove a imagem associada se estiver na pasta
+//       if (produto.tipo_imagem === 'pasta' && produto.ImgPath) {
+//         removeImg('imagens/produtos/' + produto.ImgPath);
+//       }
 
-      res.json({ 
-        success: true, 
-        message: 'Produto deletado com sucesso!' 
-      });
-    } catch (error) {
-      console.error("Erro ao deletar produto:", error);
-      res.status(500).json({ 
+//       res.json({ 
+//         success: true, 
+//         message: 'Produto deletado com sucesso!' 
+//       });
+//     } catch (error) {
+//       console.error("Erro ao deletar produto:", error);
+//       res.status(500).json({ 
+//         success: false, 
+//         message: 'Erro ao deletar produto' 
+//       });
+//     }
+//   }
+// ];
+
+exports.deletarProduto = async (req, res) => {
+  try {
+    // Verifique se o usuário está autenticado como vendedor
+    if (!req.session.usuario || !req.session.usuario.isVendedor) {
+      return res.status(401).json({ 
         success: false, 
-        message: 'Erro ao deletar produto' 
+        message: 'Não autorizado' 
       });
     }
+
+    const produtoId = req.params.id;
+    const produto = await ProdutoModel.buscarPorId(produtoId);
+
+    // Obter o vendedor associado ao usuário
+    const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
+    
+    // Verifique se o produto existe e pertence ao vendedor
+    if (!produto || produto.VendedorId !== vendedor.id) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'Produto não encontrado ou não pertence ao vendedor' 
+      });
+    }
+
+    await ProdutoModel.deletar(produtoId);
+    
+    // Remover a imagem se existir
+    if (produto.ImgPath) {
+      const fs = require('fs');
+      const path = require('path');
+      const imagePath = path.join(__dirname, '../../public/imagens/produtos', produto.ImgPath);
+      if (fs.existsSync(imagePath)) {
+        fs.unlinkSync(imagePath);
+      }
+    }
+
+    res.json({ success: true, message: 'Produto excluído com sucesso' });
+
+  } catch (error) {
+    console.error("Erro ao deletar produto:", error);
+    res.status(500).json({ 
+      success: false, 
+      message: 'Erro interno no servidor' 
+    });
   }
-];
+};
 
 // Middleware para upload de imagem (exportado para uso nas rotas)
 exports.uploadMiddleware = upload.single('imageProduto');

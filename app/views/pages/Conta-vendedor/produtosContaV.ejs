@@ -78,23 +78,26 @@
             <h2 class="titleDetails">Detalhes</h2> 
             <h2 class="titleDetails">Vendas</h2> 
         </article>
-         <% produtos.forEach(produto => { %>
-        <article class="produto-detalhes">
-            <article class="produto-image">
-                <img src="/imagens/produtos/<%= produto.ImgPath %>">
+         
+<% produtos.forEach(produto => { %>
+<article class="produto-detalhes">
+    <article class="produto-image">
+        <img src="/imagens/produtos/<%= produto.ImgPath %>">
+    </article>
 
-            </article>
-            <section class="produto-info">
-                 <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
-                 <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
-            </section>
-            <section class="produto-Units">
-            <span class="produto-vendas"><%= produto.Quantidade %> unidades</span>
-            <button class="edit-button" onclick="editarProduto(produto.id)">EDITAR</button>
-            <button class="delete-button" onclick="deletarProduto(produto.id)">EXCLUIR</button>
-            </section>
+    <section class="produto-info">
+        <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
+        <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
+    </section>
+
+    <section class="produto-Units">
+        <span class="produto-vendas"><%= produto.Quantidade %> unidades</span>
+        <button class="edit-button" onclick="editarProduto('<%= produto.id %>')">EDITAR</button>
+        <button class="delete-button" onclick="deletarProduto('<%= produto.id %>')">EXCLUIR</button>
+    </section>
+</article>
+<% }); %>
         </article>
-        <% }); %>
     </section>
 </section>
 

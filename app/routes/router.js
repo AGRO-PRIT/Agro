@@ -95,6 +95,8 @@ router.get('/produtos', function(req, res) {
     res.render('pages/produtos');
 });
 
+
+
 router.get('/box', function(req, res) {
     res.render('pages/box');
 });
@@ -441,6 +443,11 @@ router.delete('/:id',
 //   isAuthenticated,
   produtosController.deletarProduto
 );
+
+// router.delete('/produtosContaV', 
+//   verificarVendedor, // Middleware que verifica se o usuário é vendedor
+//   produtosController.deletarProduto
+// );
 
 router.get('/imagem-produto/:id', async (req, res) => {
   try {

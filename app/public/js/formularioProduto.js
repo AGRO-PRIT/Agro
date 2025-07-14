@@ -85,21 +85,6 @@ const precoInput = document.getElementById('precoProduto');
 
 let valorFormatado = "";
 
-// precoInput.addEventListener("input", function (e) {
-//     let valor = e.target.value.replace(/\D/g, "");
-
-//     // Armazena o valor bruto para referência (máximo 11 dígitos)
-//     valorFormatado = valor.slice(0, 11);
-
-//     // Garante pelo menos 3 dígitos (ex: "1" => "001")
-//     while (valorFormatado.length < 3) valorFormatado = "0" + valorFormatado;
-
-//     const inteiro = valorFormatado.slice(0, -2);
-//     const centavos = valorFormatado.slice(-2);
-
-//     const inteiroComPonto = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-//     precoInput.value = `R$ ${inteiroComPonto},${centavos}`;
-// });
 
 precoInput.addEventListener("input", function (e) {
     // Remove tudo que não for número
@@ -149,17 +134,6 @@ novoProdutoForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (!validarFormulario()) return;
-
-    // Converte valor do campo "preço" para decimal no formato 10,2
-    // let precoNumerico = precoBr
-    //     .replace("R$ ", "")     // remove "R$ "
-    //     .replace(/\./g, "")     // remove pontos de milhar
-    //     .replace(",", ".");     // troca vírgula por ponto
-
-    // Remove tudo exceto números e converte para decimal com ponto
-    // let precoNumerico = (
-    //     parseInt(valorFormatado) / 100
-    // ).toFixed(2);
 
     let precoNumerico = (
     parseInt(precoInput.dataset.valorNumerico || '0') / 100
@@ -213,11 +187,6 @@ function validarFormulario() {
         return false;
     }
 
-    // if (!preco || isNaN(parseFloat(preco))) {
-    //     alert('Por favor, informe um preço válido');
-    //     return false;
-    // }
-
      if (!preco || preco === 'R$ 0,00') {
         alert('Por favor, informe um preço válido');
         return false;
@@ -239,7 +208,93 @@ function validarFormulario() {
     }
 
     return true;
+};
+
+
+// window.deletarProduto = async function(id) {
+//     const confirmacao = confirm("Tem certeza que deseja excluir este produto?");
+//     if (!confirmacao) return;
+
+//     try {
+//         const response = await fetch(`/produtos/${id}`, {
+//             method: 'DELETE',
+//             headers: {
+//                 'Content-Type': 'application/json'
+//             }
+//         });
+
+//         const resultado = await response.json();
+
+//         if (response.ok && resultado.success) {
+//             alert("Produto excluído com sucesso!");
+//             window.location.reload();
+//         } else {
+//             alert("Erro ao excluir produto: " + (resultado.message || "Erro desconhecido"));
+//         }
+//     } catch (error) {
+//         console.error("Erro ao excluir produto:", error);
+//         alert("Erro ao excluir produto.");
+//     }
+// }
+
+async function deletarProduto(id) {
+    const confirmacao = confirm("Tem certeza que deseja excluir este produto?");
+    if (!confirmacao) return;
+
+    try {
+        const response = await fetch(`/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'include' // Para enviar cookies de sessão
+        });
+
+        const resultado = await response.json();
+
+        if (response.ok && resultado.success) {
+            alert("Produto excluído com sucesso!");
+            window.location.reload();
+        } else {
+            alert("Erro ao excluir produto: " + (resultado.message || "Erro desconhecido"));
+        }
+    } catch (error) {
+        console.error("Erro ao excluir produto:", error);
+        alert("Erro ao excluir produto.");
+    }
 }
+
+// Certifique-se que a função está disponível globalmente
+window.deletarProduto = deletarProduto;
+
+
+
+// async function deletarProduto(id) {
+//     const confirmacao = confirm("Tem certeza que deseja excluir este produto?");
+//     if (!confirmacao) return;
+
+//     try {
+//         const response = await fetch(`/produtos/${id}`, {
+//             method: 'DELETE',
+//             headers: {
+//                 'Content-Type': 'application/json'
+//             }
+//         });
+
+//         const resultado = await response.json();
+
+//         if (response.ok && resultado.success) {
+//             alert("Produto excluído com sucesso!");
+//             window.location.reload(); // Atualiza a lista de produtos
+//         } else {
+//             alert("Erro ao excluir produto: " + (resultado.message || "Erro desconhecido"));
+//         }
+//     } catch (error) {
+//         console.error("Erro ao excluir produto:", error);
+//         alert("Erro ao excluir produto.");
+//     }
+// };
+
 
 
 // document.getElementById('imageProdutoInput').addEventListener('change', function(e) {
