@@ -24,23 +24,6 @@ const ProdutoModel = {
     }
   },
 
-  // // Buscar produtos por vendedor
-  // buscarPorVendedor: async (vendedorId) => {
-  //   try {
-  //     const query = `
-  //       SELECT p.*, c.TituloCategoria 
-  //       FROM Produtos p 
-  //       JOIN Categorias c ON p.CategoriaId = c.id 
-  //       WHERE p.VendedorId = ?
-  //       ORDER BY p.id DESC
-  //     `;
-  //     const [rows] = await pool.query(query, [vendedorId]);
-  //     return rows;
-  //   } catch (error) {
-  //     console.error("Erro ao buscar produtos por vendedor:", error);
-  //     throw error;
-  //   }
-  // },
 
   buscarPorVendedor: async (vendedorId) => {
   try {
@@ -60,32 +43,7 @@ const ProdutoModel = {
   }
 },
 
-  // // Criar novo produto
-  // criar: async (produtoData) => {
-  //   try {
-  //     const { VendedorId, DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto } = produtoData;
 
-  //     const query = `
-  //       INSERT INTO Produtos 
-  //       (VendedorId, DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto) 
-  //       VALUES (?, ?, ?, ?, ?, ?)
-  //     `;
-      
-  //     const [result] = await pool.query(query, [
-  //       VendedorId, 
-  //       DescricaoProduto, 
-  //       NomeProduto, 
-  //       Valor, 
-  //       CategoriaId, 
-  //       ImgProduto
-  //     ]);
-      
-  //     return result.insertId;
-  //   } catch (error) {
-  //     console.error("Erro ao criar produto:", error);
-  //     throw error;
-  //   }
-  // },
 
   criar: async (produtoData) => {
   try {
