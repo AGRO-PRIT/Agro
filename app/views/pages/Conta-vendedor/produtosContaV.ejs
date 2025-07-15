@@ -73,6 +73,130 @@
 
 
 
+        <!-- <section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
+                <section class="modal-content-Produto">
+                    
+                    <span class="close">&times;</span>
+                    <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
+                    <article class="produtoFlex">
+                        <label for="nomeProdutoEditar">Nome do Produto</label> <br>
+                        <input type="text" id="nomeProdutoEditar" placeholder="Digite aqui..."><br>
+                   
+                        <label for="precoProdutoEditar">Preço</label><br>
+                        <input type="text" id="precoProdutoEditar" placeholder="R$ 0,00">
+        
+                        <label for="quantityProdutoEditar">Quantidade disponível</label>
+                        <input type="number" id="quantityProdutoEditar" value="50"><br>
+        
+                        <label for="categoriaProdutoEditar">Categoria</label><br>
+                        <select id="categoriaProdutoEditar" required>
+                        <option value="">Selecione uma categoria</option>
+                        <% categorias.forEach(categorias => { %>
+                        <option value="<%= categorias.id %>"><%= categorias.TituloCategoria %></option>
+                        <% }); %>
+                        </select><br>
+        
+                        <label for="descriptionboxProdutoEditar">Insira uma descrição do seu produto</label><br>
+                        <textarea id="descriptionboxProdutoEditar" placeholder="Digite aqui..."></textarea>
+                    </article>
+
+                    <article class="produtoFlex2">
+                        <label for="imageProdutoInputEditar">Imagem do Produto</label>
+                        <input type="file" id="imageProdutoInputEditar" name="imageProduto" accept="image/*" style="display: none;">
+                        <button type="button" onclick="document.getElementById('imageProdutoInputEditar').click()">Selecionar Imagem</button>
+                        <article class="image-preview">
+                           <img id="imagePreviewEditar" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                        </article>
+                       <button type="submit" class="atualizar">Atualizar</button>
+                    </article>
+                    </form>
+        
+                </section>
+            </section>   -->
+
+
+            <!-- Formulário de Edição (adicione isso no seu EJS) -->
+<section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
+    <section class="modal-content-Produto">
+        <span class="close">&times;</span>
+        <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
+            <article class="produtoFlex">
+                <label for="nomeProdutoEditar">Nome do Produto</label>
+                <input type="text" id="nomeProdutoEditar" placeholder="Digite aqui...">
+                
+                <label for="precoProdutoEditar">Preço</label>
+                <input type="text" id="precoProdutoEditar" placeholder="R$ 0,00">
+
+                <label for="quantityProdutoEditar">Quantidade disponível</label>
+                        <input type="number" id="quantityProdutoEditar" value="50"><br>
+        
+                        <label for="categoriaProdutoEditar">Categoria</label><br>
+                        <select id="categoriaProdutoEditar" required>
+                        <option value="">Selecione uma categoria</option>
+                        <% categorias.forEach(categorias => { %>
+                        <option value="<%= categorias.id %>"><%= categorias.TituloCategoria %></option>
+                        <% }); %>
+                        </select><br>
+        
+                        <label for="descriptionboxProdutoEditar">Insira uma descrição do seu produto</label><br>
+                        <textarea id="descriptionboxProdutoEditar" placeholder="Digite aqui..."></textarea>
+                
+                <!-- Adicione todos os outros campos com IDs terminando em "Editar" -->
+            </article>
+            <article class="produtoFlex2">
+                <label for="imageProdutoInputEditar">Imagem do Produto</label>
+                <input type="file" id="imageProdutoInputEditar" name="imageProduto" accept="image/*" style="display: none;">
+                <button type="button" onclick="document.getElementById('imageProdutoInputEditar').click()">Selecionar Imagem</button>
+                <article class="image-preview">
+                    <img id="imagePreviewEditar" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                </article>
+                <button type="submit" class="atualizar">Atualizar</button>
+            </article>
+        </form>
+    </section>
+</section>
+
+
+          <!-- <section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
+    <section class="modal-content-Produto">
+        <span class="close">&times;</span>
+        <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
+            <article class="produtoFlex">
+                <label for="nomeProdutoEditar">Nome do Produto</label>
+                <input type="text" id="nomeProdutoEditar" placeholder="Digite aqui...">
+                
+                <label for="precoProdutoEditar">Preço</label>
+                <input type="text" id="precoProdutoEditar" placeholder="R$ 0,00">
+
+                <label for="quantityProdutoEditar">Quantidade disponível</label>
+                        <input type="number" id="quantityProdutoEditar" value="50"><br>
+        
+                        <label for="categoriaProdutoEditar">Categoria</label><br>
+                        <select id="categoriaProdutoEditar" required>
+                        <option value="">Selecione uma categoria</option>
+                        <% categorias.forEach(categorias => { %>
+                        <option value="<%= categorias.id %>"><%= categorias.TituloCategoria %></option>
+                        <% }); %>
+                        </select><br>
+        
+                        <label for="descriptionboxProdutoEditar">Insira uma descrição do seu produto</label><br>
+                        <textarea id="descriptionboxProdutoEditar" placeholder="Digite aqui..."></textarea>
+                
+                
+            </article>
+            <article class="produtoFlex2">
+                <label for="imageProdutoInputEditar">Imagem do Produto</label>
+                <input type="file" id="imageProdutoInputEditar" name="imageProduto" accept="image/*" style="display: none;">
+                <button type="button" onclick="document.getElementById('imageProdutoInputEditar').click()">Selecionar Imagem</button>
+                <article class="image-preview">
+                    <img id="imagePreviewEditar" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                </article>
+                <button type="submit" class="atualizar">Atualizar</button>
+            </article>
+        </form>
+    </section>
+</section> -->
+
 
         <article class="tittlesFlex" id="listaProdutos">
             <h2 class="titleDetails">Detalhes</h2> 
@@ -92,7 +216,7 @@
 
     <section class="produto-Units">
         <span class="produto-vendas"><%= produto.Quantidade %> unidades</span>
-        <button class="edit-button" onclick="editarProduto('<%= produto.id %>')">EDITAR</button>
+        <button class="edit-button" onclick="abrirEdicaoProduto('<%= produto.id %>')">EDITAR</button>
         <button class="delete-button" onclick="deletarProduto('<%= produto.id %>')">EXCLUIR</button>
     </section>
 </article>
@@ -114,6 +238,7 @@
         <!-- Script -->
 
 <script src="js/formularioProduto.js"> </script>
+<script src="js/formularioEditarProduto.js"> </script>
 <script src="js/perfil.js"> </script>
 <script src="js/imagens.js"> </script>
     

@@ -76,17 +76,17 @@ const ProdutoModel = {
   // Atualizar produto
   atualizar: async (id, produtoData) => {
     try {
-      const { DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto } = produtoData;
+      const { DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath } = produtoData;
 
       let query, params;
       
-      if (ImgProduto) {
+      if (ImgPath) {
         query = `
           UPDATE Produtos 
-          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ?, ImgProduto = ? 
+          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ?, ImgProduto = ?, ImgPath = ?
           WHERE id = ?
         `;
-        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, id];
+        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath, id];
       } else {
         query = `
           UPDATE Produtos 

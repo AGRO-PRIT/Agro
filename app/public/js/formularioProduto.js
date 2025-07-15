@@ -165,6 +165,93 @@ async function deletarProduto(id) {
     }
 }
 
+
+
+async function atualizarProduto(id) {
+    try {
+        const response = await fetch(`/produtosContaV/${id}`);
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Erro ao buscar produto');
+        }
+
+        const produto = data.data;
+
+        // Preenche os campos do formulário
+        document.getElementById('nomeProduto').value = produto.NomeProduto;
+        precoInput.value = `R$ ${parseFloat(produto.Valor).toFixed(2).replace('.', ',')}`;
+        precoInput.dataset.valorNumerico = (parseFloat(produto.Valor) * 100).toString();
+        document.getElementById('quantityProduto').value = produto.Quantidade;
+        document.getElementById('categoriaProduto').value = produto.CategoriaId;
+        document.getElementById('descriptionboxProduto').value = produto.DescricaoProduto;
+        
+        if (produto.ImgPath) {
+            imagePreview.src = `/imagens/produtos/${produto.ImgPath}`;
+        }
+
+        // Mostra o formulário
+        formulario.style.display = 'flex';
+
+        // Altera o texto do botão para "Atualizar"
+        const submitButton = document.querySelector('.publicar');
+        submitButton.textContent = 'Atualizar';
+
+        // Remove o event listener de submit antigo
+        novoProdutoForm.removeEventListener('submit', novoProdutoForm._submitHandler);
+        
+        // Adiciona o novo event listener para atualização
+        const submitHandler = async (event) => {
+            event.preventDefault();
+
+            if (!validarFormulario()) return;
+
+            const precoNumerico = (parseInt(precoInput.dataset.valorNumerico || '0') / 100).toFixed(2);
+
+            const formData = new FormData();
+            formData.append('nomeProduto', document.getElementById('nomeProduto').value);
+            formData.append('precoProduto', precoNumerico);
+            formData.append('quantityProduto', document.getElementById('quantityProduto').value);
+            formData.append('descriptionboxProduto', document.getElementById('descriptionboxProduto').value);
+            formData.append('categoriaProduto', document.getElementById('categoriaProduto').value);
+
+            if (imageInput.files[0]) {
+                formData.append('imageProduto', imageInput.files[0]);
+            }
+
+            try {
+                const updateResponse = await fetch(`/produtosContaV/${id}`, {
+                    method: 'PUT',
+                    body: formData
+                });
+
+                const updateResult = await updateResponse.json();
+
+                if (!updateResponse.ok || !updateResult.success) {
+                    throw new Error(updateResult.message || 'Erro ao atualizar produto');
+                }
+
+                alert("Produto atualizado com sucesso!");
+                window.location.reload();
+            } catch (error) {
+                console.error("Erro ao atualizar produto:", error);
+                alert("Erro ao atualizar produto: " + error.message);
+            }
+        };
+        
+        // Armazena a referência do handler para poder removê-lo depois
+        novoProdutoForm._submitHandler = submitHandler;
+        novoProdutoForm.addEventListener('submit', submitHandler);
+
+    } catch (error) {
+        console.error("Erro ao buscar produto:", error);
+        alert(error.message || "Erro ao buscar produto.");
+    }
+}
+
+window.atualizarProduto = atualizarProduto;
+
+
 // Certifique-se que a função está disponível globalmente
 window.deletarProduto = deletarProduto;
 

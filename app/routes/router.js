@@ -433,7 +433,7 @@ router.post('/',
 );
 
 // Atualizar produto
-router.put('/:id',
+router.put('/produtosContaV/:id',
 //   isAuthenticated,
   produtosController.atualizarProduto
 );
@@ -443,6 +443,7 @@ router.delete('/:id',
 //   isAuthenticated,
   produtosController.deletarProduto
 );
+
 
 // router.delete('/produtosContaV', 
 //   verificarVendedor, // Middleware que verifica se o usuário é vendedor
@@ -505,7 +506,16 @@ const vendedorId = vendedor.id;
     }
 });
 
+// router.get('/produtosContaV/:id', 
+//     // isAuthenticated, // se quiser
+//     produtosController.buscarProdutoPorId
+// );
 
+
+router.get('/:id', 
+    verificarVendedor,
+    produtosController.buscarProdutoPorId
+);
 
 // Endereços
 router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos);

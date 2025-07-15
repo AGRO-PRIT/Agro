@@ -31,6 +31,40 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 } // Limite de 5MB
 });
 
+exports.buscarProdutoPorId = async (req, res) => {
+  try {
+      const usuarioId = req.session.usuario.id; // ou req.user.id, conforme sua sessão
+      const vendedor = await VendedorModel.buscarPorUsuarioId(usuarioId);
+
+    if (!vendedor) {
+      return res.status(403).json({ 
+      success: false, 
+      message: 'Vendedor não encontrado para o usuário atual' 
+    });
+  }
+
+    const produtoId = req.params.id;
+    const produto = await ProdutoModel.buscarPorId(produtoId);
+
+   if (!produto || produto.VendedorId !== vendedor.id) {
+        return res.status(404).json({
+          success: false,
+          message: 'Produto não encontrado ou não pertence ao vendedor'
+        });
+      }
+
+    res.json({
+      success: true,
+      data: produto
+    });
+  } catch (error) {
+    console.error("Erro ao buscar produto:", error);
+    res.status(500).json({
+      success: false,
+      message: 'Erro ao buscar produto'
+    });
+  }
+};
 
 
 // Listar produtos do vendedor
@@ -119,17 +153,34 @@ exports.criarProduto = [
 
 // Atualizar produto
 exports.atualizarProduto = [
+  
   upload.single('imageProduto'),
   async (req, res) => {
     try {
+    // Adicione no início do método atualizarProduto
+    if (req.body._method === 'PUT') {
+       req.method = 'PUT';
+      req.url = req.originalUrl;
+   }
+      // Verifique se o usuário está autenticado como vendedor
+      if (!req.session.usuario || !req.session.usuario.isVendedor) {
+        return res.status(401).json({
+          success: false,
+          message: 'Não autorizado'
+        });
+      }
+
       const produtoId = req.params.id;
-      const produtoAtual = await ProdutoModel.buscarPorId(produtoId);
+      const produto = await ProdutoModel.buscarPorId(produtoId);
+
+      // Obter o vendedor associado ao usuário
+      const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
 
       // Verifica se o produto pertence ao vendedor
-      if (!produtoAtual || produtoAtual.VendedorId !== req.user.VendedorId) {
-        return res.status(404).json({ 
-          success: false, 
-          message: 'Produto não encontrado ou não pertence ao vendedor' 
+      if (!produto || produto.VendedorId !== vendedor.id) {
+        return res.status(404).json({
+          success: false,
+          message: 'Produto não encontrado ou não pertence ao vendedor'
         });
       }
 
@@ -138,40 +189,46 @@ exports.atualizarProduto = [
         NomeProduto: req.body.nomeProduto,
         Valor: parseFloat(req.body.precoProduto),
         CategoriaId: parseInt(req.body.categoriaProduto),
-        ImgProduto: req.file ? req.file.filename : null
+        ImgProduto: null,
+        ImgPath: req.file.filename
       };
 
+      // Atualiza os dados no banco
       await ProdutoModel.atualizar(produtoId, produtoData);
 
-      // Remove a imagem antiga se uma nova foi enviada
-      if (req.file && produtoAtual.ImgProduto) {
-        fs.unlinkSync(path.join(__dirname, '../../public/imagens/produtos', produtoAtual.ImgProduto));
+      // Remove imagem antiga se nova imagem for enviada
+      if (req.file && produto.ImgPath) {
+        const caminhoAntigo = path.join(__dirname, '../../public/imagens/produtos', produto.ImgPath);
+        if (fs.existsSync(caminhoAntigo)) {
+          fs.unlinkSync(caminhoAntigo);
+        }
       }
 
       const produtoAtualizado = await ProdutoModel.buscarPorId(produtoId);
 
-      res.json({ 
-        success: true, 
+      res.json({
+        success: true,
         message: 'Produto atualizado com sucesso!',
         data: produtoAtualizado
       });
     } catch (error) {
       console.error("Erro ao atualizar produto:", error);
-      
-      // Remove a nova imagem se houve erro
+
+      // Se ocorreu erro e uma nova imagem foi enviada, remove ela
       if (req.file) {
-        fs.unlinkSync(path.join(__dirname, '../../public/imagens/produtos', req.file.filename));
+        const caminhoNovo = path.join(__dirname, '../../public/imagens/produtos', req.file.filename);
+        if (fs.existsSync(caminhoNovo)) {
+          fs.unlinkSync(caminhoNovo);
+        }
       }
 
-      res.status(500).json({ 
-        success: false, 
-        message: 'Erro ao atualizar produto' 
+      res.status(500).json({
+        success: false,
+        message: 'Erro ao atualizar produto'
       });
     }
   }
 ];
-
-
 
 exports.deletarProduto = async (req, res) => {
   try {
@@ -221,4 +278,4 @@ exports.deletarProduto = async (req, res) => {
 };
 
 // Middleware para upload de imagem (exportado para uso nas rotas)
-exports.uploadMiddleware = upload.single('imageProduto');
+exports.uploadMiddleware = upload.single('imageProduto'); 
