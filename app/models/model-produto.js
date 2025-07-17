@@ -47,12 +47,12 @@ const ProdutoModel = {
 
   criar: async (produtoData) => {
   try {
-    const { VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, CategoriaId, ImgProduto, ImgPath } = produtoData;
+    const { VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, CategoriaId, ImgProduto, ImgPath, Ativo } = produtoData;
 
     const query = `
       INSERT INTO Produtos 
-      (VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, CategoriaId, ImgProduto, ImgPath) 
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      (VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, CategoriaId, ImgProduto, ImgPath, Ativo) 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
     
     const [result] = await pool.query(query, [
@@ -63,7 +63,8 @@ const ProdutoModel = {
       Quantidade,
       CategoriaId, 
       ImgProduto,
-      ImgPath
+      ImgPath,
+      Ativo 
     ]);
     
     return result.insertId;
@@ -76,24 +77,24 @@ const ProdutoModel = {
   // Atualizar produto
   atualizar: async (id, produtoData) => {
     try {
-      const { DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath } = produtoData;
+      const { DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath, Ativo } = produtoData;
 
       let query, params;
       
       if (ImgPath) {
         query = `
           UPDATE Produtos 
-          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ?, ImgProduto = ?, ImgPath = ?
+          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ?, ImgProduto = ?, ImgPath = ?, Ativo = ?
           WHERE id = ?
         `;
-        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath, id];
+        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath, Ativo, id];
       } else {
         query = `
           UPDATE Produtos 
           SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ? 
           WHERE id = ?
         `;
-        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, id];
+        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, Ativo, id];
       }
 
       const [result] = await pool.query(query, params);

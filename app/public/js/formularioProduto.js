@@ -1,6 +1,3 @@
-
-
-
 const botao = document.getElementById('adicionarProduto');
 const formulario = document.getElementById('formularioProduto');
 const novoProdutoForm = document.getElementById('novoProdutoForm');
@@ -9,6 +6,7 @@ const closeBtn = document.querySelector('.modal-content-Produto .close');
 const imagePreview = document.getElementById('imagePreview');
 const imageInput = document.getElementById('imageProdutoInput');
 const precoInput = document.getElementById('precoProduto');
+const ativo = document.getElementById('ativoProduto');
 
 let valorFormatado = "";
 
@@ -74,6 +72,7 @@ novoProdutoForm.addEventListener('submit', async (event) => {
     formData.append('quantityProduto', document.getElementById('quantityProduto').value);
     formData.append('descriptionboxProduto', document.getElementById('descriptionboxProduto').value);
     formData.append('categoriaProduto', document.getElementById('categoriaProduto').value);
+    formData.append('ativoProduto', document.getElementById('ativoProduto').checked ? 1 : 0);
     
     // Adiciona a imagem se existir
     if (imageInput.files[0]) {
@@ -214,6 +213,7 @@ async function atualizarProduto(id) {
             formData.append('quantityProduto', document.getElementById('quantityProduto').value);
             formData.append('descriptionboxProduto', document.getElementById('descriptionboxProduto').value);
             formData.append('categoriaProduto', document.getElementById('categoriaProduto').value);
+            formData.append('ativoProduto', document.getElementById('ativoProduto').checked ? 1 : 0);
 
             if (imageInput.files[0]) {
                 formData.append('imageProduto', imageInput.files[0]);
