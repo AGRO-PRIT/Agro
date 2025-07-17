@@ -137,43 +137,76 @@ regrasValidacaoEdicao: [
 ],
 
 
+// editarVendedor: async (req, res) => {
+//     try {
+//         const { id } = req.params; // ID do vendedor
+//         const { nome_completo, email, celular, data_nascimento, cnpj, razao_social, nome_fantasia } = req.body;
+
+//         const errors = validationResult(req);
+//         if (!errors.isEmpty()) {
+//             req.flash('erro', errors.array());
+//             return res.redirect("/configuracoesV");
+//         }
+
+//         const vendedorExistente = await VendedorModel.buscarPorCNPJ(cnpj);
+//         if (vendedorExistente && vendedorExistente.id !== parseInt(id)) {
+//             req.flash('erro', 'Este CNPJ já está cadastrado para outro vendedor.');
+//             return res.redirect("/configuracoesV");
+//         }
+
+//         const usuarioExistente = await UsuarioModel.findByEmail(email);
+//         if (usuarioExistente && usuarioExistente.id !== req.session.usuario.id) {
+//             req.flash('erro', 'Este email já está cadastrado');
+//             return res.redirect("/configuracoes");
+//         }
+
+//         // Atualizar informações do usuário
+//         await UsuarioModel.atualizar(req.session.usuario.id, {
+//             nome_completo,
+//             email,
+//             Celular: celular,
+//             data_nascimento
+//         });
+
+//         // Atualizar informações específicas do vendedor
+//         await VendedorModel.atualizar(id, {
+//             CNPJ: cnpj,
+//             RazaoSocial: razao_social,
+//             NomeFantasia: nome_fantasia
+//         });
+
+//         req.flash('sucesso', 'Informações atualizadas com sucesso!');
+//         return res.redirect("/contaVendedor");
+//     } catch (error) {
+//         console.error("Erro ao editar vendedor:", error);
+//         req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
+//         return res.redirect("/configuracoesV");
+//     }
+// },
+
 editarVendedor: async (req, res) => {
     try {
-        const { id } = req.params; // ID do vendedor
-        const { nome_completo, email, celular, data_nascimento, cnpj, razao_social, nome_fantasia } = req.body;
+        const { id } = req.params;
+        const { nome_completo, email, celular, data_nascimento, cnpj } = req.body;
 
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            req.flash('erro', errors.array());
-            return res.redirect("/configuracoesV");
+        // Criar objetos com apenas os campos que foram enviados
+        const usuarioUpdates = {};
+        const vendedorUpdates = {};
+        
+        if (nome_completo) usuarioUpdates.nome_completo = nome_completo;
+        if (email) usuarioUpdates.email = email;
+        if (celular) usuarioUpdates.Celular = celular;
+        if (data_nascimento) usuarioUpdates.data_nascimento = data_nascimento;
+        if (cnpj) vendedorUpdates.CNPJ = cnpj;
+
+        // Atualizar apenas se houver campos para atualizar
+        if (Object.keys(usuarioUpdates).length > 0) {
+            await UsuarioModel.atualizar(req.session.usuario.id, usuarioUpdates);
         }
-
-        const vendedorExistente = await VendedorModel.buscarPorCNPJ(cnpj);
-        if (vendedorExistente && vendedorExistente.id !== parseInt(id)) {
-            req.flash('erro', 'Este CNPJ já está cadastrado para outro vendedor.');
-            return res.redirect("/configuracoesV");
+        
+        if (Object.keys(vendedorUpdates).length > 0) {
+            await VendedorModel.atualizar(id, vendedorUpdates);
         }
-
-        const usuarioExistente = await UsuarioModel.findByEmail(email);
-        if (usuarioExistente && usuarioExistente.id !== req.session.usuario.id) {
-            req.flash('erro', 'Este email já está cadastrado');
-            return res.redirect("/configuracoes");
-        }
-
-        // Atualizar informações do usuário
-        await UsuarioModel.atualizar(req.session.usuario.id, {
-            nome_completo,
-            email,
-            Celular: celular,
-            data_nascimento
-        });
-
-        // Atualizar informações específicas do vendedor
-        await VendedorModel.atualizar(id, {
-            CNPJ: cnpj,
-            RazaoSocial: razao_social,
-            NomeFantasia: nome_fantasia
-        });
 
         req.flash('sucesso', 'Informações atualizadas com sucesso!');
         return res.redirect("/contaVendedor");

@@ -31,7 +31,7 @@
            <section id="formularioProduto" class="modal-Produto" style="display: none;">
                 <section class="modal-content-Produto">
                     
-                    <span class="close">&times;</span>
+                    <p class="close">&times;</p>
                     <form id="novoProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
                     <article class="produtoFlex">
                         <label for="nomeProduto">Nome do Produto</label> <br>
@@ -76,7 +76,7 @@
         <!-- <section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
                 <section class="modal-content-Produto">
                     
-                    <span class="close">&times;</span>
+                    <p class="close">&times;</p>
                     <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
                     <article class="produtoFlex">
                         <label for="nomeProdutoEditar">Nome do Produto</label> <br>
@@ -118,7 +118,7 @@
             <!-- Formulário de Edição (adicione isso no seu EJS) -->
 <section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
     <section class="modal-content-Produto">
-        <span class="close">&times;</span>
+        <p class="close">&times;</p>
         <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
             <article class="produtoFlex">
                 <label for="nomeProdutoEditar">Nome do Produto</label>
@@ -159,7 +159,7 @@
 
           <!-- <section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
     <section class="modal-content-Produto">
-        <span class="close">&times;</span>
+        <p class="close">&times;</p>
         <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
             <article class="produtoFlex">
                 <label for="nomeProdutoEditar">Nome do Produto</label>
@@ -215,7 +215,7 @@
     </section>
 
     <section class="produto-Units">
-        <span class="produto-vendas"><%= produto.Quantidade %> unidades</span>
+        <p class="produto-vendas"><%= produto.Quantidade %> unidades</p>
         <button class="edit-button" onclick="abrirEdicaoProduto('<%= produto.id %>')">EDITAR</button>
         <button class="delete-button" onclick="deletarProduto('<%= produto.id %>')">EXCLUIR</button>
     </section>

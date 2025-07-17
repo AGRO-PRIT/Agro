@@ -98,40 +98,88 @@ const UsuarioModel = {
     }
   },
 
-  // Atualizar usuário
-  atualizar: async (id, userData) => {
+  // // Atualizar usuário
+  // atualizar: async (id, userData) => {
+  //   try {
+  //     const { nome_completo, email, Celular, data_nascimento } = userData;
+
+  //     // Preparar os dados para atualização
+  //     const data = {
+  //       NomeCompleto: nome_completo,
+  //       Email: email,
+  //       Celular: Celular || null,
+  //       DataNascimento: data_nascimento ? moment(data_nascimento).format('YYYY-MM-DD') : null,
+  //     };
+
+  //     // Construir a query dinamicamente
+  //     const updates = Object.entries(data)
+  //       .filter(([_, value]) => value !== undefined)
+  //       .map(([key, _]) => `${key} = ?`);
+      
+  //     const values = Object.entries(data)
+  //       .filter(([_, value]) => value !== undefined)
+  //       .map(([_, value]) => value);
+      
+  //     // Adicionar o ID no final dos valores
+  //     values.push(id);
+      
+  //     const query = `UPDATE Usuarios SET ${updates.join(', ')} WHERE id = ?`;
+      
+  //     const [result] = await pool.query(query, values);
+  //     return result.affectedRows > 0;
+  //   } catch (error) {
+  //     console.error("Erro ao atualizar usuário:", error);
+  //     throw error;
+  //   }
+  // },
+
+
+  // No model-usuario.js
+atualizar: async (id, userData) => {
     try {
-      const { nome_completo, email, Celular, data_nascimento } = userData;
-
-      // Preparar os dados para atualização
-      const data = {
-        NomeCompleto: nome_completo,
-        Email: email,
-        Celular: Celular || null,
-        DataNascimento: data_nascimento ? moment(data_nascimento).format('YYYY-MM-DD') : null,
-      };
-
-      // Construir a query dinamicamente
-      const updates = Object.entries(data)
-        .filter(([_, value]) => value !== undefined)
-        .map(([key, _]) => `${key} = ?`);
-      
-      const values = Object.entries(data)
-        .filter(([_, value]) => value !== undefined)
-        .map(([_, value]) => value);
-      
-      // Adicionar o ID no final dos valores
-      values.push(id);
-      
-      const query = `UPDATE Usuarios SET ${updates.join(', ')} WHERE id = ?`;
-      
-      const [result] = await pool.query(query, values);
-      return result.affectedRows > 0;
+        // Preparar os dados para atualização
+        const updates = [];
+        const values = [];
+        
+        // Adicionar apenas os campos que foram fornecidos
+        if (userData.nome_completo !== undefined) {
+            updates.push("NomeCompleto = ?");
+            values.push(userData.nome_completo);
+        }
+        
+        if (userData.email !== undefined) {
+            updates.push("Email = ?");
+            values.push(userData.email);
+        }
+        
+        if (userData.Celular !== undefined) {
+            updates.push("Celular = ?");
+            values.push(userData.Celular || null);
+        }
+        
+        if (userData.data_nascimento !== undefined) {
+            updates.push("DataNascimento = ?");
+            values.push(userData.data_nascimento ? 
+                moment(userData.data_nascimento).format('YYYY-MM-DD') : null);
+        }
+        
+        // Se não houver campos para atualizar, retornar
+        if (updates.length === 0) {
+            return false;
+        }
+        
+        // Adicionar o ID no final dos valores
+        values.push(id);
+        
+        const query = `UPDATE Usuarios SET ${updates.join(', ')} WHERE id = ?`;
+        
+        const [result] = await pool.query(query, values);
+        return result.affectedRows > 0;
     } catch (error) {
-      console.error("Erro ao atualizar usuário:", error);
-      throw error;
+        console.error("Erro ao atualizar usuário:", error);
+        throw error;
     }
-  },
+},
 
   // Excluir usuário
   excluir: async (id) => {

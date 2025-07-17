@@ -406,6 +406,7 @@ router.post('/vendedores/editar/:id',
 router.get('/configuracoes', clientesController.exibirConfiguracoes);
 
 router.get('/configuracoes', verificarCliente, clientesController.exibirConfiguracoes);
+
 router.post('/clientes/editar/:id', 
     verificarCliente,
     clientesController.regrasValidacaoEdicao,
@@ -444,6 +445,18 @@ router.delete('/:id',
   produtosController.deletarProduto
 );
 
+
+router.put('/vendedores/editar/:id', 
+    verificarVendedor,
+    vendedoresController.regrasValidacaoEdicao,
+    vendedoresController.editarVendedor
+);
+
+router.put('/clientes/editar/:id', 
+    verificarVendedor,
+    vendedoresController.regrasValidacaoEdicao,
+    vendedoresController.editarVendedor
+);
 
 // router.delete('/produtosContaV', 
 //   verificarVendedor, // Middleware que verifica se o usuário é vendedor

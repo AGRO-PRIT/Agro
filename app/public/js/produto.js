@@ -234,7 +234,7 @@ function showAddedMessage(productName, productImage, totalQuantity) {
     imgElement.style.marginRight = '5px';
 
     // Texto com o nome do produto
-    const textElement = document.createElement('span');
+    const textElement = document.createElement('p');
     textElement.textContent = `${productName} Adicionado ao carrinho! `;
     message.style.fontSize = '20px'; // Ajusta o tamanho da fonte para centralizar melhor
 

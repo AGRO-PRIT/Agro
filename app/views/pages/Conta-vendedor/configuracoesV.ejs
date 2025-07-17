@@ -29,6 +29,7 @@
                 <h1>Configurações</h1>
             </section>
             <form id="form-configuracoes" action="/vendedores/editar/<%= usuario.id %>" method="POST">
+            <input type="hidden" name="_method" value="PUT">
                 <section class="box-container">
                     <section class="box-dados-pessoais">
                         <h3>Dados Pessoais</h3>
@@ -56,7 +57,7 @@
                             <input type="text" id="nome" name="nome_completo" 
                                    value="<%= usuario.NomeCompleto %>" 
                                    placeholder="Digite seu nome completo">
-                            <span class="error-message" name="nome-error"></span>
+                            <p class="error-message" name="nome-error"></p>
                         </section>
 
                        <section class="input-wrapper">
@@ -64,7 +65,7 @@
                             <input type="text" id="cnpj" name="cnpj" 
                                    value="<%= usuario.CNPJ || '' %>" 
                                    placeholder="Digite seu CNPJ">
-                            <span class="error-message" name="cnpj-error"></span>
+                            <p class="error-message" name="cnpj-error"></p>
                         </section>
 
                         <section class="input-wrapper">
@@ -72,14 +73,14 @@
                             <input type="text" id="celular" name="celular" 
                                    value="<%= usuario.Celular || '' %>" 
                                    placeholder="Digite seu celular">
-                            <span class="error-message" name="celular-error"></span>
+                            <p class="error-message" name="celular-error"></p>
                         </section>
 
                         <section class="input-wrapper">
                             <label for="data_nascimento">Data de Nascimento</label>
                             <input type="date" id="data_nascimento" name="data_nascimento" 
                                    value="<%= usuario.DataNascimento ? new Date(usuario.DataNascimento).toISOString().split('T')[0] : '' %>">
-                            <span class="error-message" name="data-nascimento-error"></span>
+                            <p class="error-message" name="data-nascimento-error"></p>
                         </section>
                     </section>
 
@@ -91,13 +92,13 @@
                             <input type="email" id="email" name="email" 
                                    value="<%= usuario.Email %>" 
                                    placeholder="Digite seu email">
-                            <span class="error-message" name="email-error"></span>
+                            <p class="error-message" name="email-error"></p>
                         </section>
 
                         <section class="input-wrapper">
                             <label for="senha">Nova Senha (deixe em branco para manter a atual)</label>
                             <input type="password" id="senha" name="senha" placeholder="Digite sua nova senha">
-                            <span class="error-message" name="senha-error"></span>
+                            <p class="error-message" name="senha-error"></p>
                         </section>
                     </section>
                 </section>
@@ -118,7 +119,7 @@
 
 <script src="js/perfil.js"> </script>
 <script src="js/imagens.js"> </script>
-<script src="js/validacaoConta.js" defer></script>
+<!-- <script src="js/validacaoConta.js" defer></script> -->
 <script src="js/dadosConfiguracaoConta.js"></script>
 <script src="js/darkmode.js" defer></script>
 

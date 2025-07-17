@@ -244,7 +244,7 @@ function showAddedMessage(productName, productImage) {
     imgElement.style.marginRight = '10px';
 
     // Texto com o nome do produto
-    const textElement = document.createElement('span');
+    const textElement = document.createElement('p');
     textElement.textContent = `${productName} Adicionado ao carrinho!`;
 
     // Ícone de verificação 
