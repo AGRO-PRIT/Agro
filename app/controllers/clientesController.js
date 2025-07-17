@@ -142,48 +142,83 @@ regrasValidacaoEdicao: [
         .withMessage('Data de nascimento inválida')
 ],
 
-// Atualize o método editarCliente
+// // Atualize o método editarCliente
+// editarCliente: async (req, res) => {
+//     try {
+//         const { id } = req.params;
+//         const { nome_completo, email, celular, data_nascimento, cpf } = req.body;
+        
+
+//         // Validar os dados de entrada
+//         const errors = validationResult(req);
+//         if (!errors.isEmpty()) {
+//             req.flash('erro', errors.array());
+//             return res.redirect("/configuracoes");
+//         }
+
+//         // Verificar se o CPF já existe (exceto para o próprio usuário)
+//         const clienteExistente = await ClienteModel.buscarPorCPF(cpf);
+//         if (clienteExistente && clienteExistente.id !== parseInt(id)) {
+//             req.flash('erro', 'Este CPF já está cadastrado para outro cliente');
+//             return res.redirect("/configuracoes");
+//         }
+
+//         // Verificar se o email já existe (exceto para o próprio usuário)
+//         const usuarioExistente = await UsuarioModel.findByEmail(email);
+//         if (usuarioExistente && usuarioExistente.id !== req.session.usuario.id) {
+//             req.flash('erro', 'Este email já está cadastrado');
+//             return res.redirect("/configuracoes");
+//         }
+
+//         // Atualizar informações do usuário
+//         await UsuarioModel.atualizar(req.session.usuario.id, {
+//             nome_completo,
+//             email,
+//             Celular: celular,
+//             data_nascimento
+//         });
+
+//         // Atualizar informações específicas do cliente
+//         await ClienteModel.atualizar(id, { CPF: cpf });
+
+//         req.flash('sucesso', 'Informações atualizadas com sucesso!');
+//         return res.redirect("/configuracoes");
+//     } catch (error) {
+//         console.error("Erro ao editar cliente:", error);
+//         req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
+//         return res.redirect("/configuracoes");
+//     }
+// },
+
+
 editarCliente: async (req, res) => {
     try {
         const { id } = req.params;
         const { nome_completo, email, celular, data_nascimento, cpf } = req.body;
 
-        // Validar os dados de entrada
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            req.flash('erro', errors.array());
-            return res.redirect("/configuracoes");
+        // Criar objetos com apenas os campos que foram enviados
+        const usuarioUpdates = {};
+        const clienteUpdates = {};
+        
+        if (nome_completo) usuarioUpdates.nome_completo = nome_completo;
+        if (email) usuarioUpdates.email = email;
+        if (celular) usuarioUpdates.Celular = celular;
+        if (data_nascimento) usuarioUpdates.data_nascimento = data_nascimento;
+        if (cpf) clienteUpdates.CPF = cpf;
+
+        // Atualizar apenas se houver campos para atualizar
+        if (Object.keys(usuarioUpdates).length > 0) {
+            await UsuarioModel.atualizar(req.session.usuario.id, usuarioUpdates);
         }
-
-        // Verificar se o CPF já existe (exceto para o próprio usuário)
-        const clienteExistente = await ClienteModel.buscarPorCPF(cpf);
-        if (clienteExistente && clienteExistente.id !== parseInt(id)) {
-            req.flash('erro', 'Este CPF já está cadastrado para outro cliente');
-            return res.redirect("/configuracoes");
+        
+        if (Object.keys(clienteUpdates).length > 0) {
+            await ClienteModel.atualizar(id, clienteUpdates);
         }
-
-        // Verificar se o email já existe (exceto para o próprio usuário)
-        const usuarioExistente = await UsuarioModel.findByEmail(email);
-        if (usuarioExistente && usuarioExistente.id !== req.session.usuario.id) {
-            req.flash('erro', 'Este email já está cadastrado');
-            return res.redirect("/configuracoes");
-        }
-
-        // Atualizar informações do usuário
-        await UsuarioModel.atualizar(req.session.usuario.id, {
-            nome_completo,
-            email,
-            Celular: celular,
-            data_nascimento
-        });
-
-        // Atualizar informações específicas do cliente
-        await ClienteModel.atualizar(id, { CPF: cpf });
 
         req.flash('sucesso', 'Informações atualizadas com sucesso!');
-        return res.redirect("/configuracoes");
+        return res.redirect("/contaConsumidor");
     } catch (error) {
-        console.error("Erro ao editar cliente:", error);
+        console.error("Erro ao editar vendedor:", error);
         req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
         return res.redirect("/configuracoes");
     }
