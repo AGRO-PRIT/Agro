@@ -6,11 +6,11 @@ const { gerarToken, verificarToken } = require('../utils/jwtUtil');
 const { enviarEmail } = require('../utils/mailer');
 const { solicitarVerificacao, verificarEmail } = require('../controllers/emailController');
 
-// 🔐 Verificação de conta por e-mail
+//  Verificação de conta por e-mail
 router.post('/solicitar', solicitarVerificacao);
 router.get('/verificar', verificarEmail);
 
-// 🔁 Recuperação de senha – formulário de solicitação
+//  Recuperação de senha – formulário de solicitação
 router.get('/esqueci-senha', (req, res) => {
   res.render('pages/esqueci-senha', { 
     erros: [], 
@@ -18,7 +18,7 @@ router.get('/esqueci-senha', (req, res) => {
   });
 });
 
-// 📧 Recuperação de senha – envio do e-mail com token
+//  Recuperação de senha – envio do e-mail com token
 router.post('/esqueci-senha', async (req, res) => {
   const { email } = req.body;
 
@@ -65,7 +65,7 @@ router.post('/esqueci-senha', async (req, res) => {
   }
 });
 
-// 🛠 Rota para exibir formulário de redefinição (GET)
+// Rota para exibir formulário de redefinição (GET)
 router.get('/redefinir-senha', (req, res) => {
   const { token } = req.query;
   
@@ -92,12 +92,12 @@ router.get('/redefinir-senha', (req, res) => {
   }
 });
 
-// 🔄 Rota para processar a nova senha (POST)
+//  Rota para processar a nova senha (POST)
 router.post('/redefinir-senha', async (req, res) => {
   const { token, senha, confirmarSenha } = req.body;
 
   try {
-    // 1. Validação do token
+    //  Validação do token
     const decoded = verificarToken(token);
     if (!decoded || decoded.purpose !== 'password_reset') {
       return res.render('pages/nova-senha', {
@@ -106,7 +106,7 @@ router.post('/redefinir-senha', async (req, res) => {
       });
     }
 
-    // 2. Validação das senhas
+    // Validação das senhas
     const erros = [];
     if (senha !== confirmarSenha) erros.push('As senhas não coincidem');
     if (senha.length < 6) erros.push('A senha deve ter pelo menos 6 caracteres');
@@ -115,7 +115,7 @@ router.post('/redefinir-senha', async (req, res) => {
       return res.render('pages/nova-senha', { token, erros });
     }
 
-    // 3. Atualização no banco
+    //  Atualização no banco
     const senhaHash = await bcrypt.hash(senha, 10);
     const [result] = await pool.query(
       'UPDATE Usuarios SET Senha = ? WHERE Email = ?',
@@ -126,7 +126,7 @@ router.post('/redefinir-senha', async (req, res) => {
       throw new Error('Nenhum registro atualizado');
     }
 
-    // 4. Redirecionamento com feedback
+    //  Redirecionamento com feedback
     res.redirect('/login?senha_alterada=1');
 
   } catch (error) {

@@ -102,13 +102,7 @@ const emailRoutes = require('./app/routes/emailRoutes');
 app.use('/', emailRoutes);
 
 
-// REMOVER: Esta rota está duplicada e deve estar no arquivo de rotas
-// app.get('/cadastre-se', (req, res) => {
-//   res.render('cadastre-se', { 
-//     dados: {}, 
-//     erros: [] 
-//   });
-// });
+
 
 // Iniciar o servidor
 app.listen(port, () => {
