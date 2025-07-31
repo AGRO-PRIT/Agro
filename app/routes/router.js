@@ -15,6 +15,7 @@ const ProdutoModel = require('../models/model-produto');
 const VendedorModel = require('../models/model-vendedor');
 
 
+
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
 //   if (req.session && req.session.usuario) {
