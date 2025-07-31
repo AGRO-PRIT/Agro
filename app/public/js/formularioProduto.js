@@ -142,7 +142,7 @@ async function deletarProduto(id) {
     if (!confirmacao) return;
 
     try {
-        const response = await fetch(`/${id}`, {
+        const response = await fetch(`/produtos/${id}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json'

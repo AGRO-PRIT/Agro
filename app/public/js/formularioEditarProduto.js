@@ -34,7 +34,7 @@ imageInputEditar.addEventListener('change', function(e) {
 // Função para abrir o formulário de edição
 window.abrirEdicaoProduto = async (id) => {
     try {
-        const response = await fetch(`/${id}`);
+        const response = await fetch(`/produtos/${id}`);
         if (!response.ok) throw new Error('Erro ao buscar produto');
         
        const result = await response.json();

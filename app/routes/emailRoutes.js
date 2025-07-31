@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const pool = require('../config/pool-conexoes');
+const pool = require('../../config/pool-conexoes');
 const bcrypt = require('bcrypt');
 const { gerarToken, verificarToken } = require('../utils/jwtUtil');
 const { enviarEmail } = require('../utils/mailer');
@@ -12,7 +12,10 @@ router.get('/verificar', verificarEmail);
 
 // 🔁 Recuperação de senha – formulário de solicitação
 router.get('/esqueci-senha', (req, res) => {
-  res.render('esqueci-senha', { erros: [], sucesso: null });
+  res.render('pages/esqueci-senha', { 
+    erros: [], 
+    sucesso: null 
+  });
 });
 
 // 📧 Recuperação de senha – envio do e-mail com token
@@ -20,77 +23,118 @@ router.post('/esqueci-senha', async (req, res) => {
   const { email } = req.body;
 
   try {
-    const [usuarios] = await pool.query('SELECT * FROM Usuarios WHERE Email = ?', [email]);
+    const [usuarios] = await pool.query(
+      'SELECT id, NomeCompleto, Email FROM Usuarios WHERE Email = ?', 
+      [email]
+    );
 
     if (usuarios.length === 0) {
-      return res.render('esqueci-senha', {
+      return res.render('pages/esqueci-senha', {
         erros: [{ msg: 'E-mail não encontrado.' }],
         sucesso: null
       });
     }
 
-    const token = gerarToken({ id: usuarios[0].id, email });
+    // Verifique se o e-mail foi recuperado corretamente
+    console.log('E-mail do usuário:', usuarios[0].Email);
 
-    await enviarEmail(email, token);
+    const token = gerarToken({ 
+      id: usuarios[0].id, 
+      email: usuarios[0].Email, // Use o email do banco
+      purpose: 'password_reset'
+    });
 
-    res.render('esqueci-senha', {
-      sucesso: 'Enviamos um link de recuperação para seu e-mail.',
+    // Chame enviarEmail corretamente
+    await enviarEmail({
+      to: usuarios[0].Email,
+      token,
+      tipo: 'redefinicao'
+    });
+
+    res.render('pages/esqueci-senha', {
+      sucesso: 'Enviamos um link de recuperação para seu e-mail. Verifique sua caixa de entrada.',
       erros: []
     });
 
   } catch (err) {
     console.error('Erro ao enviar e-mail de recuperação:', err);
-    res.render('esqueci-senha', {
+    res.render('pages/esqueci-senha', {
       erros: [{ msg: 'Erro interno ao enviar e-mail. Tente novamente mais tarde.' }],
       sucesso: null
     });
   }
 });
 
-// 🛠 Página de redefinição de senha (acesso pelo link com token)
-router.get('/resetar-senha', (req, res) => {
+// 🛠 Rota para exibir formulário de redefinição (GET)
+router.get('/redefinir-senha', (req, res) => {
   const { token } = req.query;
-
+  
   try {
-    const dados = verificarToken(token);
-
-    if (!dados) {
-      return res.send('Link inválido ou expirado.');
-    }
-
-    res.render('resetar-senha', { token, erros: [] });
-  } catch (err) {
-    console.error('Erro ao verificar token de redefinição:', err);
-    res.send('Erro ao validar o link de redefinição.');
-  }
-});
-
-// 🔒 Atualizar senha no banco de dados
-router.post('/resetar-senha', async (req, res) => {
-  const { token, senha } = req.body;
-
-  try {
-    const dados = verificarToken(token);
-
-    if (!dados) {
-      return res.send('Link inválido ou expirado.');
-    }
-
-    if (senha.length < 6) {
-      return res.render('resetar-senha', {
-        token,
-        erros: [{ msg: 'A senha deve ter pelo menos 6 caracteres.' }]
+    const decoded = verificarToken(token);
+    
+    if (!decoded || decoded.purpose !== 'password_reset') {
+      return res.render('pages/erro', {
+        titulo: 'Link inválido',
+        mensagem: 'Este link de redefinição é inválido ou expirou.'
       });
     }
 
+    res.render('pages/nova-senha', {
+      token,
+      erros: []
+    });
+
+  } catch (error) {
+    res.render('pages/erro', {
+      titulo: 'Erro no sistema',
+      mensagem: 'Ocorreu um erro ao processar sua solicitação.'
+    });
+  }
+});
+
+// 🔄 Rota para processar a nova senha (POST)
+router.post('/redefinir-senha', async (req, res) => {
+  const { token, senha, confirmarSenha } = req.body;
+
+  try {
+    // 1. Validação do token
+    const decoded = verificarToken(token);
+    if (!decoded || decoded.purpose !== 'password_reset') {
+      return res.render('pages/nova-senha', {
+        token,
+        erros: ['Link inválido ou expirado. Solicite um novo link.']
+      });
+    }
+
+    // 2. Validação das senhas
+    const erros = [];
+    if (senha !== confirmarSenha) erros.push('As senhas não coincidem');
+    if (senha.length < 6) erros.push('A senha deve ter pelo menos 6 caracteres');
+    
+    if (erros.length > 0) {
+      return res.render('pages/nova-senha', { token, erros });
+    }
+
+    // 3. Atualização no banco
     const senhaHash = await bcrypt.hash(senha, 10);
+    const [result] = await pool.query(
+      'UPDATE Usuarios SET Senha = ? WHERE Email = ?',
+      [senhaHash, decoded.email]
+    );
 
-    await pool.query('UPDATE Usuarios SET Senha = ? WHERE id = ?', [senhaHash, dados.id]);
+    if (result.affectedRows === 0) {
+      throw new Error('Nenhum registro atualizado');
+    }
 
-    res.send('Senha atualizada com sucesso! Você já pode fazer login.');
-  } catch (err) {
-    console.error('Erro ao atualizar senha:', err);
-    res.send('Erro interno ao atualizar senha. Tente novamente.');
+    // 4. Redirecionamento com feedback
+    res.redirect('/login?senha_alterada=1');
+
+  } catch (error) {
+    console.error('Erro na redefinição:', error);
+    res.render('pages/nova-senha', {
+      token,
+      erros: ['Erro durante a redefinição. Tente novamente.']
+    });
   }
 });
 

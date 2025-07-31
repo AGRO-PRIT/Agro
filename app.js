@@ -92,9 +92,15 @@ const guestMiddleware = require('./app/middlewares/guestMiddleware');
 // app.use('/login', guestMiddleware);
 // app.use('/cadastre-se', guestMiddleware);
 
+
+
 // Importar e usar as rotas
 const rotas = require('./app/routes/router');
 app.use('/', rotas);
+
+const emailRoutes = require('./app/routes/emailRoutes');
+app.use('/', emailRoutes);
+
 
 // REMOVER: Esta rota está duplicada e deve estar no arquivo de rotas
 // app.get('/cadastre-se', (req, res) => {
@@ -108,4 +114,7 @@ app.use('/', rotas);
 app.listen(port, () => {
   console.log(`Servidor ouvindo na porta ${port}\nhttp://localhost:${port}`);
 });
+
+
+
 

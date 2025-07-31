@@ -570,24 +570,24 @@ router.put('/clientes/editar/:id',
 
 
 // Listar produtos do vendedor
-router.get('/', 
+router.get('/produtos', 
 //   isAuthenticated,
   produtosController.listarProdutos
 );
 
-router.post('/',
+router.post('/produtos',
 //   isAuthenticated,
   produtosController.criarProduto
 );
 
 // Deletar produto
-router.delete('/:id',
+router.delete('/produtos/:id',
 //   isAuthenticated,
   produtosController.deletarProduto
 );
 
 
-router.get('/:id', 
+router.get('/produtos/:id', 
     verificarVendedor,
     produtosController.buscarProdutoPorId
 );

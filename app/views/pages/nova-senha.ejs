@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Redefinir Senha</title>
+  <style>
+    .erro { color: red; margin: 10px 0; }
+    .campo { margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <h1>Crie sua nova senha</h1>
+
+  <% if (erros && erros.length) { %>
+    <div class="erros">
+      <% erros.forEach(erro => { %>
+        <div class="erro"><%= erro %></div>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <form method="POST">
+    <input type="hidden" name="token" value="<%= token %>">
+    
+    <div class="campo">
+      <label>Nova Senha (mínimo 6 caracteres):</label>
+      <input type="password" name="senha" required minlength="6">
+    </div>
+
+    <div class="campo">
+      <label>Confirme a Senha:</label>
+      <input type="password" name="confirmarSenha" required>
+    </div>
+
+    <button type="submit">Atualizar Senha</button>
+  </form>
+</body>
+</html>
