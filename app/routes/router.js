@@ -28,13 +28,12 @@ const VendedorModel = require('../models/model-vendedor');
 
 
 function verificarCliente(req, res, next) {
+    console.log(' Dados da sessão:', req.session.usuario);
     if (req.session.usuario && req.session.usuario.isCliente) {
         return next();
     }
     res.redirect("/login");
 }
-
-
 
 
 function verificarVendedor(req, res, next) {
@@ -394,70 +393,7 @@ router.get('/configuracoes', function(req, res) {
 // Para cliente
 
 
-// Para vendedor
-router.get('/configuracoesV', vendedoresController.exibirConfiguracoes);
 
-router.get('/configuracoesV', verificarVendedor, vendedoresController.exibirConfiguracoes);
-router.post('/vendedores/editar/:id', 
-    verificarVendedor,
-    vendedoresController.regrasValidacaoEdicao,
-    vendedoresController.editarVendedor
-);
-
-router.get('/configuracoes', clientesController.exibirConfiguracoes);
-
-router.get('/configuracoes', verificarCliente, clientesController.exibirConfiguracoes);
-
-router.post('/clientes/editar/:id', 
-    verificarCliente,
-    clientesController.regrasValidacaoEdicao,
-    clientesController.editarCliente
-);
-
-
-
-
-// Listar produtos do vendedor
-router.get('/', 
-//   isAuthenticated,
-  produtosController.listarProdutos
-);
-
-// Listar categorias
-router.get('/categorias', 
-  produtosController.listarCategorias
-);
-
-// Cadastrar novo produto
-router.post('/',
-//   isAuthenticated,
-  produtosController.criarProduto
-);
-
-// Atualizar produto
-router.put('/produtosContaV/:id',
-//   isAuthenticated,
-  produtosController.atualizarProduto
-);
-
-// Deletar produto
-router.delete('/:id',
-//   isAuthenticated,
-  produtosController.deletarProduto
-);
-
-
-router.put('/vendedores/editar/:id', 
-    verificarVendedor,
-    vendedoresController.regrasValidacaoEdicao,
-    vendedoresController.editarVendedor
-);
-
-router.put('/clientes/editar/:id', 
-    verificarVendedor,
-    vendedoresController.regrasValidacaoEdicao,
-    vendedoresController.editarVendedor
-);
 
 // router.delete('/produtosContaV', 
 //   verificarVendedor, // Middleware que verifica se o usuário é vendedor
@@ -526,14 +462,73 @@ const vendedorId = vendedor.id;
 // );
 
 
-router.get('/:id', 
-    verificarVendedor,
-    produtosController.buscarProdutoPorId
-);
 
 // Endereços
-router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos);
+// router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos);
+
+
+router.get("/enderecos", verificarCliente, enderecosController.exibirEnderecos, (req, res) => {
+  res.render("pages/Conta-consumidor/enderecos");
+});
+
+
+
+
 router.post('/enderecos', verificarCliente, enderecosController.adicionarEndereco);
+
+
+
+// Para vendedor
+router.get('/configuracoesV', vendedoresController.exibirConfiguracoes);
+
+router.get('/configuracoesV', verificarVendedor, vendedoresController.exibirConfiguracoes);
+router.post('/vendedores/editar/:id', 
+    verificarVendedor,
+    vendedoresController.regrasValidacaoEdicao,
+    vendedoresController.editarVendedor
+);
+
+router.get('/configuracoes', clientesController.exibirConfiguracoes);
+
+router.get('/configuracoes', verificarCliente, clientesController.exibirConfiguracoes);
+
+router.post('/clientes/editar/:id', 
+    verificarCliente,
+    clientesController.regrasValidacaoEdicao,
+    clientesController.editarCliente
+);
+
+
+
+
+
+// Listar categorias
+router.get('/categorias', 
+  produtosController.listarCategorias
+);
+
+// Cadastrar novo produto
+
+
+// Atualizar produto
+router.put('/produtosContaV/:id',
+//   isAuthenticated,
+  produtosController.atualizarProduto
+);
+
+
+
+router.put('/vendedores/editar/:id', 
+    verificarVendedor,
+    vendedoresController.regrasValidacaoEdicao,
+    vendedoresController.editarVendedor
+);
+
+router.put('/clientes/editar/:id', 
+    verificarCliente,
+    clientesController.regrasValidacaoEdicao,
+    clientesController.editarCliente
+);
 
 
 // router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos, (req, res) => {
@@ -572,6 +567,30 @@ router.post('/enderecos', verificarCliente, enderecosController.adicionarEnderec
 //         usuario: req.session.usuario 
 //     });
 // });
+
+
+// Listar produtos do vendedor
+router.get('/', 
+//   isAuthenticated,
+  produtosController.listarProdutos
+);
+
+router.post('/',
+//   isAuthenticated,
+  produtosController.criarProduto
+);
+
+// Deletar produto
+router.delete('/:id',
+//   isAuthenticated,
+  produtosController.deletarProduto
+);
+
+
+router.get('/:id', 
+    verificarVendedor,
+    produtosController.buscarProdutoPorId
+);
 
 module.exports = router;
 

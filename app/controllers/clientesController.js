@@ -218,7 +218,7 @@ editarCliente: async (req, res) => {
         req.flash('sucesso', 'Informações atualizadas com sucesso!');
         return res.redirect("/contaConsumidor");
     } catch (error) {
-        console.error("Erro ao editar vendedor:", error);
+        console.error("Erro ao editar cliente:", error);
         req.flash('erro', 'Erro ao atualizar informações. Tente novamente.');
         return res.redirect("/configuracoes");
     }
@@ -272,7 +272,7 @@ exibirConfiguracoes: async (req, res) => {
     }
 },
 
-  // Autenticar vendedor
+  // Autenticar cliente
   autenticarCliente: async (req, res) => {
     try {
       const { email, senha } = req.body;
@@ -325,6 +325,7 @@ exibirConfiguracoes: async (req, res) => {
         email: usuario.Email,
         nome: usuario.NomeCompleto,
         isCliente: true,
+         isVendedor: false, 
         clienteId: cliente.id
       };
 
