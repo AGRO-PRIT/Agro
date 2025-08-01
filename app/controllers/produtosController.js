@@ -152,17 +152,93 @@ exports.criarProduto = [
 
 
 // Atualizar produto
-exports.atualizarProduto = [
+// exports.atualizarProduto = [
   
+//   upload.single('imageProduto'),
+//   async (req, res) => {
+//     try {
+//     // Adicione no início do método atualizarProduto
+//     if (req.body._method === 'PUT') {
+//        req.method = 'PUT';
+//       req.url = req.originalUrl;
+//    }
+//       // Verifique se o usuário está autenticado como vendedor
+//       if (!req.session.usuario || !req.session.usuario.isVendedor) {
+//         return res.status(401).json({
+//           success: false,
+//           message: 'Não autorizado'
+//         });
+//       }
+
+//       const produtoId = req.params.id;
+//       const produto = await ProdutoModel.buscarPorId(produtoId);
+
+//       // Obter o vendedor associado ao usuário
+//       const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
+
+//       // Verifica se o produto pertence ao vendedor
+//       if (!produto || produto.VendedorId !== vendedor.id) {
+//         return res.status(404).json({
+//           success: false,
+//           message: 'Produto não encontrado ou não pertence ao vendedor'
+//         });
+//       }
+
+//       const produtoData = {
+//         DescricaoProduto: req.body.descriptionboxProduto,
+//         NomeProduto: req.body.nomeProduto,
+//         Valor: parseFloat(req.body.precoProduto),
+//         CategoriaId: parseInt(req.body.categoriaProduto),
+//         ImgProduto: null,
+//         ImgPath: req.file.filename
+//       };
+
+//       // Atualiza os dados no banco
+//       await ProdutoModel.atualizar(produtoId, produtoData);
+
+//       // Remove imagem antiga se nova imagem for enviada
+//       if (req.file && produto.ImgPath) {
+//         const caminhoAntigo = path.join(__dirname, '../../public/imagens/produtos', produto.ImgPath);
+//         if (fs.existsSync(caminhoAntigo)) {
+//           fs.unlinkSync(caminhoAntigo);
+//         }
+//       }
+
+//       const produtoAtualizado = await ProdutoModel.buscarPorId(produtoId);
+
+//       res.json({
+//         success: true,
+//         message: 'Produto atualizado com sucesso!',
+//         data: produtoAtualizado
+//       });
+//     } catch (error) {
+//       console.error("Erro ao atualizar produto:", error);
+
+//       // Se ocorreu erro e uma nova imagem foi enviada, remove ela
+//       if (req.file) {
+//         const caminhoNovo = path.join(__dirname, '../../public/imagens/produtos', req.file.filename);
+//         if (fs.existsSync(caminhoNovo)) {
+//           fs.unlinkSync(caminhoNovo);
+//         }
+//       }
+
+//       res.status(500).json({
+//         success: false,
+//         message: 'Erro ao atualizar produto'
+//       });
+//     }
+//   }
+// ];
+
+exports.atualizarProduto = [
   upload.single('imageProduto'),
   async (req, res) => {
     try {
-    // Adicione no início do método atualizarProduto
-    if (req.body._method === 'PUT') {
-       req.method = 'PUT';
-      req.url = req.originalUrl;
-   }
-      // Verifique se o usuário está autenticado como vendedor
+      if (req.body._method === 'PUT') {
+        req.method = 'PUT';
+        req.url = req.originalUrl;
+      }
+
       if (!req.session.usuario || !req.session.usuario.isVendedor) {
         return res.status(401).json({
           success: false,
@@ -172,11 +248,8 @@ exports.atualizarProduto = [
 
       const produtoId = req.params.id;
       const produto = await ProdutoModel.buscarPorId(produtoId);
-
-      // Obter o vendedor associado ao usuário
       const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
 
-      // Verifica se o produto pertence ao vendedor
       if (!produto || produto.VendedorId !== vendedor.id) {
         return res.status(404).json({
           success: false,
@@ -184,14 +257,23 @@ exports.atualizarProduto = [
         });
       }
 
+      // Preparar dados para atualização
       const produtoData = {
         DescricaoProduto: req.body.descriptionboxProduto,
         NomeProduto: req.body.nomeProduto,
         Valor: parseFloat(req.body.precoProduto),
         CategoriaId: parseInt(req.body.categoriaProduto),
-        ImgProduto: null,
-        ImgPath: req.file.filename
+        Quantidade: parseInt(req.body.quantityProduto) || 0,
+        Ativo: req.body.ativoProduto === 'on' ? 1 : 0,
+        ImgProduto: null
       };
+
+      // Manter a imagem existente se nenhuma nova for enviada
+      if (req.file) {
+        produtoData.ImgPath = req.file.filename;
+      } else {
+        produtoData.ImgPath = produto.ImgPath;
+      }
 
       // Atualiza os dados no banco
       await ProdutoModel.atualizar(produtoId, produtoData);
@@ -214,7 +296,6 @@ exports.atualizarProduto = [
     } catch (error) {
       console.error("Erro ao atualizar produto:", error);
 
-      // Se ocorreu erro e uma nova imagem foi enviada, remove ela
       if (req.file) {
         const caminhoNovo = path.join(__dirname, '../../public/imagens/produtos', req.file.filename);
         if (fs.existsSync(caminhoNovo)) {

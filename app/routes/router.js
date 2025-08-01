@@ -13,6 +13,8 @@ const clientesController = require("../controllers/clientesController")
 const produtosController = require('../controllers/produtosController');
 const ProdutoModel = require('../models/model-produto');
 const VendedorModel = require('../models/model-vendedor');
+const perfilController = require('../controllers/perfilController');
+const PerfilModel = require('../models/model-perfil');
 
 
 
@@ -45,8 +47,26 @@ function verificarVendedor(req, res, next) {
 
 
 // Middleware para adicionar usuário às variáveis locais
-router.use((req, res, next) => {
+// router.use((req, res, next) => {
+//   res.locals.usuario = req.session.usuario || null;
+//   next();
+// });
+
+router.use(async (req, res, next) => {
   res.locals.usuario = req.session.usuario || null;
+
+  if (req.session.usuario) {
+    try {
+      const perfil = await PerfilModel.buscarPorUsuarioId(req.session.usuario.id);
+      res.locals.perfil = perfil || {};
+    } catch (err) {
+      console.error("Erro ao buscar perfil:", err);
+      res.locals.perfil = {};
+    }
+  } else {
+    res.locals.perfil = {};
+  }
+
   next();
 });
 
@@ -211,6 +231,32 @@ const vendedorId = vendedor.id;
     }
 });
 
+router.post('/perfil/remover-foto', verificarVendedor, async (req, res) => {
+  try {
+    const usuarioId = req.session.usuario.id;
+    const perfil = await PerfilModel.buscarPorUsuarioId(usuarioId);
+    
+    if (perfil?.ImgPathPerfil) {
+      // Remove o arquivo físico
+      const caminho = path.join(__dirname, '../public/imagens/perfil', perfil.ImgPathPerfil);
+      if (fs.existsSync(caminho)) {
+        fs.unlinkSync(caminho);
+      }
+      
+      // Atualiza no banco
+      await PerfilModel.criarOuAtualizar({
+        UsuarioId: usuarioId,
+        ImgPathPerfil: null
+      });
+    }
+    
+    res.json({ success: true, message: 'Foto removida com sucesso' });
+  } catch (error) {
+    console.error("Erro ao remover foto:", error);
+    res.status(500).json({ success: false, message: 'Erro ao remover foto' });
+  }
+});
+
 
 router.get('/vendas', function(req, res) {
     res.render('pages/Conta-vendedor/vendas'); 
@@ -359,8 +405,25 @@ router.post('/loginV', vendedoresController.autenticarVendedor);
 router.post("/login", clientesController.autenticarCliente);
 
 
-router.get("/contaVendedor", verificarVendedor, (req, res) => {
-    res.render("pages/Conta-vendedor/contaVendedor");
+// router.get("/contaVendedor", verificarVendedor, (req, res) => {
+//     res.render("pages/Conta-vendedor/contaVendedor");
+// });
+
+router.get("/contaVendedor", verificarVendedor, async (req, res) => {
+    try {
+        const perfil = await PerfilModel.buscarPorUsuarioId(req.session.usuario.id);
+        
+        res.render("pages/Conta-vendedor/contaVendedor", {
+            usuario: req.session.usuario,
+            perfil: perfil || {} // Passa um objeto vazio se não houver perfil
+        });
+    } catch (error) {
+        console.error("Erro ao carregar perfil:", error);
+        res.render("pages/Conta-vendedor/contaVendedor", {
+            usuario: req.session.usuario,
+            perfil: {}
+        });
+    }
 });
 
 router.get("/contaConsumidor", verificarCliente, (req, res) => {
@@ -530,6 +593,18 @@ router.put('/clientes/editar/:id',
     clientesController.editarCliente
 );
 
+router.get('/perfil', perfilController.buscarPerfil);
+router.post('/perfil' , perfilController.atualizarPerfil);
+
+router.get('/imagens/perfil/:filename', (req, res) => {
+    const filePath = path.join(__dirname, '../public/imagens/perfil', req.params.filename);
+    res.sendFile(filePath, (err) => {
+        if (err) {
+            console.error('Erro ao enviar imagem:', err);
+            res.status(404).send('Imagem não encontrada');
+        }
+    });
+});
 
 // router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos, (req, res) => {
 //     res.render('pages/Conta-consumidor/enderecos', {

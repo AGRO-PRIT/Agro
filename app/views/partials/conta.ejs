@@ -1,15 +1,20 @@
 <main class="container">
     <!-- Seção de Perfil -->
-    <section class="sidebar">
-        <article class="profile">
-            <a href="/contaConsumidor" onclick="mostrarSeção('minhaConta')">
-            <img src="imagens/icon_user.png" alt="Imagem do perfil">
+     <section class="sidebar">
+            <article class="profile">
+                <a href="/contaConsumidor" onclick="mostrarSeção('minhaConta')">
+                <% if (perfil && perfil.ImgPathPerfil) { %>
+        <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>" alt="Imagem do perfil">
+    <% } else { %>
+        <img src="imagens/icon_user.png" alt="Foto padrão">
+    <% } %>
+                <!-- <img src="imagens/icon_user.png" alt="Imagem do perfil"> -->
                 <ul class="menuOperador">
-                    <li class="usuarioOne"><%= usuario.nome %></li>
+                   <li class="usuarioOne"> <%= usuario.nome %></li> 
                     <li class="usuarioTwo">Consumidor</li>
                 </ul>
                  </a>
-        </article>
+            </article>
        
         <ul class="menu">
     <li>

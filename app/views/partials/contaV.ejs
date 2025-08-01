@@ -5,7 +5,12 @@
         <section class="sidebar">
             <article class="profile">
                 <a href="/contaVendedor" onclick="mostrarSeção('minhaConta')">
-                <img src="imagens/icon_user.png" alt="Imagem do perfil">
+                <% if (perfil && perfil.ImgPathPerfil) { %>
+        <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>" alt="Imagem do perfil">
+    <% } else { %>
+        <img src="imagens/icon_user.png" alt="Foto padrão">
+    <% } %>
+                <!-- <img src="imagens/icon_user.png" alt="Imagem do perfil"> -->
                 <ul class="menuOperador">
                    <li class="usuarioOne"> <%= usuario.nome %></li> 
                     <li class="usuarioTwo">Vendedor</li>

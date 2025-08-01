@@ -24,7 +24,9 @@
             <h1>Minha Conta</h1>
 
             <button id="editarPerfil" class="edit-button2">EDITAR PERFIL</button>
-            <section id="formularioPerfil" class="modal-content-EditPerfil" style="display: none;">
+
+
+            <!-- <section id="formularioPerfil" class="modal-content-EditPerfil" style="display: none;">
                 <section class="modal-content-Perfil">
                     
                     <p class="close">&times;</p>
@@ -48,8 +50,82 @@
                     </form>
         
                 </section>
-            </section>  
-            </article>
+            </section>   -->
+
+ <section id="formularioPerfil" class="modal-content-EditPerfil" style="display: none;">
+                        <section class="modal-content-Perfil">
+                            <p class="close">&times;</p>
+                            <form id="editPerfilForm" class="editPerfilForm" enctype="multipart/form-data">
+                                <!-- Campo hidden para controle de remoção de foto -->
+                                <input type="hidden" id="removerFoto" name="removerFoto" value="false">
+                                
+                                <article class="perfilFlex">
+                                    <label for="nomeUsuario">Nome de Usuário</label><br>
+                                    <input type="text" id="nomeUsuario" name="nomeUsuario" placeholder="Digite aqui..." 
+                                           value="<%= typeof perfil !== 'undefined' && perfil.NomeUsuario ? perfil.NomeUsuario : '' %>"><br>
+                                    
+                                    <label for="descriptionboxPerfil">Descrição do Perfil</label><br>
+                                    <textarea id="descriptionboxPerfil" name="descricao" placeholder="Digite aqui..."><%= typeof perfil !== 'undefined' && perfil.Descricao ? perfil.Descricao : '' %></textarea>
+                                </article>
+                                
+                                <article class="perfilFlex2">
+                                    <label>Imagem Perfil</label>
+                                    
+                                    <article class="image-preview">
+                                        <% if (perfil && perfil.ImgPathPerfil) { %>
+                                            <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>" id="previewFotoPerfil" alt="Foto de Perfil">
+                                        <% } else { %>
+                                            <img src="imagens/imagemNaoLoad.png" id="previewFotoPerfil" alt="Foto de Perfil">
+                                        <% } %>
+                                    </article>
+                                    
+                                    <input type="file" id="fotoPerfilInput" name="fotoPerfil" accept="image/*" style="display: none;">
+                                    <button type="button" onclick="document.getElementById('fotoPerfilInput').click()">
+                                        <%= (perfil && perfil.ImgPathPerfil) ? 'Alterar Foto' : 'Selecionar Foto' %>
+                                    </button>
+                                    
+                                    <% if (perfil && perfil.ImgPathPerfil) { %>
+                                        <button type="button" id="btnRemoverFoto" class="remover-foto">
+                                            Remover Foto
+                                        </button>
+                                    <% } %>
+                                    
+                                    <button type="submit" class="publicar">Salvar Alterações</button>
+                                </article>
+    </form>
+  </section>
+</section>
+  </article>
+<!-- <section id="formularioPerfil" class="modal-content-EditPerfil" style="display: none;">
+  <section class="modal-content-Perfil">
+    <p class="close">&times;</p>
+    <form id="editPerfilForm" class="editPerfilForm" enctype="multipart/form-data">
+      <article class="perfilFlex">
+        <label for="nomeUsuario">Nome de Usuário</label>
+        <input type="text" id="nomeUsuario" placeholder="Digite aqui..." value="<%= perfil?.NomeUsuario || '' %>">
+        
+        <label for="descriptionboxPerfil">Descrição do Perfil</label>
+        <textarea id="descriptionboxPerfil" placeholder="Digite aqui..."><%= perfil?.Descricao || '' %></textarea>
+      </article>
+      
+      <article class="perfilFlex2">
+        <label for="fotoPerfilInput">Imagem Perfil</label>
+        <input type="file" id="fotoPerfilInput" name="fotoPerfil" accept="image/*" style="display: none;">
+        <button type="button" onclick="document.getElementById('fotoPerfilInput').click()">Selecionar Imagem</button>
+        
+        <article class="image-preview">
+          <img src="<%= perfil?.FotoPerfil ? '/imagens/perfil/' + perfil.FotoPerfil : 'imagens/imagemNaoLoad.png' %>" 
+               id="previewFotoPerfil" alt="Imagem do Perfil">
+        </article>
+        
+        <button type="submit" class="publicar">Salvar Alterações</button>
+      </article>
+    </form>
+  </section>
+</section> -->
+
+            
+          
 
              <section class="geral-perfil">
         <h3 class="DetailsVendedorMobile">AgroBox / Vendedor</h3>
@@ -58,10 +134,14 @@
           
             <article class="tudo-perfil">
                 <article class="imagem-perfil">
-                    <img src="imagens/kawan.png">
-                </article>
+             <% if (perfil && perfil.ImgPathPerfil) { %>
+        <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>?v=<%= Date.now() %>" alt="Foto de perfil">
+    <% } else { %>
+        <img src="imagens/kawan.png" alt="Foto padrão">
+    <% } %>
+        </article>
                 <article class="details">
-                    <h2><%= usuario.nome %></h2>
+            <h2><%= typeof perfil !== 'undefined' && perfil.NomeUsuario ? perfil.NomeUsuario : usuario.nome %></h2>
                     <p class="p-title">Perfil AgroBox desde: 18 meses atrás</p>
                     <p class="p-avaliacao"><strong>★★★★★</strong><p> 4,9 </p>Avaliação geral do Vendedor (14 mil avaliações)</p>
                 </article>
@@ -69,12 +149,9 @@
         </section>
      
         <section class="sobre-perfil">
-            <h2>Sobre <%= usuario.nome %></h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus <br>
-                accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes,<br>
-                nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc<br>
-                accuan eget.</p>
-        </section>
+    <h2>Sobre <%= typeof perfil !== 'undefined' && perfil.NomeUsuario ? perfil.NomeUsuario : usuario.nome %></h2>
+    <p><%= typeof perfil !== 'undefined' && perfil.Descricao ? perfil.Descricao : 'Descrição não informada' %></p>
+</section>
 
         <h2 class="tituloProduto">Histórico de compras</h2>
         <article class="todos-produtos-p">
