@@ -176,7 +176,7 @@ input:checked + .slider:before {
     cursor: pointer;
 }    
 
-#nomeProduto, #precoProduto{
+#nomeProduto, #precoProduto, #nomeProdutoEditar, #precoProdutoEditar{
    width: 70%;
    height: 40px;
    margin-bottom: 15px;
@@ -186,7 +186,8 @@ input:checked + .slider:before {
    padding-left: 5px;
 }
 
-#quantityProduto{
+
+#quantityProduto, #quantityProdutoEditar{
    width: 10%;
    height: 40px;
    border-color: var(--marrom);
@@ -197,7 +198,7 @@ input:checked + .slider:before {
    margin-bottom: 15px;
 }
 
-#descriptionboxProduto{
+#descriptionboxProduto, #descriptionboxProdutoEditar{
    width: 80%;
    height: 60%;
    border-color: var(--marrom);
@@ -207,7 +208,7 @@ input:checked + .slider:before {
 }
 
 
-.novoProdutoForm{
+#novoProdutoForm, #editarProdutoForm {
    display: flex;
    width: 100%;
    color: #333; 

@@ -35,10 +35,13 @@
                     <form id="novoProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
                     <article class="produtoFlex">
                         <label for="nomeProduto">Nome do Produto</label> <br>
-                        <input type="text" id="nomeProduto" placeholder="Digite aqui..."><br>
+                        <input type="text" id="nomeProduto" placeholder="Digite aqui...">
+                        
+                        <br>
+                        
                    
                         <label for="precoProduto">Preço</label><br>
-                        <input type="text" id="precoProduto" placeholder="R$ 0,00">
+                        <input type="text" id="precoProduto" placeholder="R$ 0,00"> <br>
         
                         <label for="quantityProduto">Quantidade disponível</label>
                         <input type="number" id="quantityProduto" value="50"><br>
@@ -125,8 +128,9 @@
             <!-- Formulário de Edição (adicione isso no seu EJS) -->
 <section id="formularioEditarProduto" class="modal-Produto" style="display: none;">
     <section class="modal-content-Produto">
+
         <p class="close">&times;</p>
-        <form id="editarProdutoForm" class="novoProdutoForm" enctype="multipart/form-data">
+        <form id="editarProdutoForm" class="editarProdutoForm" enctype="multipart/form-data">
             <article class="produtoFlex">
                 <label for="nomeProdutoEditar">Nome do Produto</label>
                 <input type="text" id="nomeProdutoEditar" placeholder="Digite aqui...">
