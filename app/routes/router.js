@@ -675,7 +675,71 @@ router.get('/produtos/:id',
     produtosController.buscarProdutoPorId
 );
 
-module.exports = router;
+
+// //barra de pesquisa e filtros
+
+// router.get('/search', (req, res) => {
+//   const { q: searchTerm, categoria } = req.query;
+
+//   if (!searchTerm && !categoria) {
+//     return res.status(400).json({ 
+//       error: 'Forneça um termo de pesquisa (q) ou uma categoria',
+
+//     });
+//   }
+
+//   let query = `
+//     SELECT 
+//       p.id,
+//       p.VendedorId,
+//       p.NomeProduto,
+//       p.DescricaoProduto,
+//       p.Valor,
+//       p.CategoriaId,
+//       p.ImgPath,
+//       p.Quantidade,
+//       p.DataCadastro,
+//       p.Ativo,
+//       c.Nome as CategoriaNome
+//     FROM Produtos p
+//     LEFT JOIN Categorias c ON p.CategoriaId = c.id
+//     WHERE 1=1
+//   `;
+  
+//   const params = [];
+
+//   // Filtro por termo de busca (NomeProduto OU DescricaoProduto)
+//   if (searchTerm) {
+//     query += ' AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ?)';
+//     params.push(`%${searchTerm}%`, `%${searchTerm}%`);
+//   }
+
+//   // Filtro por CategoriaId (número)
+//   if (categoria) {
+//     query += ' AND p.CategoriaId = ?';
+//     params.push(parseInt(categoria));
+//   }
+
+//   // Filtro para mostrar apenas produtos ativos
+//   query += ' AND p.Ativo = 1';
+
+//   // Ordenação por data de cadastro (mais recentes primeiro)
+//   query += ' ORDER BY p.DataCadastro DESC';
+
+//   connection.query(query, params, (error, results) => {
+//     if (error) {
+//       console.error('Erro ao pesquisar:', error);
+//       return res.status(500).json({ error: 'Erro ao realizar a pesquisa' });
+//     }
+    
+//     res.json({
+//       total: results.length,
+//       produtos: results
+//     });
+//   });
+// });
+
+// module.exports = router;
 
 
 
