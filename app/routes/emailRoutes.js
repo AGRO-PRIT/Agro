@@ -10,6 +10,59 @@ const { solicitarVerificacao, verificarEmail } = require('../controllers/emailCo
 router.post('/solicitar', solicitarVerificacao);
 router.get('/verificar', verificarEmail);
 
+router.post('/reenviar-verificacao', async (req, res) => {
+    const { email } = req.body;
+    
+    try {
+        const [usuarios] = await pool.query(
+            'SELECT id, EmailVerificado FROM Usuarios WHERE Email = ?', 
+            [email]
+        );
+
+        if (usuarios.length === 0) {
+            return res.render('pages/email-nao-verificado', {
+                email: email,
+                erros: [{ msg: 'E-mail não encontrado.' }],
+                sucesso: null
+            });
+        }
+
+        const usuario = usuarios[0];
+
+        // Se já está verificado, redireciona para login
+        if (usuario.EmailVerificado === 1) {
+            return res.redirect('/login?verificado=1');
+        }
+
+        // Gerar novo token e enviar e-mail
+        const token = gerarToken({ 
+            id: usuario.id, 
+            email: email,
+            purpose: 'email_verification' 
+        });
+
+        await enviarEmail({
+            to: email,
+            token: token,
+            tipo: 'verificacao'
+        });
+
+        res.render('pages/email-nao-verificado', {
+            email: email,
+            erros: [],
+            sucesso: 'E-mail de verificação reenviado! Verifique sua caixa de entrada.'
+        });
+
+    } catch (err) {
+        console.error('Erro ao reenviar verificação:', err);
+        res.render('pages/email-nao-verificado', {
+            email: email,
+            erros: [{ msg: 'Erro ao reenviar e-mail. Tente novamente.' }],
+            sucesso: null
+        });
+    }
+});
+
 //  Recuperação de senha – formulário de solicitação
 router.get('/esqueci-senha', (req, res) => {
   res.render('pages/esqueci-senha', { 

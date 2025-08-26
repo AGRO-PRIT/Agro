@@ -43,8 +43,8 @@
     </script>
   </head>
   <body onload="l()">
-    <div id="fb" style="display: none">
+    <section id="fb" style="display: none">
       Please <a href="https://www.bing.com/ck/a?!&&p=ce8a0855dde5973396c46d518783663feb4766edca3e8a245d7ad0d95b2ee951JmltdHM9MTc1MTQxNDQwMA&ptn=3&ver=2&hsh=4&fclid=03cf467a-59a6-66be-131a-5301587b67b7&u=a1L2ltYWdlcy9zZWFyY2g_cT10b21hdGUuanBnJkZPUk09SVFGUkJBJmlkPThDQ0M0NkI2RDI2MjM0NkQ5Q0VBMzBGOUMzODJFNDhDMEE4NUVFNzc&ntb=F">click here</a> if the page does not redirect automatically ...
-    </div>
+    </section>
   </body>
 </html>

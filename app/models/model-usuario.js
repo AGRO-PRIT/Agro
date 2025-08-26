@@ -81,6 +81,7 @@ const UsuarioModel = {
         Senha,
         Celular: Celular || null,
         DataNascimento: DataNascimento ? moment(DataNascimento).format('YYYY-MM-DD') : null,
+        EmailVerificado: 0
       };
 
       // Construir a query dinamicamente

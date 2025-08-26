@@ -11,25 +11,25 @@
   <h1>Crie sua nova senha</h1>
 
   <% if (erros && erros.length) { %>
-    <div class="erros">
+    <section class="erros">
       <% erros.forEach(erro => { %>
-        <div class="erro"><%= erro %></div>
+        <section class="erro"><%= erro %></section>
       <% }); %>
-    </div>
+    </section>
   <% } %>
 
   <form method="POST">
     <input type="hidden" name="token" value="<%= token %>">
     
-    <div class="campo">
+    <section class="campo">
       <label>Nova Senha (mínimo 6 caracteres):</label>
       <input type="password" name="senha" required minlength="6">
-    </div>
+    </section>
 
-    <div class="campo">
+    <section class="campo">
       <label>Confirme a Senha:</label>
       <input type="password" name="confirmarSenha" required>
-    </div>
+    </section>
 
     <button type="submit">Atualizar Senha</button>
   </form>

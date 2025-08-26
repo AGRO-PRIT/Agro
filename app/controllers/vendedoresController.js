@@ -269,6 +269,21 @@ exibirConfiguracoes: async (req, res) => {
                 sucesso: null
             });
         }
+
+        // No vendedoresController.autenticarVendedor, adicione:
+const emailVerificado = parseInt(usuario.EmailVerificado);
+if (emailVerificado !== 1) {
+    return res.render("pages/email-nao-verificado", {
+        email: usuario.Email,
+        erros: [],
+        dadosNotificacao: { 
+            titulo: "E-mail não verificado",
+            mensagem: "Verifique sua caixa de entrada para ativar sua conta.",
+            tipo: "warning"
+        }
+    });
+}
+
       // Verificar senha
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       

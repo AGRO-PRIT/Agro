@@ -9,8 +9,22 @@
     <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="css/perfil.css">
     <link rel="stylesheet" href="css/LoginsMobile.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+<script src="js/script.js"></script>
 </head>
 <body>
+
+    <% if (typeof dadosNotificacao !== 'undefined' && dadosNotificacao) { %>
+<script>
+    notify(
+        "<%= dadosNotificacao.titulo %>", 
+        "<%= dadosNotificacao.mensagem %>", 
+        "<%= dadosNotificacao.tipo %>", 
+        "center"
+    );
+</script>
+<% } %>
 
 
     <main class="bodydoPerfil">  
@@ -62,6 +76,10 @@
                     </section> 
                     <button type="submit" class="entrar">Entrar</button>
                     <p class="texto-entrar">Novo no AgroBox?<a class="text-cadastro" href="/contaEscolha"> Cadastre-se aqui</a></p>
+                
+                    <p class="texto-entrar">
+                        Esqueceu sua senha? <a href="/esqueci-senha">Clique aqui</a>
+                    </p>
                 </form>
             </section>
         </section>

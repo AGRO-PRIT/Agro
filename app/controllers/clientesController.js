@@ -60,7 +60,8 @@ module.exports = {
         return res.render("pages/cadastre-se", {
           dados: req.body,
           erros: [{ msg: "Este email já está cadastrado" }],
-          sucesso: null
+          sucesso: null, 
+          
         });
       }
       
@@ -118,7 +119,12 @@ module.exports = {
         return res.render("pages/cadastre-se", {
             dados: req.body,
             erros: [{ msg: error.message || "Erro ao cadastrar cliente. Tente novamente." }],
-            sucesso: null
+            sucesso: null, 
+              dadosNotificacao: {
+                  titulo: "Erro ao cadastrar cliente",
+                  mensagem: "Tente novamente.",
+                  tipo: "error"
+              }
         });
     }
 },
@@ -296,6 +302,19 @@ exibirConfiguracoes: async (req, res) => {
           sucesso: null
         });
       }
+
+      const emailVerificado = parseInt(usuario.EmailVerificado);
+        if (emailVerificado !== 1) {
+            return res.render("pages/email-nao-verificado", {
+                email: usuario.Email,
+                erros: [],
+                dadosNotificacao: { 
+                    titulo: "E-mail não verificado",
+                    mensagem: "Verifique sua caixa de entrada para ativar sua conta.",
+                    tipo: "warning"
+                }
+            });
+        }
       
       // Verificar senha
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);

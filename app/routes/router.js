@@ -539,6 +539,14 @@ router.get("/enderecos", verificarCliente, enderecosController.exibirEnderecos, 
 
 router.post('/enderecos', verificarCliente, enderecosController.adicionarEndereco);
 
+// Adicione isso no seu router.js, perto das outras rotas de autenticação:
+router.get('/email-nao-verificado', (req, res) => {
+    res.render('pages/email-nao-verificado', {
+        email: req.query.email || '', // Pega email da query string se existir
+        erros: [],
+        dadosNotificacao: null
+    });
+});
 
 
 // Para vendedor

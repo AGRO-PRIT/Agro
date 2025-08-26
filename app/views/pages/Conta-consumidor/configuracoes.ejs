@@ -33,19 +33,19 @@
                         <h3>Dados Pessoais</h3>
 
                         <% if (sucesso && sucesso.length > 0) { %>
-                            <div class="alert alert-success">
+                            <section class="alert alert-success">
                                 <%= sucesso[0] %>
-                            </div>
+                            </section>
                         <% } %>
 
                         <% if (erros && erros.length > 0) { %>
-                            <div class="alert alert-danger">
+                            <section class="alert alert-danger">
                                 <ul>
                                     <% erros.forEach((erro) => { %>
                                         <li><%= erro.msg %></li>
                                     <% }); %>
                                 </ul>
-                            </div>
+                            </section>
                         <% } %>
 
                         <input type="hidden" name="id" value="<%= usuario.id %>">

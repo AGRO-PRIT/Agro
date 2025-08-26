@@ -9,9 +9,22 @@
     <link rel="stylesheet" href="css/agro.css">
     <link rel="stylesheet" href="css/cadastre-se.css">
     <link rel="stylesheet" href="css/LoginsMobile.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+<script src="js/script.js"></script>
 </head>
-<body> 
+<body>
 
+    <% if (typeof dadosNotificacao !== 'undefined' && dadosNotificacao) { %>
+<script>
+    notify(
+        "<%= dadosNotificacao.titulo %>", 
+        "<%= dadosNotificacao.mensagem %>", 
+        "<%= dadosNotificacao.tipo %>", 
+        "center"
+    );
+</script>
+<% } %>
     <main class="bodydoPerfil">  
         <section class="container">
             <section class="banner">
