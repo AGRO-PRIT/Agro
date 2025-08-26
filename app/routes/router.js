@@ -739,7 +739,7 @@ router.get('/produtos/:id',
 //   });
 // });
 
-// module.exports = router;
+module.exports = router;
 
 
 
