@@ -1,4 +1,4 @@
-// controllers/usuariosController.js
+
 const UsuarioModel = require('../models/model-usuario');
 const bcrypt = require('bcryptjs');
 const moment = require("moment")
@@ -12,7 +12,7 @@ cadastrarUsuarioNormal: async (req, res) => {
     try {
       const { nome_completo, email, senha, data_nascimento } = req.body;
       
-      // Verificar se email já existe
+      
       const usuarioExistente = await UsuarioModel.findByEmail(email);
       if (usuarioExistente) {
         return res.render("pages/cadastre-se", {
@@ -47,7 +47,7 @@ cadastrarUsuarioNormal: async (req, res) => {
       const dataNascimento = new Date(data_nascimento);
       const hoje = new Date();
       
-      // Verifica se a data é válida
+      
       if (isNaN(dataNascimento.getTime())) {
         return res.render("pages/cadastre-se", {
           dados: req.body,
@@ -56,7 +56,7 @@ cadastrarUsuarioNormal: async (req, res) => {
         });
       }
       
-      // Cálculo preciso da idade
+      
       const dataLimite = new Date(
         hoje.getFullYear() - 18,
         hoje.getMonth(),
@@ -72,7 +72,7 @@ cadastrarUsuarioNormal: async (req, res) => {
       }
 
 
-       // Criar o usuário
+       
         const usuarioId = await UsuarioModel.create({
             NomeCompleto: nome_completo,
             Email: email,
@@ -81,7 +81,7 @@ cadastrarUsuarioNormal: async (req, res) => {
             EmailVerificado: 0
         });
 
-        // Enviar e-mail de verificação automaticamente após cadastro
+        
         const token = gerarToken({ 
             id: usuarioId, 
             email: email,
@@ -96,7 +96,7 @@ cadastrarUsuarioNormal: async (req, res) => {
             html: `Clique <a href="${linkVerificacao}">aqui</a> para verificar seu e-mail`
         });
 
-        // Redirecionar para página de verificação
+      
         res.render("pages/email-nao-verificado", {
             email: email,
             erros: [],
@@ -123,28 +123,6 @@ cadastrarUsuarioNormal: async (req, res) => {
     }
 },
       
-  //     // Criar o usuário
-  //     await UsuarioModel.create({
-  //       NomeCompleto: nome_completo,
-  //       Email: email,
-  //        Senha: await bcrypt.hash(senha, 10),
-  //        DataNascimento: data_nascimento
-  //     });
-      
-  //     // Redirecionar para login com mensagem de sucesso
-  //     // Após criar o usuário:
-  //     req.flash('sucesso', 'Cadastro realizado com sucesso! Faça login para continuar.');
-  //     res.redirect("/login");
-  //   } catch (e) {
-  //     console.error(e);
-  //     res.render("pages/cadastre-se", {
-  //       dados: req.body,
-  //       erros: [{ msg: "Erro ao cadastrar usuário. Tente novamente." }],
-  //       sucesso: null
-  //     });
-  //   }
-  // },
-
 autenticarUsuario: async (req, res) => {
     try {
         const { email, senha } = req.body;
@@ -153,7 +131,7 @@ autenticarUsuario: async (req, res) => {
         
          if (!usuario) {
             return res.render("pages/login", {
-                dados: { email }, // Mantém o email preenchido
+                dados: { email },
                 erros: [{ msg: "Email não cadastrado. Verifique ou crie uma conta." }],
                 sucesso: null,
                  dadosNotificacao: {
@@ -164,7 +142,7 @@ autenticarUsuario: async (req, res) => {
             });
         }
       
-        // Verificar se o e-mail está verificado
+        
         const emailVerificado = parseInt(usuario.EmailVerificado);
         if (!usuario.EmailVerificado !== 1) {
             return res.render("pages/email-nao-verificado", {
@@ -182,7 +160,7 @@ autenticarUsuario: async (req, res) => {
         
          if (!senhaCorreta) {
             return res.render("pages/login", {
-                dados: { email }, // Mantém o email preenchido
+                dados: { email }, 
                 erros: [{ msg: "Senha incorreta. Tente novamente." }],
                 sucesso: null,
                 dadosNotificacao: { 
@@ -193,36 +171,10 @@ autenticarUsuario: async (req, res) => {
             });
         }
 
-//         // Se chegou aqui, login foi bem-sucedido
-//         req.session.usuario = {
-//             id: usuario.id,
-//             email: usuario.Email,
-//             nome: usuario.NomeCompleto
-//         };
+        const isVendedor = await ehVendedor(usuario.id); 
+        const isCliente = !isVendedor; 
 
-//         req.session.logado = 1; 
-//         res.redirect("/contaConsumidor");
-
-//     } catch (error) {
-//         console.error("Erro no login:", error);
-//         res.render("pages/login", {
-//             erro: "Erro interno. Tente novamente mais tarde.",
-//             sucesso: null,
-//              dadosNotificacao: { 
-//                 titulo: "Erro interno",
-//                 mensagem: "Tente novamente mais tarde.",
-//                 tipo: "error"
-//             }
-//         });
-//     }
-// },
-
-        // ✅ DETERMINAR SE É CLIENTE OU VENDEDOR
-        // Você precisa de uma maneira de identificar o tipo de usuário
-        const isVendedor = await ehVendedor(usuario.id); // ← Função que você precisa criar
-        const isCliente = !isVendedor; // Ou outra lógica que você tenha
-
-        // Sessão com informações do tipo de usuário
+  
         req.session.usuario = {
             id: usuario.id,
             email: usuario.Email,
@@ -239,7 +191,7 @@ autenticarUsuario: async (req, res) => {
         } else if (isCliente) {
             res.redirect("/contaConsumidor");
         } else {
-            // Caso não seja nenhum (não deveria acontecer)
+           
             res.redirect("/");
         }
 
@@ -259,8 +211,6 @@ autenticarUsuario: async (req, res) => {
 },
 
 
-
-  // Logout
   logout: (req, res) => {
     req.session.destroy(() => {
       res.redirect("/");

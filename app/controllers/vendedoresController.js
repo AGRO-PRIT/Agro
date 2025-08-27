@@ -1,7 +1,8 @@
 
-// controllers/vendedoresController.js
 const UsuarioModel = require('../models/model-usuario');
 const VendedorModel = require('../models/model-vendedor');
+const { gerarToken } = require('../utils/jwtUtil');
+const { enviarEmail } = require('../utils/mailer');
 const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 const { body } = require('express-validator');
@@ -27,7 +28,7 @@ module.exports = {
 
   ],
 
-  // Cadastrar novo vendedor
+  
   cadastrarVendedor: async (req, res) => {
     try {
 
@@ -44,7 +45,7 @@ module.exports = {
       //   });
       // }
 
-      // Validação adicional do nome completo
+      
       if (!nome_completo || nome_completo.trim().split(' ').length < 2) {
         return res.render("pages/cadastre-seV", {
           dados: req.body,
@@ -53,7 +54,7 @@ module.exports = {
         });
       }
       
-      // Verificar se email já existe
+      
       const usuarioExistente = await UsuarioModel.findByEmail(email);
       if (usuarioExistente) {
         return res.render("pages/cadastre-seV", {
@@ -73,7 +74,7 @@ module.exports = {
         });
       }
       
-      // Criar o usuário
+      
       const usuarioId = await UsuarioModel.create({
         NomeCompleto: nome_completo,
         Email: email,
@@ -92,12 +93,12 @@ module.exports = {
                 CNPJ: cnpj
             });
         } catch (error) {
-            // Se falhar aqui, precisamos remover o usuário criado para evitar inconsistência
+            
             await UsuarioModel.remover(usuarioId);
-            throw error; // Re-lança o erro para ser capturado no catch externo
+            throw error; 
         }
 
-         // ENVIAR E-MAIL DE VERIFICAÇÃO AUTOMATICAMENTE
+        
       try {
         const token = gerarToken({ 
           id: usuarioId, 
@@ -111,13 +112,13 @@ module.exports = {
           tipo: 'verificacao'
         });
 
-        // Redirecionar com mensagem de verificação
+       
         req.flash('sucesso', 'Cadastro realizado! Verifique seu e-mail para ativar sua conta.');
         return res.redirect("/loginV");
 
       } catch (emailError) {
         console.error('Erro ao enviar e-mail de verificação:', emailError);
-        // Mesmo com erro no e-mail, o cadastro foi bem sucedido
+        
         req.flash('sucesso', 'Cadastro realizado! Mas houve um erro ao enviar o e-mail de verificação.');
         return res.redirect("/loginV");
       }
@@ -161,7 +162,6 @@ module.exports = {
 //     }
 // },
 
-// Adicionar este método ao vendedoresController.js
 regrasValidacaoEdicao: [
     body('nome_completo')
         .isLength({ min: 5, max: 100 })
@@ -232,7 +232,7 @@ editarVendedor: async (req, res) => {
         const { id } = req.params;
         const { nome_completo, email, celular, data_nascimento, cnpj } = req.body;
 
-        // Criar objetos com apenas os campos que foram enviados
+        
         const usuarioUpdates = {};
         const vendedorUpdates = {};
         
@@ -242,7 +242,7 @@ editarVendedor: async (req, res) => {
         if (data_nascimento) usuarioUpdates.data_nascimento = data_nascimento;
         if (cnpj) vendedorUpdates.CNPJ = cnpj;
 
-        // Atualizar apenas se houver campos para atualizar
+        
         if (Object.keys(usuarioUpdates).length > 0) {
             await UsuarioModel.atualizar(req.session.usuario.id, usuarioUpdates);
         }
@@ -262,21 +262,21 @@ editarVendedor: async (req, res) => {
 
 exibirConfiguracoes: async (req, res) => {
     try {
-        // 1. Buscar dados do usuário
+       
         const usuario = await UsuarioModel.findId(req.session.usuario.id);
         
-        // 2. Buscar dados do cliente
+       
         const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
         
-        // 3. Combinar os dados (opcional)
+        
         const dadosUsuario = {
             ...usuario,
             CNPJ: vendedor ? vendedor.CNPJ : null
         };
         
-        // 4. Renderizar a página com os dados
+       
         res.render("pages/Conta-vendedor/configuracoesV", {
-            usuario: dadosUsuario, // Passa os dados combinados
+            usuario: dadosUsuario, 
             erros: req.flash('erro') || [],
             sucesso: req.flash('sucesso') || []
         });
@@ -286,14 +286,14 @@ exibirConfiguracoes: async (req, res) => {
     }
 },
 
-  // Autenticar vendedor
+
   autenticarVendedor: async (req, res) => {
     try {
       const { email, senha } = req.body;
       
       
 
-      // Validação básica dos campos
+      
       if (!email || !senha) {
         return res.render("pages/loginV", {
           dados: req.body,
@@ -302,7 +302,7 @@ exibirConfiguracoes: async (req, res) => {
         });
       }
       
-      // Buscar usuário
+      
       const usuario = await UsuarioModel.buscarPorEmail(email);
       
       if (!usuario) {
@@ -315,7 +315,7 @@ exibirConfiguracoes: async (req, res) => {
 
 const emailVerificado = parseInt(usuario.EmailVerificado);
 if (emailVerificado !== 1) {
-    // ENVIAR E-MAIL AUTOMATICAMENTE AQUI
+    
     const token = gerarToken({ 
         id: usuario.id, 
         email: usuario.Email,
@@ -340,7 +340,7 @@ if (emailVerificado !== 1) {
     });
 }
 
-      // Verificar senha
+    
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       
       if (!senhaCorreta) {
@@ -351,7 +351,7 @@ if (emailVerificado !== 1) {
             });
         }
 
-      // Verificar se é vendedor
+    
       const vendedor = await VendedorModel.buscarPorUsuarioId(usuario.id);
       
       if (!vendedor) {
@@ -362,7 +362,7 @@ if (emailVerificado !== 1) {
         });
       }
 
-      // Criar sessão
+      
       req.session.usuario = {
         id: usuario.id,
         email: usuario.Email,
@@ -371,7 +371,7 @@ if (emailVerificado !== 1) {
         vendedorId: vendedor.id
       };
 
-      // Redirecionar para conta do vendedor
+     
       return res.redirect("/contaVendedor");
     } catch (error) {
       console.error("Erro no login:", error);

@@ -3,12 +3,12 @@ const pool = require('../../config/pool-conexoes');
 const { gerarToken, verificarToken } = require('../utils/jwtUtil');
 const { enviarEmail } = require('../utils/mailer');
 
-// Envia e-mail com link de verificação
+
 async function solicitarVerificacao(req, res) {
   const { email } = req.body;
 
   try {
-    // Verifica se o e-mail existe
+   
     const [usuario] = await pool.query(
       'SELECT id, EmailVerificado FROM Usuarios WHERE Email = ?', 
       [email]
@@ -21,7 +21,7 @@ async function solicitarVerificacao(req, res) {
       });
     }
 
-    //  Verifica se já está verificado
+  
     if (usuario[0].EmailVerificado) {
       return res.status(400).json({
         success: false,
@@ -29,7 +29,7 @@ async function solicitarVerificacao(req, res) {
       });
     }
 
-    // Gera e envia token
+   
     const token = gerarToken({ 
       id: usuario[0].id, 
       email,
@@ -58,7 +58,7 @@ async function solicitarVerificacao(req, res) {
   }
 }
 
-// Valida o token e confirma o e-mail
+
 const verificarEmail = async (req, res) => {
   const { token } = req.query;
 
@@ -70,7 +70,7 @@ const verificarEmail = async (req, res) => {
   }
 
   try {
-    // Verifica token com propósito específico
+   
     const decoded = verificarToken(token);
     
     if (!decoded || decoded.purpose !== 'email_verification') {
@@ -80,7 +80,6 @@ const verificarEmail = async (req, res) => {
       });
     }
 
-    // Verifica se o e-mail já foi confirmado
     const [usuario] = await pool.query(
       'SELECT EmailVerificado FROM Usuarios WHERE Email = ?',
       [decoded.email]
@@ -93,7 +92,7 @@ const verificarEmail = async (req, res) => {
       });
     }
 
-    // Atualiza no banco
+    
     const [result] = await pool.query(
       `UPDATE Usuarios 
        SET EmailVerificado = TRUE 
@@ -105,7 +104,7 @@ const verificarEmail = async (req, res) => {
       throw new Error('Falha ao atualizar verificação');
     }
 
-    // Redireciona com mensagem de sucesso
+  
     res.redirect('/login?verificado=1&email=' + encodeURIComponent(decoded.email));
 
   } catch (error) {

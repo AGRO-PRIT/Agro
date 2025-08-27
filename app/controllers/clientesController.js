@@ -1,14 +1,15 @@
 
-// controllers/clienteController.js
 const UsuarioModel = require('../models/model-usuario');
 const ClienteModel = require('../models/model-cliente');
+const { gerarToken } = require('../utils/jwtUtil');
+const { enviarEmail } = require('../utils/mailer');
 const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 const { body } = require('express-validator');
 const { application } = require('express');
 
 module.exports = {
-  // Regras de validação para o formulário
+ 
   regrasValidacao: [
      body('nome_completo')
       .isLength({ min: 5, max: 100 })
@@ -28,24 +29,13 @@ module.exports = {
       .withMessage('Data de nascimento inválida'),
   ],
 
-  // Cadastrar novo cliente
+  
   cadastrarCliente: async (req, res) => {
     try {
 
       const { nome_completo, email, senha, cpf, data_nascimento  } = req.body;
 
-      // Validar os dados de entrada
-      // const errors = validationResult(req);
 
-      // if (!errors.isEmpty()) {
-      //   return res.render("pages/cadastre-seV", {
-      //     dados: req.body,
-      //     erros: errors.array(),
-      //     sucesso: null
-      //   });
-      // }
-
-      // Validação adicional do nome completo
       if (!nome_completo || nome_completo.trim().split(' ').length < 2) {
         return res.render("pages/cadastre-se", {
           dados: req.body,
@@ -54,7 +44,7 @@ module.exports = {
         });
       }
       
-      // Verificar se email já existe
+      
       const usuarioExistente = await UsuarioModel.findByEmail(email);
       if (usuarioExistente) {
         return res.render("pages/cadastre-se", {
@@ -75,7 +65,7 @@ module.exports = {
       }
      
       
-      // Criar o usuário
+    
       const usuarioId = await UsuarioModel.create({
         NomeCompleto: nome_completo,
         Email: email,
@@ -89,16 +79,16 @@ module.exports = {
             throw new Error("Falha ao criar usuário");
         }
 
-        // 5. Criar o cliente (apenas com CPF)
+       
         try {
             await ClienteModel.create({
                 UsuarioId: usuarioId,
                 CPF: cpf
             });
         } catch (error) {
-            // Se falhar aqui, precisamos remover o usuário criado para evitar inconsistência
+            
             await UsuarioModel.remover(usuarioId);
-            throw error; // Re-lança o erro para ser capturado no catch externo
+            throw error;
         }
 
          try {
@@ -119,7 +109,7 @@ module.exports = {
 
       } catch (emailError) {
         console.error('Erro ao enviar e-mail de verificação:', emailError);
-        // Mesmo com erro no e-mail, o cadastro foi bem sucedido
+       
         req.flash('sucesso', 'Cadastro realizado! Mas houve um erro ao enviar o e-mail de verificação.');
         return res.redirect("/login");
       }
@@ -127,7 +117,6 @@ module.exports = {
     } catch (error) {
       console.error("Erro ao cadastrar cliente:", error);
       
-      // Tratamento específico para erro de CPF duplicado
       if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('cliente.CPF')) {
         return res.render("pages/cadastre-se", {
           dados: req.body,
@@ -177,8 +166,7 @@ module.exports = {
 //     }
 // },
 
-// Adicionar este método ao clientesController.js
-// Adicione essas regras de validação no início do controller (junto com as outras)
+
 regrasValidacaoEdicao: [
     body('nome_completo')
         .isLength({ min: 5, max: 100 })
@@ -250,7 +238,7 @@ editarCliente: async (req, res) => {
         const { id } = req.params;
         const { nome_completo, email, celular, data_nascimento, cpf } = req.body;
 
-        // Criar objetos com apenas os campos que foram enviados
+        
         const usuarioUpdates = {};
         const clienteUpdates = {};
         
@@ -260,7 +248,7 @@ editarCliente: async (req, res) => {
         if (data_nascimento) usuarioUpdates.data_nascimento = data_nascimento;
         if (cpf) clienteUpdates.CPF = cpf;
 
-        // Atualizar apenas se houver campos para atualizar
+        
         if (Object.keys(usuarioUpdates).length > 0) {
             await UsuarioModel.atualizar(req.session.usuario.id, usuarioUpdates);
         }
@@ -302,21 +290,21 @@ editarCliente: async (req, res) => {
 
 exibirConfiguracoes: async (req, res) => {
     try {
-        // 1. Buscar dados do usuário
+       
         const usuario = await UsuarioModel.findId(req.session.usuario.id);
         
-        // 2. Buscar dados do cliente
+        
         const cliente = await ClienteModel.buscarPorUsuarioId(req.session.usuario.id);
         
-        // 3. Combinar os dados (opcional)
+       
         const dadosUsuario = {
             ...usuario,
             CPF: cliente ? cliente.CPF : null
         };
         
-        // 4. Renderizar a página com os dados
+       
         res.render("pages/Conta-consumidor/configuracoes", {
-            usuario: dadosUsuario, // Passa os dados combinados
+            usuario: dadosUsuario, 
             erros: req.flash('erro') || [],
             sucesso: req.flash('sucesso') || []
         });
@@ -326,12 +314,12 @@ exibirConfiguracoes: async (req, res) => {
     }
 },
 
-  // Autenticar cliente
+
   autenticarCliente: async (req, res) => {
     try {
       const { email, senha } = req.body;
       
-      // Validação básica dos campos
+      
       if (!email || !senha) {
         return res.render("pages/login", {
           dados: req.body,
@@ -340,7 +328,7 @@ exibirConfiguracoes: async (req, res) => {
         });
       }
       
-      // Buscar usuário
+      
       const usuario = await UsuarioModel.buscarPorEmail(email);
       
       if (!usuario) {
@@ -354,7 +342,7 @@ exibirConfiguracoes: async (req, res) => {
 
 const emailVerificado = parseInt(usuario.EmailVerificado);
 if (emailVerificado !== 1) {
-    // ENVIAR E-MAIL AUTOMATICAMENTE AQUI
+ 
     const token = gerarToken({ 
         id: usuario.id, 
         email: usuario.Email,
@@ -379,7 +367,7 @@ if (emailVerificado !== 1) {
     });
 }
       
-      // Verificar senha
+      
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);
       
       if (!senhaCorreta) {
@@ -390,7 +378,6 @@ if (emailVerificado !== 1) {
         });
       }
 
-      // Verificar se é consumidor
       const cliente = await ClienteModel.buscarPorUsuarioId(usuario.id);
       
       if (!cliente) {
@@ -401,7 +388,7 @@ if (emailVerificado !== 1) {
         });
       }
 
-      // Criar sessão
+      
       req.session.usuario = {
         id: usuario.id,
         email: usuario.Email,
@@ -411,7 +398,7 @@ if (emailVerificado !== 1) {
         clienteId: cliente.id
       };
 
-      // Redirecionar para conta do cliente
+      
       return res.redirect("/contaConsumidor");
     } catch (error) {
       console.error("Erro no login:", error);

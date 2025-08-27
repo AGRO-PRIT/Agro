@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 
-// Configuração do Multer para upload de imagens
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const uploadDir = path.join(__dirname, '../../public/imagens/produtos');
@@ -28,12 +28,12 @@ const upload = multer({
       cb(new Error('Por favor, envie apenas imagens (jpeg, png, etc.)'), false);
     }
   },
-  limits: { fileSize: 5 * 1024 * 1024 } // Limite de 5MB
+  limits: { fileSize: 5 * 1024 * 1024 } 
 });
 
 exports.buscarProdutoPorId = async (req, res) => {
   try {
-      const usuarioId = req.session.usuario.id; // ou req.user.id, conforme sua sessão
+      const usuarioId = req.session.usuario.id; 
       const vendedor = await VendedorModel.buscarPorUsuarioId(usuarioId);
 
     if (!vendedor) {
@@ -102,7 +102,7 @@ exports.criarProduto = [
   upload.single('imageProduto'),
   async (req, res) => {
     try {
-      const usuarioId = req.session.usuario.id; // ou req.user.id, conforme sua sessão
+      const usuarioId = req.session.usuario.id;
       const vendedor = await VendedorModel.buscarPorUsuarioId(usuarioId);
     if (!vendedor) {
       return res.status(403).json({ 
@@ -257,7 +257,7 @@ exports.atualizarProduto = [
         });
       }
 
-      // Preparar dados para atualização
+      
       const produtoData = {
         DescricaoProduto: req.body.descriptionboxProduto,
         NomeProduto: req.body.nomeProduto,
@@ -268,17 +268,17 @@ exports.atualizarProduto = [
         ImgProduto: null
       };
 
-      // Manter a imagem existente se nenhuma nova for enviada
+     
       if (req.file) {
         produtoData.ImgPath = req.file.filename;
       } else {
         produtoData.ImgPath = produto.ImgPath;
       }
 
-      // Atualiza os dados no banco
+     
       await ProdutoModel.atualizar(produtoId, produtoData);
 
-      // Remove imagem antiga se nova imagem for enviada
+     
       if (req.file && produto.ImgPath) {
         const caminhoAntigo = path.join(__dirname, '../../public/imagens/produtos', produto.ImgPath);
         if (fs.existsSync(caminhoAntigo)) {
@@ -313,7 +313,7 @@ exports.atualizarProduto = [
 
 exports.deletarProduto = async (req, res) => {
   try {
-    // Verifique se o usuário está autenticado como vendedor
+    
     if (!req.session.usuario || !req.session.usuario.isVendedor) {
       return res.status(401).json({ 
         success: false, 
@@ -324,10 +324,10 @@ exports.deletarProduto = async (req, res) => {
     const produtoId = req.params.id;
     const produto = await ProdutoModel.buscarPorId(produtoId);
 
-    // Obter o vendedor associado ao usuário
+    
     const vendedor = await VendedorModel.buscarPorUsuarioId(req.session.usuario.id);
     
-    // Verifique se o produto existe e pertence ao vendedor
+
     if (!produto || produto.VendedorId !== vendedor.id) {
       return res.status(404).json({ 
         success: false, 
@@ -337,7 +337,7 @@ exports.deletarProduto = async (req, res) => {
 
     await ProdutoModel.deletar(produtoId);
     
-    // Remover a imagem se existir
+    
     if (produto.ImgPath) {
       const fs = require('fs');
       const path = require('path');
@@ -358,5 +358,5 @@ exports.deletarProduto = async (req, res) => {
   }
 };
 
-// Middleware para upload de imagem (exportado para uso nas rotas)
+
 exports.uploadMiddleware = upload.single('imageProduto'); 

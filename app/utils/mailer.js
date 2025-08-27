@@ -43,17 +43,18 @@ const transporter = nodemailer.createTransport({
 
 /**
  * Envia e-mail de verificação/redefinição (formato simples)
- * @param {string} destinatario - E-mail do usuário
- * @param {string} token - Token JWT
- * @param {string} tipo - 'verificacao' ou 'redefinicao'
+@param {string} destinatario 
+@param {string} token 
+@param {string} tipo 
  */
+
 async function enviarEmail({ to, token, tipo = 'verificacao' }) {
-  // Verificação mais robusta do destinatário
+  
   if (!to || typeof to !== 'string' || !to.includes('@')) {
     console.error('Destinatário inválido:', to);
     throw new Error('Destinatário não especificado ou formato inválido');
   }
-  // Define os templates básicos
+  
   const templates = {
     verificacao: {
       subject: 'Verificação de E-mail',
@@ -79,7 +80,7 @@ async function enviarEmail({ to, token, tipo = 'verificacao' }) {
     }
   };
 
-  // Seleciona o template
+
   const template = templates[tipo] || templates.verificacao;
 
   try {

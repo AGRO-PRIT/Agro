@@ -16,10 +16,10 @@ module.exports = {
     try {
       const usuarioId = req.session.usuario.id;
 
-      // Busca TODOS os endereços do usuário
+      
       let enderecos = await LogradouroModel.findByUsuarioId(usuarioId);
 
-      // Consulta ViaCEP para cada endereço
+      
       for (let i = 0; i < enderecos.length; i++) {
         try {
           const viaCepResponse = await axios.get(`https://viacep.com.br/ws/${enderecos[i].CEP}/json/`);
@@ -68,7 +68,7 @@ module.exports = {
         });
       }
 
-      // SEM UPDATE! Apenas cria novo endereço:
+      
       await LogradouroModel.create({
         Numero: numeroEndereco,
         CEP: CEPEndereco.replace(/\D/g, ''),

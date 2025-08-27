@@ -6,7 +6,7 @@ const { gerarToken, verificarToken } = require('../utils/jwtUtil');
 const { enviarEmail } = require('../utils/mailer');
 const { solicitarVerificacao, verificarEmail } = require('../controllers/emailController');
 
-//  Verificação de conta por e-mail
+
 router.post('/solicitar', solicitarVerificacao);
 router.get('/verificar', verificarEmail);
 
@@ -29,9 +29,8 @@ router.post('/reenviar-verificacao', async (req, res) => {
 
         const usuario = usuarios[0];
 
-        // Se já está verificado, redireciona para a tela apropriada
         if (usuario.EmailVerificado === 1) {
-            // Verificar se é vendedor ou cliente
+           
             const [vendedorCheck] = await pool.query(
                 'SELECT id FROM Vendedores WHERE UsuarioID = ?',
                 [usuario.id]
@@ -53,7 +52,7 @@ router.post('/reenviar-verificacao', async (req, res) => {
             return res.redirect(`${redirectUrl}?verificado=1`);
         }
 
-        // Gerar novo token e enviar e-mail
+      
         const token = gerarToken({ 
             id: usuario.id, 
             email: email,
@@ -82,7 +81,7 @@ router.post('/reenviar-verificacao', async (req, res) => {
     }
 });
 
-//  Recuperação de senha – formulário de solicitação
+
 router.get('/esqueci-senha', (req, res) => {
   res.render('pages/esqueci-senha', { 
     erros: [], 
@@ -90,7 +89,7 @@ router.get('/esqueci-senha', (req, res) => {
   });
 });
 
-//  Recuperação de senha – envio do e-mail com token
+
 router.post('/esqueci-senha', async (req, res) => {
   const { email } = req.body;
 
@@ -107,16 +106,16 @@ router.post('/esqueci-senha', async (req, res) => {
       });
     }
 
-    // Verifique se o e-mail foi recuperado corretamente
+
     console.log('E-mail do usuário:', usuarios[0].Email);
 
     const token = gerarToken({ 
       id: usuarios[0].id, 
-      email: usuarios[0].Email, // Use o email do banco
+      email: usuarios[0].Email, 
       purpose: 'password_reset'
     });
 
-    // Chame enviarEmail corretamente
+  
     await enviarEmail({
       to: usuarios[0].Email,
       token,
@@ -137,7 +136,7 @@ router.post('/esqueci-senha', async (req, res) => {
   }
 });
 
-// Rota para exibir formulário de redefinição (GET)
+
 router.get('/redefinir-senha', (req, res) => {
   const { token } = req.query;
   
@@ -164,12 +163,12 @@ router.get('/redefinir-senha', (req, res) => {
   }
 });
 
-//  Rota para processar a nova senha (POST)
+
 router.post('/redefinir-senha', async (req, res) => {
   const { token, senha, confirmarSenha } = req.body;
 
   try {
-    //  Validação do token
+    
     const decoded = verificarToken(token);
     if (!decoded || decoded.purpose !== 'password_reset') {
       return res.render('pages/nova-senha', {
@@ -178,7 +177,6 @@ router.post('/redefinir-senha', async (req, res) => {
       });
     }
 
-    // Validação das senhas
     const erros = [];
     if (senha !== confirmarSenha) erros.push('As senhas não coincidem');
     if (senha.length < 6) erros.push('A senha deve ter pelo menos 6 caracteres');
@@ -187,7 +185,6 @@ router.post('/redefinir-senha', async (req, res) => {
       return res.render('pages/nova-senha', { token, erros });
     }
 
-    //  Atualização no banco
     const senhaHash = await bcrypt.hash(senha, 10);
     const [result] = await pool.query(
       'UPDATE Usuarios SET Senha = ? WHERE Email = ?',
@@ -198,9 +195,7 @@ router.post('/redefinir-senha', async (req, res) => {
       throw new Error('Nenhum registro atualizado');
     }
 
-    //  Redirecionamento com feedback
 
-    // Verificar se o usuário é vendedor ou cliente
         const [vendedorCheck] = await pool.query(
             'SELECT id FROM Vendedores WHERE UsuarioID = ?',
             [decoded.id]
@@ -219,7 +214,7 @@ router.post('/redefinir-senha', async (req, res) => {
             redirectUrl = '/login';
         }
 
-        // Redirecionar com parâmetro de sucesso
+     
         res.redirect(`${redirectUrl}?senha_alterada=1`);
 
 

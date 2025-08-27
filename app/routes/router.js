@@ -539,17 +539,16 @@ router.get("/enderecos", verificarCliente, enderecosController.exibirEnderecos, 
 
 router.post('/enderecos', verificarCliente, enderecosController.adicionarEndereco);
 
-// Adicione isso no seu router.js, perto das outras rotas de autenticação:
+
 router.get('/email-nao-verificado', (req, res) => {
     res.render('pages/email-nao-verificado', {
-        email: req.query.email || '', // Pega email da query string se existir
+        email: req.query.email || '', 
         erros: [],
         dadosNotificacao: null
     });
 });
 
 
-// Para vendedor
 router.get('/configuracoesV', vendedoresController.exibirConfiguracoes);
 
 router.get('/configuracoesV', verificarVendedor, vendedoresController.exibirConfiguracoes);
@@ -571,19 +570,14 @@ router.post('/clientes/editar/:id',
 
 
 
-
-
-// Listar categorias
 router.get('/categorias', 
   produtosController.listarCategorias
 );
 
-// Cadastrar novo produto
 
 
-// Atualizar produto
 router.put('/produtosContaV/:id',
-//   isAuthenticated,
+
   produtosController.atualizarProduto
 );
 
@@ -652,7 +646,7 @@ router.get('/imagens/perfil/:filename', (req, res) => {
 // });
 
 
-// Listar produtos do vendedor
+
 router.get('/produtos', 
 //   isAuthenticated,
   produtosController.listarProdutos
