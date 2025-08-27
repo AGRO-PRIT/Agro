@@ -101,33 +101,81 @@ module.exports = {
             throw error; // Re-lança o erro para ser capturado no catch externo
         }
 
-        req.flash('sucesso', 'Cadastro realizado com sucesso! Faça login para continuar.');
+         try {
+        const token = gerarToken({ 
+          id: usuarioId, 
+          email: email,
+          purpose: 'email_verification' 
+        });
+
+        await enviarEmail({
+          to: email,
+          token: token,
+          tipo: 'verificacao'
+        });
+
+        req.flash('sucesso', 'Cadastro realizado! Verifique seu e-mail para ativar sua conta.');
         return res.redirect("/login");
 
+      } catch (emailError) {
+        console.error('Erro ao enviar e-mail de verificação:', emailError);
+        // Mesmo com erro no e-mail, o cadastro foi bem sucedido
+        req.flash('sucesso', 'Cadastro realizado! Mas houve um erro ao enviar o e-mail de verificação.');
+        return res.redirect("/login");
+      }
+
     } catch (error) {
-        console.error("Erro ao cadastrar cliente:", error);
-        
-        // Tratamento específico para erro de CPF duplicado
-        if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('cliente.CPF')) {
-            return res.render("pages/cadastre-se", {
-                dados: req.body,
-                erros: [{ msg: "Este CPF já está cadastrado em nossa base de dados" }],
-                sucesso: null
-            });
-        }
-        
+      console.error("Erro ao cadastrar cliente:", error);
+      
+      // Tratamento específico para erro de CPF duplicado
+      if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('cliente.CPF')) {
         return res.render("pages/cadastre-se", {
-            dados: req.body,
-            erros: [{ msg: error.message || "Erro ao cadastrar cliente. Tente novamente." }],
-            sucesso: null, 
-              dadosNotificacao: {
-                  titulo: "Erro ao cadastrar cliente",
-                  mensagem: "Tente novamente.",
-                  tipo: "error"
-              }
+          dados: req.body,
+          erros: [{ msg: "Este CPF já está cadastrado em nossa base de dados" }],
+          sucesso: null
         });
+      }
+      
+      return res.render("pages/cadastre-se", {
+        dados: req.body,
+        erros: [{ msg: error.message || "Erro ao cadastrar cliente. Tente novamente." }],
+        sucesso: null, 
+        dadosNotificacao: {
+          titulo: "Erro ao cadastrar cliente",
+          mensagem: "Tente novamente.",
+          tipo: "error"
+        }
+      });
     }
-},
+  },
+
+//         req.flash('sucesso', 'Cadastro realizado com sucesso! Faça login para continuar.');
+//         return res.redirect("/login");
+
+//     } catch (error) {
+//         console.error("Erro ao cadastrar cliente:", error);
+        
+//         // Tratamento específico para erro de CPF duplicado
+//         if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('cliente.CPF')) {
+//             return res.render("pages/cadastre-se", {
+//                 dados: req.body,
+//                 erros: [{ msg: "Este CPF já está cadastrado em nossa base de dados" }],
+//                 sucesso: null
+//             });
+//         }
+        
+//         return res.render("pages/cadastre-se", {
+//             dados: req.body,
+//             erros: [{ msg: error.message || "Erro ao cadastrar cliente. Tente novamente." }],
+//             sucesso: null, 
+//               dadosNotificacao: {
+//                   titulo: "Erro ao cadastrar cliente",
+//                   mensagem: "Tente novamente.",
+//                   tipo: "error"
+//               }
+//         });
+//     }
+// },
 
 // Adicionar este método ao clientesController.js
 // Adicione essas regras de validação no início do controller (junto com as outras)
@@ -303,18 +351,33 @@ exibirConfiguracoes: async (req, res) => {
         });
       }
 
-      const emailVerificado = parseInt(usuario.EmailVerificado);
-        if (emailVerificado !== 1) {
-            return res.render("pages/email-nao-verificado", {
-                email: usuario.Email,
-                erros: [],
-                dadosNotificacao: { 
-                    titulo: "E-mail não verificado",
-                    mensagem: "Verifique sua caixa de entrada para ativar sua conta.",
-                    tipo: "warning"
-                }
-            });
+
+const emailVerificado = parseInt(usuario.EmailVerificado);
+if (emailVerificado !== 1) {
+    // ENVIAR E-MAIL AUTOMATICAMENTE AQUI
+    const token = gerarToken({ 
+        id: usuario.id, 
+        email: usuario.Email,
+        purpose: 'email_verification' 
+    });
+
+    await enviarEmail({
+        to: usuario.Email,
+        token: token,
+        tipo: 'verificacao'
+    });
+
+    return res.render("pages/email-nao-verificado", {
+        email: usuario.Email,
+        erros: [],
+        sucesso: 'E-mail de verificação enviado! Verifique sua caixa de entrada.',
+        dadosNotificacao: { 
+            titulo: "E-mail não verificado",
+            mensagem: "Enviamos um novo link de verificação para seu e-mail.",
+            tipo: "warning"
         }
+    });
+}
       
       // Verificar senha
       const senhaCorreta = await bcrypt.compare(senha, usuario.Senha);

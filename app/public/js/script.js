@@ -1,5 +1,5 @@
 // public/js/script.js
-function notify(titulo, texto, tipo, posicao, duracao = 3000) {
+function notify(titulo, texto, tipo, posicao = 'right bottom', duracao = 3000) {
     new Notify({
         status: tipo,
         title: titulo,

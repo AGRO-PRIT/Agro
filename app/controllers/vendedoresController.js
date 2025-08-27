@@ -96,27 +96,70 @@ module.exports = {
             await UsuarioModel.remover(usuarioId);
             throw error; // Re-lança o erro para ser capturado no catch externo
         }
-      
-      // Redirecionar para login com mensagem de sucesso
-      req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
-      return res.redirect("/loginV");
+
+         // ENVIAR E-MAIL DE VERIFICAÇÃO AUTOMATICAMENTE
+      try {
+        const token = gerarToken({ 
+          id: usuarioId, 
+          email: email,
+          purpose: 'email_verification' 
+        });
+
+        await enviarEmail({
+          to: email,
+          token: token,
+          tipo: 'verificacao'
+        });
+
+        // Redirecionar com mensagem de verificação
+        req.flash('sucesso', 'Cadastro realizado! Verifique seu e-mail para ativar sua conta.');
+        return res.redirect("/loginV");
+
+      } catch (emailError) {
+        console.error('Erro ao enviar e-mail de verificação:', emailError);
+        // Mesmo com erro no e-mail, o cadastro foi bem sucedido
+        req.flash('sucesso', 'Cadastro realizado! Mas houve um erro ao enviar o e-mail de verificação.');
+        return res.redirect("/loginV");
+      }
+
     } catch (error) {
       console.error("Erro ao cadastrar vendedor:", error);
-     if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('vendedores.CNPJ')) {
-            return res.render("pages/cadastre-seV", {
-                dados: req.body,
-                erros: [{ msg: "Este CNPJ já está cadastrado em nossa base de dados" }],
-                sucesso: null
-            });
-        }
-        
-       return res.render("pages/cadastre-seV", {
-            dados: req.body,
-            erros: [{ msg: error.message || "Erro ao cadastrar vendedor. Tente novamente." }],
-            sucesso: null
+      if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('vendedores.CNPJ')) {
+        return res.render("pages/cadastre-seV", {
+          dados: req.body,
+          erros: [{ msg: "Este CNPJ já está cadastrado em nossa base de dados" }],
+          sucesso: null
         });
+      }
+      
+      return res.render("pages/cadastre-seV", {
+        dados: req.body,
+        erros: [{ msg: error.message || "Erro ao cadastrar vendedor. Tente novamente." }],
+        sucesso: null
+      });
     }
-},
+  },
+      
+//       // Redirecionar para login com mensagem de sucesso
+//       req.flash('sucesso', 'Cadastro de vendedor realizado com sucesso! Faça login para continuar.');
+//       return res.redirect("/loginV");
+//     } catch (error) {
+//       console.error("Erro ao cadastrar vendedor:", error);
+//      if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('vendedores.CNPJ')) {
+//             return res.render("pages/cadastre-seV", {
+//                 dados: req.body,
+//                 erros: [{ msg: "Este CNPJ já está cadastrado em nossa base de dados" }],
+//                 sucesso: null
+//             });
+//         }
+        
+//        return res.render("pages/cadastre-seV", {
+//             dados: req.body,
+//             erros: [{ msg: error.message || "Erro ao cadastrar vendedor. Tente novamente." }],
+//             sucesso: null
+//         });
+//     }
+// },
 
 // Adicionar este método ao vendedoresController.js
 regrasValidacaoEdicao: [
@@ -270,15 +313,28 @@ exibirConfiguracoes: async (req, res) => {
             });
         }
 
-        // No vendedoresController.autenticarVendedor, adicione:
 const emailVerificado = parseInt(usuario.EmailVerificado);
 if (emailVerificado !== 1) {
+    // ENVIAR E-MAIL AUTOMATICAMENTE AQUI
+    const token = gerarToken({ 
+        id: usuario.id, 
+        email: usuario.Email,
+        purpose: 'email_verification' 
+    });
+
+    await enviarEmail({
+        to: usuario.Email,
+        token: token,
+        tipo: 'verificacao'
+    });
+
     return res.render("pages/email-nao-verificado", {
         email: usuario.Email,
         erros: [],
+        sucesso: 'E-mail de verificação enviado! Verifique sua caixa de entrada.',
         dadosNotificacao: { 
             titulo: "E-mail não verificado",
-            mensagem: "Verifique sua caixa de entrada para ativar sua conta.",
+            mensagem: "Enviamos um novo link de verificação para seu e-mail.",
             tipo: "warning"
         }
     });
