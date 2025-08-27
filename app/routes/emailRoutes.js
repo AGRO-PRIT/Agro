@@ -29,9 +29,28 @@ router.post('/reenviar-verificacao', async (req, res) => {
 
         const usuario = usuarios[0];
 
-        // Se já está verificado, redireciona para login
+        // Se já está verificado, redireciona para a tela apropriada
         if (usuario.EmailVerificado === 1) {
-            return res.redirect('/login?verificado=1');
+            // Verificar se é vendedor ou cliente
+            const [vendedorCheck] = await pool.query(
+                'SELECT id FROM Vendedores WHERE UsuarioID = ?',
+                [usuario.id]
+            );
+
+            const [clienteCheck] = await pool.query(
+                'SELECT id FROM Clientes WHERE UsuarioID = ?',
+                [usuario.id]
+            );
+
+            let redirectUrl = '/login';
+            
+            if (vendedorCheck.length > 0) {
+                redirectUrl = '/loginV';
+            } else if (clienteCheck.length > 0) {
+                redirectUrl = '/login';
+            }
+
+            return res.redirect(`${redirectUrl}?verificado=1`);
         }
 
         // Gerar novo token e enviar e-mail
@@ -180,7 +199,29 @@ router.post('/redefinir-senha', async (req, res) => {
     }
 
     //  Redirecionamento com feedback
-    res.redirect('/login?senha_alterada=1');
+
+    // Verificar se o usuário é vendedor ou cliente
+        const [vendedorCheck] = await pool.query(
+            'SELECT id FROM Vendedores WHERE UsuarioID = ?',
+            [decoded.id]
+        );
+
+        const [clienteCheck] = await pool.query(
+            'SELECT id FROM Clientes WHERE UsuarioID = ?',
+            [decoded.id]
+        );
+
+        let redirectUrl = '/login';
+        
+        if (vendedorCheck.length > 0) {
+            redirectUrl = '/loginV';
+        } else if (clienteCheck.length > 0) {
+            redirectUrl = '/login';
+        }
+
+        // Redirecionar com parâmetro de sucesso
+        res.redirect(`${redirectUrl}?senha_alterada=1`);
+
 
   } catch (error) {
     console.error('Erro na redefinição:', error);
