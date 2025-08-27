@@ -230,7 +230,7 @@ editarCliente: async (req, res) => {
     }
 },
 
-
+// Adicione este método para exibir a página de configurações
 // exibirConfiguracoes: async (req, res) => {
 //     try {
 //         // 1. Buscar dados do usuário

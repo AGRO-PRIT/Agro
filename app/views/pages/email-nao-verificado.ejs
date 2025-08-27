@@ -64,7 +64,7 @@
                     <p class="texto-pequeno">Não recebeu o e-mail?</p>
                     
                     <!-- Form para reenviar verificação -->
-                    <form action="/reenviar-verificacao" method="POST">
+                    <form action="/email/reenviar-verificacao" method="POST">
                         <input type="hidden" name="email" value="<%= email %>">
                         <button type="submit" class="entrar">Reenviar E-mail</button>
                     </form>
@@ -106,7 +106,7 @@
                     
                     <p>Clique no link do e-mail para ativar sua conta.</p>
                     
-                    <form action="/reenviar-verificacao" method="POST">
+                    <form action="/email/reenviar-verificacao" method="POST">
                         <input type="hidden" name="email" value="<%= email %>">
                         <button type="submit" class="entrar">Reenviar E-mail</button>
                     </form>
