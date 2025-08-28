@@ -44,7 +44,23 @@ body {
     width: 100%;
 }
 
+/* .notify {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+} */
 
+.notifications-container.notify-is-center {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
 
 /* <!-- COMEÇO NAV BAR -->  */
 
