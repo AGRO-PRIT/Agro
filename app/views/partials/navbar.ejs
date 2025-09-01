@@ -29,11 +29,11 @@
 <section class="barradepesquisa">
     <form action="/produtos" method="GET" class="search-form">
         <input type="text" name="search" class="barra-texto-pesquisa" 
-               placeholder="Busque por produto, categoria ou ID" 
+               placeholder="Busque pela AgroBox" 
                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
-        <button type="submit" class="botao-pesquisa"> 
+        <a type="submit" class="botao-pesquisa"> 
             <img src="imagens/lupa.png" alt="icone de uma lupa"> 
-        </button>
+        </a>
     </form>
 </section>
 
@@ -175,23 +175,18 @@
 
         </article>
 
-            <!-- <section class="barradepesquisaMobile">
-                <input type="text" class="barra-texto-pesquisa" placeholder="Busque pela AgroBox">
-                <a hrfe="#" class="botao-pesquisa"> 
-                <img src="imagens/lupa.png" alt="icone de uma lupa"> 
-                </a>
-            </section> -->
 
-  <section class="barradepesquisaMobile">
+<section class="barradepesquisaMobile">
     <form action="/produtos" method="GET" class="search-form">
         <input type="text" name="search" class="barra-texto-pesquisa" 
-               placeholder="Busque por produto, categoria ou ID"
+               placeholder="Busque pela AgroBox" 
                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
-        <button type="submit" class="botao-pesquisa"> 
+        <a type="submit" class="botao-pesquisa"> 
             <img src="imagens/lupa.png" alt="icone de uma lupa"> 
-        </button>
+        </a>
     </form>
 </section>
+
 
             <section class="barraPremiumMobile">
                 <a href="/premium"><p class="TextPremiumBarraMobile">ASSINE O PREMIUM</p></a>
