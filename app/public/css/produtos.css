@@ -555,3 +555,27 @@ a {
 
 
 }
+
+
+/* Estilo para quando não há resultados */
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    grid-column: 1 / -1;
+}
+
+.no-results a {
+    color: #28a745;
+    text-decoration: none;
+}
+
+.no-results a:hover {
+    text-decoration: underline;
+}
+
+.resultados-count {
+    color: #6c757d;
+    font-size: 14px;
+    margin-top: 5px;
+}

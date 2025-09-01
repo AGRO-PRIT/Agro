@@ -18,12 +18,25 @@
         
         <!-- Barra de Pesquisa --> 
 
-        <section class="barradepesquisa">
+        <!-- <section class="barradepesquisa">
             <input type="text" class="barra-texto-pesquisa" placeholder="Busque pela AgroBox">
             <a href="#" class="botao-pesquisa"> 
             <img src="imagens/lupa.png" alt="icone de uma lupa"> 
             </a>
-        </section>
+        </section> -->
+
+        <!-- Barra de Pesquisa --> 
+<section class="barradepesquisa">
+    <form action="/produtos" method="GET" class="search-form">
+        <input type="text" name="search" class="barra-texto-pesquisa" 
+               placeholder="Busque por produto, categoria ou ID" 
+               value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
+        <button type="submit" class="botao-pesquisa"> 
+            <img src="imagens/lupa.png" alt="icone de uma lupa"> 
+        </button>
+    </form>
+</section>
+
 
 
          <!-- <section class="perfil">
@@ -162,12 +175,23 @@
 
         </article>
 
-            <section class="barradepesquisaMobile">
+            <!-- <section class="barradepesquisaMobile">
                 <input type="text" class="barra-texto-pesquisa" placeholder="Busque pela AgroBox">
                 <a hrfe="#" class="botao-pesquisa"> 
                 <img src="imagens/lupa.png" alt="icone de uma lupa"> 
                 </a>
-            </section>
+            </section> -->
+
+  <section class="barradepesquisaMobile">
+    <form action="/produtos" method="GET" class="search-form">
+        <input type="text" name="search" class="barra-texto-pesquisa" 
+               placeholder="Busque por produto, categoria ou ID"
+               value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
+        <button type="submit" class="botao-pesquisa"> 
+            <img src="imagens/lupa.png" alt="icone de uma lupa"> 
+        </button>
+    </form>
+</section>
 
             <section class="barraPremiumMobile">
                 <a href="/premium"><p class="TextPremiumBarraMobile">ASSINE O PREMIUM</p></a>

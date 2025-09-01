@@ -9,6 +9,8 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"; // <<< Adicione aqui para ignora
 
 const path = require('path');
 
+const pool = require('./config/pool-conexoes');
+
 //  const pool = require('./config/pool-conexoes'); // Corrigido: importando o pool de conexões
 require("dotenv").config(); // Corrigido: não precisa atribuir a uma variável
 

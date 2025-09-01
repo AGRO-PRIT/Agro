@@ -111,9 +111,9 @@ router.get('/home', function(req, res) {
 // });
 
 /* menudropDown */
-router.get('/produtos', function(req, res) {
-    res.render('pages/produtos');
-});
+// router.get('/produtos', function(req, res) {
+//     res.render('pages/produtos');
+// });
 
 
 
@@ -647,22 +647,21 @@ router.get('/imagens/perfil/:filename', (req, res) => {
 
 
 
-router.get('/produtos', 
-//   isAuthenticated,
-  produtosController.listarProdutos
-);
+// router.get('/produtos', 
+// //   isAuthenticated,
+//   produtosController.listarProdutos
+// );
 
-router.post('/produtos',
-//   isAuthenticated,
-  produtosController.criarProduto
-);
 
-// Deletar produto
-router.delete('/produtos/:id',
-//   isAuthenticated,
-  produtosController.deletarProduto
-);
+// Rota para pesquisa de produtos
 
+// Mantenha APENAS esta rota para produtos:
+router.get('/produtos', produtosController.pesquisarProdutos);
+
+// Rota para produtos por categoria - CORRIJA o caminho:
+router.get('/produtos/categoria/:categoria', (req, res) => {
+  res.redirect(`/produtos?categoria=${req.params.categoria}`);
+});
 
 router.get('/produtos/:id', 
     verificarVendedor,

@@ -1,5 +1,6 @@
 const ProdutoModel = require('../models/model-produto');
 const VendedorModel = require('../models/model-vendedor');
+const pool = require('../../config/pool-conexoes');
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
@@ -94,6 +95,122 @@ exports.listarCategorias = async (req, res) => {
     });
   }
 };
+
+
+
+
+// // produtosController.js - Adicione este método
+// exports.pesquisarProdutos = async (req, res) => {
+//   try {
+//     const { search, categoria } = req.query;
+    
+//     let query = `
+//       SELECT p.*, c.TituloCategoria, v.NomeFantasia as NomeVendedor,
+//       CAST(p.Valor AS DECIMAL(10,2)) as Valor
+//       FROM Produtos p 
+//       JOIN Categorias c ON p.CategoriaId = c.id 
+//       JOIN Vendedores v ON p.VendedorId = v.id
+//       WHERE p.Ativo = 1
+//     `;
+    
+//     let params = [];
+    
+//     // Filtro por pesquisa
+//     if (search) {
+//       query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ? OR p.id = ?)`;
+//       params.push(`%${search}%`, `%${search}%`, isNaN(search) ? 0 : parseInt(search));
+//     }
+    
+//     // Filtro por categoria
+//     if (categoria) {
+//       query += ` AND c.TituloCategoria = ?`;
+//       params.push(categoria);
+//     }
+    
+//     query += ` ORDER BY p.DataCadastro DESC`;
+    
+//     const [produtos] = await pool.query(query, params);
+    
+//     res.render('produtos', {
+//       produtos,
+//       searchQuery: search,
+//       categoriaFiltro: categoria,
+//       usuario: req.session.usuario || null
+//     });
+    
+// } catch (error) {
+//     console.error("Erro ao pesquisar produtos:", error);
+//     res.status(500).render('produtos', {
+//       produtos: [],
+//       searchQuery: '',
+//       categoriaFiltro: '',
+//       usuario: req.session.usuario || null,
+//       error: 'Erro ao buscar produtos'
+//     });
+//   }
+// };
+
+
+exports.pesquisarProdutos = async (req, res) => {
+  try {
+    const { search, categoria } = req.query;
+    
+    let query = `
+      SELECT p.*, c.TituloCategoria, v.NomeFantasia as NomeVendedor,
+      CAST(p.Valor AS DECIMAL(10,2)) as Valor
+      FROM Produtos p 
+      JOIN Categorias c ON p.CategoriaId = c.id 
+      JOIN Vendedores v ON p.VendedorId = v.id
+      WHERE p.Ativo = 1
+    `;
+    
+    let params = [];
+    
+    // Filtro por pesquisa
+    if (search) {
+      query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ? 
+                OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
+                OR v.RazaoSocial LIKE ? OR p.id = ?)`;
+      const searchPattern = `%${search}%`;
+      params.push(
+        searchPattern, 
+        searchPattern, 
+        searchPattern, 
+        searchPattern,
+        searchPattern,
+        isNaN(search) ? 0 : parseInt(search)
+      );
+    }
+    
+    // Filtro por categoria (seu colega pode usar isso depois)
+    if (categoria) {
+      query += ` AND c.TituloCategoria = ?`;
+      params.push(categoria);
+    }
+    
+    query += ` ORDER BY p.DataCadastro DESC`;
+    
+    const [produtos] = await pool.query(query, params);
+    
+    res.render('pages/produtos', {
+      produtos,
+      searchQuery: search || '',
+      categoriaFiltro: categoria || '',
+      usuario: req.session.usuario || null
+    });
+    
+  } catch (error) {
+    console.error("Erro ao pesquisar produtos:", error);
+    res.status(500).render('pages/produtos', {
+      produtos: [],
+      searchQuery: '',
+      categoriaFiltro: '',
+      usuario: req.session.usuario || null,
+      error: 'Erro ao buscar produtos'
+    });
+  }
+};
+
 
 
 
