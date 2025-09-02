@@ -225,65 +225,59 @@
 
        
 
-
-        <section class="todos-produtos">
-    <% if (typeof produtos !== 'undefined' && produtos && produtos.length > 0) { %>
-        <% 
-        
-        const produtosPorLinha = 4;
-        let linhaAtual = [];
-        %>
-        
-        <% produtos.forEach(function(produto, index) { %>
-            <% 
-            linhaAtual.push(produto);
-            
-            
-            if (linhaAtual.length === produtosPorLinha || index === produtos.length - 1) {
-            %>
-                <article class="itens-produto">
-                    <% linhaAtual.forEach(function(produtoLinha) { %>
-                        <article class="box-produto">
-                            <a class="link-produto" href="/produto/<%= produtoLinha.id %>">
-                                <img src="<%= produtoLinha.ImgPath ? '/imagens/produtos/' + produtoLinha.ImgPath : 'imagens/produto-placeholder.png' %>" 
-                                     alt="<%= produtoLinha.NomeProduto %>">
-                                <p class="nome-produto"><%= produtoLinha.NomeProduto %></p>
-                                <p class="nome-vendedor">
-                                    <a href="/vendedor/<%= produtoLinha.VendedorId %>">
-                                        <%= produtoLinha.NomeVendedor || 'Vendedor ' + produtoLinha.VendedorId %>
-                                    </a>
-                                </p>
-                                <p class="valor-produto">
-                                     <strong class="current-price">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></strong>
-
-                                </p>
-                                <button class="botao-adicionar" onclick="adicionarAoCarrinho(event, <%= produtoLinha.id %>)">
-                                    ADICIONAR
-                                </button>
-                            </a>
-                        </article>
+<section class="todos-produtos">
+                <% if (typeof produtos !== 'undefined' && produtos && produtos.length > 0) { %>
+                    <% 
+                    const produtosPorLinha = 4;
+                    let linhaAtual = [];
+                    %>
+                    
+                    <% produtos.forEach(function(produto, index) { %>
+                        <% 
+                        linhaAtual.push(produto);
+                        
+                        if (linhaAtual.length === produtosPorLinha || index === produtos.length - 1) {
+                        %>
+                            <article class="itens-produto">
+                                <% linhaAtual.forEach(function(produtoLinha) { %>
+                                    <article class="box-produto">
+                                        <a class="link-produto" href="/produto/<%= produtoLinha.id %>">
+                                           <img src="<%= produtoLinha.ImgPath ? 'imagens/produtos/' + produtoLinha.ImgPath : 'imagens/produto-placeholder.png' %>" 
+                                                 alt="<%= produtoLinha.NomeProduto %>">
+                                            <p class="nome-produto"><%= produtoLinha.NomeProduto %></p>
+                                            <p class="nome-vendedor">
+                                                <a href="/vendedor/<%= produtoLinha.VendedorId %>">
+                                                    <%= produtoLinha.NomeVendedor || 'Vendedor ' + produtoLinha.VendedorId %>
+                                                </a>
+                                            </p>
+                                            <p class="valor-produto">
+                                                <strong class="current-price">R$ <%= Number(produtoLinha.Valor).toFixed(2).replace('.', ',') %></strong>
+                                            </p>
+                                            <button class="botao-adicionar" onclick="adicionarAoCarrinho(event, <%= produtoLinha.id %>)">
+                                                ADICIONAR
+                                            </button>
+                                        </a>
+                                    </article>
+                                <% }); %>
+                            </article>
+                            <%
+                            linhaAtual = []; 
+                        }
+                        %>
                     <% }); %>
-                </article>
-                <%
-                linhaAtual = []; 
-            }
-            %>
-        <% }); %>
-    <% } else { %>
-        <article class="no-results">
-            <p>Nenhum produto encontrado.</p>
-            <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
-                <p>Tente buscar por outros termos ou <a href="/produtos">ver todos os produtos</a></p>
-            <% } %>
-        </article>
-    <% } %>
-</section>
+                <% } else { %>
+                    <article class="no-results">
+                        <p>Nenhum produto encontrado.</p>
+                        <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+                            <p>Tente buscar por outros termos ou <a href="/produtos">ver todos os produtos</a></p>
+                        <% } %>
+                    </article>
+                <% } %>
+            </section>
+        </section>
+    </section>
 
-       </section>
-    
 
-    
-</section>
     <!-- Rodapé -->
     <%- include('../partials/footer'); %>
     
@@ -294,7 +288,5 @@
 
 <script src="js/menuFiltro.js"> </script>
 <script src="js/resumoCarrinho.js"> </script>
-
-
 
 

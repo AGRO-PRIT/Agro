@@ -668,6 +668,16 @@ router.get('/produtos/:id',
     produtosController.buscarProdutoPorId
 );
 
+
+// Rotas existentes
+router.get('/pesquisar', produtosController.pesquisarProdutos);
+
+
+router.get('/destaque/verificar/:produtoId', produtosController.verificarDestaque);
+router.post('/destaque/adicionar', produtosController.adicionarDestaque);
+
+
+
 module.exports = router;
 
 

@@ -4,6 +4,7 @@ const pool = require('../../config/pool-conexoes');
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
+const { verificarPlanoAtivo, podeAdicionarDestaque } = require('../controllers/planosController');
 
 
 const storage = multer.diskStorage({
@@ -99,7 +100,6 @@ exports.listarCategorias = async (req, res) => {
 
 
 
-// // produtosController.js - Adicione este método
 // exports.pesquisarProdutos = async (req, res) => {
 //   try {
 //     const { search, categoria } = req.query;
@@ -117,11 +117,21 @@ exports.listarCategorias = async (req, res) => {
     
 //     // Filtro por pesquisa
 //     if (search) {
-//       query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ? OR p.id = ?)`;
-//       params.push(`%${search}%`, `%${search}%`, isNaN(search) ? 0 : parseInt(search));
+//       query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ? 
+//                 OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
+//                 OR v.RazaoSocial LIKE ? OR p.id = ?)`;
+//       const searchPattern = `%${search}%`;
+//       params.push(
+//         searchPattern, 
+//         searchPattern, 
+//         searchPattern, 
+//         searchPattern,
+//         searchPattern,
+//         isNaN(search) ? 0 : parseInt(search)
+//       );
 //     }
     
-//     // Filtro por categoria
+//     // Filtro por categoria (seu colega pode usar isso depois)
 //     if (categoria) {
 //       query += ` AND c.TituloCategoria = ?`;
 //       params.push(categoria);
@@ -131,16 +141,16 @@ exports.listarCategorias = async (req, res) => {
     
 //     const [produtos] = await pool.query(query, params);
     
-//     res.render('produtos', {
+//     res.render('pages/produtos', {
 //       produtos,
-//       searchQuery: search,
-//       categoriaFiltro: categoria,
+//       searchQuery: search || '',
+//       categoriaFiltro: categoria || '',
 //       usuario: req.session.usuario || null
 //     });
     
-// } catch (error) {
+//   } catch (error) {
 //     console.error("Erro ao pesquisar produtos:", error);
-//     res.status(500).render('produtos', {
+//     res.status(500).render('pages/produtos', {
 //       produtos: [],
 //       searchQuery: '',
 //       categoriaFiltro: '',
@@ -150,14 +160,30 @@ exports.listarCategorias = async (req, res) => {
 //   }
 // };
 
-
 exports.pesquisarProdutos = async (req, res) => {
   try {
     const { search, categoria } = req.query;
     
     let query = `
-      SELECT p.*, c.TituloCategoria, v.NomeFantasia as NomeVendedor,
-      CAST(p.Valor AS DECIMAL(10,2)) as Valor
+      SELECT 
+        p.*, 
+        c.TituloCategoria, 
+        v.NomeFantasia as NomeVendedor,
+        CAST(p.Valor AS DECIMAL(10,2)) as Valor,
+        -- Sistema de scoring para ordenação
+        CASE 
+          WHEN (p.DestaqueManual = 1 OR p.DestaquePlano = 1) THEN 100
+          ELSE 0
+        END AS score_prioridade,
+        -- Informações de destaque
+        p.DestaqueManual as DestaqueIndividual,
+        p.DestaquePlano as DestaquePorPlano,
+        -- Verificar se tem plano ativo
+        (SELECT TipoPlano FROM PlanosVendedores 
+         WHERE VendedorId = v.id 
+         AND Ativo = 1 
+         AND DataExpiracao >= CURDATE() 
+         LIMIT 1) as PlanoVendedor
       FROM Produtos p 
       JOIN Categorias c ON p.CategoriaId = c.id 
       JOIN Vendedores v ON p.VendedorId = v.id
@@ -166,29 +192,20 @@ exports.pesquisarProdutos = async (req, res) => {
     
     let params = [];
     
-    // Filtro por pesquisa
     if (search) {
       query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ? 
                 OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
                 OR v.RazaoSocial LIKE ? OR p.id = ?)`;
       const searchPattern = `%${search}%`;
-      params.push(
-        searchPattern, 
-        searchPattern, 
-        searchPattern, 
-        searchPattern,
-        searchPattern,
-        isNaN(search) ? 0 : parseInt(search)
-      );
+      params.push(searchPattern, searchPattern, searchPattern, searchPattern, searchPattern, isNaN(search) ? 0 : parseInt(search));
     }
     
-    // Filtro por categoria (seu colega pode usar isso depois)
     if (categoria) {
       query += ` AND c.TituloCategoria = ?`;
       params.push(categoria);
     }
     
-    query += ` ORDER BY p.DataCadastro DESC`;
+    query += ` ORDER BY score_prioridade DESC, p.DataCadastro DESC`;
     
     const [produtos] = await pool.query(query, params);
     
@@ -211,7 +228,127 @@ exports.pesquisarProdutos = async (req, res) => {
   }
 };
 
+// Nova função para adicionar destaque
+exports.adicionarDestaque = async (req, res) => {
+  try {
+    const { produtoId, tipo, dias } = req.body;
+    const usuarioId = req.session.usuario?.id;
+    
+    if (!usuarioId) {
+      return res.status(401).json({ error: 'Usuário não autenticado' });
+    }
+    
+    // Verificar se usuário é vendedor e dono do produto
+    const [vendedor] = await pool.query(`
+      SELECT v.id as VendedorId 
+      FROM Vendedores v
+      JOIN Produtos p ON v.id = p.VendedorId
+      WHERE v.UsuarioId = ? AND p.id = ?
+    `, [usuarioId, produtoId]);
+    
+    if (!vendedor.length) {
+      return res.status(403).json({ error: 'Acesso negado' });
+    }
+    
+    const vendedorId = vendedor[0].VendedorId;
+    const verificacao = await podeAdicionarDestaque(vendedorId, produtoId);
+    
+    if (!verificacao.pode) {
+      return res.status(400).json({ 
+        error: 'Limite de destaques atingido',
+        limite: verificacao.limite,
+        atual: verificacao.atual
+      });
+    }
+    
+    // Lógica de pagamento (simulada por enquanto)
+    const valor = tipo === 'individual' ? 9.90 : 0;
+    
+    if (tipo === 'individual') {
+      // Destaque individual pago
+      const destaqueId = await adicionarDestaqueIndividual(produtoId, vendedorId, dias || 30, valor);
+      return res.json({ 
+        success: true, 
+        message: 'Destaque individual adicionado',
+        destaqueId,
+        valor
+      });
+    } else {
+      // Destaque via plano (atualizar lista)
+      await atualizarDestaquesPorPlano(vendedorId);
+      return res.json({ 
+        success: true, 
+        message: 'Destaque via plano atualizado'
+      });
+    }
+    
+  } catch (error) {
+    console.error("Erro ao adicionar destaque:", error);
+    res.status(500).json({ error: 'Erro interno do servidor' });
+  }
+};
 
+
+// controllers/produtoController.js - Adicione esta função
+exports.verificarDestaque = async (req, res) => {
+  try {
+    const { produtoId } = req.params;
+    const usuarioId = req.session.usuario?.id;
+
+    if (!usuarioId) {
+      return res.status(401).json({ error: 'Usuário não autenticado' });
+    }
+
+    // Verificar se usuário é vendedor e dono do produto
+    const [vendedorProduto] = await pool.query(`
+      SELECT v.id as VendedorId, p.* 
+      FROM Vendedores v
+      JOIN Produtos p ON v.id = p.VendedorId
+      WHERE v.UsuarioId = ? AND p.id = ?
+    `, [usuarioId, produtoId]);
+
+    if (!vendedorProduto.length) {
+      return res.status(403).json({ error: 'Acesso negado ou produto não encontrado' });
+    }
+
+    const vendedorId = vendedorProduto[0].VendedorId;
+    const produto = vendedorProduto[0];
+
+    // Verificar plano ativo
+    const plano = await verificarPlanoAtivo(vendedorId);
+    
+    // Verificar se pode adicionar mais destaques
+    const verificacao = await podeAdicionarDestaque(vendedorId, produtoId);
+
+    // Verificar destaque individual ativo
+    const [destaqueIndividual] = await pool.query(`
+      SELECT * FROM ProdutosDestaque 
+      WHERE ProdutoId = ? 
+      AND VendedorId = ?
+      AND Ativo = 1 
+      AND DataExpiracao >= CURDATE()
+    `, [produtoId, vendedorId]);
+
+    const temDestaqueIndividual = destaqueIndividual.length > 0;
+
+    res.json({
+      produto: {
+        id: produto.id,
+        nome: produto.NomeProduto,
+        temDestaqueManual: produto.DestaqueManual === 1,
+        temDestaquePlano: produto.DestaquePlano === 1,
+        temDestaqueIndividual,
+        planoAtivo: plano ? plano.TipoPlano : null
+      },
+      verificacao,
+      destaqueIndividual: temDestaqueIndividual ? destaqueIndividual[0] : null
+    });
+
+  } catch (error) {
+    console.error("Erro ao verificar destaque:", error);
+    res.status(500).json({ error: 'Erro interno do servidor' });
+  }
+};
 
 
 

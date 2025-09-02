@@ -125,7 +125,7 @@ module.exports = {
 
     } catch (error) {
       console.error("Erro ao cadastrar vendedor:", error);
-      if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('vendedores.CNPJ')) {
+      if (error.code === 'ER_DUP_ENTRY' && error.sqlMessage.includes('Vendedores.CNPJ')) {
         return res.render("pages/cadastre-seV", {
           dados: req.body,
           erros: [{ msg: "Este CNPJ já está cadastrado em nossa base de dados" }],
