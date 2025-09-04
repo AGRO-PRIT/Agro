@@ -1,0 +1,49 @@
+<% if (produtos && produtos.length > 0) { %>
+<main class="categoria-section frutas-section" data-initialize-carousel="true">
+
+    <article class="seta">
+        <h2 class="section-title"><%= categoria %></h2>
+        <section class="carousel-container">
+
+            <article class="carousel">
+
+                <% produtos.forEach(produto => { %>
+                    
+                <article class="carousel-item"> 
+                    <a class="link-produto" href="/produto/<%= produto.id %>">
+                        <img src="<%= produto.ImgPath ? '/imagens/produtos/' + produto.ImgPath : 'imagens/produto-placeholder.png' %>" 
+                             alt="<%= produto.NomeProduto %>" class="product-image">
+                        <article class="product-info">
+                            <h3 class="product-name"><%= produto.NomeProduto %></h3>
+                            <p class="seller-name">
+                                <a href="/vendedor/<%= produto.VendedorId %>">
+                                    <%= produto.NomeFantasia || 'Vendedor ' + produto.VendedorId %>
+                                </a>
+                            </p>
+                            <p class="product-price">
+                                <strong class="current-price">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></strong>
+                            </p>
+                            <button class="add-to-cart" onclick="adicionarAoCarrinho(event, <%= produto.id %>)"> 
+                                ADICIONAR 
+                            </button>
+                        </article>
+                    </a>
+                </article>
+                <% }); %>
+            </article>
+        </section>
+        
+        <button class="carousel-control prev"><img src="imagens/seta-esquerda.png"></button>
+        <button class="carousel-control next"><img src="imagens/seta-direita.png"></button>
+    </article>
+
+    <article class="carousel-indicators">
+        <% for(let i = 0; i < Math.ceil(produtos.length / 5); i++) { %>
+            <button class="indicator" data-slide="<%= i %>"></button>
+        <% } %>
+    </article>
+</main>
+
+<% } %>
+
+<script src="js/carroselFrutas.js"> </script>

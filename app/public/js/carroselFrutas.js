@@ -1,3 +1,4 @@
+
 const carousel = document.querySelector('.carousel');
 const items = document.querySelectorAll('.carousel-item');
 const indicators = document.querySelectorAll('.indicator');
@@ -11,6 +12,8 @@ let currentTranslate = 0;
 let prevTranslate = 0;
 let isDragging = false;
 let maxTranslateX;
+
+
 
 // Calculate maxTranslateX dynamically
 function calculateMaxTranslateX() {
@@ -157,3 +160,5 @@ items.forEach(item => {
 
 // Ensure all items are considered for dragging
 carousel.style.width = `${items.length * itemWidthMobile}px`;
+
+

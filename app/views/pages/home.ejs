@@ -48,15 +48,36 @@
             </ul>
         </section>
 
+       <%- include('../partials/carroselFrutas'); %>
+
         <!-- Carrosel 2 FRUTAS -->
 
-        <%- include('../partials/carroselFrutas'); %>
+        
+      
+
+       
+
+        <% if (produtosPorCategoria['Frutas'] && produtosPorCategoria['Frutas'].length > 0) { %>
+        <%- include('../partials/carrossel-categoria', {
+            categoria: 'Frutas', 
+            produtos: produtosPorCategoria['Frutas']
+        }) %>
+    <% } %>
 
                     
         <!-- Carrosel 3 LEGUMES -->
-      
-        <%- include('../partials/carroselLegumes'); %>
+       
+       
 
+    
+
+       <% if (produtosPorCategoria['Legumes'] && produtosPorCategoria['Legumes'].length > 0) { %>
+        <%- include('../partials/carrossel-categoria', {
+            categoria: 'Legumes',
+            produtos: produtosPorCategoria['Legumes']
+        }) %>
+    <% } %>
+    
         <!-- Assinatura Agro -->
 
 
@@ -119,13 +140,14 @@
         <!-- Rodapé -->
         <%- include('../partials/footer'); %>
 
+
+<script src="js/carroselCategoria.js"> </script>
+<script src="js/carrosel3.js"> </script>
+<script src="js/index.js"> </script>
+<script src="js/resumoCarrinho.js"> </script>
+
 </body>
 
 </html>
 
 <!-- Script -->
-
-
-<script src="js/carrosel3.js"> </script>
-<script src="js/index.js"> </script>
-<script src="js/resumoCarrinho.js"> </script>

@@ -1792,7 +1792,7 @@ a {
 
 @media(min-width: 1024px){
 
-.frutas-section, .legumes-section{
+.frutas-section, .categoria-section, .legumes-section{
     width: 95%;
 }
 

@@ -72,7 +72,7 @@
   z-index: 1;
 }
 
-.frutas-section, .legumes-section {
+.frutas-section, .legumes-section, .categoria-section {
   color: #333333;
   border-radius: 15px;
   max-width: 1650px;

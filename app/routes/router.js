@@ -81,9 +81,7 @@ router.get('/testes', function(req, res) {
 });
 
 /* Pagina Nav*/
-router.get('/', function(req, res) {
-    res.render('pages/home');
-});
+router.get('/', produtosController.getHome);
 
 router.get('/carrinho', function(req, res) {
     res.render('pages/carrinho');
