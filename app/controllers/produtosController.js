@@ -662,7 +662,7 @@ exports.getHome = async (req, res) => {
       produtosDestaques: destaques,
       produtosRecentes: recentes,
       categorias: categorias,
-      produtosPorCategoria: produtosPorCategoria,
+      produtosPorCategoria: produtosPorCategoria || {},
       usuario: req.session.usuario || null
     });
 
@@ -672,7 +672,7 @@ exports.getHome = async (req, res) => {
       produtosDestaques: [],
       produtosRecentes: [],
       categorias: [],
-      produtosPorCategoria: {},
+      produtosPorCategoria: produtosPorCategoria || {},
       usuario: req.session.usuario || null
     });
   }

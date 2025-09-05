@@ -88,9 +88,7 @@ router.get('/carrinho', function(req, res) {
 });
 
 /* subnav */
-router.get('/home', function(req, res) {
-    res.render('pages/home');
-});
+router.get('/home', produtosController.getHome);
 
 // REMOVIDO: Rota duplicada para /cadastre-se
 
