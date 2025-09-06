@@ -9,7 +9,7 @@
 
                 <% produtos.forEach(produto => { %>
                     
-                <article class="carousel-item"> 
+                <article class="carousel-item" data-id="<%= produto.id %>">
                     <a class="link-produto" href="/produto/<%= produto.id %>">
                         <img src="<%= produto.ImgPath ? '/imagens/produtos/' + produto.ImgPath : 'imagens/produto-placeholder.png' %>" 
                              alt="<%= produto.NomeProduto %>" class="product-image">
@@ -23,9 +23,12 @@
                             <p class="product-price">
                                 <strong class="current-price">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></strong>
                             </p>
-                            <button class="add-to-cart" onclick="adicionarAoCarrinho(event, <%= produto.id %>)"> 
+                            <!-- <button class="add-to-cart" onclick="adicionarAoCarrinho(event, <%= produto.id %>)"> 
                                 ADICIONAR 
-                            </button>
+                            </button> -->
+
+                          <!-- REMOVA o onclick -->
+<button class="add-to-cart">ADICIONAR</button>
                         </article>
                     </a>
                 </article>

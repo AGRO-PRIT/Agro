@@ -34,7 +34,7 @@ cron.schedule('0 0 * * *', async () => {
       await atualizarDestaquesPorPlano(vendedor.VendedorId);
     }
     
-    console.log(`✅ Destaques atualizados para ${vendedoresComPlano.length} Vendedores`);
+    console.log(` Destaques atualizados para ${vendedoresComPlano.length} Vendedores`);
     
   } catch (error) {
     console.error(' Erro no cron job:', error);

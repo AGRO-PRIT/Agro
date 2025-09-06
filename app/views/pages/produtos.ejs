@@ -7,7 +7,7 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/produtos.css">
-    <link rel="stylesheet" href="css/carroseis.css">
+   
     
 </head>
 
@@ -240,7 +240,7 @@
                         %>
                             <article class="itens-produto">
                                 <% linhaAtual.forEach(function(produtoLinha) { %>
-                                    <article class="box-produto">
+                                    <article class="box-produto" data-id="<%= produtoLinha.id %>">
                                         <a class="link-produto" href="/produto/<%= produtoLinha.id %>">
                                            <img src="<%= produtoLinha.ImgPath ? 'imagens/produtos/' + produtoLinha.ImgPath : 'imagens/produto-placeholder.png' %>" 
                                                  alt="<%= produtoLinha.NomeProduto %>">
@@ -253,9 +253,8 @@
                                             <p class="valor-produto">
                                                 <strong class="current-price">R$ <%= Number(produtoLinha.Valor).toFixed(2).replace('.', ',') %></strong>
                                             </p>
-                                            <button class="botao-adicionar" onclick="adicionarAoCarrinho(event, <%= produtoLinha.id %>)">
-                                                ADICIONAR
-                                            </button>
+                                           
+<button class="add-to-cart">ADICIONAR</button>
                                         </a>
                                     </article>
                                 <% }); %>
@@ -287,6 +286,6 @@
         <!-- Script -->
 
 <script src="js/menuFiltro.js"> </script>
-<script src="js/resumoCarrinho.js"> </script>
+
 
 

@@ -141,24 +141,63 @@ function updateCartSummary() {
     }
 }
 
+async function atualizarQuantidadeNoBanco(produtoId, change) {
+    try {
+        const response = await fetch('/atualizar-quantidade', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                produtoId: produtoId,
+                change: change
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            return { success: true, novaQuantidade: data.novaQuantidade };
+        }
+        return { success: false };
+    } catch (error) {
+        console.error('Erro ao atualizar quantidade:', error);
+        return { success: false };
+    }
+}
 
-function updateQuantity(index, change) {
+
+async function updateQuantity(index, change) {
     if (cartItems[index]) {
-        // Atualiza a quantidade no array cartItems
-        cartItems[index].quantity = (cartItems[index].quantity || 1) + change;
+        const quantidadeAtual = cartItems[index].quantity;
+        const novaQuantidade = quantidadeAtual + change;
 
-        // Evita que a quantidade fique negativa
-        if (cartItems[index].quantity < 1) {
+        // Não deixa quantidade menor que 1
+        if (novaQuantidade < 1) {
             cartItems[index].quantity = 1;
+            return;
         }
 
-        // Atualiza o resumo do carrinho
+        // Atualiza frontend primeiro (feedback instantâneo)
+        cartItems[index].quantity = novaQuantidade;
         updateCartSummary();
+        
+        // Atualiza contador
+        updateCartCountFrontend();
 
-        // Atualiza a contagem total de itens no carrinho
-        const cartCount = document.getElementById('cart-count');
-        cartCount.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
-        cartCount.style.display = 'block'; // Mostra o contador
+        // Atualiza banco de dados (em segundo plano)
+        const resultado = await atualizarQuantidadeNoBanco(cartItems[index].id, change);
+        
+        if (!resultado.success) {
+            // Se falhou no banco, reverte frontend
+            cartItems[index].quantity = quantidadeAtual;
+            updateCartSummary();
+            updateCartCountFrontend();
+            alert('Erro ao atualizar quantidade. Tente novamente.');
+        } else if (resultado.novaQuantidade) {
+            // Sincroniza com possível ajuste do backend
+            cartItems[index].quantity = resultado.novaQuantidade;
+            updateCartSummary();
+        }
     }
 }
 

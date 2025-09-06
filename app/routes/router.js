@@ -10,6 +10,7 @@ const autenticar = require('../models/autenticator-middleware');
 const usuariosController = require("../controllers/usuariosController");
 const vendedoresController = require("../controllers/vendedoresController")
 const clientesController = require("../controllers/clientesController")
+const carrinhoController = require("../controllers/carrinhoController")
 const produtosController = require('../controllers/produtosController');
 const ProdutoModel = require('../models/model-produto');
 const VendedorModel = require('../models/model-vendedor');
@@ -43,6 +44,14 @@ function verificarVendedor(req, res, next) {
         return next();
     }
     res.redirect("/loginV");
+}
+
+
+function verificarUsuario(req, res, next) {
+    if (req.session.usuario && (req.session.usuario.isVendedor || req.session.usuario.isCliente)) {
+        return next();
+    }
+    res.redirect("/escolhaConta");
 }
 
 
@@ -673,6 +682,18 @@ router.get('/destaque/verificar/:produtoId', produtosController.verificarDestaqu
 router.post('/destaque/adicionar', produtosController.adicionarDestaque);
 
 
+
+// Rota POST (para requests do frontend moderno)
+router.post("/addItem", verificarUsuario, carrinhoController.addItem);
+
+// Rota GET (para compatibilidade ou testes diretos no navegador)  
+router.get("/addItem", verificarUsuario, carrinhoController.addItem);
+router.get("/removeItem", verificarUsuario ,carrinhoController.removeItem); 
+router.get("/excluirItem", carrinhoController.excluirItem);
+router.get("/listar-carrinho", carrinhoController.listarcarrinho);
+router.get("/get-carrinho-count", carrinhoController.getCarrinhoCount);
+router.get("/get-carrinho-itens", carrinhoController.getCarrinhoItens);
+router.post("/atualizar-quantidade", carrinhoController.atualizarQuantidade);
 
 module.exports = router;
 
