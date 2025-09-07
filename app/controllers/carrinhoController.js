@@ -64,28 +64,26 @@ addItem: async (req, res) => {
         }
     },
 
-    excluirItem: async (req, res) => {
-        try {
-            if (!req.session.usuario || !req.session.usuario.isCliente) {
-                return res.redirect('/login');
-            }
-
-            const id = req.query.id;
-            const clienteId = req.session.usuario.id;
-
-            await carrinho.excluirItem(id, clienteId);
-            await carrinho.atualizarCarrinho(req);
-            
-            const caminho = req.get('Referer').split('/')[3] === "" ? 
-                '/' : '/' + req.get('Referer').split('/')[3];
-                
-            res.redirect(caminho);
-            
-        } catch (error) {
-            console.log(error);
-            res.redirect('/');
+   // carrinhoController.js - modifique a função excluirItem
+excluirItem: async (req, res) => {
+    try {
+        if (!req.session.usuario || !req.session.usuario.isCliente) {
+            return res.status(401).json({ error: "Não autorizado" });
         }
-    },
+
+        // Recebe o ID do produto do corpo da requisição (POST)
+        const { produtoId } = req.body;
+        const clienteId = req.session.usuario.clienteId;
+
+        await CarrinhoModel.removerItem(produtoId, clienteId);
+        
+        res.json({ success: true });
+        
+    } catch (error) {
+        console.error('Erro ao excluir item:', error);
+        res.status(500).json({ error: 'Erro interno' });
+    }
+},
 
     
 getCarrinhoCount: async (req, res) => {
@@ -173,25 +171,32 @@ atualizarQuantidade: async (req, res) => {
     }
 },
 
-    listarcarrinho: async (req, res) => {
-        try {
-            await carrinho.atualizarCarrinho(req);
-            
-            res.render('pages/carrinho', {
-                autenticado: req.session.usuario || null,
-                carrinho: req.session.carrinho || [],
-                usuario: req.session.usuario || null
-            });
-            
-        } catch (error) {
-            console.log(error);
-            res.render('pages/carrinho', {
-                autenticado: null,
-                carrinho: [],
-                usuario: null
-            });
+// carrinhoController.js - modifique a função listarcarrinho
+listarcarrinho: async (req, res) => {
+    try {
+        await carrinho.atualizarCarrinho(req);
+        
+        // Buscar os itens do carrinho do banco de dados
+        let itensCarrinho = [];
+        if (req.session.usuario && req.session.usuario.clienteId) {
+            itensCarrinho = await CarrinhoModel.buscarPorCliente(req.session.usuario.clienteId);
         }
+        
+        res.render('pages/carrinho', {
+            autenticado: req.session.usuario || null,
+            carrinho: itensCarrinho, // Passando os itens do carrinho
+            usuario: req.session.usuario || null
+        });
+        
+    } catch (error) {
+        console.log(error);
+        res.render('pages/carrinho', {
+            autenticado: null,
+            carrinho: [], // Garantir que carrinho seja sempre definido
+            usuario: null
+        });
     }
+}
 };
 
 module.exports = carrinhoController;

@@ -127,15 +127,17 @@ function setupCarrinhoPage() {
         removeProductButtons[i].addEventListener("click", removeProduct);
     }
 
-        const removeImageButtons = document.getElementsByClassName("removimg");
-        for (var i = 0; i < removeImageButtons.length; i++) {
-            removeImageButtons[i].addEventListener("click", removeProduct);
-        }
+    const removeImageButtons = document.getElementsByClassName("removimg");
+    for (var i = 0; i < removeImageButtons.length; i++) {
+        removeImageButtons[i].addEventListener("click", removeProduct);
+    }
 
         const quantityInputs = document.getElementsByClassName("product-quantity");
         for (var i = 0; i < quantityInputs.length; i++) {
             quantityInputs[i].addEventListener("change", updateTotal);
         }
+
+        setupQuantityInputs();
 
         const increaseQuantityButtons = document.getElementsByClassName("mais");
         for (let i = 0; i < increaseQuantityButtons.length; i++) {
@@ -560,29 +562,98 @@ async function atualizarContadorCarrinho() {
     }
 }
 
-function increaseQuantity(event) {
-    let quantityInput = event.target.parentElement.querySelector(".product-quantity");
-    quantityInput.value = parseInt(quantityInput.value) + 1;
-    updateTotal();
-    updateCartCount();
-}
+// carrinho.js - modifique estas funções
 
-function decreaseQuantity(event) {
-    let quantityInput = event.target.parentElement.querySelector(".product-quantity");
-    if (parseInt(quantityInput.value) > 1) {
-        quantityInput.value = parseInt(quantityInput.value) - 1;
-        updateTotal();
-        updateCartCount();
+async function increaseQuantity(event) {
+    const cartItem = event.target.closest(".cart-item");
+    const productId = cartItem.getAttribute('data-id');
+    const quantityInput = cartItem.querySelector(".product-quantity");
+    
+    try {
+        const response = await fetch('/atualizar-quantidade', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                produtoId: productId,
+                change: 1
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            quantityInput.value = data.novaQuantidade;
+            updateTotal();
+            updateCartCount();
+            await atualizarContadorCarrinho();
+        } else {
+            alert('Erro ao atualizar quantidade');
+        }
+    } catch (error) {
+        console.error('Erro ao aumentar quantidade:', error);
+        alert('Erro ao aumentar quantidade');
     }
 }
 
-function removeProduct(event) {
+async function decreaseQuantity(event) {
     const cartItem = event.target.closest(".cart-item");
-    cartItem.remove();
+    const productId = cartItem.getAttribute('data-id');
+    const quantityInput = cartItem.querySelector(".product-quantity");
+    
+    try {
+        const response = await fetch('/atualizar-quantidade', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                produtoId: productId,
+                change: -1
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            quantityInput.value = data.novaQuantidade;
+            updateTotal();
+            updateCartCount();
+            await atualizarContadorCarrinho();
+        } else {
+            alert('Erro ao atualizar quantidade');
+        }
+    } catch (error) {
+        console.error('Erro ao diminuir quantidade:', error);
+        alert('Erro ao diminuir quantidade');
+    }
+}
 
-    updateTotal();
-    updateCartCount();
-    checkIfCartIsEmpty();
+async function removeProduct(event) {
+    const cartItem = event.target.closest(".cart-item");
+    const productId = cartItem.getAttribute('data-id');
+    
+    try {
+        const response = await fetch('/excluir-item', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ produtoId: productId })
+        });
+        
+        if (response.ok) {
+            cartItem.remove();
+            updateTotal();
+            updateCartCount();
+            checkIfCartIsEmpty();
+            await atualizarContadorCarrinho();
+        } else {
+            alert('Erro ao remover produto do carrinho');
+        }
+    } catch (error) {
+        console.error('Erro ao remover produto:', error);
+        alert('Erro ao remover produto do carrinho');
+    }
 }
 
 function updateCartCount() {
@@ -629,22 +700,82 @@ function checkIfCartIsEmpty() {
     }
 }
 
+// carrinho.js - modifique a função updateTotal
 function updateTotal() {
-    totalAmount = 0;
+    let totalAmount = 0;
     const cartProducts = document.getElementsByClassName("cart-item");
+    
     for (var i = 0; i < cartProducts.length; i++) {
-        const productPrice = parseFloat(cartProducts[i].getElementsByClassName("cart-item-price")[0].innerText.replace("R$", "").replace(",", "."));
-        const productQuantity = cartProducts[i].getElementsByClassName("product-quantity")[0].value;
+        const priceElement = cartProducts[i].getElementsByClassName("cart-item-price")[0];
+        const quantityInput = cartProducts[i].getElementsByClassName("product-quantity")[0];
+        
+        // Extrai o valor numérico do preço
+        const priceText = priceElement.innerText.replace("R$", "").replace(",", ".").trim();
+        const productPrice = parseFloat(priceText);
+        const productQuantity = parseInt(quantityInput.value) || 1;
+        
         totalAmount += productPrice * productQuantity;
     }
 
     totalAmount = totalAmount.toFixed(2);
     totalAmount = totalAmount.replace(".", ",");
+    
     if (document.querySelector(".total strong")) {
         document.querySelector(".total strong").innerText = "R$" + totalAmount;
     }
     if (document.querySelector("#total-value")) {
         document.querySelector("#total-value").innerText = "R$" + totalAmount;
+    }
+}
+
+// carrinho.js - adicione esta função
+function setupQuantityInputs() {
+    const quantityInputs = document.getElementsByClassName("product-quantity");
+    for (var i = 0; i < quantityInputs.length; i++) {
+        quantityInputs[i].addEventListener("change", async function(e) {
+            const cartItem = e.target.closest(".cart-item");
+            const productId = cartItem.getAttribute('data-id');
+            const newQuantity = parseInt(e.target.value);
+            
+            if (newQuantity < 1) {
+                e.target.value = 1;
+                return;
+            }
+            
+            const oldQuantity = parseInt(e.target.getAttribute('data-old-value') || newQuantity);
+            const change = newQuantity - oldQuantity;
+            
+            if (change !== 0) {
+                try {
+                    const response = await fetch('/atualizar-quantidade', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ 
+                            produtoId: productId,
+                            change: change
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        e.target.value = data.novaQuantidade;
+                        updateTotal();
+                        updateCartCount();
+                        await atualizarContadorCarrinho();
+                    } else {
+                        alert('Erro ao atualizar quantidade');
+                        e.target.value = oldQuantity;
+                    }
+                } catch (error) {
+                    console.error('Erro ao atualizar quantidade:', error);
+                    e.target.value = oldQuantity;
+                }
+            }
+            
+            e.target.setAttribute('data-old-value', e.target.value);
+        });
     }
 }
 

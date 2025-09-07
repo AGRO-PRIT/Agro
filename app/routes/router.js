@@ -85,9 +85,12 @@ router.get('/js/menuMobile.js', (req, res) => {
 });
 
 /* Pagina TESTES*/
-router.get('/testes', function(req, res) {
-    res.render('pages/testes');
-});
+// router.get('/testes', function(req, res) {
+//     res.render('pages/testes');
+// });
+
+// No seu router.js, verifique se a rota está assim:
+router.get('/carrinho', carrinhoController.listarcarrinho);
 
 /* Pagina Nav*/
 router.get('/', produtosController.getHome);
@@ -689,6 +692,7 @@ router.post("/addItem", verificarUsuario, carrinhoController.addItem);
 // Rota GET (para compatibilidade ou testes diretos no navegador)  
 router.get("/addItem", verificarUsuario, carrinhoController.addItem);
 router.get("/removeItem", verificarUsuario ,carrinhoController.removeItem); 
+router.post('/excluir-item', carrinhoController.excluirItem);
 router.get("/excluirItem", carrinhoController.excluirItem);
 router.get("/listar-carrinho", carrinhoController.listarcarrinho);
 router.get("/get-carrinho-count", carrinhoController.getCarrinhoCount);

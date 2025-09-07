@@ -23,35 +23,47 @@
 <main class="container">
       <h1>Carrinho de Compras</h1>
 
+        <!-- DEBUG: Verificar se as variáveis estão chegando -->
+        <script>
+            console.log('Dados da página:');
+            console.log('Autenticado:', <%- JSON.stringify(autenticado) %>);
+            console.log('Usuário:', <%- JSON.stringify(usuario) %>);
+            console.log('Carrinho:', <%- JSON.stringify(carrinho) %>);
+        </script>
+
         <section class="conteudo">
 
             <article class="cart-itens">
 
-                <p class="empty-cart-message" style="display: none;">Seu carrinho está vazio.</p>
-                <p class="empty-cart-message2" style="display: none;">Adicione produtos para montar seu Carrinho.</p>
+                <p class="empty-cart-message" style="display: <% if (typeof carrinho !== 'undefined' && carrinho.length > 0) { %>none<% } else { %>block<% } %>;">Seu carrinho está vazio.</p>
+                <p class="empty-cart-message2" style="display: <% if (typeof carrinho !== 'undefined' && carrinho.length > 0) { %>none<% } else { %>block<% } %>;">Adicione produtos para montar seu Carrinho.</p>
 
-                <article class="cart-item">
-                    <article class="imagem-Maçã">
-                        <img src="imagens/Frutas/maça.png" alt="Produto 1">
-                    </article>
-                    <article class="details">
-                        <h3 class="cart-product-title">Maçã Fuji (450g)</h3>
-                        <p class="vendor">Nome Do Vendedor</p>
-                        <article class="quantity">
-                            <button class="menos">-</button>
-                            <input type="number" class="product-quantity" value="1" min="1" max="200"> 
-                            <button class="mais">+</button>
+                <% if (typeof carrinho !== 'undefined' && carrinho.length > 0) { %>
+                    <% carrinho.forEach(function(item, index) { %>
+                    <article class="cart-item" data-id="<%= item.Produtosid %>">
+                        <article class="imagem-Maçã">
+                            <img src="<%= item.ImgPath ? '/imagens/produtos/' + item.ImgPath : 'imagens/produto-placeholder.png' %>" alt="<%= item.NomeProduto %>">
+                        </article>
+                        <article class="details">
+                            <h3 class="cart-product-title"><%= item.NomeProduto %></h3>
+                            <p class="vendor">Nome Do Vendedor</p>
+                            <article class="quantity">
+                                <button class="menos">-</button>
+                                <input type="number" class="product-quantity" value="<%= item.Quantidade %>" min="1" max="200"> 
+                                <button class="mais">+</button>
+                            </article>
+                        </article>
+                        
+                        <article class="price">
+                            <h3 class="cart-item-price">R$<%= Number(item.Valor).toFixed(2).replace('.', ',') %></h3>
+                        <article class="remove">
+                            <img class="removimg" src="imagens/icon_lixeira.png" alt="icone de uma lixeira">  
+                            <i class="excluir">Excluir</i> 
                         </article>
                     </article>
-                    
-                    <article class="price">
-                        <h3 class="cart-item-price">R$10,00</h3>
-                    <article class="remove">
-                        <img class="removimg" src="imagens/icon_lixeira.png" alt="icone de uma lixeira">  
-                        <i class="excluir">Excluir</i> 
                     </article>
-                </article>
-                </article>
+                    <% }); %>
+                <% } %>
 
             </article>
            
@@ -61,17 +73,16 @@
 
                         <article class="item">
                             Produtos
-                            (<p class="cart-countTotal">0</p>)             
+                            (<p class="cart-countTotal"><%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + item.Quantidade, 0) : 0 %></p>)             
                             
-                            <strong id="total-value" class="total-pedido">R$000,00</strong>
+                            <strong id="total-value" class="total-pedido">R$<%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + (Number(item.Valor) * item.Quantidade), 0).toFixed(2).replace('.', ',') : '0,00' %></strong>
                         </article>
 
                         <article class="item">
                             Frete:
-                            <strong class="total-pedido2">R$000,00</strong>
+                            <strong class="total-pedido2">R$00,00</strong>
                         </article>
 
-                            
                         <article class="item-cupom">
                             <section>
                                 <label for="toggle-cupom">
@@ -92,7 +103,7 @@
                         <section class="finalizacao">
                         <article class="total">
                             Total: 
-                            <strong>R$000,00</strong>
+                            <strong>R$<%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + (Number(item.Valor) * item.Quantidade), 0).toFixed(2).replace('.', ',') : '0,00' %></strong>
                         </article>
 
                         
@@ -116,229 +127,6 @@
         
         
 </main>
-
-<main class="frutas-section">
-   
-    <article class="seta">
-    <h2 class="section-titleCV">Indicações Semelhantes</h2>
-    <section class="carousel-container">
-        <article class="carousel">
-
-            <section class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/banana.png" alt="Imagem de uma Banana" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Banana Prata (600g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </section>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <strong class="desconto"> -10% OFF </strong>
-                <img src="imagens/Frutas/maça-verde.png" alt="Imagem de uma Amora" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Maçã Verde (500g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price">
-                        <strong class="old-price">R$ 10,00</strong>
-                        <strong class="current-price">R$ 9,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/maça.png" alt="Imagem de uma Maçã Fuji" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Maçã Fuji (450g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <strong class="desconto"> -10% OFF </strong>
-                <img src="imagens/Frutas/amora.png" alt="Imagem de uma Amora" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Amora Preta (300g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price">
-                        <strong class="old-price">R$ 10,00</strong>
-                        <strong class="current-price">R$ 9,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/laranja.png" alt="Imagem de uma Laranja" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Laranja Lima (160g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/abacate.png" alt="Imagem de uma Abacate" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Abacate (Unidade)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <strong class="desconto"> -10% OFF </strong>
-                <img src="imagens/Frutas/morango.png" alt="Imagem de um Morango" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Morango (250g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price">
-                        <strong class="old-price">R$ 10,00</strong>
-                        <strong class="current-price">R$ 9,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/limão.png" alt="Imagem de um Limão" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Limão Tahiti (300g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <strong class="desconto"> -10% OFF </strong>
-                <img src="imagens/Frutas/melancia.png" alt="Imagem de uma Laranja" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Melancia (Unidade)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price">
-                        <strong class="old-price">R$ 10,00</strong>
-                        <strong class="current-price">R$ 9,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/amora-vermelha.png" alt="Imagem de uma Framboesa" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Framboesa (125g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/abacaxi.png" alt="Imagem de um Abacaxi" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Abacaxi Pérola (unidade)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <strong class="desconto"> -10% OFF </strong>
-                <img src="imagens/Frutas/kiwi.png" alt="Imagem de um Kiwi" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Kiwi (400g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price">
-                        <strong class="old-price">R$ 10,00</strong>
-                        <strong class="current-price">R$ 9,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/pera.png" alt="Imagem de um Pera" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Pera (500g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <strong class="desconto"> -10% OFF </strong>
-                <img src="imagens/Frutas/goiaba.png" alt="Imagem de uma Goiaba" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name">Goiaba (500g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price">
-                        <strong class="old-price">R$ 10,00</strong>
-                        <strong class="current-price">R$ 9,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-
-            <article class="carousel-item">
-                <a  class="link-produto" href="/produto">
-                <img src="imagens/Frutas/uva-roxa.png" alt="Imagem de uma Uva" class="product-image">
-                <article class="product-info">
-                    <h3 class="product-name"> Uva Roxa (500g)</h3>
-                    <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="add-to-cart"> ADICIONAR </button>
-                </article>
-            </article>
-            </a>
-            
-            <!-- Repetir o bloco "carousel-item" para cada produto -->
-    </article>
-
-            
-
-    </section>
-            <button class="carousel-control prev"><img src="imagens/seta-esquerda.png"></button>
-            <button class="carousel-control next"><img src="imagens/seta-direita.png"></button>
-</article>
-            <article class="carousel-indicators">
-                <button class="indicator"></button>
-                <button class="indicator"></button>
-                <button class="indicator"></button>
-            </article>
-</main>
-
-    <script src="js/carroselFrutas.js"> </script>
 
 
 
