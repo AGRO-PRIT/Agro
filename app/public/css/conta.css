@@ -1065,6 +1065,27 @@
   flex-wrap: wrap;
 }
 
+.endereco-principal {
+    border: 2px solid #4CAF50;
+    background-color: #f8fff8;
+}
+
+.padron.ativo {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-excluir {
+    background: none;
+    border: none;
+    color: #ff4444;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-excluir:hover {
+    color: #cc0000;
+}
 
 /* LINK VERDE JAVASCRIPT */
 

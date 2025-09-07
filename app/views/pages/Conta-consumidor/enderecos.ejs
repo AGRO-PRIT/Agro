@@ -19,17 +19,22 @@
 
        
 
-         <section class="page-container">
+<section class="page-container">
             <section id="enderecos">
                 <article class="carton">
                     <h1 class="Titulos">Endereços</h1>
                     <button id="adicionarEndereco" class="btn-endereco"> + Adicionar novo endereço </button>  
+                    
+                    <!-- Modal para Adicionar -->
                     <section id="formularioEndereco" class="modal-endereco" style="display: none;">
                         <section class="modal-content-endereco">
                             <h1 class="titulo-formulario">Adicionar Endereço</h1>
                             <h1 class="titulo-formulario2">Informações do Endereço</h1>
                             <form id="novoEnderecoForm">
                                 <p class="close">×</p>
+                                <input type="hidden" id="tipoAcao" value="criar">
+                                <input type="hidden" id="enderecoId">
+                                
                                 <input type="text" class="nomeCompletoEndereco" id="nomeCompletoEndereco" 
                                     placeholder="Nome Completo" value="<%= usuario.NomeCompleto || '' %>" required> <br>
                                 <section class="inputs-row">
@@ -42,7 +47,7 @@
                                 <section class="inputs-row">
                                     <input type="text" class="cidadeEndereco" id="cidadeEndereco" placeholder="Cidade" required><br>
                                     <input type="text" class="estadoEndereco" id="estadoEndereco" placeholder="Estado" required><br>
-                                    <input type="text" class="complementoEndereco" id="complementoEndereco" placeholder="Complemento" required><br>
+                                    <input type="text" class="complementoEndereco" id="complementoEndereco" placeholder="Complemento"><br>
                                 </section>
                                 <section class="inputs-row">    
                                     <input type="text" class="RuaEndereco" id="RuaEndereco" placeholder="Rua/Avenida" required><br>
@@ -55,43 +60,47 @@
                     </section>     
                 </article>
 
-                
-
-
-
-<section class="EnderecosAdd" id="listaEnderecos">
-  <% if (enderecos && enderecos.length > 0 && usuario) { %>
-
-      <% enderecos.forEach(function(endereco) { %>
-    <section class="container-enderecos">
-      <section class="interiorEnderecos">
-        <h2><strong><%= endereco.NomeDestinatario %></strong> | <%= endereco.CelularDestinatario %></h2>
-        <% if (endereco.rua) { %>
-          <h2><%= endereco.rua %>, <%= endereco.Numero %> </h2>
-          <h2>Complemento: <%= endereco.Complemento %></h2>
-          <h2><%= endereco.bairro %>, <%= endereco.cidade %> - <%= endereco.estado %></h2>
-        <% } else { %>
-          <h2>CEP: <%= endereco.CEP %>, Número: <%= endereco.Numero %></h2>
-        <% } %>
-      </section>
-      <button class="padron">PADRÃO</button>
-      <article class="edition">
-        <p>Editar | Excluir</p>
-        <button class="btn-padron">Remover como padrão</button>
-      </article>
-    </section>
-  <% }); %>
-
-    <% } else { %>
-    <p>Nenhum endereço cadastrado ainda.</p>
-  <% } %>
-</section>
-               
-</section>
-
+                <!-- Lista de Endereços -->
+                <section class="EnderecosAdd" id="listaEnderecos">
+                    <% if (enderecos && enderecos.length > 0 && usuario) { %>
+                        <% enderecos.forEach(function(endereco) { %>
+                            <section class="container-enderecos <%= endereco.is_principal ? 'endereco-principal' : '' %>" data-endereco-id="<%= endereco.id %>">
+                                <section class="interiorEnderecos">
+                                    <h2><strong><%= endereco.NomeDestinatario %></strong> | <%= endereco.CelularDestinatario %></h2>
+                                    <% if (endereco.rua) { %>
+                                        <h2><%= endereco.rua %>, <%= endereco.Numero %> </h2>
+                                        <h2>Complemento: <%= endereco.Complemento %></h2>
+                                        <h2><%= endereco.bairro %>, <%= endereco.cidade %> - <%= endereco.estado %></h2>
+                                    <% } else { %>
+                                        <h2>CEP: <%= endereco.CEP %>, Número: <%= endereco.Numero %></h2>
+                                        <h2>Complemento: <%= endereco.Complemento %></h2>
+                                    <% } %>
+                                </section>
+                                
+                                <% if (endereco.is_principal) { %>
+                                    <button class="padron ativo">PRINCIPAL</button>
+                                <% } else { %>
+                                    <form action="/enderecos/<%= endereco.id %>/principal" method="POST" style="display: inline;">
+                                        <button type="submit" class="padron">DEFINIR COMO PRINCIPAL</button>
+                                    </form>
+                                <% } %>
+                                
+                                <article class="edition">
+                                    <button class="btn-editar" data-endereco='<%= JSON.stringify(endereco) %>'>Editar</button> | 
+                                    <form action="/enderecos/<%= endereco.id %>/excluir" method="POST" style="display: inline;">
+                                        <button type="submit" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este endereço?')">Excluir</button>
+                                    </form>
+                                </article>
+                            </section>
+                        <% }); %>
+                    <% } else { %>
+                        <p>Nenhum endereço cadastrado ainda.</p>
+                    <% } %>
+                </section>
             </section>
         </section>
     </main>
+
 
 
             
@@ -105,5 +114,50 @@
 <script src="js/darkmode.js" defer></script>
 <script src="js/imagens.js"></script>
 <script src="js/formularioEndereco.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Função para preencher o formulário com dados do endereço
+    function preencherFormularioEdicao(endereco) {
+        document.getElementById('tipoAcao').value = 'editar';
+        document.getElementById('enderecoId').value = endereco.id;
+        document.getElementById('nomeCompletoEndereco').value = endereco.NomeDestinatario || '';
+        document.getElementById('numeroCelularEndereco').value = endereco.CelularDestinatario || '';
+        document.getElementById('CEPEndereco').value = endereco.CEP || '';
+        document.getElementById('numeroEndereco').value = endereco.Numero || '';
+        document.getElementById('complementoEndereco').value = endereco.Complemento || '';
+        
+        // Preencher dados do CEP se disponíveis
+        if (endereco.rua) {
+            document.getElementById('RuaEndereco').value = endereco.rua || '';
+            document.getElementById('bairroEndereco').value = endereco.bairro || '';
+            document.getElementById('cidadeEndereco').value = endereco.cidade || '';
+            document.getElementById('estadoEndereco').value = endereco.estado || '';
+        }
+        
+        // Atualizar título do modal
+        document.querySelector('.titulo-formulario').textContent = 'Editar Endereço';
+        document.getElementById('formularioEndereco').style.display = 'flex';
+    }
+
+    // Adicionar evento de clique nos botões de editar
+    document.querySelectorAll('.btn-editar').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const enderecoData = JSON.parse(this.getAttribute('data-endereco'));
+            preencherFormularioEdicao(enderecoData);
+        });
+    });
+
+    // Botão para adicionar novo endereço (limpar formulário)
+    document.getElementById('adicionarEndereco').addEventListener('click', function() {
+        document.getElementById('tipoAcao').value = 'criar';
+        document.getElementById('enderecoId').value = '';
+        document.querySelector('.titulo-formulario').textContent = 'Adicionar Endereço';
+        
+        // Limpar formulário
+        document.getElementById('novoEnderecoForm').reset();
+        document.getElementById('formularioEndereco').style.display = 'flex';
+    });
+});
+</script>
 
 

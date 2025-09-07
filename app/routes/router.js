@@ -538,14 +538,7 @@ const vendedorId = vendedor.id;
 // router.get('/enderecos', verificarCliente, enderecosController.exibirEnderecos);
 
 
-router.get("/enderecos", verificarCliente, enderecosController.exibirEnderecos, (req, res) => {
-  res.render("pages/Conta-consumidor/enderecos");
-});
 
-
-
-
-router.post('/enderecos', verificarCliente, enderecosController.adicionarEndereco);
 
 
 router.get('/email-nao-verificado', (req, res) => {
@@ -699,6 +692,14 @@ router.get("/get-carrinho-count", carrinhoController.getCarrinhoCount);
 router.get("/get-carrinho-itens", carrinhoController.getCarrinhoItens);
 router.post("/atualizar-quantidade", carrinhoController.atualizarQuantidade);
 
+router.get("/enderecos", verificarCliente, enderecosController.exibirEnderecos, (req, res) => {
+  res.render("pages/Conta-consumidor/enderecos");
+});
+
+router.post('/enderecos', verificarCliente, enderecosController.adicionarEndereco);
+router.post('/enderecos/:id/principal', enderecosController.definirComoPrincipal);
+router.post('/enderecos/:id/excluir', enderecosController.excluirEndereco);
+router.post('/enderecos/:id/editar', enderecosController.processarEdicao);
 module.exports = router;
 
 
