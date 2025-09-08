@@ -16,6 +16,7 @@ const ProdutoModel = require('../models/model-produto');
 const VendedorModel = require('../models/model-vendedor');
 const perfilController = require('../controllers/perfilController');
 const PerfilModel = require('../models/model-perfil');
+const checkoutController = require('../controllers/checkoutController');
 
 
 
@@ -350,9 +351,17 @@ router.get('/vendedor', function(req, res) {
 });
 
 // carrinho
-router.get('/finalizar-carrinho-endereco', function(req, res) {
-    res.render('pages/finalizar-carrinho-endereco');
-});
+// router.get('/finalizar-carrinho-endereco', function(req, res) {
+//     res.render('pages/finalizar-carrinho-endereco');
+// });
+
+// No router.js, substitua a rota complexa por:
+router.get('/finalizar-carrinho-endereco', checkoutController.selecionarEndereco);
+
+router.get('/finalizar-carrinho-endereco', checkoutController.selecionarEndereco);
+// router.post('/finalizar-carrinho-endereco', checkoutController.processarEndereco);
+// router.get('/finalizar-carrinho-pagamento', checkoutController.selecionarPagamento);
+
 
 router.get('/finalizar-carrinho-cartao', function(req, res) {
     res.render('pages/finalizar-carrinho-cartao');

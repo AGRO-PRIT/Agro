@@ -1234,6 +1234,21 @@
     text-align: left;
 }
 
+.complementoEndereco {
+    width: 60%;
+    height: 40px;
+    font-size: 1.1em;
+    margin-top: 10px;
+    padding: 2px 2px 2px 10px;
+    border-radius: 10px;
+    border: 1px solid #493a31;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+    color: #999999;
+    text-align: left;
+}
+
 .numeroEndereco {
     width: 30%;
     height: 40px;
@@ -1273,7 +1288,7 @@
     line-height: normal;
 }
 
-.botaoadd-endereco{
+.botaoadd-endereco {
     width: 200px;
     height: 45px;
     font-size: 1.3em;

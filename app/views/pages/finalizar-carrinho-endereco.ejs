@@ -7,6 +7,9 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/faca-box.css">
     <link rel="stylesheet" href="css/faca-box3.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/conta.css">
+    <link rel="stylesheet" href="css/perfil.css">
 </head>
 
 <body>  
@@ -18,46 +21,119 @@
 
 
 
-<main class="geralBox">
-    <h1 class="titulo-faca-box">Finalizando seu pedido</h1>
-    
-    <section class="EnderecosTotalBox">
-        <h2 class="tiitleEnderecosBox">Endereços</h2>
+ <main class="geralBox">
+        <h1 class="titulo-faca-box">Finalizando seu pedido</h1>
+        
+        <section class="EnderecosTotalBox">
+            <h2 class="tiitleEnderecosBox">Endereços de Entrega</h2>
 
-            <section class="InteriorEnderecos">
-                <article class="tituloprimarioAddress">
-                    <h3 class="tittleAddress"> Casa do Usuario1 | (+55) 1100000000</h3>
-                    <p class="editionTittle">Editar | Excluir</p>
-                </article>
-                    <h3 class="tittleAddress">Rua Joaninha, 404 - Bairro do Kiko</h3>
-                    <h3 class="tittleAddress">Carpazinha, São Paulo, 00000000</h3>
-            </section>
-
-            <section class="InteriorEnderecos">
-                <article class="tituloprimarioAddress">
-                    <h3 class="tittleAddress"> Casa do Usuario2 | (+55) 1100000000</h3>
-                    <p class="editionTittle">Editar | Excluir</p>
-                </article>
-                    <h3 class="tittleAddress">Rua Joaninha, 404 - Bairro do Kiko</h3>
-                    <article class="tituloprimarioAddress">
-                    <h3 class="tittleAddress">Carpazinha, São Paulo, 00000000</h3>
-                    <button class="selecaoEnderess">SELECIONAR</button>
-                </article>
-            </section>
-            <button class="AddEnderess">+ Adicionar outro Endereço</button>
-    </section>
+            <!-- Lista de Endereços -->
+            <div id="listaEnderecosCheckout">
+                <% if (enderecos && enderecos.length > 0) { %>
+                    <% enderecos.forEach(function(endereco) { %>
+                       <section class="InteriorEnderecos <%= enderecoSelecionado === endereco.id ? 'endereco-selecionado' : '' %>" 
+        data-endereco-id="<%= endereco.id %>">
     
-    <article class="buttons">
-        <a href="/carrinho">
-            <button class="proximoBoxLeft">VOLTAR</button>
-        </a>
-        <a href="/finalizar-carrinho-cartao">
-            <button class="proximoBoxRight">PRÓXIMO</button>
-        </a>
+ <article class="tituloprimarioAddress">
+    <h3 class="tittleAddress">
+        <strong><%= endereco.NomeDestinatario %></strong> | <%= endereco.CelularDestinatario %>
+        <!-- <% if (endereco.is_principal) { %>
+            <span class="badge-principal">PRINCIPAL</span>
+        <% } %> -->
+    </h3>
+    
+    <p class="editionTittle">
+        <button class="btn-editar-checkout" data-endereco='<%= JSON.stringify(endereco) %>'>
+            Editar
+        </button> | 
+        <button class="btn-excluir-checkout" data-endereco-id="<%= endereco.id %>">
+            Excluir
+        </button>
+    </p>
+</article>
+    
+    <% if (endereco.rua) { %>
+        <h3 class="tittleAddress"><%= endereco.rua %>, <%= endereco.Numero %></h3>
+        <% if (endereco.Complemento) { %>
+            <h3 class="tittleAddress">Complemento: <%= endereco.Complemento %></h3>
+        <% } %>
+        <h3 class="tittleAddress"><%= endereco.bairro %>, <%= endereco.cidade %> - <%= endereco.estado %></h3>
+    <% } else { %>
+        <h3 class="tittleAddress">CEP: <%= endereco.CEP %>, Número: <%= endereco.Numero %></h3>
+        <% if (endereco.Complemento) { %>
+            <h3 class="tittleAddress">Complemento: <%= endereco.Complemento %></h3>
+        <% } %>
+    <% } %>
+    
+    <article class="tituloprimarioAddress">
+       
+        
+        <% if (enderecoSelecionado === endereco.id) { %>
+            <button class="selecaoEnderess selecionado">SELECIONADO ✓</button>
+        <% } else { %>
+            <button class="selecaoEnderess" data-endereco-id="<%= endereco.id %>">SELECIONAR</button>
+        <% } %>
     </article>
+</section>
+                    <% }); %>
+                <% } else { %>
+                    <p>Nenhum endereço cadastrado. Adicione um endereço para continuar.</p>
+                <% } %>
+            </div>
 
-</main>
-</main>
+            <button class="AddEnderess" id="adicionarEnderecoCheckout">+ Adicionar outro Endereço</button>
+        </section>
+        
+        <!-- Formulário de Endereço (Modal) - Mesmo do outro -->
+        <section id="formularioEnderecoCheckout" class="modal-endereco" style="display: none;">
+            <section class="modal-content-endereco">
+                <h1 class="titulo-formulario" id="tituloModalCheckout">Adicionar Endereço</h1>
+                <h1 class="titulo-formulario2">Informações do Endereço</h1>
+                <form id="novoEnderecoFormCheckout" class="novoEnderecoFormCheckout">
+                    <p class="close" onclick="fecharModalCheckout()">×</p>
+                    <input type="hidden" id="tipoAcaoCheckout" value="criar">
+                    <input type="hidden" id="enderecoIdCheckout">
+                    
+                    <input type="text" class="nomeCompletoEndereco" id="nomeCompletoEnderecoCheckout" 
+                        placeholder="Nome Completo" value="<%= usuario.NomeCompleto || '' %>" required> <br>
+                    
+                    <section class="inputs-row">
+                        <input type="text" class="numeroCelularEndereco" id="numeroCelularEnderecoCheckout" 
+                            placeholder="Celular" value="<%= usuario.Celular || '' %>" required pattern="\(\d{2}\) \d{4,5}-\d{4}"> <br>
+                        <input type="text" class="CEPEndereco" id="CEPEnderecoCheckout" placeholder="CEP" required> <br>
+                        <p id="cep-mensagem-checkout" style="color: red;"></p>
+                    </section>
+                   
+                    <section class="inputs-row">
+                        <input type="text" class="cidadeEndereco" id="cidadeEnderecoCheckout" placeholder="Cidade" required><br>
+                        <input type="text" class="estadoEndereco" id="estadoEnderecoCheckout" placeholder="Estado" required><br>
+                        <input type="text" class="complementoEndereco" id="complementoEnderecoCheckout" placeholder="Complemento"><br>
+                    </section>
+                    
+                    <section class="inputs-row">    
+                        <input type="text" class="RuaEndereco" id="RuaEnderecoCheckout" placeholder="Rua/Avenida" required><br>
+                        <input type="text" class="bairroEndereco" id="bairroEnderecoCheckout" placeholder="Bairro" required><br>
+                        <input type="text" class="numeroEndereco" id="numeroEnderecoCheckout" placeholder="Número" required><br>
+                    </section> 
+                    
+                    <button type="submit" class="botaoadd-endereco">Salvar Endereço</button>
+                </form>
+            </section>
+        </section>
+
+        <!-- Form hidden para enviar o endereço selecionado -->
+        <form id="formEnderecoSelecionado" action="/checkout/selecionar-endereco" method="POST" style="display: none;">
+            <input type="hidden" name="enderecoId" id="inputEnderecoSelecionado">
+        </form>
+        
+        <article class="buttons">
+            <a href="/carrinho">
+                <button class="proximoBoxLeft">VOLTAR</button>
+            </a>
+            <button class="proximoBoxRight" id="btnProximo" <%= !enderecoSelecionado ? 'disabled' : '' %>>PRÓXIMO</button>
+        </article>
+    </main>
+
 
    <!-- Rodapé -->
     
@@ -71,5 +147,246 @@
 <!-- Script -->
  
 
-<script src="js/carroselBox.js"> </script>
+
+<script defer>
+// Variável global para armazenar o endereço selecionado
+let enderecoSelecionadoId = '<%= enderecoSelecionado || "" %>';
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Selecionar endereço
+    document.querySelectorAll('.selecaoEnderess').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const enderecoId = this.getAttribute('data-endereco-id');
+            
+            // Atualizar visualmente
+            document.querySelectorAll('.InteriorEnderecos').forEach(el => {
+                el.classList.remove('endereco-selecionado');
+            });
+            this.closest('.InteriorEnderecos').classList.add('endereco-selecionado');
+            
+            // Atualizar botões
+            document.querySelectorAll('.selecaoEnderess').forEach(b => {
+                b.textContent = 'SELECIONAR';
+                b.classList.remove('selecionado');
+            });
+            this.textContent = 'SELECIONADO ✓';
+            this.classList.add('selecionado');
+            
+            // Habilitar botão próximo
+            document.getElementById('btnProximo').disabled = false;
+            
+            // Salvar seleção
+            enderecoSelecionadoId = enderecoId;
+        });
+    });
+
+    // Botão Próximo
+    document.getElementById('btnProximo').addEventListener('click', function() {
+        if (enderecoSelecionadoId) {
+            document.getElementById('inputEnderecoSelecionado').value = enderecoSelecionadoId;
+            document.getElementById('formEnderecoSelecionado').submit();
+        }
+    });
+
+    // Abrir modal para adicionar endereço
+    document.getElementById('adicionarEnderecoCheckout').addEventListener('click', function() {
+        abrirModalCheckout('criar');
+    });
+
+// ✅ BOTÕES DE EDITAR - CORRETO
+    document.querySelectorAll('.btn-editar-checkout').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const enderecoData = JSON.parse(this.getAttribute('data-endereco'));
+            abrirModalCheckout('editar', enderecoData);
+        });
+    });
+
+    // ✅ BOTÕES DE EXCLUIR - CORRETO
+ // ✅ BOTÕES DE EXCLUIR - CORRIGIDO
+document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const enderecoId = this.getAttribute('data-endereco-id');
+        console.log('🗑️ Tentando excluir endereço ID:', enderecoId);
+        
+        if (confirm('Tem certeza que deseja excluir este endereço?')) {
+            fetch(`/enderecos/${enderecoId}/excluir`, { 
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => {
+                console.log('📤 Status da resposta:', response.status);
+                
+                // Verifica se a resposta é JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    throw new TypeError('O servidor não retornou JSON');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('📥 Resposta JSON:', data);
+                if (data.success) {
+                    alert('✅ ' + data.message);
+                    window.location.reload();
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('💥 Erro:', error);
+                alert('Erro ao comunicar com o servidor. Verifique o console para detalhes.');
+            });
+        }
+    });
+});
+
+    // ✅ CONSULTA CEP - NO LUGAR CORRETO
+    document.getElementById('CEPEnderecoCheckout').addEventListener('blur', function() {
+        const cep = this.value.replace(/\D/g, '');
+        const mensagem = document.getElementById('cep-mensagem-checkout');
+
+        if (cep.length !== 8) {
+            mensagem.textContent = 'CEP inválido.';
+            return;
+        }
+
+        fetch(`https://viacep.com.br/ws/${cep}/json/`)
+            .then(response => response.json())
+            .then(data => {
+                if (!data.erro) {
+                    mensagem.textContent = '';
+                    document.getElementById('RuaEnderecoCheckout').value = data.logradouro || '';
+                    document.getElementById('bairroEnderecoCheckout').value = data.bairro || '';
+                    document.getElementById('cidadeEnderecoCheckout').value = data.localidade || '';
+                    document.getElementById('estadoEnderecoCheckout').value = data.uf || '';
+                } else {
+                    mensagem.textContent = 'CEP não encontrado.';
+                }
+            })
+            .catch((error) => {
+                console.error(error);
+                mensagem.textContent = 'Erro ao consultar o CEP.';
+            });
+    });
+
+    // ✅ FORMATAÇÃO CEP
+    document.getElementById('CEPEnderecoCheckout').addEventListener('input', function() {
+        formatarCEP(this);
+    });
+
+    function formatarCEP(input) {
+        const value = input.value.replace(/\D/g, '');
+        if (value.length <= 8) {
+            input.value = value.replace(/(\d{5})(\d{3})/, '$1-$2');
+        }
+    }
+
+    // ✅ FORMATAÇÃO CELULAR
+    function formatCelular(event) {
+        const value = event.target.value.replace(/\D/g, '');
+        event.target.value = value.replace(/(\d{2})(\d)/, '($1) $2')
+                                .replace(/(\d{4,5})(\d{4})$/, '$1-$2');
+    }
+
+    document.getElementById('numeroCelularEnderecoCheckout').addEventListener('input', formatCelular);
+    document.getElementById('numeroCelularEnderecoCheckout').setAttribute('maxlength', '15');
+
+    // ✅ BOTÃO FECHAR MODAL
+    document.querySelector('.modal-content-endereco .close').addEventListener('click', fecharModalCheckout);
+
+    // ✅ FORMULÁRIO SUBMIT - CORRETO
+    document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        const tipoAcao = document.getElementById('tipoAcaoCheckout').value;
+        const enderecoId = document.getElementById('enderecoIdCheckout').value;
+        
+        console.log('📤 Enviando formulário...', { tipoAcao, enderecoId });
+        
+        const formData = {
+            nomeCompletoEndereco: document.getElementById('nomeCompletoEnderecoCheckout').value,
+            numeroCelularEndereco: document.getElementById('numeroCelularEnderecoCheckout').value,
+            CEPEndereco: document.getElementById('CEPEnderecoCheckout').value,
+            numeroEndereco: document.getElementById('numeroEnderecoCheckout').value,
+            complementoEndereco: document.getElementById('complementoEnderecoCheckout').value || ''
+        };
+
+        console.log('📦 Dados do formulário:', formData);
+
+        let url, method;
+        
+        if (tipoAcao === 'editar') {
+            url = `/enderecos/${enderecoId}/editar`;
+            method = 'POST';
+        } else {
+            url = '/enderecos';
+            method = 'POST';
+        }
+
+        try {
+            console.log('🌐 Enviando para:', url);
+            const response = await fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+            console.log('📥 Resposta do servidor:', result);
+            
+            if (response.ok) {
+                alert(result.message || 'Endereço salvo com sucesso!');
+                window.location.reload();
+            } else {
+                alert(result.message || 'Erro ao salvar endereço');
+            }
+        } catch (error) {
+            console.error('💥 Erro:', error);
+            alert('Erro ao conectar com o servidor');
+        }
+    });
+
+    // ✅ FUNÇÕES MODAL
+    function abrirModalCheckout(acao, enderecoData = null) {
+        const modal = document.getElementById('formularioEnderecoCheckout');
+        const titulo = document.getElementById('tituloModalCheckout');
+        
+        if (acao === 'editar' && enderecoData) {
+            titulo.textContent = 'Editar Endereço';
+            document.getElementById('tipoAcaoCheckout').value = 'editar';
+            document.getElementById('enderecoIdCheckout').value = enderecoData.id;
+            
+            // Preencher campos
+            document.getElementById('nomeCompletoEnderecoCheckout').value = enderecoData.NomeDestinatario || '';
+            document.getElementById('numeroCelularEnderecoCheckout').value = enderecoData.CelularDestinatario || '';
+            document.getElementById('CEPEnderecoCheckout').value = enderecoData.CEP || '';
+            document.getElementById('numeroEnderecoCheckout').value = enderecoData.Numero || '';
+            document.getElementById('complementoEnderecoCheckout').value = enderecoData.Complemento || '';
+            
+            // Preencher dados do CEP se disponíveis
+            if (enderecoData.rua) {
+                document.getElementById('RuaEnderecoCheckout').value = enderecoData.rua || '';
+                document.getElementById('bairroEnderecoCheckout').value = enderecoData.bairro || '';
+                document.getElementById('cidadeEnderecoCheckout').value = enderecoData.cidade || '';
+                document.getElementById('estadoEnderecoCheckout').value = enderecoData.estado || '';
+            }
+        } else {
+            titulo.textContent = 'Adicionar Endereço';
+            document.getElementById('tipoAcaoCheckout').value = 'criar';
+            document.getElementById('novoEnderecoFormCheckout').reset();
+        }
+        
+        modal.style.display = 'flex';
+    }
+
+    function fecharModalCheckout() {
+        document.getElementById('formularioEnderecoCheckout').style.display = 'none';
+    }
+
+}); 
+</script>
 

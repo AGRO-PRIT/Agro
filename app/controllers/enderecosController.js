@@ -138,74 +138,103 @@ definirComoPrincipal: async (req, res) => {
 
 excluirEndereco: async (req, res) => {
     try {
+        console.log('🗑️ Tentando excluir endereço ID:', req.params.id);
+        
         const usuarioId = req.session.usuario.id;
         const enderecoId = req.params.id;
         
-        // Verificar se é o endereço principal antes de excluir
+        // Verificar se o endereço existe e pertence ao usuário
         const endereco = await LogradouroModel.findById(enderecoId);
         
-        if (endereco && endereco.is_principal) {
-            req.flash('erro', 'Não é possível excluir o endereço principal. Defina outro como principal primeiro.');
-            return res.redirect('/enderecos');
+        if (!endereco) {
+            console.log('❌ Endereço não encontrado');
+            return res.status(404).json({ 
+                success: false, 
+                message: 'Endereço não encontrado' 
+            });
         }
         
-        await LogradouroModel.delete(enderecoId);
+        if (endereco.UsuarioId !== usuarioId) {
+            console.log('❌ Endereço não pertence ao usuário');
+            return res.status(403).json({ 
+                success: false, 
+                message: 'Este endereço não pertence a você' 
+            });
+        }
         
-        req.flash('sucesso', 'Endereço excluído com sucesso!');
-        res.redirect('/enderecos');
+        // Verificar se é o endereço principal
+        if (endereco.is_principal) {
+            console.log('❌ Tentativa de excluir endereço principal');
+            return res.status(400).json({ 
+                success: false, 
+                message: 'Não é possível excluir o endereço principal' 
+            });
+        }
+        
+        // Excluir o endereço
+        const excluido = await LogradouroModel.delete(enderecoId);
+        
+        if (excluido) {
+            console.log('✅ Endereço excluído com sucesso');
+            return res.status(200).json({ 
+                success: true, 
+                message: 'Endereço excluído com sucesso!' 
+            });
+        } else {
+            console.log('❌ Erro ao excluir endereço');
+            return res.status(500).json({ 
+                success: false, 
+                message: 'Erro ao excluir endereço' 
+            });
+        }
+        
     } catch (error) {
-        console.error('Erro ao excluir endereço:', error);
-        req.flash('erro', 'Erro ao excluir endereço');
-        res.redirect('/enderecos');
+        console.error('💥 Erro ao excluir endereço:', error);
+        return res.status(500).json({ 
+            success: false, 
+            message: 'Erro interno do servidor' 
+        });
     }
 },
 
- adicionarEndereco: async (req, res) => {
+// No enderecosController.js - função adicionarEndereco
+adicionarEndereco: async (req, res) => {
     try {
-        
+        console.log('📍 Dados recebidos para CRIAR:', req.body);
         
         const usuarioId = req.session.usuario.id;
-        const { 
-            nomeCompletoEndereco, 
-            numeroCelularEndereco, 
-            CEPEndereco, 
-            numeroEndereco, 
-            complementoEndereco 
-        } = req.body;
-
-        
+        const { nomeCompletoEndereco, numeroCelularEndereco, CEPEndereco, numeroEndereco, complementoEndereco } = req.body;
 
         if (!CEPEndereco || !numeroEndereco) {
-           
             return res.status(400).json({ 
-                message: 'CEP e Número são campos obrigatórios',
-                receivedData: req.body
+                success: false,
+                message: 'CEP e Número são campos obrigatórios' 
             });
         }
 
+        await LogradouroModel.create({
+            Numero: numeroEndereco,
+            CEP: CEPEndereco.replace(/\D/g, ''),
+            Complemento: complementoEndereco || null,
+            NomeDestinatario: nomeCompletoEndereco || null,
+            CelularDestinatario: numeroCelularEndereco || null,
+            UsuarioId: usuarioId
+        });
 
-      
-      await LogradouroModel.create({
-        Numero: numeroEndereco,
-        CEP: CEPEndereco.replace(/\D/g, ''),
-        Complemento: complementoEndereco || null,
-        NomeDestinatario: nomeCompletoEndereco || null,
-        CelularDestinatario: numeroCelularEndereco || null,
-        UsuarioId: usuarioId
-      });
+        // ✅ Retorne status 200 com success: true
+        res.status(200).json({ 
+            success: true, 
+            message: 'Endereço adicionado com sucesso!' 
+        });
 
-      req.flash('sucesso', 'Endereço adicionado com sucesso!');
-      res.redirect('/enderecos');
     } catch (error) {
-      console.error('Erro ao adicionar endereço:', error);
-      res.render('pages/Conta-consumidor/enderecos', {
-        usuario: req.session.usuario,
-        enderecos: [],
-        erros: [{ msg: 'Erro ao adicionar endereço' }],
-        sucesso: null
-      });
+        console.error('Erro ao adicionar endereço:', error);
+        res.status(500).json({ 
+            success: false,
+            message: 'Erro ao adicionar endereço' 
+        });
     }
-  }
+},
 };
 
 
