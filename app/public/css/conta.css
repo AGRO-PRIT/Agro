@@ -1724,12 +1724,23 @@ font-size: 0.65em;
     margin-left: 1%;
 }
 
+.modal-content-endereco {
+    background-color: var(--corlayouts);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 95%;
+    height: 62%;
+    text-align: center;
+    position: relative;
+}
+
 }
 
 
 /* Tablets */
 
-@media(min-width: 768px) and (max-width: 1024px){
+@media(min-width: 767px) and (max-width: 1024px){
 
 /* PERFIL TABLET */
 
@@ -1800,6 +1811,16 @@ font-size: 0.65em;
     align-items: center;
 }
 
+.modal-content-endereco {
+    background-color: var(--corlayouts);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 78%;
+    height: 53%;
+    text-align: center;
+    position: relative;
+}
 
 
 }
@@ -1815,8 +1836,21 @@ font-size: 0.65em;
 
 /*  Desktops */
 
-@media(min-width: 1024px){
+@media(min-width: 1024px ) and (max-width: 1180px){
     
+
+.modal-content-endereco {
+    background-color: var(--corlayouts);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 70%;
+    height: 54%;
+    text-align: center;
+    position: relative;
+}
+
+
 /* PERFIL DESKTOP */
 
 .todos-produtos-p{

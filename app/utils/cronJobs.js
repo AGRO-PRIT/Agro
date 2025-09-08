@@ -6,7 +6,7 @@ const { verificarDestaquesExpirados, atualizarDestaquesPorPlano } = require('./p
 // Verificar planos e destaques expirados diariamente
 cron.schedule('0 0 * * *', async () => {
   try {
-    console.log(' Verificando planos e destaques expirados...');
+   
     
     // Desativar planos expirados
     const [planosExpirados] = await pool.query(`
@@ -16,11 +16,11 @@ cron.schedule('0 0 * * *', async () => {
       AND Ativo = 1
     `);
     
-    console.log(`${planosExpirados.affectedRows} planos expirados desativados`);
+    
     
     // Verificar destaques individuais expirados
     const destaqueExpirados = await verificarDestaquesExpirados();
-    console.log(` ${destaqueExpirados} destaques individuais expirados removidos`);
+    
     
     // Atualizar destaques para vendedores com planos ativos
     const [vendedoresComPlano] = await pool.query(`
@@ -34,7 +34,7 @@ cron.schedule('0 0 * * *', async () => {
       await atualizarDestaquesPorPlano(vendedor.VendedorId);
     }
     
-    console.log(` Destaques atualizados para ${vendedoresComPlano.length} Vendedores`);
+   
     
   } catch (error) {
     console.error(' Erro no cron job:', error);

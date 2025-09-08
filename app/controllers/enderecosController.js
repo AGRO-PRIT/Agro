@@ -138,7 +138,7 @@ definirComoPrincipal: async (req, res) => {
 
 excluirEndereco: async (req, res) => {
     try {
-        console.log('🗑️ Tentando excluir endereço ID:', req.params.id);
+        
         
         const usuarioId = req.session.usuario.id;
         const enderecoId = req.params.id;
@@ -147,7 +147,7 @@ excluirEndereco: async (req, res) => {
         const endereco = await LogradouroModel.findById(enderecoId);
         
         if (!endereco) {
-            console.log('❌ Endereço não encontrado');
+            
             return res.status(404).json({ 
                 success: false, 
                 message: 'Endereço não encontrado' 
@@ -155,7 +155,7 @@ excluirEndereco: async (req, res) => {
         }
         
         if (endereco.UsuarioId !== usuarioId) {
-            console.log('❌ Endereço não pertence ao usuário');
+           
             return res.status(403).json({ 
                 success: false, 
                 message: 'Este endereço não pertence a você' 
@@ -164,7 +164,7 @@ excluirEndereco: async (req, res) => {
         
         // Verificar se é o endereço principal
         if (endereco.is_principal) {
-            console.log('❌ Tentativa de excluir endereço principal');
+            
             return res.status(400).json({ 
                 success: false, 
                 message: 'Não é possível excluir o endereço principal' 
@@ -175,13 +175,13 @@ excluirEndereco: async (req, res) => {
         const excluido = await LogradouroModel.delete(enderecoId);
         
         if (excluido) {
-            console.log('✅ Endereço excluído com sucesso');
+            
             return res.status(200).json({ 
                 success: true, 
                 message: 'Endereço excluído com sucesso!' 
             });
         } else {
-            console.log('❌ Erro ao excluir endereço');
+            
             return res.status(500).json({ 
                 success: false, 
                 message: 'Erro ao excluir endereço' 
@@ -189,7 +189,7 @@ excluirEndereco: async (req, res) => {
         }
         
     } catch (error) {
-        console.error('💥 Erro ao excluir endereço:', error);
+        
         return res.status(500).json({ 
             success: false, 
             message: 'Erro interno do servidor' 
@@ -200,7 +200,7 @@ excluirEndereco: async (req, res) => {
 // No enderecosController.js - função adicionarEndereco
 adicionarEndereco: async (req, res) => {
     try {
-        console.log('📍 Dados recebidos para CRIAR:', req.body);
+        
         
         const usuarioId = req.session.usuario.id;
         const { nomeCompletoEndereco, numeroCelularEndereco, CEPEndereco, numeroEndereco, complementoEndereco } = req.body;

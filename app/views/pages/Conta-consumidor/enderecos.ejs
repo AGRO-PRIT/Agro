@@ -10,12 +10,26 @@
     <link rel="stylesheet" href="css/perfil.css">
 </head>
 <body>  
+
+        <% if (typeof dadosNotificacao !== 'undefined' && dadosNotificacao) { %>
+<script>
+    notify(
+        "<%= dadosNotificacao.titulo %>", 
+        "<%= dadosNotificacao.mensagem %>", 
+        "<%= dadosNotificacao.tipo %>", 
+        "center"
+    );
+</script>
+<% } %>
+
     <main>
         <!-- NavBar -->
         <%- include('../../partials/navbar'); %>
 
         <!-- CONTA CONSUMIDOR -->
         <%- include('../../partials/conta'); %>
+
+        
 
        
 

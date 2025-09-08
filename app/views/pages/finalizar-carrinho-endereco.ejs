@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
         abrirModalCheckout('criar');
     });
 
-// ✅ BOTÕES DE EDITAR - CORRETO
+
     document.querySelectorAll('.btn-editar-checkout').forEach(btn => {
         btn.addEventListener('click', function() {
             const enderecoData = JSON.parse(this.getAttribute('data-endereco'));
@@ -201,12 +201,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ✅ BOTÕES DE EXCLUIR - CORRETO
- // ✅ BOTÕES DE EXCLUIR - CORRIGIDO
+
+    
 document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
     btn.addEventListener('click', function() {
         const enderecoId = this.getAttribute('data-endereco-id');
-        console.log('🗑️ Tentando excluir endereço ID:', enderecoId);
         
         if (confirm('Tem certeza que deseja excluir este endereço?')) {
             fetch(`/enderecos/${enderecoId}/excluir`, { 
@@ -215,28 +214,27 @@ document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
                     'Content-Type': 'application/json',
                 }
             })
-            .then(response => {
-                console.log('📤 Status da resposta:', response.status);
-                
-                // Verifica se a resposta é JSON
-                const contentType = response.headers.get('content-type');
-                if (!contentType || !contentType.includes('application/json')) {
-                    throw new TypeError('O servidor não retornou JSON');
-                }
-                return response.json();
-            })
+            .then(response => response.json())
             .then(data => {
-                console.log('📥 Resposta JSON:', data);
+                // Mostra a notificação
+                if (data.notification) {
+                    mostrarNotificacao(
+                        data.notification.titulo,
+                        data.notification.mensagem,
+                        data.notification.tipo
+                    );
+                }
+                
+               
                 if (data.success) {
-                    alert('✅ ' + data.message);
-                    window.location.reload();
-                } else {
-                    alert('❌ ' + data.message);
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
                 }
             })
             .catch(error => {
-                console.error('💥 Erro:', error);
-                alert('Erro ao comunicar com o servidor. Verifique o console para detalhes.');
+                console.error('Erro:', error);
+                mostrarNotificacao('Erro', 'Erro ao comunicar com o servidor', 'error');
             });
         }
     });
@@ -271,7 +269,7 @@ document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
             });
     });
 
-    // ✅ FORMATAÇÃO CEP
+    
     document.getElementById('CEPEnderecoCheckout').addEventListener('input', function() {
         formatarCEP(this);
     });
@@ -283,7 +281,7 @@ document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
         }
     }
 
-    // ✅ FORMATAÇÃO CELULAR
+   
     function formatCelular(event) {
         const value = event.target.value.replace(/\D/g, '');
         event.target.value = value.replace(/(\d{2})(\d)/, '($1) $2')
@@ -293,64 +291,103 @@ document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
     document.getElementById('numeroCelularEnderecoCheckout').addEventListener('input', formatCelular);
     document.getElementById('numeroCelularEnderecoCheckout').setAttribute('maxlength', '15');
 
-    // ✅ BOTÃO FECHAR MODAL
+  
     document.querySelector('.modal-content-endereco .close').addEventListener('click', fecharModalCheckout);
 
-    // ✅ FORMULÁRIO SUBMIT - CORRETO
-    document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', async function(event) {
-        event.preventDefault();
-        
-        const tipoAcao = document.getElementById('tipoAcaoCheckout').value;
-        const enderecoId = document.getElementById('enderecoIdCheckout').value;
-        
-        console.log('📤 Enviando formulário...', { tipoAcao, enderecoId });
-        
-        const formData = {
-            nomeCompletoEndereco: document.getElementById('nomeCompletoEnderecoCheckout').value,
-            numeroCelularEndereco: document.getElementById('numeroCelularEnderecoCheckout').value,
-            CEPEndereco: document.getElementById('CEPEnderecoCheckout').value,
-            numeroEndereco: document.getElementById('numeroEnderecoCheckout').value,
-            complementoEndereco: document.getElementById('complementoEnderecoCheckout').value || ''
-        };
+  
+   // ✅ FORMULÁRIO SUBMIT - CORRETO PARA USAR NOTIFICAÇÕES
+document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    
+    const tipoAcao = document.getElementById('tipoAcaoCheckout').value;
+    const enderecoId = document.getElementById('enderecoIdCheckout').value;
+    
+    const formData = {
+        nomeCompletoEndereco: document.getElementById('nomeCompletoEnderecoCheckout').value,
+        numeroCelularEndereco: document.getElementById('numeroCelularEnderecoCheckout').value,
+        CEPEndereco: document.getElementById('CEPEnderecoCheckout').value,
+        numeroEndereco: document.getElementById('numeroEnderecoCheckout').value,
+        complementoEndereco: document.getElementById('complementoEnderecoCheckout').value || ''
+    };
 
-        console.log('📦 Dados do formulário:', formData);
+    let url, method;
+    
+    if (tipoAcao === 'editar') {
+        url = `/enderecos/${enderecoId}/editar`;
+        method = 'POST';
+    } else {
+        url = '/enderecos';
+        method = 'POST';
+    }
 
-        let url, method;
+    try {
+        const response = await fetch(url, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
         
-        if (tipoAcao === 'editar') {
-            url = `/enderecos/${enderecoId}/editar`;
-            method = 'POST';
-        } else {
-            url = '/enderecos';
-            method = 'POST';
-        }
-
-        try {
-            console.log('🌐 Enviando para:', url);
-            const response = await fetch(url, {
-                method: method,
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData)
-            });
-
-            const result = await response.json();
-            console.log('📥 Resposta do servidor:', result);
-            
-            if (response.ok) {
-                alert(result.message || 'Endereço salvo com sucesso!');
-                window.location.reload();
+        if (response.ok) {
+            // Usando notificação em vez de alert
+            if (result.notification) {
+                mostrarNotificacao(
+                    result.notification.titulo,
+                    result.notification.mensagem,
+                    result.notification.tipo
+                );
             } else {
-                alert(result.message || 'Erro ao salvar endereço');
+                mostrarNotificacao('Sucesso', result.message || 'Endereço salvo com sucesso!', 'success');
             }
-        } catch (error) {
-            console.error('💥 Erro:', error);
-            alert('Erro ao conectar com o servidor');
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        } else {
+            if (result.notification) {
+                mostrarNotificacao(
+                    result.notification.titulo,
+                    result.notification.mensagem,
+                    result.notification.tipo
+                );
+            } else {
+                mostrarNotificacao('Erro', result.message || 'Erro ao salvar endereço', 'error');
+            }
         }
-    });
+    } catch (error) {
+        console.error(error);
+        mostrarNotificacao('Erro', 'Erro ao conectar com o servidor', 'error');
+    }
+});
 
-    // ✅ FUNÇÕES MODAL
+// Função para tratar erros de API
+function tratarErroAPI(error, mensagemPadrao = 'Erro ao comunicar com o servidor') {
+    console.error('Erro na requisição:', error);
+    
+    let mensagem = mensagemPadrao;
+    
+    // Tenta extrair mensagem de erro se disponível
+    if (error.message) {
+        try {
+            const errorData = JSON.parse(error.message);
+            if (errorData.message) {
+                mensagem = errorData.message;
+            }
+        } catch (e) {
+            // Não é JSON, usa a mensagem original
+            if (error.message !== 'O servidor não retornou JSON') {
+                mensagem = error.message;
+            }
+        }
+    }
+    
+    mostrarNotificacao('Erro', mensagem, 'error');
+}
+
+    
     function abrirModalCheckout(acao, enderecoData = null) {
         const modal = document.getElementById('formularioEnderecoCheckout');
         const titulo = document.getElementById('tituloModalCheckout');

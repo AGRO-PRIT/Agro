@@ -32,7 +32,7 @@ const checkoutController = require('../controllers/checkoutController');
 
 
 function verificarCliente(req, res, next) {
-    console.log(' Dados da sessão:', req.session.usuario);
+    
     if (req.session.usuario && req.session.usuario.isCliente) {
         return next();
     }
