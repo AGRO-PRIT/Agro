@@ -174,19 +174,17 @@ excluirEndereco: async (req, res) => {
         // Excluir o endereço
         const excluido = await LogradouroModel.delete(enderecoId);
         
-        if (excluido) {
-            
-            return res.status(200).json({ 
-                success: true, 
-                message: 'Endereço excluído com sucesso!' 
-            });
-        } else {
-            
-            return res.status(500).json({ 
-                success: false, 
-                message: 'Erro ao excluir endereço' 
-            });
-        }
+       if (excluido) {
+    return res.status(200).json({ 
+        success: true, 
+        message: 'Endereço excluído com sucesso!' 
+    });
+} else {
+    return res.status(500).json({ 
+        success: false, 
+        message: 'Erro ao excluir endereço' 
+    });
+}
         
     } catch (error) {
         

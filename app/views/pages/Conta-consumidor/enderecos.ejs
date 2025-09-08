@@ -8,19 +8,23 @@
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/conta.css">
     <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="js/script.js"></script>
 </head>
-<body>  
 
-        <% if (typeof dadosNotificacao !== 'undefined' && dadosNotificacao) { %>
-<script>
-    notify(
-        "<%= dadosNotificacao.titulo %>", 
-        "<%= dadosNotificacao.mensagem %>", 
-        "<%= dadosNotificacao.tipo %>", 
-        "center"
-    );
-</script>
-<% } %>
+<body>
+
+<% if (typeof dadosNotificacao !== 'undefined' && dadosNotificacao) { %>
+    <script>
+        notify(
+            "<%= dadosNotificacao.titulo %>", 
+            "<%= dadosNotificacao.mensagem %>", 
+            "<%= dadosNotificacao.tipo %>", 
+            "center"
+        );
+    </script>
+    <% } %>
 
     <main>
         <!-- NavBar -->
@@ -100,11 +104,9 @@
                                 <% } %>
                                 
                                 <article class="edition">
-                                    <button class="btn-editar" data-endereco='<%= JSON.stringify(endereco) %>'>Editar</button> | 
-                                    <form action="/enderecos/<%= endereco.id %>/excluir" method="POST" style="display: inline;">
-                                        <button type="submit" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este endereço?')">Excluir</button>
-                                    </form>
-                                </article>
+    <button class="btn-editar" data-endereco='<%= JSON.stringify(endereco) %>'>Editar</button> | 
+    <button type="button" class="btn-excluir" data-id="<%= endereco.id %>">Excluir</button>
+</article>
                             </section>
                         <% }); %>
                     <% } else { %>
@@ -171,7 +173,35 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('novoEnderecoForm').reset();
         document.getElementById('formularioEndereco').style.display = 'flex';
     });
+
+document.querySelectorAll('.btn-excluir').forEach(btn => {
+    btn.addEventListener('click', async function () {
+        if (!confirm('Tem certeza que deseja excluir este endereço?')) return;
+
+        const enderecoId = this.getAttribute('data-id');
+
+        try {
+            const response = await fetch(`/enderecos/${enderecoId}/excluir`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                notify("Sucesso", data.message, "success", "right bottom");
+                // Atualizar a lista de endereços (remover da tela)
+                this.closest('.container-enderecos').remove();
+            } else {
+                notify("Erro", data.message, "error", "right bottom");
+            }
+        } catch (err) {
+            notify("Erro", "Falha na comunicação com o servidor.", "error", "right bottom");
+        }
+    });
 });
+});
+
+
 </script>
 
 
