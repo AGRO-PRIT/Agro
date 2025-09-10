@@ -18,15 +18,15 @@ class CarrinhoModel {
 }
 
     static async buscarPorCliente(ClienteId) {
-        const [rows] = await pool.query(`
-            SELECT c.*, p.NomeProduto, p.Valor, p.ImgPath
-            FROM carrinhos c
-            JOIN produtos p ON c.Produtosid = p.id
-            WHERE c.ClienteId = ?
-        `, [ClienteId]);
-        
-        return rows;
-    }
+    const [rows] = await pool.query(`
+        SELECT c.*, p.NomeProduto, p.Valor, p.ImgPath, p.VendedorId
+        FROM carrinhos c
+        JOIN produtos p ON c.Produtosid = p.id
+        WHERE c.ClienteId = ?
+    `, [ClienteId]);
+    
+    return rows;
+}
 
     static async removerItem(Produtosid, ClienteId) {
         await pool.query(
@@ -42,6 +42,13 @@ class CarrinhoModel {
             WHERE Produtosid = ? AND ClienteId = ?
         `, [Quantidade, ValorSubtotal, Produtosid, ClienteId]);
     }
+
+    static async limparCarrinho(clienteId) {
+    await pool.query(
+        'DELETE FROM carrinhos WHERE ClienteId = ?',
+        [clienteId]
+    );
+}
 }
 
 module.exports = CarrinhoModel;

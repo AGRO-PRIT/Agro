@@ -10,9 +10,23 @@
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/conta.css">
     <link rel="stylesheet" href="css/perfil.css">
+  <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="js/script.js"></script>
 </head>
 
-<body>  
+<body>
+
+<% if (typeof dadosNotificacao !== 'undefined' && dadosNotificacao) { %>
+    <script>
+        notify(
+            "<%= dadosNotificacao.titulo %>", 
+            "<%= dadosNotificacao.mensagem %>", 
+            "<%= dadosNotificacao.tipo %>", 
+            "center"
+        );
+    </script>
+    <% } %>
+
     <!-- NavBar -->
 
    <%- include('../partials/navbar'); %>
@@ -122,15 +136,19 @@
         </section>
 
         <!-- Form hidden para enviar o endereço selecionado -->
-        <form id="formEnderecoSelecionado" action="/checkout/selecionar-endereco" method="POST" style="display: none;">
+        <!-- <form id="formEnderecoSelecionado" action="/checkout/selecionar-endereco" method="POST" style="display: none;">
             <input type="hidden" name="enderecoId" id="inputEnderecoSelecionado">
-        </form>
+        </form> -->
         
         <article class="buttons">
             <a href="/carrinho">
                 <button class="proximoBoxLeft">VOLTAR</button>
             </a>
-            <button class="proximoBoxRight" id="btnProximo" <%= !enderecoSelecionado ? 'disabled' : '' %>>PRÓXIMO</button>
+            <button class="proximoBoxRight" id="btnProximo" <%= !enderecoSelecionado ? 'disabled' : '' %>>
+    <img src="/imagens/mercado-pago-logo.png" height="20" style="margin-right: 10px;">
+    PAGAR COM MERCADO PAGO
+</button>
+            <!-- <button class="proximoBoxRight" id="btnProximo" <%= !enderecoSelecionado ? 'disabled' : '' %>>PRÓXIMO</button> -->
         </article>
     </main>
 
@@ -181,12 +199,53 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Botão Próximo
-    document.getElementById('btnProximo').addEventListener('click', function() {
-        if (enderecoSelecionadoId) {
-            document.getElementById('inputEnderecoSelecionado').value = enderecoSelecionadoId;
-            document.getElementById('formEnderecoSelecionado').submit();
+    // document.getElementById('btnProximo').addEventListener('click', function() {
+    //     if (enderecoSelecionadoId) {
+    //         document.getElementById('inputEnderecoSelecionado').value = enderecoSelecionadoId;
+    //         document.getElementById('formEnderecoSelecionado').submit();
+    //     }
+    // });
+
+    document.getElementById('btnProximo').addEventListener('click', async function() {
+    if (!enderecoSelecionadoId) {
+        alert('Por favor, selecione um endereço de entrega');
+        return;
+    }
+
+    try {
+        // Mostrar loading
+        this.innerHTML = '<span>Processando...</span>';
+        this.disabled = true;
+
+        // Chamar API para criar preferência no Mercado Pago
+        const response = await fetch('/checkout/create-preference', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                enderecoId: enderecoSelecionadoId 
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            // Redirecionar para o checkout do Mercado Pago
+            window.location.href = data.init_point;
+        } else {
+            alert('Erro ao processar pagamento: ' + (data.error || 'Erro desconhecido'));
+            this.innerHTML = 'PAGAR COM MERCADO PAGO';
+            this.disabled = false;
         }
-    });
+
+    } catch (error) {
+        console.error('Erro:', error);
+        alert('Erro ao conectar com o servidor');
+        this.innerHTML = 'PAGAR COM MERCADO PAGO';
+        this.disabled = false;
+    }
+});
 
     // Abrir modal para adicionar endereço
     document.getElementById('adicionarEnderecoCheckout').addEventListener('click', function() {
@@ -218,7 +277,7 @@ document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
             .then(data => {
                 // Mostra a notificação
                 if (data.notification) {
-                    mostrarNotificacao(
+                    notify(
                         data.notification.titulo,
                         data.notification.mensagem,
                         data.notification.tipo
@@ -334,7 +393,7 @@ document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', a
         if (response.ok) {
             // Usando notificação em vez de alert
             if (result.notification) {
-                mostrarNotificacao(
+                notify(
                     result.notification.titulo,
                     result.notification.mensagem,
                     result.notification.tipo
@@ -348,7 +407,7 @@ document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', a
             }, 1500);
         } else {
             if (result.notification) {
-                mostrarNotificacao(
+                notify(
                     result.notification.titulo,
                     result.notification.mensagem,
                     result.notification.tipo

@@ -193,7 +193,7 @@ exports.pesquisarProdutos = async (req, res) => {
     let params = [];
     
     if (search) {
-      query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ? 
+      query += ` AND (p.NomeProduto LIKE ? clear ? 
                 OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
                 OR v.RazaoSocial LIKE ? OR p.id = ?)`;
       const searchPattern = `%${search}%`;

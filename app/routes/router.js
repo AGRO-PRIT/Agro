@@ -17,6 +17,8 @@ const VendedorModel = require('../models/model-vendedor');
 const perfilController = require('../controllers/perfilController');
 const PerfilModel = require('../models/model-perfil');
 const checkoutController = require('../controllers/checkoutController');
+const MercadoPagoController = require('../controllers/mercadoPagoController');
+
 
 
 
@@ -709,6 +711,17 @@ router.post('/enderecos', verificarCliente, enderecosController.adicionarEnderec
 router.post('/enderecos/:id/principal', enderecosController.definirComoPrincipal);
 router.post('/enderecos/:id/excluir', enderecosController.excluirEndereco);
 router.post('/enderecos/:id/editar', enderecosController.processarEdicao);
+
+
+
+
+router.get('/checkout/create-preference', MercadoPagoController.criarPreferencia);
+router.post('/checkout/create-preference', MercadoPagoController.criarPreferencia);
+router.get('/checkout/success', MercadoPagoController.success);
+router.get('/checkout/failure', MercadoPagoController.failure);
+router.get('/checkout/pending', MercadoPagoController.pending);
+
+
 module.exports = router;
 
 
