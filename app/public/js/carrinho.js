@@ -60,22 +60,46 @@ function loadCartFromLocalStorage() {
     }
 }
 
+// async function loadCartFromServer() {
+//     try {
+//         const response = await fetch('/get-carrinho-itens');
+//         if (response.ok) {
+//             const itensDoBanco = await response.json();
+            
+//             cartItems = itensDoBanco.map(item => ({
+//                 id: item.Produtosid, // ← AGORA INCLUI O ID!
+//                 name: item.NomeProduto,
+//                 price: Number(item.Valor),
+//                 image: item.ImgPath ? `/imagens/produtos/${item.ImgPath}` : 'imagens/produto-placeholder.png',
+//                 quantity: item.Quantidade
+//             }));
+            
+            
+//             updateCartCountFrontend();
+//         }
+//     } catch (error) {
+//         console.error('Erro ao carregar carrinho:', error);
+//     }
+// }
+
 async function loadCartFromServer() {
     try {
         const response = await fetch('/get-carrinho-itens');
         if (response.ok) {
             const itensDoBanco = await response.json();
             
+            // ✅ ATUALIZA O ARRAY LOCAL com dados do banco
             cartItems = itensDoBanco.map(item => ({
-                id: item.Produtosid, // ← AGORA INCLUI O ID!
+                id: item.Produtosid,
                 name: item.NomeProduto,
                 price: Number(item.Valor),
                 image: item.ImgPath ? `/imagens/produtos/${item.ImgPath}` : 'imagens/produto-placeholder.png',
                 quantity: item.Quantidade
             }));
             
-            
             updateCartCountFrontend();
+            updateCartSummary(); // ✅ Atualiza o hover também
+            
         }
     } catch (error) {
         console.error('Erro ao carregar carrinho:', error);
@@ -212,9 +236,14 @@ function updateCartSummary() {
     const cartSummary = document.querySelector('.cart-summary');
     cartSummary.innerHTML = ''; 
 
-    if (cartItems.length === 0) {
+    // if (cartItems.length === 0) {
+    //     cartSummary.innerHTML = 'Seu carrinho está vazio.';
+    // } else {
+         if (cartItems.length === 0) {
         cartSummary.innerHTML = 'Seu carrinho está vazio.';
+        return;
     } else {
+    
         let totalPrice = 0;
 
         cartItems.forEach((item, index) => {
@@ -584,6 +613,8 @@ async function increaseQuantity(event) {
         if (response.ok) {
             const data = await response.json();
             quantityInput.value = data.novaQuantidade;
+            await loadCartFromServer();
+            updateCartSummary();
             updateTotal();
             updateCartCount();
             await atualizarContadorCarrinho();
@@ -616,6 +647,8 @@ async function decreaseQuantity(event) {
         if (response.ok) {
             const data = await response.json();
             quantityInput.value = data.novaQuantidade;
+            await loadCartFromServer();
+            updateCartSummary();
             updateTotal();
             updateCartCount();
             await atualizarContadorCarrinho();
@@ -627,6 +660,34 @@ async function decreaseQuantity(event) {
         alert('Erro ao diminuir quantidade');
     }
 }
+
+// async function removeProduct(event) {
+//     const cartItem = event.target.closest(".cart-item");
+//     const productId = cartItem.getAttribute('data-id');
+    
+//     try {
+//         const response = await fetch('/excluir-item', {
+//             method: 'POST',
+//             headers: {
+//                 'Content-Type': 'application/json',
+//             },
+//             body: JSON.stringify({ produtoId: productId })
+//         });
+        
+//         if (response.ok) {
+//             cartItem.remove();
+//             updateTotal();
+//             updateCartCount();
+//             checkIfCartIsEmpty();
+//             await atualizarContadorCarrinho();
+//         } else {
+//             alert('Erro ao remover produto do carrinho');
+//         }
+//     } catch (error) {
+//         console.error('Erro ao remover produto:', error);
+//         alert('Erro ao remover produto do carrinho');
+//     }
+// }
 
 async function removeProduct(event) {
     const cartItem = event.target.closest(".cart-item");
@@ -642,11 +703,19 @@ async function removeProduct(event) {
         });
         
         if (response.ok) {
+            
             cartItem.remove();
+            
+           
+            await loadCartFromServer();
+            
+          
             updateTotal();
             updateCartCount();
             checkIfCartIsEmpty();
-            await atualizarContadorCarrinho();
+            updateCartSummary(); 
+            saveCartToLocalStorage();
+            
         } else {
             alert('Erro ao remover produto do carrinho');
         }
