@@ -160,9 +160,99 @@ exports.listarCategorias = async (req, res) => {
 //   }
 // };
 
+// exports.pesquisarProdutos = async (req, res) => {
+//   try {
+//     const { search, categoria } = req.query;
+    
+//     let query = `
+//       SELECT 
+//         p.*, 
+//         c.TituloCategoria, 
+//         v.NomeFantasia as NomeVendedor,
+//         CAST(p.Valor AS DECIMAL(10,2)) as Valor,
+//         -- Sistema de scoring para ordenação
+//         CASE 
+//           WHEN (p.DestaqueManual = 1 OR p.DestaquePlano = 1) THEN 100
+//           ELSE 0
+//         END AS score_prioridade,
+//         -- Informações de destaque
+//         p.DestaqueManual as DestaqueIndividual,
+//         p.DestaquePlano as DestaquePorPlano,
+//         -- Verificar se tem plano ativo
+//         (SELECT TipoPlano FROM PlanosVendedores 
+//          WHERE VendedorId = v.id 
+//          AND Ativo = 1 
+//          AND DataExpiracao >= CURDATE() 
+//          LIMIT 1) as PlanoVendedor
+//       FROM Produtos p 
+//       JOIN Categorias c ON p.CategoriaId = c.id 
+//       JOIN Vendedores v ON p.VendedorId = v.id
+//       WHERE p.Ativo = 1
+//     `;
+    
+//     let params = [];
+    
+//     if (search) {
+//       query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ?  
+//                 OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
+//                 OR v.RazaoSocial LIKE ? OR p.id = ?)`;
+//       const searchPattern = `%${search}%`;
+//       params.push(searchPattern, searchPattern, searchPattern, searchPattern, searchPattern, isNaN(search) ? 0 : parseInt(search));
+//     }
+    
+//     if (categoria) {
+//       query += ` AND c.TituloCategoria = ?`;
+//       params.push(categoria);
+//     }
+
+//     let orderBy = 'score_prioridade DESC, p.DataCadastro DESC';
+//     if (sort) {
+//       switch(sort) {
+//         case 'menor_preco':
+//           orderBy = 'p.Valor ASC';
+//           break;
+//         case 'maior_preco':
+//           orderBy = 'p.Valor DESC';
+//           break;
+//         case 'mais_vendidos':
+//           // Você precisará adicionar um campo de vendas na tabela produtos
+//           orderBy = 'p.Vendas DESC';
+//           break;
+//         case 'relevancia':
+//         default:
+//           orderBy = 'score_prioridade DESC, p.DataCadastro DESC';
+//           break;
+//       }
+//     }
+    
+//    query += ` ORDER BY ${orderBy}`;
+    
+//     const [produtos] = await pool.query(query, params);
+    
+//     res.render('pages/produtos', {
+//       produtos,
+//       searchQuery: search || '',
+//       categoriaFiltro: categoria || '',
+//       sortFiltro: sort || '',
+//       usuario: req.session.usuario || null
+//     });
+    
+//   } catch (error) {
+//     console.error("Erro ao pesquisar produtos:", error);
+//     res.status(500).render('pages/produtos', {
+//       produtos: [],
+//       searchQuery: '',
+//       categoriaFiltro: '',
+//       sortFiltro: '',
+//       usuario: req.session.usuario || null,
+//       error: 'Erro ao buscar produtos'
+//     });
+//   }
+// };
+
 exports.pesquisarProdutos = async (req, res) => {
   try {
-    const { search, categoria } = req.query;
+    const { search, categoria, sort } = req.query;
     
     let query = `
       SELECT 
@@ -192,6 +282,7 @@ exports.pesquisarProdutos = async (req, res) => {
     
     let params = [];
     
+    // Filtro por pesquisa
     if (search) {
       query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ?  
                 OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
@@ -200,19 +291,52 @@ exports.pesquisarProdutos = async (req, res) => {
       params.push(searchPattern, searchPattern, searchPattern, searchPattern, searchPattern, isNaN(search) ? 0 : parseInt(search));
     }
     
+    // Filtro por categoria (suporta múltiplas categorias separadas por vírgula)
     if (categoria) {
-      query += ` AND c.TituloCategoria = ?`;
-      params.push(categoria);
+      const categorias = categoria.split(',');
+      if (categorias.length > 0) {
+        query += ` AND c.TituloCategoria IN (${categorias.map(() => '?').join(',')})`;
+        params.push(...categorias);
+      }
     }
     
-    query += ` ORDER BY score_prioridade DESC, p.DataCadastro DESC`;
+    // Ordenação
+    let orderBy = 'score_prioridade DESC, p.DataCadastro DESC';
+    if (sort) {
+      switch(sort) {
+        case 'menor_preco':
+          orderBy = 'p.Valor ASC';
+          break;
+        case 'maior_preco':
+          orderBy = 'p.Valor DESC';
+          break;
+        case 'mais_vendidos':
+          // Você precisará adicionar um campo de vendas na tabela produtos
+          orderBy = 'score_prioridade DESC, p.DataCadastro DESC'; // Temporário
+          break;
+        case 'relevancia':
+        default:
+          orderBy = 'score_prioridade DESC, p.DataCadastro DESC';
+          break;
+      }
+    }
+    
+    query += ` ORDER BY ${orderBy}`;
     
     const [produtos] = await pool.query(query, params);
+    
+    // Para manter os checkboxes marcados
+    let categoriasSelecionadas = [];
+    if (categoria) {
+      categoriasSelecionadas = categoria.split(',');
+    }
     
     res.render('pages/produtos', {
       produtos,
       searchQuery: search || '',
       categoriaFiltro: categoria || '',
+      categoriasSelecionadas: categoriasSelecionadas,
+      sortFiltro: sort || '',
       usuario: req.session.usuario || null
     });
     
@@ -222,11 +346,14 @@ exports.pesquisarProdutos = async (req, res) => {
       produtos: [],
       searchQuery: '',
       categoriaFiltro: '',
+      categoriasSelecionadas: [],
+      sortFiltro: '',
       usuario: req.session.usuario || null,
       error: 'Erro ao buscar produtos'
     });
   }
 };
+
 
 // Nova função para adicionar destaque
 exports.adicionarDestaque = async (req, res) => {
