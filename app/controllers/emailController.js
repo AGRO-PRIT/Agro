@@ -93,6 +93,30 @@ const verificarEmail = async (req, res) => {
     }
 
     
+//     const [result] = await pool.query(
+//       `UPDATE Usuarios 
+//        SET EmailVerificado = TRUE 
+//        WHERE Email = ? AND EmailVerificado = FALSE`,
+//       [decoded.email]
+//     );
+
+//     if (result.affectedRows === 0) {
+//       throw new Error('Falha ao atualizar verificação');
+//     }
+
+  
+//     res.redirect('/login?verificado=1&email=' + encodeURIComponent(decoded.email));
+
+//   } catch (error) {
+//     console.error('Erro na verificação:', error);
+//     res.render('pages/erro', {
+//       titulo: 'Erro na verificação',
+//       mensagem: 'Ocorreu um erro ao tentar verificar seu e-mail. Por favor, solicite um novo link.'
+//     });
+//   }
+// };
+
+    // Atualiza para verificado
     const [result] = await pool.query(
       `UPDATE Usuarios 
        SET EmailVerificado = TRUE 
@@ -104,8 +128,31 @@ const verificarEmail = async (req, res) => {
       throw new Error('Falha ao atualizar verificação');
     }
 
-  
-    res.redirect('/login?verificado=1&email=' + encodeURIComponent(decoded.email));
+    // 🔥 **DETERMINAR SE É VENDEDOR OU CLIENTE**
+    const [vendedor] = await pool.query(
+      'SELECT id FROM Vendedores WHERE UsuarioId = ?',
+      [decoded.id]
+    );
+
+    const [cliente] = await pool.query(
+      'SELECT id FROM Cliente WHERE UsuarioId = ?',
+      [decoded.id]
+    );
+
+    let redirectUrl = '/login';
+    let mensagemSucesso = 'E-mail verificado com sucesso! Faça login para continuar.';
+
+    if (vendedor.length > 0) {
+      redirectUrl = '/loginV?verificado=1&email=' + encodeURIComponent(decoded.email);
+      mensagemSucesso = 'E-mail verificado com sucesso! Faça login como vendedor para continuar.';
+    } else if (cliente.length > 0) {
+      redirectUrl = '/login?verificado=1&email=' + encodeURIComponent(decoded.email);
+      mensagemSucesso = 'E-mail verificado com sucesso! Faça login para continuar.';
+    }
+
+    // Redireciona com mensagem de sucesso
+    req.flash('sucesso', mensagemSucesso);
+    res.redirect(redirectUrl);
 
   } catch (error) {
     console.error('Erro na verificação:', error);

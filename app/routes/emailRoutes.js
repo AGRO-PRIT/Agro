@@ -32,21 +32,24 @@ router.post('/reenviar-verificacao', async (req, res) => {
         if (usuario.EmailVerificado === 1) {
            
             const [vendedorCheck] = await pool.query(
-                'SELECT id FROM Vendedores WHERE UsuarioID = ?',
+                'SELECT id FROM Vendedores WHERE UsuarioId = ?',
                 [usuario.id]
             );
 
             const [clienteCheck] = await pool.query(
-                'SELECT id FROM Clientes WHERE UsuarioID = ?',
+                'SELECT id FROM Cliente WHERE UsuarioId = ?',
                 [usuario.id]
             );
 
             let redirectUrl = '/login';
+            let mensagem = 'E-mail já verificado. Faça login para continuar.';
             
             if (vendedorCheck.length > 0) {
-                redirectUrl = '/loginV';
+                redirectUrl = '/loginV?verificado=1';
+                mensagem = 'E-mail já verificado. Faça login como vendedor para continuar.';
             } else if (clienteCheck.length > 0) {
-                redirectUrl = '/login';
+                redirectUrl = '/login?verificado=1';
+                mensagem = 'E-mail já verificado. Faça login para continuar.';
             }
 
             return res.redirect(`${redirectUrl}?verificado=1`);
@@ -202,7 +205,7 @@ router.post('/redefinir-senha', async (req, res) => {
         );
 
         const [clienteCheck] = await pool.query(
-            'SELECT id FROM Clientes WHERE UsuarioID = ?',
+            'SELECT id FROM Cliente WHERE UsuarioID = ?',
             [decoded.id]
         );
 
