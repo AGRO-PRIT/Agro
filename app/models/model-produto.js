@@ -29,14 +29,17 @@ buscarPorId: async (id) => {
 },
 
 
-  buscarPorVendedor: async (vendedorId) => {
+buscarPorVendedor: async (vendedorId) => {
   try {
     const query = `
-
-      SELECT p.*, c.TituloCategoria,
-      CAST(p.Valor AS DECIMAL(10,2)) as Valor
+      SELECT 
+        p.*, 
+        c.TituloCategoria,
+        v.NomeFantasia,
+        CAST(p.Valor AS DECIMAL(10,2)) as Valor
       FROM Produtos p 
       JOIN Categorias c ON p.CategoriaId = c.id 
+      JOIN Vendedores v ON p.VendedorId = v.id
       WHERE p.VendedorId = ?
       ORDER BY p.id DESC
     `;
