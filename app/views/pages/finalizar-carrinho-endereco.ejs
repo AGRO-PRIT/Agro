@@ -229,10 +229,32 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         const data = await response.json();
+        console.log('=== DEBUG COMPLETO ===');
+console.log('init_point:', data.init_point);
+console.log('sandbox_link:', data.sandbox_link); 
+console.log('production_link:', data.production_link);
+console.log('=== FIM DEBUG ===');
+console.log('🔗 Resposta COMPLETA da API:', data); // ← DEBUG MELHORADO
 
-        if (data.success) {
-            // Redirecionar para o checkout do Mercado Pago
-            window.location.href = data.init_point;
+if (data.success) {
+    // ✅ PRIMEIRO: Use o sandbox_link se disponível
+    let checkoutLink = data.sandbox_link || data.init_point;
+    
+    console.log('🔍 Link selecionado:', checkoutLink);
+    
+    // ✅ GARANTIR que é SANDBOX
+    if (!checkoutLink.includes('sandbox')) {
+        console.log('⚠️ Convertendo para sandbox...');
+        checkoutLink = checkoutLink.replace(
+            'www.mercadopago.com.br', 
+            'sandbox.mercadopago.com.br'
+        );
+    }
+    
+    console.log('🎯 Redirecionando para:', checkoutLink);
+    window.location.href = checkoutLink;
+
+            
         } else {
             alert('Erro ao processar pagamento: ' + (data.error || 'Erro desconhecido'));
             this.innerHTML = 'PAGAR COM MERCADO PAGO';
@@ -246,7 +268,6 @@ document.addEventListener('DOMContentLoaded', function() {
         this.disabled = false;
     }
 });
-
     // Abrir modal para adicionar endereço
     document.getElementById('adicionarEnderecoCheckout').addEventListener('click', function() {
         abrirModalCheckout('criar');

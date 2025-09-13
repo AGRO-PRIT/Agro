@@ -2,15 +2,15 @@ const pool = require("../../config/pool-conexoes");
 
 const PedidoModel = {
     create: async (pedidoData) => {
-        const { cliente_id, endereco_id, valor_total, status_id } = pedidoData;
+        const { cliente_id, logradouroid, valor_total, status_id } = pedidoData;
         
         const query = `
-            INSERT INTO pedidos (cliente_id, endereco_id, valor_total, status_id)
+            INSERT INTO pedidos (cliente_id, logradouroid, valor_total, status_id)
             VALUES (?, ?, ?, ?)
         `;
         
         const [result] = await pool.query(query, [
-            cliente_id, endereco_id, valor_total, status_id
+            cliente_id, logradouroid, valor_total, status_id
         ]);
         
         return result.insertId;

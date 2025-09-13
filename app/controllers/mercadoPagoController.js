@@ -102,8 +102,23 @@ const MercadoPagoController = {
             items: items,
             back_urls: backUrls, // ✅ URLs corretas
             // auto_return: 'approved',
-            external_reference: enderecoId.toString()
+            external_reference: enderecoId.toString(),
+            captcha: false,
+            payment_methods: {
+        excluded_payment_types: [
+            { id: 'ticket' },
+            { id: 'atm' }
+        ],
+        installments: 12,
+        default_installments: 1
+        },
+        metadata: {
+        test: true,
+        platform: 'AgroBox'
+    }
         };
+
+        
 
         console.log('📤 Enviando para MP:', preferenceData);
         
@@ -114,8 +129,9 @@ const MercadoPagoController = {
         res.json({
             success: true,
             id: response.id,
-            // init_point: response.init_point
-            init_point: response.sandbox_init_point
+           init_point: response.sandbox_init_point,
+            sandbox_link: response.sandbox_init_point, // ← Para debug
+            production_link: response.init_point       // ← Para debug
         });
 
     } catch (error) {

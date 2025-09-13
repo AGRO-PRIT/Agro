@@ -193,7 +193,7 @@ exports.pesquisarProdutos = async (req, res) => {
     let params = [];
     
     if (search) {
-      query += ` AND (p.NomeProduto LIKE ? clear ? 
+      query += ` AND (p.NomeProduto LIKE ? OR p.DescricaoProduto LIKE ?  
                 OR c.TituloCategoria LIKE ? OR v.NomeFantasia LIKE ?
                 OR v.RazaoSocial LIKE ? OR p.id = ?)`;
       const searchPattern = `%${search}%`;
@@ -612,6 +612,46 @@ exports.deletarProduto = async (req, res) => {
   }
 };
 
+// Adicione esta função ao produtosController.js
+exports.buscarProdutosPorVendedor = async (req, res) => {
+  try {
+    const vendedorId = req.params.vendedorId;
+    const produtoAtualId = req.query.excluir; // ID do produto atual para excluir da lista
+    
+    let query = `
+      
+      SELECT p.*, c.TituloCategoria,
+      CAST(p.Valor AS DECIMAL(10,2)) as Valor
+      FROM Produtos p 
+      JOIN Categorias c ON p.CategoriaId = c.id 
+      JOIN Vendedores v ON p.VendedorId = v.id
+      WHERE p.VendedorId = ? AND p.Ativo = 1
+    `;
+    
+    let params = [vendedorId];
+    
+    if (produtoAtualId) {
+      query += ` AND p.id != ?`;
+      params.push(produtoAtualId);
+    }
+    
+    query += ` ORDER BY p.DataCadastro DESC LIMIT 12`;
+    
+    const [produtos] = await pool.query(query, params);
+    
+    res.json({
+      success: true,
+      data: produtos
+    });
+  } catch (error) {
+    console.error("Erro ao buscar produtos do vendedor:", error);
+    res.status(500).json({ 
+      success: false, 
+      message: 'Erro ao buscar produtos do vendedor' 
+    });
+  }
+};
+
 
 exports.getHome = async (req, res) => {
   try {
@@ -623,7 +663,7 @@ exports.getHome = async (req, res) => {
       WHERE (p.DestaqueManual = 1 OR p.DestaquePlano = 1)
       AND p.Ativo = 1 
       ORDER BY p.Valor DESC 
-      LIMIT 12
+      LIMIT 10
     `);
 
     // Produtos Recentes
@@ -633,7 +673,7 @@ exports.getHome = async (req, res) => {
       JOIN vendedores v ON p.VendedorId = v.id
       WHERE p.Ativo = 1 
       ORDER BY p.DataCadastro DESC 
-      LIMIT 12
+      LIMIT 10
     `);
 
     // Produtos por Categoria (buscar categorias dinamicamente)

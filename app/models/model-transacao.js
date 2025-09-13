@@ -15,7 +15,7 @@ const TransacaoModel = {
         
         const query = `
             INSERT INTO transacoes 
-            (pedido_id, CarrinhoId, StatusId, ValorTotal, mp_payment_id, mp_status, comissao_plataforma)
+            (pedido_id, carrinho_id, StatusId, ValorTotal, mp_payment_id, mp_status, comissao_plataforma)
             VALUES (?, ?, ?, ?, ?, ?, ?)
         `;
         

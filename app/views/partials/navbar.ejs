@@ -1,9 +1,9 @@
  
     <link rel="stylesheet" href=" https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>  
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/produtos.css">
-    <link rel="stylesheet" href="css/carroseis.css">
-    <script async src="js/navbar.js"> </script>
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/produtos.css">
+    <link rel="stylesheet" href="/css/carroseis.css">
+    <script async src="/js/navbar.js"> </script>
     <script src="/js/menuMobile.js"></script>
 
 <section class="navbar-tudo">
@@ -14,7 +14,7 @@
            
         <section class="logo">
             <a href="/home">
-            <img src="imagens/logo.png" alt="Logo da AgroBox, 4 folhas com cores verde e marrom.">
+            <img src="/imagens/logo.png" alt="Logo da AgroBox, 4 folhas com cores verde e marrom.">
             </a>
         </section>
         
@@ -34,7 +34,7 @@
                placeholder="Busque pela AgroBox" 
                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
         <a type="submit" class="botao-pesquisa"> 
-            <img src="imagens/lupa.png" alt="icone de uma lupa"> 
+            <img src="/imagens/lupa.png" alt="icone de uma lupa"> 
         </a>
     </form>
 </section>
@@ -56,7 +56,7 @@
 
 <section class="perfil">
     <a class="links-nav" href="<% if (!usuario || !usuario.id) { %>/contaEscolha<% } else if (usuario.vendedorId) { %>/contaVendedor<% } else if (usuario.clienteId) { %>/contaConsumidor<% } else { %>/contaEscolha<% } %>">
-        <img src="imagens/icon_conta.png" alt="Icone de usuario">
+        <img src="/imagens/icon_conta.png" alt="Icone de usuario">
         <p class="text-perfil"><%= (usuario && usuario.id) ? 'Minha Conta' : 'Entrar' %></p>
     </a>
 
@@ -99,7 +99,7 @@
 
         <section class="carrinho">
             <a class="links-nav" href="/carrinho">
-            <img src="imagens/carrinho.png" alt="Icone de carrinho de compras">
+            <img src="/imagens/carrinho.png" alt="Icone de carrinho de compras">
             <p id="cart-count" class="cart-count" style="display: none;">0</p>
             <p class="text-carrinho"> Carrinho </p>
             </a>
@@ -111,7 +111,7 @@
         <section class="MobileTudo">
             <section class="carrinhoMobile">
                 <a class="links-nav" href="/carrinho">
-                <img src="imagens/carrinho.png" alt="Icone de carrinho de compras">
+                <img src="/imagens/carrinho.png" alt="Icone de carrinho de compras">
                 <p id="cart-count" class="cart-count" style="display: none;">0</p>
                 <p class="text-carrinho"> Carrinho </p>
                 </a>
@@ -184,7 +184,7 @@
                placeholder="Busque pela AgroBox" 
                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
         <a type="submit" class="botao-pesquisa"> 
-            <img src="imagens/lupa.png" alt="icone de uma lupa"> 
+            <img src="/imagens/lupa.png" alt="icone de uma lupa"> 
         </a>
     </form>
 </section>

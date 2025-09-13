@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgroBox</title>
-    <link rel="icon" href="imagens/logo.png">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/produto.css">
-    <link rel="stylesheet" href="css/carroseis.css">
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/produto.css">
+    <link rel="stylesheet" href="/css/carroseis.css">
 
     
 </head>
@@ -22,17 +22,21 @@
 
     <main class="produto-geral">
         <section class="info-geral">
-            <h3 class="DetailsProductMobile">AgroBox / Frutas</h3>
+            <h3 class="DetailsProductMobile">AgroBox / <%= produto.TituloCategoria %></h3>
             <article class="info-imagem">
                 
-                <img src="imagens/Frutas/maça.png">
-            </article>
+                <img src="<%= produto.ImgPath ? '/imagens/produtos/' + produto.ImgPath : '/imagens/produto-placeholder.png' %>" 
+         alt="<%= produto.NomeProduto %>">
+</article>
             <article class="detalhes-produto">
-                <h3>AgroBox / Frutas</h3>
-                <h1 class="tittle-p">Maçã Fuji (450g)</h1>
-                <h2>Vendido por <a class="linkPERFIL" style="text-decoration: underline;" href="/vendedor">Kawan Barreto</a> </h2>
+                <h3>AgroBox / <%= produto.TituloCategoria %></h3>
+                <h1 class="tittle-p"><%= produto.NomeProduto %></h1>
+
+               <h2>Vendido por <a class="linkPERFIL" style="text-decoration: underline;" href="/vendedor/<%= produto.VendedorId %>">
+    <%= produto.NomeFantasia || 'Vendedor ' + produto.VendedorId %>
+</a></h2>
                 <p><strong>★★★★★ </strong> 1,5mil avaliações</p>
-                <h1 class="price-p">R$ 10,00</h1>
+                <h1 class="price-p">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></h1>
 
                 <article class="botao-c">
                     <p class="tt-quantidade">Quantidade:</p>
@@ -41,34 +45,43 @@
                     <button class="mais">+</button>
                 </article>
                 
-                <button class="botao-add">ADICIONAR</button>
+                <!-- <button class="botao-add" 
+        data-id="<%= produto.id %>" 
+        data-price="<%= produto.Valor %>">
+    ADICIONAR
+</button> -->
+
+<button class="botao-add" 
+        data-id="<%= produto.id %>" 
+        data-price="<%= produto.Valor %>"
+        data-name="<%= produto.NomeProduto %>"
+        data-image="<%= produto.ImgPath ? '/imagens/produtos/' + produto.ImgPath : '/imagens/produto-placeholder.png' %>">
+    ADICIONAR
+</button>
                 <button class="botao-add-box">ADICIONAR A BOX</button>
             </article>
            
         </section>
      
-        <section class="descri">
-            <h3>Descrição</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus <br>
-                accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes,<br>
-                 nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc <br> 
-                 accuan eget.</p>
-        </section>
-     
-        <section class="preven">
+       <section class="descri">
+    <h3>Descrição</h3>
+    <p><%= produto.DescricaoProduto || 'Descrição não disponível' %></p>
+</section>
+
+        <!-- <section class="preven">
             <h3>Dica de Preservação</h3>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus <br>
                 accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes,<br>
                  nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc <br> 
                  accuan eget.</p>
-        </section>
+        </section> -->
        
         <section class="detail-Vend">
             <h1 class="dt-tittle">Detalhes do Vendedor</h1>
             <article class="total-detailV">
                 <img src="imagens/kawan.png">
                 <article class="detail-dtV">
-                    <h1>Kawan Barreto</h1>
+                    <h1><%= produto.NomeFantasia || 'Vendedor ' + produto.VendedorId %></h1>
                     <article class="perfil">
                         <a href="/vendedor"><button class="btn-detailV">VER PERFIL COMPLETO</button></a>
                         <a href="/vendedor"><button class="btn-detailV2">CHAT</button></a>
@@ -107,232 +120,13 @@
 
 <!-- Produtos do mesmo vendedor -->
 
-        <section class="frutas-sectionP">
-   
-            <article class="seta">
-            <h2 class="section-titleV">Do mesmo vendedor </h2>
-            <section class="carousel-container">
-                <article class="carousel">
-        
-                    <article class="carousel-item"> 
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/maça.png" alt="Imagem de uma Maçã Fuji" class="product-image">
-                        <article class="product-info">
-                            <h3 class="product-name">Maçã Fuji (450g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </a>
-                    </article>
-                   
-                    
-                    
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <strong class="desconto"> -10% OFF </strong>
-                        <img src="imagens/Frutas/maça.png" alt="Imagem de uma Maçã Fuji">
-                        <article class="product-info">
-                            <h3 class="product-name">Maçã Fuji (450g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price">
-                                <strong class="old-price">R$ 10,00</strong>
-                                <strong class="current-price">R$ 9,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </a>
-                    </article>
-                    
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/maça.png" alt="Imagem de uma Maçã Fuji">
-                        <article class="product-info">
-                            <h3 class="product-name">Maçã Fuji (450g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <strong class="desconto"> -10% OFF </strong>
-                        <img src="imagens/Frutas/maça.png" alt="Imagem de uma Maçã Fuji">
-                        <article class="product-info">
-                            <h3 class="product-name">Maçã Fuji (450g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price">
-                                <strong class="old-price">R$ 10,00</strong>
-                                <strong class="current-price">R$ 9,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/maça.png" alt="Imagem de uma Maçã Fuji">
-                        <article class="product-info">
-                            <h3 class="product-name">Maçã Fuji (450g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    
-                    
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/laranja.png" alt="Imagem de uma Laranja">
-                        <article class="product-info">
-                            <h3 class="product-name">Laranja Lima (500g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <strong class="desconto"> -10% OFF </strong>
-                        <img src="imagens/Frutas/laranja.png" alt="Imagem de uma Laranja">
-                        <article class="product-info">
-                            <h3 class="product-name">Laranja Lima (500g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price">
-                                <strong class="old-price">R$ 10,00</strong>
-                                <strong class="current-price">R$ 9,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        
-                        <img src="imagens/Frutas/laranja.png" alt="Imagem de uma Laranja">
-                        <article class="product-info">
-                            <h3 class="product-name">Laranja Lima (500g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <strong class="desconto"> -10% OFF </strong>
-                        <img src="imagens/Frutas/laranja.png" alt="Imagem de uma Laranja">
-                        <article class="product-info">
-                            <h3 class="product-name">Laranja Lima (500g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price">
-                                <strong class="old-price">R$ 10,00</strong>
-                                <strong class="current-price">R$ 9,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/laranja.png" alt="Imagem de uma Laranja">
-                        <article class="product-info">
-                            <h3 class="product-name">Laranja Lima (500g)</h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/abacaxi.png" alt="Imagem de um Abacaxi">
-                        <article class="product-info">
-                            <h3 class="product-name"> Abacaxi Pérola (1,2kg) </h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <strong class="desconto"> -10% OFF </strong>
-                        <img src="imagens/Frutas/abacaxi.png" alt="Imagem de um Abacaxi">
-                        <article class="product-info">
-                            <h3 class="product-name"> Abacaxi Pérola (1,2kg) </h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price">
-                                <strong class="old-price">R$ 10,00</strong>
-                                <strong class="current-price">R$ 9,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/abacaxi.png" alt="Imagem de um Abacaxi">
-                        <article class="product-info">
-                            <h3 class="product-name"> Abacaxi Pérola (1,2kg) </h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <strong class="desconto"> -10% OFF </strong>
-                        <img src="imagens/Frutas/abacaxi.png" alt="Imagem de um Abacaxi">
-                        <article class="product-info">
-                            <h3 class="product-name"> Abacaxi Pérola (1,2kg) </h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price">
-                                <strong class="old-price">R$ 10,00</strong>
-                                <strong class="current-price">R$ 9,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <article class="carousel-item">
-                        <a  class="link-produto" href="/produto">
-                        <img src="imagens/Frutas/abacaxi.png" alt="Imagem de um Abacaxi">
-                        <article class="product-info">
-                            <h3 class="product-name"> Abacaxi Pérola (1,2kg) </h3>
-                            <p class="seller-name"><a href="/vendedor">NomedoVendedor</a></p>
-                            <p class="product-price"><strong class="current-price">R$ 10,00</strong></p>
-                            <button class="add-to-cart"> ADICIONAR </button>
-                        </article>
-                    </article>
-                    </a>
-        
-                    <!-- Repetir o bloco "carousel-item" para cada produto -->
-            </article>
-        
-                    
-        
-            </section>
-                    <button class="carousel-control prev"><img src="imagens/seta-esquerda.png"></button>
-                    <button class="carousel-control next"><img src="imagens/seta-direita.png"></button>
-        </article>
-                    <article class="carousel-indicators">
-                        <button class="indicator"></button>
-                        <button class="indicator"></button>
-                        <button class="indicator"></button>
-                    </article>
-        </main>
+       <!-- Produtos do mesmo vendedor -->
+<% if (produtosMesmoVendedor && produtosMesmoVendedor.length > 0) { %>
+    <%- include('../partials/carrossel-vendedor', { 
+        produtos: produtosMesmoVendedor, 
+        categoria: 'Do mesmo vendedor'
+    }); %>
+<% } %>
 
     <!-- Rodapé -->
      
@@ -343,8 +137,13 @@
 
         <!-- Script -->
 
-<script src="js/carroselFrutas.js"> </script>
-<script src="js/produto.js"> </script>
+
+<!-- <script src="js/produto.js"> </script> -->
+<script src="/js/carrosel3.js"> </script>
+<script src="/js/index.js"> </script>
+
+
+
 
 
 

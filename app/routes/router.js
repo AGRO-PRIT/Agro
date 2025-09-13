@@ -482,6 +482,22 @@ router.get('/configuracoes', function(req, res) {
 //   produtosController.deletarProduto
 // );
 
+// NO router.js - ADICIONE ESTA ROTA:
+router.get('/produto/:id', async (req, res) => {
+    try {
+        const produto = await ProdutoModel.buscarPorId(req.params.id);
+        const produtosMesmoVendedor = await ProdutoModel.buscarPorVendedor(produto.VendedorId);
+        
+        res.render('pages/produto', {
+            produto: produto,
+            produtosMesmoVendedor: produtosMesmoVendedor,
+            usuario: req.session.usuario || null
+        });
+    } catch (error) {
+        res.status(500).render('pages/erro', { mensagem: 'Erro ao carregar produto' });
+    }
+});
+
 router.get('/imagem-produto/:id', async (req, res) => {
   try {
     const produto = await ProdutoModel.buscarPorId(req.params.id);
@@ -720,6 +736,9 @@ router.post('/checkout/create-preference', MercadoPagoController.criarPreferenci
 router.get('/checkout/success', MercadoPagoController.success);
 router.get('/checkout/failure', MercadoPagoController.failure);
 router.get('/checkout/pending', MercadoPagoController.pending);
+
+// Nas rotas de produtos, adicione:
+router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);
 
 
 module.exports = router;

@@ -3,31 +3,36 @@ const { removeImg } = require("../utils/removeImg");
 
 const ProdutoModel = {
   // Buscar produto por ID
-  buscarPorId: async (id) => {
+// NO model-produto.js - ATUALIZE a query:
+buscarPorId: async (id) => {
     try {
-      const query = `
-        SELECT p.*, c.TituloCategoria,
-        CASE 
-          WHEN p.ImgProduto IS NOT NULL THEN 'banco'
-          WHEN p.ImgPath IS NOT NULL THEN 'pasta'
-          ELSE null
-        END as tipo_imagem
-        FROM Produtos p 
-        JOIN Categorias c ON p.CategoriaId = c.id 
-        WHERE p.id = ?
-      `;
-      const [rows] = await pool.query(query, [id]);
-      return rows.length > 0 ? rows[0] : null;
+        const query = `
+            SELECT 
+                p.*, 
+                c.TituloCategoria,
+                v.NomeFantasia,
+                v.RazaoSocial,
+                -- Adicione outros campos do vendedor que precisar
+                (SELECT COUNT(*) FROM Avaliacoes WHERE VendedorId = p.VendedorId) as TotalAvaliacoes,
+                (SELECT AVG(Nota) FROM Avaliacoes WHERE VendedorId = p.VendedorId) as NotaMedia
+            FROM Produtos p 
+            JOIN Categorias c ON p.CategoriaId = c.id 
+            JOIN Vendedores v ON p.VendedorId = v.id
+            WHERE p.id = ?
+        `;
+        const [rows] = await pool.query(query, [id]);
+        return rows.length > 0 ? rows[0] : null;
     } catch (error) {
-      console.error("Erro ao buscar produto por ID:", error);
-      throw error;
+        console.error("Erro ao buscar produto por ID:", error);
+        throw error;
     }
-  },
+},
 
 
   buscarPorVendedor: async (vendedorId) => {
   try {
     const query = `
+
       SELECT p.*, c.TituloCategoria,
       CAST(p.Valor AS DECIMAL(10,2)) as Valor
       FROM Produtos p 
