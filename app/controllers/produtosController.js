@@ -790,8 +790,8 @@ exports.getHome = async (req, res) => {
     // Destaques Premium
     const [destaques] = await pool.query(`
       SELECT p.*, v.NomeFantasia 
-      FROM produtos p 
-      JOIN vendedores v ON p.VendedorId = v.id
+      FROM Produtos p 
+      JOIN Vendedores v ON p.VendedorId = v.id
       WHERE (p.DestaqueManual = 1 OR p.DestaquePlano = 1)
       AND p.Ativo = 1 
       ORDER BY p.Valor DESC 
@@ -801,8 +801,8 @@ exports.getHome = async (req, res) => {
     // Produtos Recentes
     const [recentes] = await pool.query(`
       SELECT p.*, v.NomeFantasia 
-      FROM produtos p 
-      JOIN vendedores v ON p.VendedorId = v.id
+      FROM Produtos p 
+      JOIN Vendedores v ON p.VendedorId = v.id
       WHERE p.Ativo = 1 
       ORDER BY p.DataCadastro DESC 
       LIMIT 10
@@ -810,7 +810,7 @@ exports.getHome = async (req, res) => {
 
     // Produtos por Categoria (buscar categorias dinamicamente)
       const [categorias] = await pool.query(`
-      SELECT id, TituloCategoria FROM categorias
+      SELECT id, TituloCategoria FROM Categorias
     `);
 
     // Buscar produtos para cada categoria
@@ -819,8 +819,8 @@ exports.getHome = async (req, res) => {
     for (const categoria of categorias) {
       const [produtos] = await pool.query(`
         SELECT p.*, v.NomeFantasia 
-        FROM produtos p 
-        JOIN vendedores v ON p.VendedorId = v.id
+        FROM Produtos p 
+        JOIN Vendedores v ON p.VendedorId = v.id
         WHERE p.CategoriaId = ? 
         AND p.Ativo = 1 
         ORDER BY p.DataCadastro DESC 

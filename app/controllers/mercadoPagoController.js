@@ -67,7 +67,7 @@ const MercadoPagoController = {
     //     }
     // },
 
-    criarPreferencia: async (req, res) => {
+   criarPreferencia: async (req, res) => {
     try {
         console.log('🔑 ACCESS_TOKEN:', process.env.ACCESS_TOKEN);
         console.log('🌐 BASE_URL:', process.env.BASE_URL);
@@ -81,44 +81,49 @@ const MercadoPagoController = {
         
         const items = itensCarrinho.map(item => ({
             id: item.Produtosid.toString(),
-            title: item.NomeProduto,
+            title: item.NomeProduto.substring(0, 255), // Limita caracteres
             quantity: Number(item.Quantidade),
             unit_price: Number(item.Valor),
             currency_id: 'BRL',
             picture_url: item.ImgPath ? 
-                `${process.env.BASE_URL}/imagens/produtos/${item.ImgPath}` : undefined
+                `${process.env.BASE_URL}/imagens/produtos/${item.ImgPath}` : 
+                `${process.env.BASE_URL}/imagens/placeholder.jpg`
         }));
 
-        // ✅ CORRIJA AS BACK_URLS - URLS COMPLETAS E VÁLIDAS
         const backUrls = {
             success: `${process.env.BASE_URL}/checkout/success`,
             failure: `${process.env.BASE_URL}/checkout/failure`, 
             pending: `${process.env.BASE_URL}/checkout/pending`
         };
 
-        console.log('🔗 URLs de retorno:', backUrls);
-
         const preferenceData = {
             items: items,
-            back_urls: backUrls, // ✅ URLs corretas
-            // auto_return: 'approved',
+            back_urls: backUrls,
+            auto_return: 'approved', // ✅ Volta automaticamente se aprovado
             external_reference: enderecoId.toString(),
-            captcha: false,
+            
+            // ✅ Configurações otimizadas para Checkout Pro
             payment_methods: {
-        excluded_payment_types: [
-            { id: 'ticket' },
-            { id: 'atm' }
-        ],
-        installments: 12,
-        default_installments: 1
-        },
-        metadata: {
-        test: true,
-        platform: 'AgroBox'
-    }
-        };
+                excluded_payment_types: [
+                    { id: 'ticket' }, // Exclui boleto se não quiser
+                    { id: 'atm' }     // Exclui caixa eletrônico
+                ],
+                installments: 12,     // Parcelamento máximo
+                default_installments: 1
+            },
 
-        
+            
+            // ✅ Configurações de entrega
+            shipments: {
+                mode: 'not_specified'
+            },
+            
+            // ✅ Metadados para analytics
+            metadata: {
+                platform: 'AgroBox',
+                cliente_id: clienteId.toString()
+            }
+        };
 
         console.log('📤 Enviando para MP:', preferenceData);
         
@@ -129,9 +134,7 @@ const MercadoPagoController = {
         res.json({
             success: true,
             id: response.id,
-           init_point: response.sandbox_init_point,
-            sandbox_link: response.sandbox_init_point, // ← Para debug
-            production_link: response.init_point       // ← Para debug
+            init_point: response.init_point  // ✅ Checkout Pro produção
         });
 
     } catch (error) {

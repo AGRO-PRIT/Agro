@@ -214,10 +214,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     try {
         // Mostrar loading
-        this.innerHTML = '<span>Processando...</span>';
+        const originalText = this.innerHTML;
+        this.innerHTML = '<span>🔄 Redirecionando para pagamento...</span>';
         this.disabled = true;
 
-        // Chamar API para criar preferência no Mercado Pago
         const response = await fetch('/checkout/create-preference', {
             method: 'POST',
             headers: {
@@ -229,35 +229,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         const data = await response.json();
-        console.log('=== DEBUG COMPLETO ===');
-console.log('init_point:', data.init_point);
-console.log('sandbox_link:', data.sandbox_link); 
-console.log('production_link:', data.production_link);
-console.log('=== FIM DEBUG ===');
-console.log('🔗 Resposta COMPLETA da API:', data); // ← DEBUG MELHORADO
-
-if (data.success) {
-    // ✅ PRIMEIRO: Use o sandbox_link se disponível
-    let checkoutLink = data.sandbox_link || data.init_point;
-    
-    console.log('🔍 Link selecionado:', checkoutLink);
-    
-    // ✅ GARANTIR que é SANDBOX
-    if (!checkoutLink.includes('sandbox')) {
-        console.log('⚠️ Convertendo para sandbox...');
-        checkoutLink = checkoutLink.replace(
-            'www.mercadopago.com.br', 
-            'sandbox.mercadopago.com.br'
-        );
-    }
-    
-    console.log('🎯 Redirecionando para:', checkoutLink);
-    window.location.href = checkoutLink;
-
-            
+        
+        if (data.success) {
+            // ✅ Redirecionamento direto para Checkout Pro
+            console.log('🎯 Redirecionando para:', data.init_point);
+            window.location.href = data.init_point;
         } else {
             alert('Erro ao processar pagamento: ' + (data.error || 'Erro desconhecido'));
-            this.innerHTML = 'PAGAR COM MERCADO PAGO';
+            this.innerHTML = originalText;
             this.disabled = false;
         }
 
@@ -268,6 +247,7 @@ if (data.success) {
         this.disabled = false;
     }
 });
+
     // Abrir modal para adicionar endereço
     document.getElementById('adicionarEnderecoCheckout').addEventListener('click', function() {
         abrirModalCheckout('criar');
