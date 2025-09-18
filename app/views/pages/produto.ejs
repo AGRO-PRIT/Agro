@@ -82,7 +82,7 @@
                 <img src="imagens/kawan.png">
                 <article class="detail-dtV">
                     <h1><%= produto.NomeFantasia || 'Vendedor ' + produto.VendedorId %></h1>
-                    <article class="perfil">
+                    <article class="perfilBTN">
                         <a href="/vendedor"><button class="btn-detailV">VER PERFIL COMPLETO</button></a>
                         <a href="/vendedor"><button class="btn-detailV2">CHAT</button></a>
                     </article>
@@ -118,6 +118,72 @@
             </article>
         </section>
 
+        <section class="detail-Avaliation">
+         
+                <article class="tabelaC">
+                    <h1 class="dt-tittle">Avaliações</h1>
+                    <h3 class="dt-tittleA">5.0 de 5</h3>
+                    <h3 class="dt-tittleA"><strong>★★★★★</strong></h3>    
+                </article>
+
+                <section class="Alltables">
+                    
+                    <article class="tabelaC3">
+                        <article class="comentarios" id="comentarios">
+                                <!-- Comentários vão aparecer aqui -->
+                        </article>
+
+                        <article class="barra-comentario">
+                            <input type="text" id="novoComentario" placeholder="Escreva um comentário...">
+                            <button onclick="adicionarComentario()">Publicar</button>
+                        </article>
+
+                        <article class="upload-imagem">
+                            <label for="imagem1" id="label1">📷 </label>
+                            <input type="file" id="imagem1" accept="image/*">
+
+                            <label for="imagem2" id="label2">📷 </label>
+                            <input type="file" id="imagem2" accept="image/*">
+
+                            <label for="imagem3" id="label3">📷 </label>
+                            <input type="file" id="imagem3" accept="image/*">
+                        </article>
+                    </article>
+                
+                    <section id="containerComentarios">
+                    <article class="tabelaC2">
+                        <article class="avaliation-cliente3">
+                            <article class="avaliation-imagem">
+                                <img src="imagens/icon_user.png">
+                            </article>
+                            <article class="avaliation-cliente2">
+                                <h1 class="titleCliente">Cliente Agrobox</h1>
+                                <h3 class="dt-tittleA">★★★★★</h3>
+                            </article>
+                             <article class="menu-dots">
+                                <span class="dots">&#8942;</span>
+                                <ul class="dropdown">
+                                    <li onclick="apagarComentario(this)">Apagar</li>
+                                    <li onclick="denunciarComentario(this)">Denunciar</li>
+                                </ul>
+                            </article>
+
+                        </article>
+                            <p>Excelente produto! Fiquei muito satisfeito com a compra. 
+                                O produto chegou bem embalado, dentro do prazo e com ótima qualidade.
+                                Atendeu exatamente ao que eu esperava. Dá pra ver que foi feito com 
+                                cuidado e capricho. Recomendo para quem estiver em dúvida, vale a pena!
+                            </p>
+                            <img class="imagemTabelaC2" src="imagens/imagemNaoLoad.png">
+                            <img class="imagemTabelaC2" src="imagens/imagemNaoLoad.png">
+                            <img class="imagemTabelaC2" src="imagens/imagemNaoLoad.png">
+                    </article>
+                    </section>
+                    
+                 </section>
+        </section>
+        
+        
 <!-- Produtos do mesmo vendedor -->
 
        <!-- Produtos do mesmo vendedor -->
@@ -145,6 +211,10 @@
 
 
 
+<script src="js/carroselFrutas.js"> </script>
+<script src="js/produto.js"> </script>
+<script src="js/ComentariosProdutos.js"> </script>
+<script src="js/ComentarioMenuDenuncia.js"> </script>
 
 
 
