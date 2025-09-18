@@ -18,7 +18,7 @@ const perfilController = require('../controllers/perfilController');
 const PerfilModel = require('../models/model-perfil');
 const checkoutController = require('../controllers/checkoutController');
 const MercadoPagoController = require('../controllers/mercadoPagoController');
-
+const pedidosController = require('../controllers/pedidosController');
 
 
 
@@ -738,6 +738,13 @@ router.get('/feedback', MercadoPagoController.feedback);
 
 
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);
+
+
+router.get('/tudo', verificarCliente, pedidosController.listarTodos);
+router.get('/aPagar', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'aPagar'));
+router.get('/emAndamento', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'emAndamento'));
+router.get('/finalizado', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'finalizado'));
+router.get('/cancelado', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'cancelado'));
 
 
 module.exports = router;
