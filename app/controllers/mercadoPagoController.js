@@ -294,10 +294,15 @@ feedback: async (req, res) => {
             console.log('🛒 Carrinho limpo');
             
             // Redireciona para página de sucesso
-            res.redirect('/pedido-sucesso?pedido=' + pedidoId);
+            // res.redirect('/pedido-sucesso?pedido=' + pedidoId);
+            res.redirect('/contaConsumidor' + pedidoId);
+            
         } else {
             // Redireciona para página pendente
-            res.redirect('/pedido-pendente?pedido=' + pedidoId);
+            // res.redirect('/pedido-pendente?pedido=' + pedidoId);
+
+            res.redirect('/contaConsumido' + pedidoId);
+            
         }
 
     } catch (error) {
