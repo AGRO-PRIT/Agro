@@ -507,7 +507,8 @@ exports.criarProduto = [
         Quantidade: parseInt(req.body.quantityProduto) || 0,
         CategoriaId: parseInt(req.body.categoriaProduto),
         ImgProduto: null,
-        ImgPath: req.file.filename
+        ImgPath: req.file.filename,
+        Ativo: req.body.ativoProduto === '1' ? 1 : 0 
       };
 
       const produtoId = await ProdutoModel.criar(produtoData);

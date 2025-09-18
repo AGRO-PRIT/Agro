@@ -184,6 +184,7 @@ async function atualizarProduto(id) {
         document.getElementById('quantityProduto').value = produto.Quantidade;
         document.getElementById('categoriaProduto').value = produto.CategoriaId;
         document.getElementById('descriptionboxProduto').value = produto.DescricaoProduto;
+        document.getElementById('ativoProduto').checked = produto.Ativo === 1;
         
         if (produto.ImgPath) {
             imagePreview.src = `/imagens/produtos/${produto.ImgPath}`;

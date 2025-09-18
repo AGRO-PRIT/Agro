@@ -50,6 +50,7 @@ window.abrirEdicaoProduto = async (id) => {
         document.getElementById('quantityProdutoEditar').value = produto.Quantidade;
         document.getElementById('categoriaProdutoEditar').value = produto.CategoriaId;
         document.getElementById('descriptionboxProdutoEditar').value = produto.DescricaoProduto;
+        document.getElementById('ativoProdutoEditar').checked = produto.Ativo === 1;
         
         if (produto.ImgPath) {
             imagePreviewEditar.src = `/imagens/produtos/${produto.ImgPath}`;

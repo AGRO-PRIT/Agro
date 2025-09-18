@@ -62,7 +62,7 @@
                         <label for="ativoProduto" style="margin-top: 10px;">Produto Ativo?</label>
                             <label class="switch">
                                 <input type="checkbox" id="ativoProduto" checked>
-                                <p class="slider round"></p>
+                                <span class="slider round"></span> 
                         </label>
                         
                     </article>
@@ -156,12 +156,12 @@
 
                         <br>
 
-                         <label for="ativoProduto" style="margin-top: 10px;">Produto Ativo?</label>
-                            <label class="switch">
-                                <input type="checkbox" id="ativoProduto" checked>
-                                <p class="slider round"></p>
-                        </label>
-                
+                         <label for="ativoProdutoEditar" style="margin-top: 10px;">Produto Ativo?</label>
+                <label class="switch">
+                     <input type="checkbox" id="ativoProdutoEditar"> 
+    <span class="slider round"></span> 
+</label>
+                </label>
             </article>
             <article class="produtoFlex2">
                 <label for="imageProdutoInputEditar">Imagem do Produto</label>
@@ -225,20 +225,23 @@
          
 <% produtos.forEach(produto => { %>
 <article class="produto-detalhes">
-    <article class="produto-image">
-        <img src="/imagens/produtos/<%= produto.ImgPath %>">
-    </article>
+    <article class="produto-image">
+        <img src="/imagens/produtos/<%= produto.ImgPath %>">
+    </article>
 
-    <section class="produto-info">
-        <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
-        <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
-    </section>
+    <section class="produto-info">
+        <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
+        <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
+        <p class="produto-status" style="color: <%= produto.Ativo ? 'green' : 'red' %>;">
+            <%= produto.Ativo ? 'Ativo' : 'Inativo' %>
+        </p>
+    </section>
 
-    <section class="produto-Units">
-        <p class="produto-vendas"><%= produto.Quantidade %> unidades</p>
-        <button class="edit-button" onclick="abrirEdicaoProduto('<%= produto.id %>')">EDITAR</button>
-        <button class="delete-button" onclick="deletarProduto('<%= produto.id %>')">EXCLUIR</button>
-    </section>
+    <section class="produto-Units">
+        <p class="produto-vendas"><%= produto.Quantidade %> unidades</p>
+        <button class="edit-button" onclick="abrirEdicaoProduto('<%= produto.id %>')">EDITAR</button>
+        <button class="delete-button" onclick="deletarProduto('<%= produto.id %>')">EXCLUIR</button>
+    </section>
 </article>
 <% }); %>
         </article>
