@@ -7,7 +7,7 @@ class CarrinhoModel {
     const { Produtosid, ClienteId, Quantidade, ValorSubtotal } = carrinhoData;
     
     const query = `
-        INSERT INTO carrinhos (Produtosid, ClienteId, Quantidade, ValorSubtotal)
+        INSERT INTO Carrinhos (Produtosid, ClienteId, Quantidade, ValorSubtotal)
         VALUES (?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE 
             Quantidade = Quantidade + VALUES(Quantidade),
@@ -20,8 +20,8 @@ class CarrinhoModel {
     static async buscarPorCliente(ClienteId) {
     const [rows] = await pool.query(`
         SELECT c.*, p.NomeProduto, p.Valor, p.ImgPath, p.VendedorId
-        FROM carrinhos c
-        JOIN produtos p ON c.Produtosid = p.id
+        FROM Carrinhos c
+        JOIN Produtos p ON c.Produtosid = p.id
         WHERE c.ClienteId = ?
     `, [ClienteId]);
     
@@ -30,14 +30,14 @@ class CarrinhoModel {
 
     static async removerItem(Produtosid, ClienteId) {
         await pool.query(
-            'DELETE FROM carrinhos WHERE Produtosid = ? AND ClienteId = ?',
+            'DELETE FROM Carrinhos WHERE Produtosid = ? AND ClienteId = ?',
             [Produtosid, ClienteId]
         );
     }
 
     static async atualizarQuantidade(Produtosid, ClienteId, Quantidade, ValorSubtotal) {
         await pool.query(`
-            UPDATE carrinhos 
+            UPDATE Carrinhos 
             SET Quantidade = ?, ValorSubtotal = ?
             WHERE Produtosid = ? AND ClienteId = ?
         `, [Quantidade, ValorSubtotal, Produtosid, ClienteId]);
@@ -45,7 +45,7 @@ class CarrinhoModel {
 
     static async limparCarrinho(clienteId) {
     await pool.query(
-        'DELETE FROM carrinhos WHERE ClienteId = ?',
+        'DELETE FROM Carrinhos WHERE ClienteId = ?',
         [clienteId]
     );
 }

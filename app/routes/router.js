@@ -733,11 +733,10 @@ router.post('/enderecos/:id/editar', enderecosController.processarEdicao);
 
 router.get('/checkout/create-preference', MercadoPagoController.criarPreferencia);
 router.post('/checkout/create-preference', MercadoPagoController.criarPreferencia);
-router.get('/checkout/success', MercadoPagoController.success);
-router.get('/checkout/failure', MercadoPagoController.failure);
-router.get('/checkout/pending', MercadoPagoController.pending);
 
-// Nas rotas de produtos, adicione:
+router.get('/feedback', MercadoPagoController.feedback);
+
+
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);
 
 

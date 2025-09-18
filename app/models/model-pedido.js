@@ -5,7 +5,7 @@ const PedidoModel = {
         const { cliente_id, logradouroid, valor_total, status_id } = pedidoData;
         
         const query = `
-            INSERT INTO pedidos (cliente_id, logradouroid, valor_total, status_id)
+            INSERT INTO Pedidos (cliente_id, logradouroid, valor_total, status_id)
             VALUES (?, ?, ?, ?)
         `;
         
@@ -20,7 +20,7 @@ const PedidoModel = {
         const { pedido_id, produto_id, vendedor_id, quantidade, valor_unitario, valor_total } = itemData;
         
         const query = `
-            INSERT INTO pedido_itens (pedido_id, produto_id, vendedor_id, quantidade, valor_unitario, valor_total)
+            INSERT INTO Pedido_itens (pedido_id, produto_id, vendedor_id, quantidade, valor_unitario, valor_total)
             VALUES (?, ?, ?, ?, ?, ?)
         `;
         
