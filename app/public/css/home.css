@@ -546,7 +546,7 @@ body {
 
 .MobileTudo { 
     display: flex;
-    gap: 30px;
+    gap: 15px;
 }
 
 .carrinho {
@@ -567,6 +567,7 @@ body {
 
 .carrinhoMobile img {
     height: 35px;
+    margin-right: 5px;
 }
 
 .carrinho img {
@@ -580,9 +581,6 @@ body {
     display: none;
 }
 
-.carrinhoMobile img{ 
-    height: 45px;
-}
 
 
 /* Carrinho Contador Js */
@@ -603,6 +601,10 @@ body {
 
 
 /* <!-- COMEÇO Notificação -->  */
+
+.NotificacaoMobile{
+display: none;
+}
 
 .Notificacao {
     align-items: center;
@@ -767,7 +769,23 @@ body {
 /* Celulares Menores */
 
 @media(max-width: 375px ) {
-   
+
+.Notificacao{
+display: none;
+}
+
+.NotificacaoMobile{
+    display: block;
+}
+
+.NotificacaoMobile img{
+    height: 35px;
+    margin-right: 0;    
+}
+
+.text-notificacao{
+display: none;
+}
 
 .barradepesquisaMobile {
     height: 50px;
@@ -801,6 +819,25 @@ body {
 
 * {
     box-sizing: border-box; 
+}
+
+/* navbar */
+
+.NotificacaoMobile{
+    display: block;
+}
+
+.NotificacaoMobile img{
+    height: 35px;
+    margin-right: 0;    
+}
+
+.text-notificacao{
+display: none;
+}
+
+.Notificacao{
+display: none;
 }
 
 .product-info, .product-info2{
@@ -1508,6 +1545,25 @@ a {
 
 .text-carrinho{
     display: none;
+}
+
+/* Notificação */
+
+.NotificacaoMobile{
+    display: block;
+}
+
+.NotificacaoMobile img{
+    height: 35px;
+    margin-right: 0;    
+}
+
+.text-notificacao{
+display: none;
+}
+
+.Notificacao{
+display: none;
 }
 
 /* Subnav */
