@@ -1457,6 +1457,39 @@
 }
 
 
+
+.badge-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.badge-status.finalizado {
+    background: #27ae60;
+    color: white;
+}
+
+.badge-status.andamento {
+    background: #f39c12;
+    color: white;
+}
+
+.box-produto {
+    position: relative;
+}
+
+.link-produto {
+    position: relative;
+    display: block;
+    padding: 10px;
+}
+
+
 /*             RESPONSIVIDADE             */
 
 

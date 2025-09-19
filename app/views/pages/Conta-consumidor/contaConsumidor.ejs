@@ -101,83 +101,83 @@
     <p><%= typeof perfil !== 'undefined' && perfil.Descricao ? perfil.Descricao : 'Descrição não informada' %></p>
 </section>
 
-        <h2 class="tituloProduto">Histórico de compras</h2>
-        <article class="todos-produtos-p">
-            <article class="itens-produto">
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/beterraba.png" alt="Produto 1 Imagem de uma Beterraba">
-                    <p class="nome-produto">Beterraba Vermelha (330g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/maça.png" alt="Produto 2 Imagem de uma Maçã Fuji">
-                    <p class="nome-produto">Maçã Fuji (300g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                  
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/laranja.png" alt="Produto 3 Imagem de uma Laranja">
-                    <p class="nome-produto">Laranja Lima (160g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                  
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/abacaxi.png" alt="Produto 4 Imagem de um Abacaxi">
-                    <p class="nome-produto">Abacaxi Pérola (200g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                  
-                    </a>
-                </article>
+
+
+<!-- ESTATÍSTICAS DE COMPRAS -->
+<% if (totalCompras.total_produtos > 0) { %>
+    <section style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <h3>Estatísticas de Compras</h3>
+        <article style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap;">
+            <article>
+                <h4><%= totalCompras.total_produtos %></h4>
+                <p>Produtos</p>
             </article>
-            <article class="itens-produto">
+            <article>
+                <h4><%= totalCompras.total_itens %></h4>
+                <p>Itens</p>
+            </article>
+            <article>
+                <h4>R$ <%= parseFloat(totalCompras.valor_total_gasto || 0).toFixed(2) %></h4>
+                <p>Total</p>
+            </article>
+            <article>
+                <h4><%= totalCompras.pedidos_finalizados %></h4>
+                <p>Finalizados</p>
+            </article>
+            <article>
+                <h4><%= totalCompras.pedidos_andamento %></h4>
+                <p>Em Andamento</p>
+            </article>
+        </article>
+    </section>
+<% } %>
+
+<h2 class="tituloProduto">Histórico de compras</h2>
+<article class="todos-produtos-p">
+    <% if (produtosComprados && produtosComprados.length > 0) { %>
+        <article class="itens-produto">
+            <% produtosComprados.forEach(function(produto) { %>
                 <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/beterraba.png" alt="Produto 1 Imagem de uma Beterraba">
-                    <p class="nome-produto">Beterraba Vermelha (330g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    
+                    <a class="link-produto" href="/produto/<%= produto.id %>">
+                        <img src="/imagens/produtos/<%= produto.ImgPath %>" 
+                             alt="<%= produto.NomeProduto %>"
+                             onerror="this.src='/imagens/Frutas/maça.png'">
+                        
+                        <!-- BADGE DE STATUS -->
+                        <% if (produto.status_pedido === 3 || produto.status_pedido === 8) { %>
+                            <span class="badge-status finalizado">Finalizado</span>
+                        <% } else if (produto.status_pedido >= 5 && produto.status_pedido <= 7) { %>
+                            <span class="badge-status andamento"> Em Andamento</span>
+                        <% } else if (produto.status_pedido === 2) { %>
+                            <span class="badge-status andamento">⏳ Processando</span>
+                        <% } %>
+                        
+                        <p class="nome-produto"><%= produto.NomeProduto %></p>
+                        <p class="nome-vendedor">
+                            <a href="/vendedor/<%= produto.VendedorId %>"><%= produto.NomeVendedor %></a>
+                        </p>
+                        <p class="valor-produto">
+                            <strong class="current-price">R$ <%= parseFloat(produto.Valor).toFixed(2) %></strong>
+                        </p>
+                        <p class="vezes-comprado" style="font-size: 12px; color: #666;">
+                            Comprado <%= produto.vezes_comprado %> vez<%= produto.vezes_comprado > 1 ? 'es' : '' %>
+                        </p>
+                        <p class="status-pedido" style="font-size: 11px; color: #888;">
+                            Status: <%= produto.status_nome %>
+                        </p>
                     </a>
                 </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/maça.png" alt="Produto 2 Imagem de uma Maçã Fuji">
-                    <p class="nome-produto">Maçã Fuji (300g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                  
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/laranja.png" alt="Produto 3 Imagem de uma Laranja">
-                    <p class="nome-produto">Laranja Lima (160g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                  
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/abacaxi.png" alt="Produto 4 Imagem de um Abacaxi">
-                    <p class="nome-produto">Abacaxi Pérola (200g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                  
-                    </a>
-                </article>
+            <% }); %>
+        </article>
+    <% } else { %>
+        <article style="text-align: center; padding: 40px; width: 100%;">
+            <h3>Nenhum produto comprado ainda</h3>
+            <p>Seu histórico de compras aparecerá aqui.</p>
+            <a href="/produtos" style="color: #2ecc71; text-decoration: underline;">Ver produtos</a>
+        </article>
+    <% } %>
+</article>
+
             </article>
            
         </article>

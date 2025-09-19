@@ -441,9 +441,7 @@ router.get("/contaVendedor", verificarVendedor, async (req, res) => {
     }
 });
 
-router.get("/contaConsumidor", verificarCliente, (req, res) => {
-  res.render("pages/Conta-consumidor/contaConsumidor");
-});
+router.get("/contaConsumidor", verificarCliente, perfilController.exibirPerfil);
 
 
 // Rota de logout
@@ -620,7 +618,8 @@ router.put('/clientes/editar/:id',
 );
 
 router.get('/perfil', perfilController.buscarPerfil);
-router.post('/perfil' , perfilController.atualizarPerfil);
+router.post('/perfil', perfilController.atualizarPerfil);
+router.get("/contaConsumidor", verificarCliente, perfilController.exibirPerfil);
 
 router.get('/imagens/perfil/:filename', (req, res) => {
     const filePath = path.join(__dirname, '../public/imagens/perfil', req.params.filename);
