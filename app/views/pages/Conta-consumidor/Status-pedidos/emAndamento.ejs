@@ -7,119 +7,164 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/conta.css">
-
-    
 </head>
 
 <body>  
     <main>
      <!-- NavBar -->
-
      <%- include('../../../partials/navbar'); %>
 
     <!--  CONTA CONSUMIDOR  -->
-
     <%- include('../../../partials/conta'); %>
 
-
-    <!-- SeçãoP Em andamento -->
-
     <section class="page-container">
-        <section id="pedidos" >
-            <h1 class="Titulos">Pedidos</h1>  
-            <article class="container-pedidos">
-    
-                <ul class="menu2">
-                    <li> <a href="/tudo">Tudo</a> </li>
-                    <li><a href="/aPagar" >A pagar</a></li>
-                    <li><a href="/emAndamento" >Em andamento</a></li>
-                    <li><a href="/finalizado">Finalizado</a></li>
-                    <li><a href="/cancelado">Cancelado</a></li>
-                </ul>
+    <section id="pedidos">
+        <h1 class="Titulos">Pedidos</h1>  
+        <article class="container-pedidos">
 
-<section id="andamento" >
+            <ul class="menu2">
+                <li> <a href="/tudo">Tudo</a> </li>
+                <li><a href="/aPagar">A pagar</a></li>
+                <li><a href="/emAndamento">Em andamento</a></li>
+                <li><a href="/finalizado">Finalizado</a></li>
+                <li><a href="/cancelado">Cancelado</a></li>
+            </ul>
 
-    <section class="produtosGeral">
-        <article class="produto">
-
-            <article class="information-produto">
-                <img src="imagens/Frutas/maça.png">
-                <h1>Nome do <br>Produto</h1>
-                <p>Quantidade: 1</p>
-                <h3>Valor: R$00,00</h3>
-            </article>
-
-            
-            <article class="details-produtos">
+    <section id="andamento"> 
+        <% if (pedidos && pedidos.length > 0) { %>
+            <% pedidos.forEach(function(pedido) { %>
                 
-                <article class="tittle"> 
-                    <h1><strong>Entrega 1</strong> - Vendido por NomedoVendedor</h1>
-                </article>
+                <!-- LOOP POR TODOS OS ITENS DO PEDIDO -->
+                <% pedido.itens.forEach(function(item, index) { %>
+                    <section class="produtosGeral">
+                        <article class="produto">
+                            
+                            <!-- INFORMAÇÕES DO PRODUTO -->
+                            <article class="information-produto">
+                                <img src="/imagens/produtos/<%= item.ImgPath %>" 
+                                     alt="<%= item.NomeProduto %>"
+                                     onerror="this.src='/imagens/Frutas/maça.png'">
+                                <h1><%= item.NomeProduto %></h1>
+                                <p>Quantidade: <%= item.quantidade %></p>
+                                <h3>Valor: R$<%= parseFloat(item.valor_unitario).toFixed(2) %></h3>
+                            </article>
 
-            <article class="details-produtosInterior">
+                            <!-- DETALHES DA ENTREGA - LÓGICA POR STATUS ESPECÍFICO -->
+                            <article class="details-produtos">
+                                <article class="tittle"> 
+                                    <h1><strong>Entrega <%= index + 1 %></strong> - Vendido por <%= item.NomeVendedor %></h1>
+                                </article>
 
-                <article class="detail-produto">
-                    <p>25/04/2024</p>
-                    <p>08:34</p>
-                    <img src="imagens/icone_consumidor-etiquetaVerde.png">
-                    <h3>Pedido<br>Realizado</h3>
-                </article>
+                                <article class="details-produtosInterior">
+                                    <!-- PEDIDO REALIZADO (SEMPRE VERDE) -->
+                                    <article class="detail-produto">
+                                        <p><%= new Date(pedido.data_pedido).toLocaleDateString('pt-BR') %></p>
+                                        <p><%= new Date(pedido.data_pedido).toLocaleTimeString('pt-BR') %></p>
+                                        <img src="imagens/icone_consumidor-etiquetaVerde.png">
+                                        <h3>Pedido<br>Realizado</h3>
+                                    </article>
 
-                <!-- <article class="connector"></article>  -->
+                                    <!-- PAGAMENTO CONFIRMADO (VERDE SE status_id >= 6) -->
+                                    <% if (pedido.status_id >= 6) { %>
+                                        <article class="detail-produto">
+                                            <p><%= new Date(pedido.data_pedido).toLocaleDateString('pt-BR') %></p>
+                                            <p><%= new Date(pedido.data_pedido).toLocaleTimeString('pt-BR') %></p>
+                                            <img src="imagens/icone_consumidor-mãoVerde.png">
+                                            <h3>Pagamento<br>Confirmado</h3>
+                                        </article>
+                                    <% } else { %>
+                                        <article class="detail-produtoP">
+                                            <p>--/--/----</p>
+                                            <p>--:--</p>
+                                            <img src="imagens/icone_consumidor-mão.png">
+                                            <h3>Pagamento<br>Confirmado</h3>
+                                        </article>
+                                    <% } %>
 
-                <article class="detail-produto">
-                    <p>30/04/2024</p>
-                    <p>20:03</p>
-                    <img src="imagens/icone_consumidor-mãoVerde.png">
-                    <h3>Pagamento<br>Confirmado</h3>
-                </article>
-                
-                <article class="detail-produtoP">
-                    <p>31/04/2024</p>
-                    <p>23:14</p>
-                    <img src="imagens/icone_consumidor-caminhão.png">
-                    <h3>Em<br>transporte</h3>
-                </article>
+                                    <!-- EM TRANSPORTE (VERDE SE status_id >= 7) -->
+                                    <% if (pedido.status_id >= 7) { %>
+                                        <article class="detail-produto">
+                                            <p><%= new Date(pedido.data_pedido).toLocaleDateString('pt-BR') %></p>
+                                            <p><%= new Date(pedido.data_pedido).toLocaleTimeString('pt-BR') %></p>
+                                            <img src="imagens/icone_consumidor-caminhãoVerde.png">
+                                            <h3>Em<br>transporte</h3>
+                                        </article>
+                                    <% } else { %>
+                                        <article class="detail-produtoP">
+                                            <p>--/--/----</p>
+                                            <p>--:--</p>
+                                            <img src="imagens/icone_consumidor-caminhão.png">
+                                            <h3>Em<br>transporte</h3>
+                                        </article>
+                                    <% } %>
 
-                <article class="detail-produtoP">
-                    <p>11/05/2024</p>
-                    <p>17:30</p>
-                    <img src="imagens/icone_consumidor-caixa.png">
-                    <h3>Pedido<br>entregue</h3>
-                </article>
-            </article>
-            </article>
+                                    <!-- PEDIDO ENTREGUE (SEMPRE CINZA - não é status 8 aqui) -->
+                                    <article class="detail-produtoP">
+                                        <p>--/--/----</p>
+                                        <p>--:--</p>
+                                        <img src="imagens/icone_consumidor-caixa.png">
+                                        <h3>Pedido<br>entregue</h3>
+                                    </article>
+                                </article>
+                            </article>
 
-            <article class="resumo-produtos">
-                <h3>Resumo da Compra</h3>
-                <p>Pedido:<strong>1234567890</strong> </p>
-                <p>Data do Pedido: <br><strong>
-                    25/04/2024</strong>
-                </p>
-                <p>Valor total:<strong>R$000,00</strong></p>
-            </article>
+                            <!-- RESUMO DA COMPRA -->
+                            <% if (index === 0) { %>
+                                <article class="resumo-produtos">
+                                    <h3>Resumo da Compra</h3>
+                                    <p>Pedido: <strong>#<%= pedido.id.toString().padStart(10, '0') %></strong></p>
+                                    <p>Data do Pedido: <br><strong><%= new Date(pedido.data_pedido).toLocaleDateString('pt-BR') %></strong></p>
+                                    <p>Valor total: <strong>R$<%= parseFloat(pedido.valor_total).toFixed(2) %></strong></p>
+                                    <p>Status: <strong style="color: #f39c12;"><%= pedido.Status %></strong></p>
+                                    <% if (pedido.itens.length > 1) { %>
+                                        <p>Itens no pedido: <strong><%= pedido.itens.length %></strong></p>
+                                    <% } %>
+                                    
+                                    <!-- INFORMAÇÃO ESPECÍFICA POR STATUS -->
+                                    <% if (pedido.status_id === 5) { %>
+                                        <section style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #f39c12;">
+                                            <p><strong>📦 Aguardando confirmação de pagamento</strong></p>
+                                        </section>
+                                    <% } else if (pedido.status_id === 6) { %>
+                                        <section style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #3498db;">
+                                            <p><strong>Pagamento confirmado! Preparando para envio</strong></p>
+                                        </section>
+                                    <% } else if (pedido.status_id === 7) { %>
+                                        <section style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #2ecc71;">
+                                            <p><strong>📫 Pedido em transporte!</strong></p>
+                                            <p>Previsão de entrega: <strong>2-3 dias úteis</strong></p>
+                                        </section>
+                                    <% } %>
+                                </article>
+                            <% } else { %>
+                                <article class="resumo-produtos" style="visibility: hidden; height: 0;"></article>
+                            <% } %>
 
-        </article>
+                        </article>
+                    </section>
+                <% }); %>
+
+            <% }); %>
+        <% } else { %>
+            <section style="text-align: center; padding: 40px;">
+                <h3>Nenhum pedido em andamento</h3>
+                <p>Você não tem nenhum pedido sendo processado no momento.</p>
+                <a href="/produtos" style="color: #2ecc71; text-decoration: underline;">Ver produtos</a>
+            </section>
+        <% } %>
     </section>
-
+</article>
 </section>
-
-
 </main>
-    <!-- Rodapé -->
-     
-    <%- include('../../../partials/footer'); %>
+
+<!-- Rodapé -->
+<%- include('../../../partials/footer'); %>
     
 </body>
 </html>
 
-        <!-- Script -->
-
+<!-- Script -->
 <script src="js/perfil.js" defer></script>
 <script src="js/validacaoConta.js" defer></script>
-<script src="js/darkmode.js" defer> </script>
-<script src="js/imagens.js"> </script>
-
-
-
-
+<script src="js/darkmode.js" defer></script>
+<script src="js/imagens.js"></script>

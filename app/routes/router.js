@@ -293,9 +293,9 @@ router.get('/detalhesVendedor', function(req, res) {
 
 // REMOVIDO: Rota duplicada para /contaConsumidor
 
-router.get('/pedidos', function(req, res) {
-    res.render('pages/Conta-consumidor/Status-pedidos/pedidos'); 
-});
+// router.get('/pedidos', function(req, res) {
+//     res.render('pages/Conta-consumidor/Status-pedidos/pedidos'); 
+// });
 
 router.get('/cartoes', function(req, res) {
     res.render('pages/Conta-consumidor/cartoes'); 
@@ -307,26 +307,26 @@ router.get('/cartoes', function(req, res) {
 
 
 
-// pedidos
-router.get('/aPagar', function(req, res) {
-    res.render('pages/Conta-consumidor/Status-pedidos/aPagar');
-});
+// // pedidos
+// router.get('/aPagar', function(req, res) {
+//     res.render('pages/Conta-consumidor/Status-pedidos/aPagar');
+// });
 
-router.get('/cancelado', function(req, res) {
-    res.render('pages/Conta-consumidor/Status-pedidos/cancelado');
-});
+// router.get('/cancelado', function(req, res) {
+//     res.render('pages/Conta-consumidor/Status-pedidos/cancelado');
+// });
 
-router.get('/emAndamento', function(req, res) {
-    res.render('pages/Conta-consumidor/Status-pedidos/emAndamento');
-});
+// router.get('/emAndamento', function(req, res) {
+//     res.render('pages/Conta-consumidor/Status-pedidos/emAndamento');
+// });
 
-router.get('/tudo', function(req, res) {
-    res.render('pages/Conta-consumidor/Status-pedidos/tudo');
-});
+// router.get('/tudo', function(req, res) {
+//     res.render('pages/Conta-consumidor/Status-pedidos/tudo');
+// });
 
-router.get('/finalizado', function(req, res) {
-    res.render('pages/Conta-consumidor/Status-pedidos/finalizado');
-});
+// router.get('/finalizado', function(req, res) {
+//     res.render('pages/Conta-consumidor/Status-pedidos/finalizado');
+// });
 
 /* Produto */
 router.get('/produto', function(req, res) {
@@ -735,12 +735,12 @@ router.get('/feedback', MercadoPagoController.feedback);
 
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);
 
-
+router.get('/pedidos', verificarCliente, pedidosController.listarTodos);
 router.get('/tudo', verificarCliente, pedidosController.listarTodos);
-router.get('/aPagar', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'aPagar'));
-router.get('/emAndamento', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'emAndamento'));
-router.get('/finalizado', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'finalizado'));
-router.get('/cancelado', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'cancelado'));
+router.get('/aPagar', verificarCliente, (req, res) => pedidosController.listarAPagar(req, res, 'aPagar'));
+router.get('/emAndamento', verificarCliente, (req, res) => pedidosController.listarEmAndamento(req, res, 'emAndamento'));
+router.get('/finalizado', verificarCliente, (req, res) => pedidosController.listarFinalizado(req, res, 'finalizado'));
+router.get('/cancelado', verificarCliente, (req, res) => pedidosController.listarCancelado(req, res, 'cancelado'));
 
 
 module.exports = router;

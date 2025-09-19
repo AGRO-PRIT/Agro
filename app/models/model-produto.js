@@ -135,6 +135,8 @@ buscarPorVendedor: async (vendedorId) => {
     }
   },
 
+  
+
   // Listar todas as categorias
   listarCategorias: async () => {
     try {

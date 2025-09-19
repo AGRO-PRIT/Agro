@@ -45,7 +45,7 @@
             <h2 class="tiitleEnderecosBox">Endereços de Entrega</h2>
 
             <!-- Lista de Endereços -->
-            <div id="listaEnderecosCheckout">
+            <section id="listaEnderecosCheckout">
                 <% if (enderecos && enderecos.length > 0) { %>
                     <% enderecos.forEach(function(endereco) { %>
                        <section class="InteriorEnderecos <%= enderecoSelecionado === endereco.id ? 'endereco-selecionado' : '' %>" 
@@ -96,7 +96,7 @@
                 <% } else { %>
                     <p>Nenhum endereço cadastrado. Adicione um endereço para continuar.</p>
                 <% } %>
-            </div>
+            </section>
 
             <button class="AddEnderess" id="adicionarEnderecoCheckout">+ Adicionar outro Endereço</button>
         </section>
