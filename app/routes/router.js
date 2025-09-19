@@ -1,6 +1,3 @@
-
-
-
 const enderecosController = require("../controllers/enderecosController");
 var express = require('express');
 var router = express.Router();
@@ -18,7 +15,7 @@ const perfilController = require('../controllers/perfilController');
 const PerfilModel = require('../models/model-perfil');
 const checkoutController = require('../controllers/checkoutController');
 const MercadoPagoController = require('../controllers/mercadoPagoController');
-
+const pedidosController = require('../controllers/pedidosController');
 
 
 
@@ -87,12 +84,11 @@ router.get('/js/menuMobile.js', (req, res) => {
     res.sendFile(path.join(__dirname, '../app/public/js/menuMobile.js'));
 });
 
-/* Pagina TESTES*/
-// router.get('/testes', function(req, res) {
-//     res.render('pages/testes');
-// });
 
-// No seu router.js, verifique se a rota está assim:
+ router.get('/teste', function(req, res) {
+     res.render('pages/teste');
+});
+
 router.get('/carrinho', carrinhoController.listarcarrinho);
 
 /* Pagina Nav*/
@@ -738,6 +734,13 @@ router.get('/feedback', MercadoPagoController.feedback);
 
 
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);
+
+
+router.get('/tudo', verificarCliente, pedidosController.listarTodos);
+router.get('/aPagar', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'aPagar'));
+router.get('/emAndamento', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'emAndamento'));
+router.get('/finalizado', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'finalizado'));
+router.get('/cancelado', verificarCliente, (req, res) => pedidosController.listarPorStatus(req, res, 'cancelado'));
 
 
 module.exports = router;

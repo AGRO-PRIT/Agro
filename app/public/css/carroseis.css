@@ -14,7 +14,7 @@
 
  /*inicio css slider*/
 
- /*passagem dos sliders*/
+ /*passagem dos sliders HOME*/
 
  .desktop{
     display: block;
@@ -25,7 +25,7 @@
 }
 
  .mobileFoto {
-  display: none; /* Exibe imagens móveis */
+  display: none; /* Exibe imagens móveis somente mobile */
 }
 
 .slider {
@@ -58,9 +58,10 @@
 
 
 
-
 /* CAROSSEL 02 FRUTAS */
 
+
+/* link */
 .link-produto {
   display: block;
   width: 100%;
@@ -72,6 +73,8 @@
   z-index: 1;
 }
 
+
+/* seção */
 .frutas-section, .legumes-section, .categoria-section {
   color: #333333;
   border-radius: 15px;
@@ -121,7 +124,7 @@
 
 .carousel-item img, .carousel-item2 img {
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   height: 190px;
   width: 230px;
   margin: 10px;

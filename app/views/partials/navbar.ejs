@@ -30,10 +30,15 @@
         <!-- Barra de Pesquisa --> 
 <section class="barradepesquisa">
     <form action="/produtos" method="GET" class="search-form">
-        <input type="text" name="search" class="barra-texto-pesquisa" 
-               placeholder="Busque pela AgroBox" 
-               value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
-        <a type="submit" class="botao-pesquisa"> 
+        <article class="search-container">
+            <input type="text" name="search" class="barra-texto-pesquisa" 
+                id="searchInput"
+                placeholder="Busque pela AgroBox" 
+                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+            >
+            <ul id="suggestions" class="suggestions-list"></ul>
+        </article>
+         <a href="#" class="botao-pesquisa" onclick="this.closest('form').submit()"> 
             <img src="/imagens/lupa.png" alt="icone de uma lupa"> 
         </a>
     </form>
@@ -54,14 +59,31 @@
     <% } %>
 </section> -->
 
-<section class="perfil">
+
+        
+
+
+        <!-- Botão Carrinho -->
+
+        <section class="carrinho">
+            <a class="links-nav" href="/carrinho">
+            <img src="/imagens/carrinho.png" alt="Icone de carrinho de compras">
+            <p id="cart-count" class="cart-count" style="display: none;">0</p>
+            <p class="text-carrinho"> Carrinho </p>
+            </a>
+            <article class="cart-summary" style="display: none;"></article>
+        </section>
+
+         <!-- Botão Perfil-->
+
+        <section class="perfil">
     <a class="links-nav" href="<% if (!usuario || !usuario.id) { %>/contaEscolha<% } else if (usuario.vendedorId) { %>/contaVendedor<% } else if (usuario.clienteId) { %>/contaConsumidor<% } else { %>/contaEscolha<% } %>">
         <img src="/imagens/icon_conta.png" alt="Icone de usuario">
         <p class="text-perfil"><%= (usuario && usuario.id) ? 'Minha Conta' : 'Entrar' %></p>
     </a>
 
      <ul class="links">
-    <li class="subnav-listPerfil"> 
+        <li class="subnav-listPerfil"> 
             
         <section class="dropdown-menu-Perfil">
             <a id="link-Perfil" class="perfilL" 
@@ -91,24 +113,27 @@
         </form>
     <% } %> -->
 
-</section>
-        
-
-
-        <!-- Botão Carrinho -->
-
-        <section class="carrinho">
-            <a class="links-nav" href="/carrinho">
-            <img src="/imagens/carrinho.png" alt="Icone de carrinho de compras">
-            <p id="cart-count" class="cart-count" style="display: none;">0</p>
-            <p class="text-carrinho"> Carrinho </p>
-            </a>
-            <article class="cart-summary" style="display: none;"></article>
         </section>
 
+         <!-- Botão Notificação-->
+
+        <section class="Notificacao">
+             <a class="links-nav" href="">
+            <img src="/imagens/IconNotificacao.png" alt="Icone de Notificações">
+            <p class="text-notificacao">Notificações</p>
+            </a>
+        </section>
+         
         <!-- Botão Menu Responsivo Mobile -->
 
         <section class="MobileTudo">
+            <section class="NotificacaoMobile">
+             <a class="links-nav" href="">
+            <img src="/imagens/IconNotificacao.png" alt="Icone de Notificações">
+            <p class="text-notificacao">Notificações</p>
+            </a>
+        </section>
+
             <section class="carrinhoMobile">
                 <a class="links-nav" href="/carrinho">
                 <img src="/imagens/carrinho.png" alt="Icone de carrinho de compras">
@@ -118,6 +143,7 @@
                 <article class="cart-summary" style="display: none;"></article>
             </section>
 
+            
             <section class="mobile-menu-icon">
                 <button onclick="menuShow()">  <label class="checkbtn"> <i class="fas fa-bars"> </i> </label> </button>  
             </section>
@@ -230,3 +256,4 @@
 
 <!-- <script src="/js/produto.js"></script> -->
 <script src="/js/carrinho.js"></script>
+<script src="/js/sugestaoBarraPesquisa.js"></script>
