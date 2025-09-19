@@ -10,8 +10,11 @@
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/conta.css">
     <link rel="stylesheet" href="css/perfil.css">
-  <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
-    <script src="js/script.js"></script>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script sr"></script>
+
 </head>
 
 <body>
@@ -294,7 +297,7 @@ document.querySelectorAll('.btn-excluir-checkout').forEach(btn => {
             })
             .catch(error => {
                 console.error('Erro:', error);
-                mostrarNotificacao('Erro', 'Erro ao comunicar com o servidor', 'error');
+                notify('Erro', 'Erro ao comunicar com o servidor', 'error');
             });
         }
     });
@@ -400,7 +403,7 @@ document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', a
                     result.notification.tipo
                 );
             } else {
-                mostrarNotificacao('Sucesso', result.message || 'Endereço salvo com sucesso!', 'success');
+                notify('Sucesso', result.message || 'Endereço salvo com sucesso!', 'success');
             }
             
             setTimeout(() => {
@@ -414,12 +417,12 @@ document.getElementById('novoEnderecoFormCheckout').addEventListener('submit', a
                     result.notification.tipo
                 );
             } else {
-                mostrarNotificacao('Erro', result.message || 'Erro ao salvar endereço', 'error');
+                notify('Erro', result.message || 'Erro ao salvar endereço', 'error');
             }
         }
     } catch (error) {
         console.error(error);
-        mostrarNotificacao('Erro', 'Erro ao conectar com o servidor', 'error');
+        notify('Erro', 'Erro ao conectar com o servidor', 'error');
     }
 });
 
@@ -444,7 +447,7 @@ function tratarErroAPI(error, mensagemPadrao = 'Erro ao comunicar com o servidor
         }
     }
     
-    mostrarNotificacao('Erro', mensagem, 'error');
+    notify('Erro', mensagem, 'error');
 }
 
     
