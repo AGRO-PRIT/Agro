@@ -1,6 +1,3 @@
-
-
-
 const enderecosController = require("../controllers/enderecosController");
 var express = require('express');
 var router = express.Router();
@@ -87,12 +84,11 @@ router.get('/js/menuMobile.js', (req, res) => {
     res.sendFile(path.join(__dirname, '../app/public/js/menuMobile.js'));
 });
 
-/* Pagina TESTES*/
-// router.get('/testes', function(req, res) {
-//     res.render('pages/testes');
-// });
 
-// No seu router.js, verifique se a rota está assim:
+ router.get('/teste', function(req, res) {
+     res.render('pages/teste');
+});
+
 router.get('/carrinho', carrinhoController.listarcarrinho);
 
 /* Pagina Nav*/

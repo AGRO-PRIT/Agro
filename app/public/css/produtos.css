@@ -563,11 +563,14 @@ a {
     padding: 40px;
     color: #6c757d;
     grid-column: 1 / -1;
+        font-size: 20px;
 }
 
 .no-results a {
-    color: #28a745;
+    color: var(--corprincipal);
     text-decoration: none;
+    font-weight: 500;
+
 }
 
 .no-results a:hover {
