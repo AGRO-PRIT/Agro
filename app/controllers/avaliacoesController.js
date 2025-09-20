@@ -135,7 +135,7 @@ exports.apagarAvaliacao = async (req, res) => {
 
         // 2. Verificar se a avaliação pertence a este cliente
         const [avaliacao] = await pool.query(
-            'SELECT * FROM avaliacoes WHERE id = ? AND ClienteId = ?',
+            'SELECT * FROM Avaliacoes WHERE id = ? AND ClienteId = ?',
             [avaliacaoId, clienteId]
         );
 
@@ -162,7 +162,7 @@ exports.apagarAvaliacao = async (req, res) => {
 
         // 5. Apagar registros do banco
         await pool.query('DELETE FROM Avaliacoes_imagens WHERE AvaliacaoId = ?', [avaliacaoId]);
-        await pool.query('DELETE FROM avaliacoes WHERE id = ?', [avaliacaoId]);
+        await pool.query('DELETE FROM Avaliacoes WHERE id = ?', [avaliacaoId]);
 
         res.json({ 
             success: true, 

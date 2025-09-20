@@ -500,17 +500,27 @@ router.get('/produto/:id', async (req, res) => {
         const avaliacoes = await AvaliacaoModel.buscarPorProduto(req.params.id);
         const mediaAvaliacoes = await AvaliacaoModel.calcularMedia(req.params.id);
         
-        const mediaFinal = mediaAvaliacoes.media || 5.0;
-        const totalAvaliacoes = mediaAvaliacoes.totalAvaliacoes || 0;
+let mediaFinal;
+let totalAvaliacoes = mediaAvaliacoes.totalAvaliacoes;
 
-        res.render('pages/produto', {
-            produto: produto,
-            produtosMesmoVendedor: produtosMesmoVendedor,
-            avaliacoes: avaliacoes,
-             mediaAvaliacoes: { media: mediaFinal },
-            totalAvaliacoes: totalAvaliacoes,
-            usuario: req.session.usuario || null
-        });
+if (!totalAvaliacoes || totalAvaliacoes === 0) {
+    // Nenhuma avaliação → começa com 5
+    mediaFinal = 5.0;
+    totalAvaliacoes = 0;
+} else {
+    // Ajusta a média simulando que existe uma avaliação de 5
+    mediaFinal = ((mediaAvaliacoes.media * totalAvaliacoes) + 5) / (totalAvaliacoes + 1);
+}
+
+    
+res.render('pages/produto', {
+    produto: produto,
+    produtosMesmoVendedor: produtosMesmoVendedor,
+    avaliacoes: avaliacoes,
+    mediaAvaliacoes: mediaFinal, 
+    totalAvaliacoes: totalAvaliacoes,
+    usuario: req.session.usuario || null
+});
     } catch (error) {
         console.error("Erro ao carregar produto:", error);
         res.status(500).render('pages/erro', { 

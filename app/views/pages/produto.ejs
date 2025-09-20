@@ -37,17 +37,17 @@
         </a>
     </h2>
 
-    <% 
-    // Usa nomes diferentes para não conflitar com outras declarações
-    const mediaProduto = (mediaAvaliacoes && mediaAvaliacoes.media != null) ? Number(mediaAvaliacoes.media) : 5;
-    const starsProduto = Math.round(mediaProduto);
-    let starsHtmlProduto = '';
-    for (let i = 1; i <= 5; i++) {
-        starsHtmlProduto += i <= starsProduto ? '★' : '☆';
-    }
-    %>
+    <%
+const mediaProduto = Number(mediaAvaliacoes) || 5;
+const starsProduto = Math.round(mediaProduto);
+let starsHtmlProduto = '';
+for (let i = 1; i <= 5; i++) {
+    starsHtmlProduto += i <= starsProduto ? '★' : '☆';
+}
+%>
 
-    <p><strong><%= starsHtmlProduto %></strong> <%= mediaProduto.toFixed(1) %> de 5 (<%= totalAvaliacoes %> avaliações)</p>
+<p><strong><%= starsHtmlProduto %></strong> <%= mediaProduto.toFixed(1) %> de 5 (<%= totalAvaliacoes %> avaliações)</p>
+
 
     <h1 class="price-p">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></h1>
 
@@ -137,14 +137,9 @@
     <article class="tabelaC">
         <h1 class="dt-tittle">Avaliações</h1>
 
-       <% 
-// Se não houver avaliação, define media como 5
-const media = (mediaAvaliacoes.media && !isNaN(mediaAvaliacoes.media)) ? Number(mediaAvaliacoes.media) : 5;
-
-// Arredonda para calcular as estrelas
+<%
+const media = Number(mediaAvaliacoes) || 5;
 const stars = Math.round(media);
-
-// Gera as estrelas
 let starsHtml = '';
 for (let i = 1; i <= 5; i++) { 
     starsHtml += i <= stars ? '★' : '☆';
@@ -191,7 +186,7 @@ for (let i = 1; i <= 5; i++) {
                 </article>
 
                 <!-- Preview de imagens (mantendo seu estilo) -->
-                <div id="image-preview-container" style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px;"></div>
+                <section id="image-preview-container" style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px;"></section>
             </article>
         <% } else { %>
             <!-- SE NÃO ESTIVER LOGADO, MOSTRA MENSAGEM -->
@@ -211,7 +206,7 @@ for (let i = 1; i <= 5; i++) {
                     <article class="tabelaC2">
                         <article class="avaliation-cliente3">
                             <article class="avaliation-imagem">
-                                <img src="<%= avaliacao.FotoCliente || '/imagens/icon_user.png' %>">
+                                <img src="/imagens/perfil/<%= avaliacao.FotoCliente || '/imagens/icon_user.png' %>">
                             </article>
                             <article class="avaliation-cliente2">
                                 <h1 class="titleCliente"><%= avaliacao.NomeCliente %></h1>
