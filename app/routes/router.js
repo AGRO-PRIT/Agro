@@ -17,7 +17,8 @@ const checkoutController = require('../controllers/checkoutController');
 const MercadoPagoController = require('../controllers/mercadoPagoController');
 const pedidosController = require('../controllers/pedidosController');
 const planosController = require('../controllers/planosController');
-
+const AvaliacaoModel = require('../models/model-avaliacao');
+const avaliacoesController = require('../controllers/avaliacoesController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -475,20 +476,59 @@ router.get('/configuracoes', function(req, res) {
 // );
 
 // NO router.js - ADICIONE ESTA ROTA:
+// router.get('/produto/:id', async (req, res) => {
+//     try {
+//         const produto = await ProdutoModel.buscarPorId(req.params.id);
+//         const produtosMesmoVendedor = await ProdutoModel.buscarPorVendedor(produto.VendedorId);
+        
+//         res.render('pages/produto', {
+//             produto: produto,
+//             produtosMesmoVendedor: produtosMesmoVendedor,
+//             usuario: req.session.usuario || null
+//         });
+//     } catch (error) {
+//         res.status(500).render('pages/erro', { mensagem: 'Erro ao carregar produto' });
+//     }
+// });
+
 router.get('/produto/:id', async (req, res) => {
     try {
         const produto = await ProdutoModel.buscarPorId(req.params.id);
         const produtosMesmoVendedor = await ProdutoModel.buscarPorVendedor(produto.VendedorId);
         
+        // Buscar avaliações do produto
+        const avaliacoes = await AvaliacaoModel.buscarPorProduto(req.params.id);
+        const mediaAvaliacoes = await AvaliacaoModel.calcularMedia(req.params.id);
+        
+        const mediaFinal = mediaAvaliacoes.media || 5.0;
+        const totalAvaliacoes = mediaAvaliacoes.totalAvaliacoes || 0;
+
         res.render('pages/produto', {
             produto: produto,
             produtosMesmoVendedor: produtosMesmoVendedor,
+            avaliacoes: avaliacoes,
+             mediaAvaliacoes: { media: mediaFinal },
+            totalAvaliacoes: totalAvaliacoes,
             usuario: req.session.usuario || null
         });
     } catch (error) {
-        res.status(500).render('pages/erro', { mensagem: 'Erro ao carregar produto' });
+        console.error("Erro ao carregar produto:", error);
+        res.status(500).render('pages/erro', { 
+            mensagem: 'Erro ao carregar produto',
+            usuario: req.session.usuario || null
+        });
     }
 });
+
+
+router.post('/avaliacao/criar', avaliacoesController.criarAvaliacao);
+
+// Rota para apagar avaliação
+router.delete('/avaliacao/apagar/:id', avaliacoesController.apagarAvaliacao);
+
+
+// E adicione esta rota para API:
+router.get('/api/avaliacoes/produto/:produtoId', avaliacoesController.buscarAvaliacoesPorProduto);
 
 router.get('/imagem-produto/:id', async (req, res) => {
   try {

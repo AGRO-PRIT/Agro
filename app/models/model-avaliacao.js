@@ -1,0 +1,105 @@
+
+const pool = require("../../config/pool-conexoes");
+
+const AvaliacaoModel = {
+  buscarPorProduto: async (produtoId) => {
+  try {
+    const query = `
+      SELECT 
+        a.id, a.ClienteId, a.ProdutoId, a.Nota, a.Comentario, a.DataAvaliacao,
+        u.NomeCompleto as NomeCliente,
+        p.ImgPathPerfil as FotoCliente,
+        DATE_FORMAT(a.DataAvaliacao, '%d/%m/%Y') as DataFormatada
+      FROM Avaliacoes a
+      JOIN Cliente c ON a.ClienteId = c.id  
+      JOIN Usuarios u ON c.UsuarioId = u.id
+      LEFT JOIN Perfil p ON u.id = p.UsuarioId
+      WHERE a.ProdutoId = ?
+      ORDER BY a.DataAvaliacao DESC
+    `;
+
+      const [rows] = await pool.query(query, [produtoId]);
+
+      // Buscar imagens de cada avaliação
+      for (let avaliacao of rows) {
+        avaliacao.Imagens = await AvaliacaoModel.buscarImagensPorAvaliacao(avaliacao.id);
+      }
+
+      return rows;
+    } catch (error) {
+      console.error("Erro ao buscar avaliações:", error);
+      return [];
+    }
+  },
+
+calcularMedia: async (produtoId) => {
+    try {
+        const query = `
+            SELECT 
+                AVG(Nota) as media,
+                COUNT(*) as totalAvaliacoes
+            FROM Avaliacoes 
+            WHERE ProdutoId = ?
+        `;
+        const [rows] = await pool.query(query, [produtoId]);
+        
+        return {
+            media: rows[0]?.media ? parseFloat(rows[0].media) : 0,
+            totalAvaliacoes: rows[0]?.totalAvaliacoes || 0
+        };
+    } catch (error) {
+        console.error("Erro ao calcular média:", error);
+        return { media: 0, totalAvaliacoes: 0 };
+    }
+},
+  criar: async (avaliacaoData) => {
+    try {
+      const { ClienteId, ProdutoId, VendedorId, Nota, Comentario } = avaliacaoData;
+
+      const query = `
+        INSERT INTO Avaliacoes 
+        (ClienteId, ProdutoId, VendedorId, Nota, Comentario, DataAvaliacao) 
+        VALUES (?, ?, ?, ?, ?, NOW())
+      `;
+
+      const [result] = await pool.query(query, [
+        ClienteId, ProdutoId, VendedorId, Nota, Comentario
+      ]);
+
+      return result.insertId;
+    } catch (error) {
+      console.error("Erro ao criar avaliação:", error);
+      throw error;
+    }
+  },
+
+  criarImagens: async (avaliacaoId, imagens) => {
+    try {
+      if (!imagens || imagens.length === 0) return;
+      const values = imagens.map(img => [avaliacaoId, img]);
+      const query = `
+        INSERT INTO Avaliacoes_imagens (AvaliacaoId, imgPath) 
+        VALUES ?
+      `;
+      await pool.query(query, [values]);
+    } catch (error) {
+      console.error("Erro ao salvar imagens da avaliação:", error);
+      throw error;
+    }
+  },
+
+  buscarImagensPorAvaliacao: async (avaliacaoId) => {
+    try {
+      const [rows] = await pool.query(
+        "SELECT imgPath FROM Avaliacoes_imagens WHERE AvaliacaoId = ?",
+        [avaliacaoId]
+      );
+      return rows;
+    } catch (error) {
+      console.error("Erro ao buscar imagens da avaliação:", error);
+      return [];
+    }
+  }
+};
+
+module.exports = AvaliacaoModel;

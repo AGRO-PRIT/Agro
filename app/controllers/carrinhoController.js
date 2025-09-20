@@ -132,8 +132,8 @@ atualizarQuantidade: async (req, res) => {
         // Busca o item atual no carrinho
         const [item] = await pool.query(
             `SELECT c.Quantidade, p.Valor 
-             FROM carrinhos c
-             JOIN produtos p ON c.Produtosid = p.id
+             FROM Carrinhos c
+             JOIN Produtos p ON c.Produtosid = p.id
              WHERE c.Produtosid = ? AND c.ClienteId = ?`,
             [produtoId, clienteId]
         );
