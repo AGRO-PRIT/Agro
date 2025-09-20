@@ -23,6 +23,34 @@ exports.verificarPlanoAtivo = async (vendedorId) => {
   }
 };
 
+
+exports.obterPlanoAtual = async (req) => {
+    try {
+        let planoAtual = 'basico';
+        
+        // Verifique se o usuário está logado e é vendedor
+        if (req.session.usuario && req.session.usuario.isVendedor && req.session.usuario.vendedorId) {
+            const planoAtivo = await exports.verificarPlanoAtivo(req.session.usuario.vendedorId);
+            
+            if (planoAtivo) {
+                // Mapear os tipos do banco para os IDs da página
+                const mapeamentoPlanos = {
+                    'basico': 'basico',
+                    'premium': 'premium',
+                    'enterprise': 'premium'
+                };
+                planoAtual = mapeamentoPlanos[planoAtivo.TipoPlano] || 'basico';
+            }
+        }
+        
+        return planoAtual;
+    } catch (error) {
+        console.error("Erro ao obter plano atual:", error);
+        return 'basico';
+    }
+};
+
+
 // Criar novo plano
 exports.criarPlano = async (vendedorId, tipoPlano, mesesDuracao) => {
   try {
@@ -171,4 +199,68 @@ exports.verificarDestaquesExpirados = async () => {
     console.error("Erro ao verificar destaques expirados:", error);
     return 0;
   }
+};
+
+// No seu controlador (ex: planosController.js)
+exports.exibirPlanos = async (req, res) => {
+    try {
+        const vendedorId = req.session.usuario.vendedorId;
+        const planoAtivo = await exports.verificarPlanoAtivo(vendedorId);
+        
+        let planoAtual = 'basico';
+        if (planoAtivo) {
+            // Mapear os tipos do banco para os IDs da página
+            const mapeamentoPlanos = {
+                'basico': 'basico',
+                'premium': 'premium',
+                'enterprise': 'premium' // ou ajuste conforme necessário
+            };
+            planoAtual = mapeamentoPlanos[planoAtivo.TipoPlano] || 'basico';
+        }
+        
+        res.render('sua_pagina_de_planos', {
+            planoAtual: planoAtual,
+            // outros dados...
+        });
+    } catch (error) {
+        console.error("Erro ao carregar planos:", error);
+        res.render('sua_pagina_de_planos', {
+            planoAtual: 'basico',
+            // outros dados com erro...
+        });
+    }
+};
+
+exports.exibirPaginaPremium = async (req, res) => {
+    try {
+        const planoAtual = await exports.obterPlanoAtual(req);
+        
+        res.render('pages/premium', {
+            planoAtual: planoAtual,
+            usuario: req.session.usuario || null
+        });
+    } catch (error) {
+        console.error("Erro ao carregar página premium:", error);
+        res.render('pages/premium', {
+            planoAtual: 'basico',
+            usuario: req.session.usuario || null
+        });
+    }
+};
+
+exports.exibirPaginaPremium = async (req, res) => {
+    try {
+        const planoAtual = await exports.obterPlanoAtual(req);
+        
+        res.render('pages/premium', {
+            planoAtual: planoAtual,
+            usuario: req.session.usuario || null
+        });
+    } catch (error) {
+        console.error("Erro ao carregar página premium:", error);
+        res.render('pages/premium', {
+            planoAtual: 'basico',
+            usuario: req.session.usuario || null
+        });
+    }
 };

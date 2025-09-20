@@ -7,98 +7,121 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/premium.css">
-    
 </head>
 
 <body>  
-     <!-- NavBar -->
+    <!-- NavBar -->
     <%- include('../partials/navbar'); %>
 
-
-<!-- Corpo do conteúdo -->
-
-<h1 class="titulo"> recomendado </h1>
-<main class="container">
-   
+    <!-- Corpo do conteúdo -->
+    <h1 class="titulo">recomendado</h1>
+    <main class="container">
         <section class="premium-container">
-
+            <!-- Seção Basic -->
             <section class="premiumV-Total" id="section-basic">
-        
-            <section class="premium-Verde">
-                <article class="text-premium">
-                    <h1 class="title">AgroBasic</h1>
-                    <h2 class="title2">GRATUITO</h2>
-                </article>
-            </section>
-
-            <section class="premium-Branco">
-                <article class="text-premium">
-                    <ul class="text-lista">
-                    <li>Acesso básico a Box </li>
-                    </ul>
-                    <button class="button-premium1" onclick="selecionarPlano('section-basic', this)">SELECIONADO</button>
-                </article>
-            </section>
-
-        </section>
-
-        <section class="premiumV-Total"  id="section-premium">
-
-            <section class="premium-Laranja">
-                <article class="text-premium">
-                    <h1 class="title">AgroPremium</h1>
-                    <h2 class="title2">R$69,90</h2>
-                </article>
-            </section>
-
+                <section class="premium-Verde">
+                    <article class="text-premium">
+                        <h1 class="title">AgroBasic</h1>
+                        <h2 class="title2">GRATUITO</h2>
+                    </article>
+                </section>
                 <section class="premium-Branco">
                     <article class="text-premium">
                         <ul class="text-lista">
-                        <li>Frete grátis</li>
-                        <li>Box com até 30 produtos.</li>
-                        <li>Box semanal</li>
+                            <li>Acesso básico a Box</li>
+                        </ul>
+                        <button class="button-premium" onclick="selecionarPlano('section-basic', this)">ASSINAR</button>
+                    </article>
+                </section>
+            </section>
+
+            <!-- Seção Premium -->
+            <section class="premiumV-Total" id="section-premium">
+                <section class="premium-Laranja">
+                    <article class="text-premium">
+                        <h1 class="title">AgroPremium</h1>
+                        <h2 class="title2">R$69,90</h2>
+                    </article>
+                </section>
+                <section class="premium-Branco">
+                    <article class="text-premium">
+                        <ul class="text-lista">
+                            <li>Frete grátis</li>
+                            <li>Box com até 30 produtos.</li>
+                            <li>Box semanal</li>
                         </ul>
                         <button class="button-premium" onclick="selecionarPlano('section-premium', this)">ASSINAR</button>
                     </article>
                 </section>
-                
-        </section>
-
-        <section class="premiumV-Total" id="section-agroplus">
-
-            <section class="premium-Marrom">
-                <article class="text-premium">
-                    <h1 class="title">Agro+</h1>
-                    <h2 class="title2Verde">R$39,90</h2>
-                </article>
             </section>
 
-            <section class="premium-Branco">
-                <article class="text-premium">
-                    <ul class="text-lista">
-                        <li>Desconto no Frete</li>
-                        <li>Box com até 20 produtos.</li>
-                    </ul>
-                    <button class="button-premium" onclick="selecionarPlano('section-agroplus', this)">ASSINAR</button>
-                </article>
+            <!-- Seção Agro+ -->
+            <section class="premiumV-Total" id="section-agroplus">
+                <section class="premium-Marrom">
+                    <article class="text-premium">
+                        <h1 class="title">Agro+</h1>
+                        <h2 class="title2Verde">R$39,90</h2>
+                    </article>
+                </section>
+                <section class="premium-Branco">
+                    <article class="text-premium">
+                        <ul class="text-lista">
+                            <li>Desconto no Frete</li>
+                            <li>Box com até 20 produtos.</li>
+                        </ul>
+                        <button class="button-premium" onclick="selecionarPlano('section-agroplus', this)">ASSINAR</button>
+                    </article>
+                </section>
             </section>
-    
         </section>
-        
-    </section>
-   </section>
-</main>
+    </main>
 
     <!-- Rodapé -->
     <%- include('../partials/footer'); %>
     
-            <!-- Script -->
-<script src="js/premium.js"> </script>
-
+    <!-- Script -->
+    <script src="js/premium.js"></script>
+    
+    <!-- Script para selecionar automaticamente o plano do usuário -->
+   <script>
+    // Dados do plano atual do usuário (passado do controller)
+    const planoUsuario = '<%= typeof planoAtual !== 'undefined' ? planoAtual : 'basico' %>';
+    const usuarioLogado = <%= typeof usuario !== 'undefined' && usuario ? true : false %>;
+    
+    // Função para selecionar automaticamente o plano
+    function selecionarPlanoAutomaticamente() {
+        // Se não estiver logado, seleciona o básico
+        if (!usuarioLogado) {
+            const button = document.querySelector('#section-basic button');
+            if (button) {
+                selecionarPlano('section-basic', button);
+            }
+            return;
+        }
+        
+        let sectionId, button;
+        
+        switch(planoUsuario.toLowerCase()) {
+            case 'premium':
+                sectionId = 'section-premium';
+                button = document.querySelector('#section-premium button');
+                break;
+            case 'agroplus':
+                sectionId = 'section-agroplus';
+                button = document.querySelector('#section-agroplus button');
+                break;
+            default:
+                sectionId = 'section-basic';
+                button = document.querySelector('#section-basic button');
+        }
+        
+        if (button) {
+            selecionarPlano(sectionId, button);
+        }
+    }
+    
+    // Executar quando a página carregar
+    document.addEventListener('DOMContentLoaded', selecionarPlanoAutomaticamente);
+</script>
 </body>
 </html>
-
-
-
-
-

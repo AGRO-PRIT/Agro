@@ -16,7 +16,7 @@ const PerfilModel = require('../models/model-perfil');
 const checkoutController = require('../controllers/checkoutController');
 const MercadoPagoController = require('../controllers/mercadoPagoController');
 const pedidosController = require('../controllers/pedidosController');
-
+const planosController = require('../controllers/planosController');
 
 
 // Middleware para verificar se o usuário está autenticado
@@ -128,9 +128,7 @@ router.get('/box', function(req, res) {
     res.render('pages/box');
 });
 
-router.get('/premium', function(req, res) {
-    res.render('pages/premium');
-});
+router.get('/premium', planosController.exibirPaginaPremium);
 
 router.get('/eventos', function(req, res) {
     res.render('pages/eventos');
