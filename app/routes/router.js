@@ -206,9 +206,9 @@ router.get('/proteinas', function(req, res) {
 //     res.redirect('/contaVendedor');
 // });
 
-router.get('/avaliacoes', function(req, res) {
-    res.render('pages/Conta-vendedor/avaliacoes'); 
-});
+// router.get('/avaliacoes', function(req, res) {
+//     res.render('pages/Conta-vendedor/avaliacoes'); 
+// });
 
 
 // router.get('/produtosContaV', function(req, res) {
@@ -529,6 +529,9 @@ res.render('pages/produto', {
         });
     }
 });
+
+
+router.get('/avaliacoes', verificarVendedor, avaliacoesController.exibirAvaliacoesVendedor);
 
 
 router.post('/avaliacao/criar', avaliacoesController.criarAvaliacao);

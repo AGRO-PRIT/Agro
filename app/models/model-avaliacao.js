@@ -32,6 +32,61 @@ const AvaliacaoModel = {
     }
   },
 
+ buscarPorVendedor: async (vendedorId) => {
+  try {
+    const query = `
+      SELECT 
+        a.id, a.ClienteId, a.ProdutoId, a.Nota, a.Comentario, a.DataAvaliacao,
+        u.NomeCompleto as NomeCliente,
+        p.ImgPathPerfil as FotoCliente,
+        DATE_FORMAT(a.DataAvaliacao, '%d/%m/%Y') as DataFormatada,
+        pr.NomeProduto as NomeProduto,
+        pr.ImgPath as ImagemProduto  
+      FROM Avaliacoes a
+      JOIN Cliente c ON a.ClienteId = c.id  
+      JOIN Usuarios u ON c.UsuarioId = u.id
+      LEFT JOIN Perfil p ON u.id = p.UsuarioId
+      JOIN Produtos pr ON a.ProdutoId = pr.id
+      WHERE a.VendedorId = ?
+      ORDER BY pr.NomeProduto, a.DataAvaliacao DESC
+    `;
+
+    const [rows] = await pool.query(query, [vendedorId]);
+
+    // Agrupar avaliações por produto
+    const avaliacoesPorProduto = {};
+    
+    for (let avaliacao of rows) {
+      if (!avaliacoesPorProduto[avaliacao.ProdutoId]) {
+        avaliacoesPorProduto[avaliacao.ProdutoId] = {
+          produtoId: avaliacao.ProdutoId,
+          nomeProduto: avaliacao.NomeProduto,
+          imagemProduto: avaliacao.ImagemProduto,
+          avaliacoes: [],
+          notaMedia: 0,
+          totalAvaliacoes: 0
+        };
+      }
+      
+      avaliacoesPorProduto[avaliacao.ProdutoId].avaliacoes.push(avaliacao);
+    }
+    
+    // Calcular média e total para cada produto
+    for (let produtoId in avaliacoesPorProduto) {
+      const produto = avaliacoesPorProduto[produtoId];
+      produto.totalAvaliacoes = produto.avaliacoes.length;
+      
+      const somaNotas = produto.avaliacoes.reduce((total, av) => total + av.Nota, 0);
+      produto.notaMedia = somaNotas / produto.totalAvaliacoes;
+    }
+
+    return Object.values(avaliacoesPorProduto);
+  } catch (error) {
+    console.error("Erro ao buscar avaliações por vendedor:", error);
+    return [];
+  }
+},
+
 calcularMedia: async (produtoId) => {
     try {
         const query = `

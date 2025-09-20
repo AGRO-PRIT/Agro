@@ -3,234 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroBox</title>
-    <link rel="icon" href="imagens/logo.png">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/conta.css">
-    <link rel="stylesheet" href="css/contaVendedorPro.css">
-
+    <title>AgroBox - Avaliações</title>
+    <link rel="icon" href="/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/conta.css">
+    <link rel="stylesheet" href="/css/contaVendedorPro.css">
 </head>
 
 <body>  
     <main>
      <!-- NavBar -->
-
     <%- include('../../partials/navbar'); %>
 
-   
     <!--  CONTA VENDEDOR  -->
-
     <%- include('../../partials/contaV'); %>
 
+    <section class="page-container">
+        <section id="avaliacoes" class="avaliacoes">
+            <h1>Avaliações</h1>
+        </section>
 
-<section class="page-container">
-    <section id="avaliacoes"class="avaliacoes">
-        <h1>Avaliações</h1>
-    </section>
-
-    <section class="container-Avaliation">
-        <section class="content-Avaliation">
-            <article class="contentName-Product">
-                <img src="/imagens/Frutas/melancia.png">
-                <article class="productFlex">
-                    <h1 class="titleNamePN">Nome do Produto</h1>
-                    <h1 class="titleNameP">Nota Geral:</h1>
-                    <h1 class="titleNamePE">★★★★★</h1>
-                    <h1 class="titleNameP">(00,0 avaliações)</h1>
-                </article>
-            </article>
-
-
-            <article class="setaFiltro">
-                <button class="carousel-controlFiltro up setaFiltro"><img src="imagens/seta-cima(branco).png"></button>
-            <article class="contentName-Comentario">
+        <% if (avaliacoesPorProduto && avaliacoesPorProduto.length > 0) { %>
+            <% avaliacoesPorProduto.forEach(produto => { %>
+                <section class="container-Avaliation">
+                    <section class="content-Avaliation">
+                        <article class="contentName-Product">
+    <img src="/imagens/produtos/<%= produto.imagemProduto %>" 
+         alt="<%= produto.nomeProduto %>"
+         onerror="this.onerror=null; this.src='/imagens/Frutas/melancia.png'">
+    <article class="productFlex">
+        <h1 class="titleNamePN"><%= produto.nomeProduto %></h1>
+        <h1 class="titleNameP">Nota Geral:</h1>
+        <h1 class="titleNamePE">
+            <% 
+            // Gerar estrelas baseadas na nota média
+            const notaInteira = Math.floor(produto.notaMedia);
+            const temMeiaEstrela = produto.notaMedia % 1 >= 0.5;
             
-                    <section class="carousel-containerFiltro">
-                        <article class="carouselFiltro">
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★★★<strong></strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★★<strong>★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
+            for (let i = 1; i <= 5; i++) {
+                if (i <= notaInteira) {
+                    %>★<%
+                } else if (i === notaInteira + 1 && temMeiaEstrela) {
+                    %>½<%
+                } else {
+                    %>☆<%
+                }
+            }
+            %>
+        </h1>
+        <h1 class="titleNameP">(<%= produto.notaMedia.toFixed(1) %> - <%= produto.totalAvaliacoes %> avaliações)</h1>
+    </article>
+</article>
+                        <article class="setaFiltro">
+                            <button class="carousel-controlFiltro up setaFiltro">
+                                <img src="/imagens/seta-cima(branco).png" alt="Seta para cima">
+                            </button>
                             
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★<strong>★★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
+                            <article class="contentName-Comentario">
+                                <section class="carousel-containerFiltro">
+                                    <article class="carouselFiltro">
+                                        <% produto.avaliacoes.forEach(avaliacao => { %>
+                                            <article class="carousel-itemFiltro">
+    <img src="<%= avaliacao.FotoCliente ? 'imagens/perfil/' + avaliacao.FotoCliente : 'imagens/icon_user(bege).png' %>" 
+         alt="<%= avaliacao.NomeCliente %>"
+         onerror="this.onerror=null; this.src='/imagens/icon_user(bege).png'">
+    <article class="productFlex">
+                                                    <h1 class="titleNameN">
+                                                        <strong><%= avaliacao.NomeCliente %></strong> 
+                                                        Avaliou e comentou em <%= avaliacao.DataFormatada %>
+                                                    </h1>
+                                                    <h1 class="titleNamePE">
+                                                        <%
+                                                        // Gerar estrelas para avaliação individual
+                                                        for (let i = 1; i <= 5; i++) {
+                                                            if (i <= avaliacao.Nota) {
+                                                                %>★<%
+                                                            } else {
+                                                                %>☆<%
+                                                            }
+                                                        }
+                                                        %>
+                                                    </h1>
+                                                    <h1 class="titleNameC"><%= avaliacao.Comentario %></h1>
+                                                </article>
+                                            </article>
+                                        <% }); %>
+                                    </article>
+                                </section>
                             </article>
 
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★<strong>★★★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-                        
+                            <button class="carousel-controlFiltro down setaFiltro">
+                                <img src="/imagens/seta-baixo(branco).png" alt="Seta para baixo">
+                            </button>
                         </article>
                     </section>
-                   
-            </article>
-
-            <button class="carousel-controlFiltro down setaFiltro"><img src="imagens/seta-baixo(branco).png"></button>
-        </article>
-
-        </section>
+                </section>
+            <% }); %>
+        <% } else { %>
+            <section class="container-Avaliation">
+                <section class="content-Avaliation">
+                    <article class="contentName-Product">
+                        <h2>Nenhuma avaliação encontrada para seus produtos.</h2>
+                    </article>
+                </section>
+            </section>
+        <% } %>
     </section>
-
-    <section class="container-Avaliation">
-        <section class="content-Avaliation">
-            <article class="contentName-Product">
-                <img src="/imagens/Frutas/melancia.png">
-                <article class="productFlex">
-                    <h1 class="titleNamePN">Nome do Produto</h1>
-                    <h1 class="titleNameP">Nota Geral:</h1>
-                    <h1 class="titleNamePE">★★★★★</h1>
-                    <h1 class="titleNameP">(00,0 avaliações)</h1>
-                </article>
-            </article>
-
-
-            <article class="setaFiltro">
-                <button class="carousel-controlFiltro up setaFiltro"><img src="imagens/seta-cima(branco).png"></button>
-            <article class="contentName-Comentario">
-            
-                    <section class="carousel-containerFiltro">
-                        <article class="carouselFiltro">
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★★★<strong></strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★★<strong>★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-                            
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★<strong>★★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★<strong>★★★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-                        
-                        </article>
-                    </section>
-                   
-            </article>
-
-            <button class="carousel-controlFiltro down setaFiltro"><img src="imagens/seta-baixo(branco).png"></button>
-        </article>
-
-        </section>
-    </section>
-
-    <section class="container-Avaliation">
-        <section class="content-Avaliation">
-            <article class="contentName-Product">
-                <img src="/imagens/Frutas/melancia.png">
-                <article class="productFlex">
-                    <h1 class="titleNamePN">Nome do Produto</h1>
-                    <h1 class="titleNameP">Nota Geral:</h1>
-                    <h1 class="titleNamePE">★★★★★</h1>
-                    <h1 class="titleNameP">(00,0 avaliações)</h1>
-                </article>
-            </article>
-
-
-            <article class="setaFiltro">
-                <button class="carousel-controlFiltro up setaFiltro"><img src="imagens/seta-cima(branco).png"></button>
-            <article class="contentName-Comentario">
-            
-                    <section class="carousel-containerFiltro">
-                        <article class="carouselFiltro">
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★★★<strong></strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★★<strong>★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-                            
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★★<strong>★★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-
-                            <article class="carousel-itemFiltro">
-                                <img src="/imagens/icon_user(bege).png">
-                                <article class="productFlex">
-                                    <h1 class="titleNameN"><strong>Kawan</strong> Avaliou e comentou</h1>
-                                    <h1 class="titleNamePE">★★<strong>★★★</strong></h1>
-                                    <h1 class="titleNameC">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus</h1>
-                                </article>
-                            </article>
-                        
-                        </article>
-                    </section>
-                   
-            </article>
-
-            <button class="carousel-controlFiltro down setaFiltro"><img src="imagens/seta-baixo(branco).png"></button>
-        </article>
-
-        </section>
-    </section>
-
-</section>
-
 </main>
 
     <!-- Rodapé -->
@@ -241,13 +119,7 @@
 </body>
 </html>
 
-        <!-- Script -->
-
-<script src="js/perfil.js"> </script>
-<script src="js/imagens.js"> </script>
-<script src="js/carroselComentarios.js"> </script>
-    
-
-
-
-
+<!-- Script -->
+<script src="/js/perfil.js"></script>
+<script src="/js/imagens.js"></script>
+<script src="/js/carroselComentarios.js"></script>

@@ -1,6 +1,7 @@
 
 
 const AvaliacaoModel = require('../models/model-avaliacao');
+const VendedorModel = require('../models/model-vendedor');
 const pool = require('../../config/pool-conexoes');
 const uploadMiddleware = require('../utils/uploader-avaliacoes');
 const fs = require('fs');
@@ -176,6 +177,42 @@ exports.apagarAvaliacao = async (req, res) => {
             message: 'Erro interno ao apagar avaliação' 
         });
     }
+};
+
+// No avaliacoesController.js, adicione esta função:
+exports.exibirAvaliacoesVendedor = async (req, res) => {
+  try {
+    const usuarioId = req.session.usuario?.id;
+    
+    if (!usuarioId) {
+      return res.redirect('/loginV');
+    }
+
+    // Buscar o vendedor pelo ID do usuário
+    const vendedor = await VendedorModel.buscarPorUsuarioId(usuarioId);
+    
+    if (!vendedor) {
+      return res.status(404).render('pages/erro', {
+        mensagem: 'Vendedor não encontrado',
+        usuario: req.session.usuario || null
+      });
+    }
+
+    // Buscar avaliações por vendedor (você precisa implementar esta função no model)
+    const avaliacoesPorProduto = await AvaliacaoModel.buscarPorVendedor(vendedor.id);
+
+    res.render('pages/Conta-vendedor/avaliacoes', {
+      usuario: req.session.usuario || null,
+      perfil: res.locals.perfil || {},
+      avaliacoesPorProduto: avaliacoesPorProduto || [] // Garante que sempre seja um array
+    });
+  } catch (error) {
+    console.error("Erro ao carregar avaliações do vendedor:", error);
+    res.status(500).render('pages/erro', {
+      mensagem: 'Erro ao carregar avaliações',
+      usuario: req.session.usuario || null
+    });
+  }
 };
 
 exports.buscarAvaliacoesPorProduto = async (req, res) => {
