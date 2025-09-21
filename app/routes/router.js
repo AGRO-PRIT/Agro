@@ -19,6 +19,7 @@ const pedidosController = require('../controllers/pedidosController');
 const planosController = require('../controllers/planosController');
 const AvaliacaoModel = require('../models/model-avaliacao');
 const avaliacoesController = require('../controllers/avaliacoesController');
+const vendasController = require('../controllers/vendasController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -263,23 +264,19 @@ router.post('/perfil/remover-foto', verificarVendedor, async (req, res) => {
   }
 });
 
-
-router.get('/vendas', function(req, res) {
-    res.render('pages/Conta-vendedor/vendas'); 
-});
-
 // vendas!
-router.get('/concluido', function(req, res) {
-    res.render('pages/Conta-vendedor/Status-vendas/concluido');
-});
 
-router.get('/emtransito', function(req, res) {
-    res.render('pages/Conta-vendedor/Status-vendas/emtransito');
-});
+router.get('/vendas', verificarVendedor, vendasController.listarPreparar);
+router.get('/enviar', verificarVendedor, vendasController.listarEnviar);
+router.get('/emtransito', verificarVendedor, vendasController.listarEmTransito);
+router.get('/concluido', verificarVendedor, vendasController.listarConcluido);
 
-router.get('/enviarV', function(req, res) {
-    res.render('pages/Conta-vendedor/Status-vendas/enviar');
-});
+// API para atualizar status
+router.post('/pedido/:pedidoId/status', verificarVendedor, vendasController.atualizarStatus);
+
+// API para contador de pedidos
+router.get('/api/vendas/contador', verificarVendedor, vendasController.contadorPedidos);
+
 
 /* CONSUMIDOR!*/
 router.get('/contaEscolha', function(req, res) {

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBox - Vendas</title>
+    <link rel="icon" href="imagens/logo.png">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/conta.css">
+    <link rel="stylesheet" href="css/contaVendedorPro.css">
+</head>
+
+<body>  
+    <main>
+        <!-- NavBar -->
+        <%- include('../../../partials/navbar'); %>
+
+        <!-- CONTA VENDEDOR -->
+        <%- include('../../../partials/contaV'); %>
+
+        <section class="page-container">
+            <section id="vendas" class="vendas">
+                <h1 class="Titulos">Pedidos</h1>  
+                <article class="container-pedidos">
+                    <ul class="menu2" id="menu-status">
+                        <li><a href="/vendas">Preparar(<span id="contador-preparar">0</span>)</a></li>
+                        <li><a href="/enviar">Enviar(<span id="contador-enviar">0</span>)</a></li>
+                        <li><a href="/emtransito">Em trânsito(<span id="contador-emtransito">0</span>)</a></li>
+                        <li><a href="/concluido">Concluído(<span id="contador-concluido">0</span>)</a></li>
+                    </ul>
+
+                    <section id="preparar">
+                        <% if (pedidos && pedidos.length > 0) { %>
+                            <% pedidos.forEach(pedido => { %>
+                                <section class="vendasGeral">
+                                    <section class="vendasSection">
+                                        <section class="section1Vendas">
+                                            <% pedido.itens.forEach(item => { %>
+                                                <article class="box3Vendas">
+                                                    <article class="box0Vendas">
+                                                        <img src="/imagens/produtos/<%= item.imagem %>" alt="Imagem do Produto" class="produto-imagem" onerror="this.src='imagens/imagemNaoLoad.png'">
+                                                        <article class="box1Vendas">
+                                                            <p class="textVendasSection"><%= item.nome %></p>
+                                                           <p>Valor: R$<%= parseFloat(item.valor_unitario).toFixed(2) %></p>
+                                                        </article>
+                                                        <p class="quantity">Quantidade: <%= item.quantidade %></p>
+                                                    </article>
+                                                </article>
+                                            <% }); %>
+                                        </section>
+
+                                        <section class="section2Vendas">
+                                            <article class="comprador-perfil">
+                                                <img src="imagens/icon_user(bege).png" alt="Comprador" class="comprador-imagem">
+                                                <article>
+                                                    <p class="comprador-nome">Comprado por <br><%= pedido.cliente.nome %></p>
+                                                    <a href="mailto:<%= pedido.cliente.email %>" class="contato">Entrar em contato</a>
+                                                </article>
+                                            </article>
+                                            <button class="botao-preparado" onclick="atualizarStatus(<%= pedido.id %>, 'enviar')">
+                                                PEDIDO PREPARADO
+                                            </button>
+                                        </section>
+                                    </section>
+                                </section>
+                            <% }); %>
+                        <% } else { %>
+                            <p class="sem-pedidos">Nenhum pedido para preparar</p>
+                        <% } %>
+                    </section>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <%- include('../../../partials/footer'); %>
+
+    <!-- Script -->
+    <script>
+        // Carregar contadores
+        async function carregarContadores() {
+            try {
+                const response = await fetch('/api/vendas/contador');
+                const contadores = await response.json();
+                
+                document.getElementById('contador-preparar').textContent = contadores.preparar;
+                document.getElementById('contador-enviar').textContent = contadores.enviar;
+                document.getElementById('contador-emtransito').textContent = contadores.emtransito;
+                document.getElementById('contador-concluido').textContent = contadores.concluido;
+            } catch (error) {
+                console.error('Erro ao carregar contadores:', error);
+            }
+        }
+
+        // Atualizar status do pedido
+        async function atualizarStatus(pedidoId, novoStatus) {
+            try {
+                const response = await fetch(`/pedido/${pedidoId}/status`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ novoStatus })
+                });
+
+                const resultado = await response.json();
+                
+                if (resultado.success) {
+                    alert('Status atualizado com sucesso!');
+                    location.reload();
+                } else {
+                    alert('Erro: ' + resultado.message);
+                }
+            } catch (error) {
+                console.error('Erro ao atualizar status:', error);
+                alert('Erro ao atualizar status');
+            }
+        }
+
+        // Carregar contadores quando a página carregar
+        document.addEventListener('DOMContentLoaded', carregarContadores);
+    </script>
+</body>
+</html>
+
+        <!-- Script -->
+
+<script src="js/perfil.js" defer></script>
+<script src="js/validacaoConta.js" defer></script>
+<script src="js/darkmode.js" defer> </script>
+<script src="js/imagens.js"> </script>
+<script src="js/contadorPedido.js"> </script>
+        
+        
+
+
+

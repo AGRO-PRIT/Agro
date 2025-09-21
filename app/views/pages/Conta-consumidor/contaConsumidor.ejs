@@ -144,7 +144,7 @@
                              onerror="this.src='/imagens/Frutas/maça.png'">
                         
                         <!-- BADGE DE STATUS -->
-                        <% if (produto.status_pedido === 3 || produto.status_pedido === 8) { %>
+                        <% if (produto.status_pedido === 8 || produto.status_pedido === 3 ) { %>
                             <span class="badge-status finalizado">Finalizado</span>
                         <% } else if (produto.status_pedido >= 5 && produto.status_pedido <= 7) { %>
                             <span class="badge-status andamento"> Em Andamento</span>

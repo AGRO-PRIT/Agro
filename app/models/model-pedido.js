@@ -70,7 +70,7 @@ const PedidoModel = {
         const statusMap = {
             'aPagar': 1,
             'emAndamento': 2, 
-            'finalizado': 3,
+            'finalizado': 8,
             'cancelado': 4,
             'tudo': null // Retorna todos
         };

@@ -92,10 +92,10 @@ const pedidosController = {
             SELECT p.*, s.TituloStatus as Status, s.id as status_id
             FROM Pedidos p
             JOIN Status s ON p.status_id = s.id
-            WHERE p.cliente_id = ? AND p.status_id IN (3, 8)
+            WHERE p.cliente_id = ? AND p.status_id IN (8, 3)
             ORDER BY p.data_pedido DESC
         `;
-            const pedidos = await PedidoModel.buscarPorStatus(clienteId, 3);
+            const pedidos = await PedidoModel.buscarPorStatus(clienteId, 8, 3);
             
             for (let pedido of pedidos) {
                 pedido.itens = await PedidoModel.buscarItensPedido(pedido.id);

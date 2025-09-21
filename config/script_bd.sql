@@ -98,7 +98,7 @@ CREATE TABLE `Transacoes` (
 
 CREATE TABLE `Status` (
 	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
-	`TituloStatus` ENUM('A pagar', 'Em andamento ', 'Finalizado', 'Cancelado ', 'Pedido Realizado', 'Pagamento Confirmado ', 'Em transporte ', 'Pedido Entregue') NOT NULL,
+	`TituloStatus` ENUM('A pagar', 'Em andamento ', 'Finalizado', 'Cancelado ', 'Pedido Realizado', 'Pagamento Confirmado ', 'Em transporte ', 'Pedido Entregue', 'Preparado') NOT NULL,
 	PRIMARY KEY(`id`)
 );
 

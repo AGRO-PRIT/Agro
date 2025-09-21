@@ -3,92 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroBox</title>
-    <link rel="icon" href="imagens/logo.png">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/conta.css">
-    <link rel="stylesheet" href="css/contaVendedorPro.css">
-
-    
+    <title>AgroBox - Pedidos Concluídos</title>
+    <link rel="icon" href="/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/conta.css">
+    <link rel="stylesheet" href="/css/contaVendedorPro.css">
 </head>
 
 <body>  
     <main>
-     <!-- NavBar -->
+        <!-- NavBar -->
+        <%- include('../../../partials/navbar'); %>
 
-    <%- include('../../../partials/navbar'); %>
+        <!-- CONTA VENDEDOR -->
+        <%- include('../../../partials/contaV'); %>
 
-   
-    <!--  CONTA VENDEDOR  -->
+        <section class="page-container">
+            <section id="vendas" class="vendas">
+                <h1 class="Titulos">Pedidos</h1>  
+                <article class="container-pedidos">
+                    <ul class="menu2" id="menu-status">
+                        <li><a href="/vendas">Preparar(<span id="contador-preparar">0</span>)</a></li>
+                        <li><a href="/enviar">Enviar(<span id="contador-enviar">0</span>)</a></li>
+                        <li><a href="/emtransito">Em trânsito(<span id="contador-emtransito">0</span>)</a></li>
+                        <li><a href="/concluido">Concluído(<span id="contador-concluido">0</span>)</a></li>
+                    </ul>
 
-    <%- include('../../../partials/contaV'); %>
+                    <section id="concluido">
+                        <% if (pedidos && pedidos.length > 0) { %>
+                            <% pedidos.forEach(pedido => { %>
+                                <section class="vendasGeral">
+                                    <section class="vendasSection">
+                                        <section class="section1Vendas">
+                                            <% pedido.itens.forEach(item => { %>
+                                                <article class="box3Vendas">
+                                                    <article class="box0Vendas">
+                                                        <img src="/imagens/produtos/<%= item.imagem %>" alt="Imagem do Produto" class="produto-imagem" onerror="this.src='/imagens/imagemNaoLoad.png'">
+                                                        <article class="box1Vendas">
+                                                            <p class="textVendasSection"><%= item.nome %></p>
+                                                            <p>Valor: R$<%= parseFloat(item.valor_unitario).toFixed(2) %></p>
+                                                        </article>
+                                                        <p class="quantity">Quantidade: <%= item.quantidade %></p>
+                                                    </article>
 
-    <section class="page-container">
-    <section id="vendas" class="vendas">
-        <h1 class="Titulos">Pedidos</h1>  
-        <article class="container-pedidos">
+                                                    <article class="box2Vendas">
+                                                        <a href="#" class="preparar-pedido">Preparar o pedido</a>
+                                                        <p class="descricao">Produto finalizado</p>
+                                                    </article>
+                                                </article>
+                                            <% }); %>
+                                        </section>
 
-            <ul class="menu2">
-                <li> <a href="/vendas">Preparar(0)</a> </li>
-                <li><a href="/enviarV">Enviar(0)</a></li>
-                <li><a href="/emtransito">Em trânsito(0)</a></li>
-                <li><a href="/concluido">Concluído(0)</a></li>
-            </ul>
-
-
-            <!-- id seção atual -->
-    <section id="concluido"> 
-
-
-        <!-- começo conteudo  -->
-
-        <section class="vendasGeral">
-            <section class="vendasSection">
-
-                <section class="section1Vendas">
-                        <article class="box3Vendas">
-                            <article class="box0Vendas">
-                                <img src="imagens/imagemNaoLoad.png" alt="Imagem do Produto" class="produto-imagem">
-                                <article class="box1Vendas">
-                                    <p class="textVendasSection">Nome do Produto</p>
-                                    <p>Valor:</strong> R$00,00</p>
-                                </article>
-                                    <p class="quantity">Quantidade:</strong> 1</p>
-                            </article>
-
-                            <article class="box2Vendas">
-                                <a href="#" class="preparar-pedido">Preparar o pedido</a>
-                                <p class="descricao">Produto finalizado</p>
-                            </article>
-                        </article>
-                </section>
-
-                <section class="section2Vendas">
-                    <article class="comprador-perfil">
-                        <img src="imagens/icon_user(bege).png" alt="Imagem do Produto" class="comprador-imagem">
-                        <article>
-                            <p class="comprador-nome">Comprado por <br>Nome do Consumidor</p>
-                            <a href="#" class="contato">Entrar em contato</a>
-                        </article>
-                    </article>
-                    <button class="botao-preparado">PEDIDO RECEBIDO</button>
-                </section>
-                
-
+                                        <section class="section2Vendas">
+                                            <article class="comprador-perfil">
+                                                <img src="/imagens/icon_user(bege).png" alt="Comprador" class="comprador-imagem">
+                                                <article>
+                                                    <p class="comprador-nome">Comprado por <br><%= pedido.cliente.nome %></p>
+                                                    <a href="mailto:<%= pedido.cliente.email %>" class="contato">Entrar em contato</a>
+                                                </article>
+                                            </article>
+                                            <!-- REMOVIDO O BOTÃO PARA PEDIDOS CONCLUÍDOS -->
+                                            <article class="status-finalizado">
+                                                <span class="badge-concluido">✓ CONCLUÍDO</span>
+                                                <p class="data-conclusao">Finalizado em: <%= new Date(pedido.data_pedido).toLocaleDateString('pt-BR') %></p>
+                                            </article>
+                                        </section>
+                                    </section>
+                                </section>
+                            <% }); %>
+                        <% } else { %>
+                            <p class="sem-pedidos">Nenhum pedido concluído</p>
+                        <% } %>
+                    </section>
+                </article>
             </section>
         </section>
-
-       
-
-
-</main>
-
-
+    </main>
 
     <!-- Rodapé -->
-
     <%- include('../../../partials/footer'); %>
 
+    <!-- Script -->
+    <script>
+        // Carregar contadores
+        async function carregarContadores() {
+            try {
+                const response = await fetch('/api/vendas/contador');
+                const contadores = await response.json();
+                
+                document.getElementById('contador-preparar').textContent = contadores.preparar;
+                document.getElementById('contador-enviar').textContent = contadores.enviar;
+                document.getElementById('contador-emtransito').textContent = contadores.emtransito;
+                document.getElementById('contador-concluido').textContent = contadores.concluido;
+            } catch (error) {
+                console.error('Erro ao carregar contadores:', error);
+            }
+        }
+
+        // Carregar contadores quando a página carregar
+        document.addEventListener('DOMContentLoaded', carregarContadores);
+
+        // Atualizar contadores a cada 30 segundos
+        setInterval(carregarContadores, 30000);
+    </script>
+
+    <style>
+        .status-finalizado {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .badge-concluido {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .data-conclusao {
+            margin-top: 8px;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
 </body>
 </html>
 
