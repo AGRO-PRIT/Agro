@@ -504,11 +504,13 @@ async function addProductToCart(event) {
     }
 
     const button = event.target;
-    const productInfos = button.closest('.carousel-item');
+    // Verifica se está na página do vendedor (usa .box-produto) ou outras páginas (usa .carousel-item)
+    const productInfos = button.closest('.box-produto') || button.closest('.carousel-item');
     const productId = productInfos.getAttribute('data-id');
-    const productName = productInfos.querySelector('.product-name').textContent;
-    const productImage = productInfos.querySelector('.product-image').src;
-    
+    // Tenta encontrar o nome do produto - funciona tanto na página do vendedor (.nome-produto) quanto nas outras páginas (.product-name)
+    const productName = productInfos.querySelector('.nome-produto')?.textContent || productInfos.querySelector('.product-name')?.textContent;
+    const productImage = productInfos.querySelector('img').src;
+
     const currentPriceElement = productInfos.querySelector(".current-price");
     let productPrice = parseFloat(currentPriceElement.innerText.replace("R$", "").replace(",", ".").trim());
 
