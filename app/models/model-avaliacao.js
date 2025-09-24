@@ -90,20 +90,41 @@ const AvaliacaoModel = {
 calcularMedia: async (produtoId) => {
     try {
         const query = `
-            SELECT 
+            SELECT
                 AVG(Nota) as media,
                 COUNT(*) as totalAvaliacoes
-            FROM Avaliacoes 
+            FROM Avaliacoes
             WHERE ProdutoId = ?
         `;
         const [rows] = await pool.query(query, [produtoId]);
-        
+
         return {
             media: rows[0]?.media ? parseFloat(rows[0].media) : 0,
             totalAvaliacoes: rows[0]?.totalAvaliacoes || 0
         };
     } catch (error) {
         console.error("Erro ao calcular média:", error);
+        return { media: 0, totalAvaliacoes: 0 };
+    }
+},
+
+calcularMediaVendedor: async (vendedorId) => {
+    try {
+        const query = `
+            SELECT
+                AVG(Nota) as media,
+                COUNT(*) as totalAvaliacoes
+            FROM Avaliacoes
+            WHERE VendedorId = ?
+        `;
+        const [rows] = await pool.query(query, [vendedorId]);
+
+        return {
+            media: rows[0]?.media ? parseFloat(rows[0].media) : 0,
+            totalAvaliacoes: rows[0]?.totalAvaliacoes || 0
+        };
+    } catch (error) {
+        console.error("Erro ao calcular média do vendedor:", error);
         return { media: 0, totalAvaliacoes: 0 };
     }
 },

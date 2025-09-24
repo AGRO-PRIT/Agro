@@ -3,223 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroBox</title>
-    <link rel="icon" href="imagens/logo.png">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/produtos.css">
-    <link rel="stylesheet" href="css/vendedor.css">
-    <link rel="stylesheet" href="css/carroseis.css">
-
-    
+    <title>Perfil do Vendedor - <%= vendedor.usuario.nomeCompleto %></title>
+    <link rel="icon" href="/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/produtos.css">
+    <link rel="stylesheet" href="/css/vendedor.css">
+    <link rel="stylesheet" href="/css/carroseis.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
-<body>  
-     <!-- NavBar -->
-
+<body>
+    <!-- NavBar -->
     <%- include('../partials/navbar'); %>
 
-   
-    <!--  CONTEÚDO -->
-
+    <!-- CONTEÚDO -->
     <main class="geral-perfil">
         <h3 class="DetailsVendedorMobile">AgroBox / Vendedor</h3>
-       
+
         <section class="details-perfil">
-          
             <article class="tudo-perfil">
                 <article class="imagem-perfil">
-                    <img src="imagens/kawan.png">
+                    <% if (vendedor.perfil && vendedor.perfil.ImgPathPerfil) { %>
+                        <img src="/imagens/perfil/<%= vendedor.perfil.ImgPathPerfil %>" alt="Foto do vendedor">
+                    <% } else { %>
+                        <img src="/imagens/kawan.png" alt="Foto do vendedor">
+                    <% } %>
                 </article>
                 <article class="details">
                     <h3 class="DetailsVendedor">AgroBox / Vendedor</h3>
-                    <h1>Kawan Barreto</h1>
-                    <p class="p-title">Perfil AgroBox desde: 18 meses atrás</p>
-                    <p class="p-avaliacao"><strong>★★★★★ </strong>4,9 Avaliação geral do Vendedor (14 mil avaliações)</p>
-                    <a href=""><button class="btn-chat">CHAT</button></a>
+                    <h1><%= vendedor.usuario.nomeCompleto %></h1>
+                    <p class="p-title">Perfil AgroBox desde: <%= new Date(vendedor.perfil.DataCriacao || Date.now()).getFullYear() %> anos</p>
+                    <p class="p-avaliacao">
+                        <%
+                        const media = Number(vendedor.avaliacoes.media) || 5;
+                        const stars = Math.round(media);
+                        let starsHtml = '';
+                        for (let i = 1; i <= 5; i++) {
+                            starsHtml += i <= stars ? '★' : '☆';
+                        }
+                        %>
+                        <strong><%= starsHtml %></strong> <%= media.toFixed(1) %> Avaliação geral do Vendedor (<%= vendedor.avaliacoes.total %> avaliações)
+                    </p>
+                    <a href="#"><button class="btn-chat">CHAT</button></a>
                 </article>
             </article>
         </section>
-     
+
         <section class="sobre-perfil">
-            <h1>Sobre Kawan</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus <br>
-                accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes,<br>
-                nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc<br>
-                accuan eget.</p>
+            <h1>Sobre <%= vendedor.usuario.nomeCompleto.split(' ')[0] %></h1>
+            <% if (vendedor.perfil && vendedor.perfil.Descricao) { %>
+                <p><%= vendedor.perfil.Descricao %></p>
+            <% } else { %>
+                <p>Este vendedor ainda não adicionou uma descrição do seu perfil.</p>
+            <% } %>
         </section>
+
         <h1 class="tituloProduto">Todos os seus Produtos</h1>
         <article class="todos-produtos-p">
-            <article class="itens-produto">
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/beterraba.png" alt="Produto 1 Imagem de uma Beterraba">
-                    <p class="nome-produto">Beterraba Vermelha (330g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/maça.png" alt="Produto 2 Imagem de uma Maçã Fuji">
-                    <p class="nome-produto">Maçã Fuji (300g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/laranja.png" alt="Produto 3 Imagem de uma Laranja">
-                    <p class="nome-produto">Laranja Lima (160g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/abacaxi.png" alt="Produto 4 Imagem de um Abacaxi">
-                    <p class="nome-produto">Abacaxi Pérola (200g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-            </article>
-        
-            <article class="itens-produto">
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/batata.png" alt="Produto 5 Imagem de uma Batata">
-                    <p class="nome-produto">Batata Inglesa(130g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/cenoura.png" alt="Produto 6 Imagem de uma Cenoura">
-                    <p class="nome-produto">Cenoura Romance (150g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/madioca.png" alt="Produto 7 Imagem de uma Mandioca">
-                    <p class="nome-produto">Mandioca-Mansa (250g) </p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/brocolis.png" alt="Produto 8 Imagem de um Brocolis">
-                    <p class="nome-produto">Brocólis Ninja (300g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-            </article>
-        
-            <article class="itens-produto">
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/limão-siciliano.png" alt="Produto 9 Imagem de um limão siciliano">
-                    <p class="nome-produto">Limão-siciliano (330g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/couve.png" alt="Produto 10 Imagem de uma Couve">
-                    <p class="nome-produto">Couve-Manteiga (300g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/melancia.png" alt="Produto 11 Imagem de uma Melancia">
-                    <p class="nome-produto">Melancia (160g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/aveia.png" alt="Produto 12 Imagem de Aveia em Grãos">
-                    <p class="nome-produto">Aveia (200g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-            </article>
-        
-            <article class="itens-produto">
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/banana.png" alt="Produto 13 Imagem de uma Banana">
-                    <p class="nome-produto">Banana Prata (130g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/tomate.png" alt="Produto 14 Imagem de uma Tomate">
-                    <p class="nome-produto">Tomate (150g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/maça-verde.png" alt="Produto 15 Imagem de uma Maçã Verde">
-                    <p class="nome-produto">Maçã-Verde (250g) </p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-                <article class="box-produto">
-                    <a  class="link-produto" href="/produto">
-                    <img src="imagens/Frutas/alface.png" alt="Produto 16 Imagem de um Alface">
-                    <p class="nome-produto">Alface (300g)</p>
-                    <p class="nome-vendedor"><a href="/vendedor">NomedoVendedor</a></p>
-                    <p class="valor-produto"><strong class="current-price">R$ 10,00</strong></p>
-                    <button class="botao-adicionar">ADICIONAR</button>
-                    </a>
-                </article>
-            </article>
+            <% if (produtos && produtos.length > 0) { %>
+                <% for (let i = 0; i < produtos.length; i += 4) { %>
+                    <article class="itens-produto">
+                        <% for (let j = i; j < Math.min(i + 4, produtos.length); j++) { %>
+                            <% let produto = produtos[j]; %>
+                            <% if (produto && produto.id) { %>
+                                <article class="box-produto">
+                                    <a class="link-produto" href="/produto/<%= produto.id %>">
+                                        <% if (produto.ImgPath) { %>
+                                            <img src="/imagens/produtos/<%= produto.ImgPath %>" alt="<%= produto.NomeProduto || 'Produto' %>">
+                                        <% } else { %>
+                                            <img src="/imagens/Frutas/beterraba.png" alt="<%= produto.NomeProduto || 'Produto' %>">
+                                        <% } %>
+                                        <p class="nome-produto"><%= produto.NomeProduto || 'Produto sem nome' %></p>
+                                        <p class="nome-vendedor"><a href="/vendedor/<%= vendedor.id %>"><%= vendedor.usuario.nomeCompleto %></a></p>
+                                        <p class="valor-produto"><strong class="current-price">R$ <%= produto.Preco ? produto.Preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '0,00' %></strong></p>
+                                        <button class="botao-adicionar" onclick="adicionarAoCarrinho('<%= produto.id %>')">ADICIONAR</button>
+                                    </a>
+                                </article>
+                            <% } %>
+                        <% } %>
+                    </article>
+                <% } %>
+            <% } else { %>
+                <p style="text-align: center; padding: 60px 20px; color: #666; font-size: 1.2em;">
+                    <i class="fas fa-box-open" style="font-size: 3em; margin-bottom: 20px; display: block;"></i>
+                    Este vendedor ainda não possui produtos cadastrados.
+                </p>
+            <% } %>
         </article>
-    </article>
-
     </main>
 
     <!-- Rodapé -->
-     
     <%- include('../partials/footer'); %>
 
+    <script src="/js/resumoCarrinho.js"></script>
+    <script>
+        function adicionarAoCarrinho(produtoId) {
+            fetch('/addItem', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ produtoId: produtoId, quantidade: 1 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Produto adicionado ao carrinho!');
+                    location.reload();
+                } else {
+                    alert('Erro ao adicionar produto ao carrinho');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao adicionar produto ao carrinho');
+            });
+        }
+    </script>
 </body>
 </html>
-
-        <!-- Script -->
-
-<script src="js/resumoCarrinho.js"> </script>
-
-
-
-

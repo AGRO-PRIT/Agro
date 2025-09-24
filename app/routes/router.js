@@ -20,6 +20,7 @@ const planosController = require('../controllers/planosController');
 const AvaliacaoModel = require('../models/model-avaliacao');
 const avaliacoesController = require('../controllers/avaliacoesController');
 const vendasController = require('../controllers/vendasController');
+const perfilVendedorController = require('../controllers/perfilVendedorController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -781,6 +782,10 @@ router.get('/feedback', MercadoPagoController.feedback);
 
 
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);
+
+// Rotas para perfil público do vendedor
+router.get('/vendedor/:id', perfilVendedorController.exibirPerfil);
+router.get('/api/vendedor/:id', perfilVendedorController.buscarDadosVendedor);
 
 router.get('/pedidos', verificarCliente, pedidosController.listarTodos);
 router.get('/tudo', verificarCliente, pedidosController.listarTodos);

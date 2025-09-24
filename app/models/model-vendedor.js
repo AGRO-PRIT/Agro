@@ -56,6 +56,48 @@ atualizar: async (usuarioId, vendedorData) => {
 },
 
 
+  // Buscar vendedor por ID
+  buscarPorId: async (id) => {
+    try {
+      const query = "SELECT * FROM Vendedores WHERE id = ?";
+      const [rows] = await pool.query(query, [id]);
+      return rows.length > 0 ? rows[0] : null;
+    } catch (error) {
+      console.error("Erro ao buscar vendedor por ID:", error);
+      throw error;
+    }
+  },
+
+  // Buscar estatísticas do vendedor
+  buscarEstatisticas: async (vendedorId) => {
+    try {
+      const query = `
+        SELECT
+          COUNT(p.id) as totalProdutos,
+          SUM(CASE WHEN p.Ativo = 1 THEN 1 ELSE 0 END) as produtosAtivos,
+          COALESCE(SUM(pi.quantidade), 0) as totalVendas,
+          COALESCE(SUM(pi.valor_total), 0) as valorTotalVendas
+        FROM Vendedores v
+        LEFT JOIN Produtos p ON v.id = p.VendedorId
+        LEFT JOIN Pedido_itens pi ON p.id = pi.produto_id
+        LEFT JOIN Pedidos ped ON pi.pedido_id = ped.id AND ped.status_id IN (3, 8)
+        WHERE v.id = ?
+        GROUP BY v.id
+      `;
+
+      const [rows] = await pool.query(query, [vendedorId]);
+      return rows.length > 0 ? rows[0] : {
+        totalProdutos: 0,
+        produtosAtivos: 0,
+        totalVendas: 0,
+        valorTotalVendas: 0
+      };
+    } catch (error) {
+      console.error("Erro ao buscar estatísticas do vendedor:", error);
+      throw error;
+    }
+  },
+
   // Criar novo vendedor
   create: async (vendedorData) => {
     try {
@@ -65,7 +107,7 @@ atualizar: async (usuarioId, vendedorData) => {
         INSERT INTO Vendedores (UsuarioId, CNPJ)
         VALUES (?, ?)
       `;
-      
+
       const [result] = await pool.query(query, [UsuarioId, CNPJ]);
       return result.insertId;
     } catch (error) {
