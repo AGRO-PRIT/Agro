@@ -92,7 +92,7 @@ const perfilController = {
             res.render('pages/Conta-consumidor/contaConsumidor', {
                 usuario: req.session.usuario,
                 perfil: perfil || {},
-                // ✅ NOVOS DADOS PARA O HISTÓRICO
+                
                 produtosComprados: produtosComprados || [],
                 totalCompras: totalCompras || { total_produtos: 0, total_itens: 0, valor_total_gasto: 0 }
             });

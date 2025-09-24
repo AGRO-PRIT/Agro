@@ -64,14 +64,13 @@ addItem: async (req, res) => {
         }
     },
 
-   // carrinhoController.js - modifique a função excluirItem
 excluirItem: async (req, res) => {
     try {
         if (!req.session.usuario || !req.session.usuario.isCliente) {
             return res.status(401).json({ error: "Não autorizado" });
         }
 
-        // Recebe o ID do produto do corpo da requisição (POST)
+        
         const { produtoId } = req.body;
         const clienteId = req.session.usuario.clienteId;
 
@@ -129,7 +128,7 @@ atualizarQuantidade: async (req, res) => {
 
        
 
-        // Busca o item atual no carrinho
+       
         const [item] = await pool.query(
             `SELECT c.Quantidade, p.Valor 
              FROM Carrinhos c
@@ -171,12 +170,12 @@ atualizarQuantidade: async (req, res) => {
     }
 },
 
-// carrinhoController.js - modifique a função listarcarrinho
+
 listarcarrinho: async (req, res) => {
     try {
         await carrinho.atualizarCarrinho(req);
         
-        // Buscar os itens do carrinho do banco de dados
+       
         let itensCarrinho = [];
         if (req.session.usuario && req.session.usuario.clienteId) {
             itensCarrinho = await CarrinhoModel.buscarPorCliente(req.session.usuario.clienteId);
@@ -184,7 +183,7 @@ listarcarrinho: async (req, res) => {
         
         res.render('pages/carrinho', {
             autenticado: req.session.usuario || null,
-            carrinho: itensCarrinho, // Passando os itens do carrinho
+            carrinho: itensCarrinho, 
             usuario: req.session.usuario || null
         });
         
@@ -192,7 +191,7 @@ listarcarrinho: async (req, res) => {
         console.log(error);
         res.render('pages/carrinho', {
             autenticado: null,
-            carrinho: [], // Garantir que carrinho seja sempre definido
+            carrinho: [], 
             usuario: null
         });
     }

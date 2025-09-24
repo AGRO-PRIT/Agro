@@ -1,9 +1,9 @@
-// pedidosController.js - VERSÃO COMPLETA E CORRIGIDA
+
 const PedidoModel = require('../models/model-pedido');
 const pool = require('../../config/pool-conexoes');
 
 const pedidosController = {
-    // Método para todos os pedidos
+    
     listarTodos: async (req, res) => {
         try {
             const clienteId = req.session.usuario.clienteId;
@@ -19,7 +19,7 @@ const pedidosController = {
             
             res.render('pages/Conta-consumidor/Status-pedidos/tudo', {
                 usuario: req.session.usuario,
-                pedidos: pedidos // ✅ VARIÁVEL pedidos ESTÁ SENDO PASSADA
+                pedidos: pedidos 
             });
             
         } catch (error) {
@@ -52,7 +52,7 @@ const pedidosController = {
     try {
         const clienteId = req.session.usuario.clienteId;
         
-        // Buscar pedidos com status 5, 6, 7 (Pedido Realizado, Pagamento Confirmado, Em transporte)
+       
         const query = `
             SELECT p.*, s.TituloStatus as Status, s.id as status_id
             FROM Pedidos p
@@ -87,7 +87,7 @@ const pedidosController = {
     try {
         const clienteId = req.session.usuario.clienteId;
         
-        // Buscar pedidos com status 3 ou 8 (Finalizado + Pedido Entregue)
+       
         const query = `
             SELECT p.*, s.TituloStatus as Status, s.id as status_id
             FROM Pedidos p

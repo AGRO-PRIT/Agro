@@ -37,19 +37,20 @@ window.abrirEdicaoProduto = async (id) => {
         const response = await fetch(`/produtos/${id}`);
         if (!response.ok) throw new Error('Erro ao buscar produto');
         
-       const result = await response.json();
-       if (!result.success) throw new Error(result.message || "Erro ao carregar produto");
+        const result = await response.json();
+        if (!result.success) throw new Error(result.message || "Erro ao carregar produto");
 
-       const produto = result.data;
+        const produto = result.data;
 
-
+        // Preencher os campos do formulário
         document.getElementById('nomeProdutoEditar').value = produto.NomeProduto;
-
         document.getElementById('precoProdutoEditar').value = `R$ ${parseFloat(produto.Valor).toFixed(2).replace('.', ',')}`;
         document.getElementById('precoProdutoEditar').dataset.valorNumerico = (parseFloat(produto.Valor) * 100).toString();
         document.getElementById('quantityProdutoEditar').value = produto.Quantidade;
         document.getElementById('categoriaProdutoEditar').value = produto.CategoriaId;
         document.getElementById('descriptionboxProdutoEditar').value = produto.DescricaoProduto;
+        
+        // CORREÇÃO: Configurar o checkbox "Ativo" corretamente
         document.getElementById('ativoProdutoEditar').checked = produto.Ativo === 1;
         
         if (produto.ImgPath) {
@@ -68,7 +69,8 @@ window.abrirEdicaoProduto = async (id) => {
             formData.append('quantityProduto', document.getElementById('quantityProdutoEditar').value);
             formData.append('descriptionboxProduto', document.getElementById('descriptionboxProdutoEditar').value);
             formData.append('categoriaProduto', document.getElementById('categoriaProdutoEditar').value);
-            
+            formData.append('ativoProduto', document.getElementById('ativoProdutoEditar').checked ? 'on' : 'off');
+
             if (imageInputEditar.files[0]) {
                 formData.append('imageProduto', imageInputEditar.files[0]);
             }

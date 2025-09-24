@@ -3,7 +3,7 @@ const LogradouroModel = require('../models/model-logradouro');
 const axios = require('axios');
 
 const checkoutController = {
-    // Página de seleção de endereço no checkout
+   
     selecionarEndereco: async (req, res) => {
         try {
             if (!req.session.usuario) {
@@ -40,7 +40,7 @@ const checkoutController = {
                 }
             }
 
-            // Verificar se há um endereço principal selecionado
+            
             let enderecoSelecionado = null;
             const enderecoPrincipal = enderecos.find(end => end.is_principal);
             if (enderecoPrincipal) {
@@ -60,13 +60,13 @@ const checkoutController = {
         }
     },
 
-    // Aqui você pode adicionar outras funções do checkout depois
+    
     processarPagamento: async (req, res) => {
-        // Lógica para processar pagamento
+       
     },
 
     confirmacaoPedido: async (req, res) => {
-        // Lógica para confirmar pedido
+        
     }
 };
 
