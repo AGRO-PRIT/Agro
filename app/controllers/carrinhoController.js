@@ -18,12 +18,12 @@ addItem: async (req, res) => {
         const { id, preco } = req.body;
         const clienteId = req.session.usuario.clienteId; 
 
-        console.log("Dados corretos:", { 
-            produtoId: id, 
-            preco: preco, 
-            clienteId: clienteId,
-            usuarioId: req.session.usuario.id 
-        });
+        // console.log("Dados corretos:", { 
+        //     produtoId: id, 
+        //     preco: preco, 
+        //     clienteId: clienteId,
+        //     usuarioId: req.session.usuario.id 
+        // });
 
         if (!id || isNaN(preco) || !clienteId) {
             return res.status(400).json({ error: "Dados inválidos" });

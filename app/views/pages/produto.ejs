@@ -98,9 +98,11 @@ for (let i = 1; i <= 5; i++) {
                 <article class="detail-dtV">
                     <h1><%= produto.NomeFantasia || 'Vendedor ' + produto.VendedorId %></h1>
                     <article class="perfilBTN">
-                        <a href="/vendedor"><button class="btn-detailV">VER PERFIL COMPLETO</button></a>
-                        <a href="/vendedor"><button class="btn-detailV2">CHAT</button></a>
+                        <a href="/vendedor/<%= produto.VendedorId %>"><button class="btn-detailV">VER PERFIL COMPLETO</button></a>
+                        <a href="/vendedor/<%= produto.VendedorId %>"><button class="btn-detailV2">CHAT</button></a>
                     </article>
+
+                    
                 </article>
 
                
