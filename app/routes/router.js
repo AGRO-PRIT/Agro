@@ -21,6 +21,7 @@ const AvaliacaoModel = require('../models/model-avaliacao');
 const avaliacoesController = require('../controllers/avaliacoesController');
 const vendasController = require('../controllers/vendasController');
 const perfilVendedorController = require('../controllers/perfilVendedorController');
+const admController = require('../controllers/admController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -794,6 +795,8 @@ router.get('/emAndamento', verificarCliente, (req, res) => pedidosController.lis
 router.get('/finalizado', verificarCliente, (req, res) => pedidosController.listarFinalizado(req, res, 'finalizado'));
 router.get('/cancelado', verificarCliente, (req, res) => pedidosController.listarCancelado(req, res, 'cancelado'));
 
+// Admin routes
+router.get('/admin/inicio', admController.inicio);
 
 module.exports = router;
 

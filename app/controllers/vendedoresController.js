@@ -79,7 +79,8 @@ module.exports = {
         NomeCompleto: nome_completo,
         Email: email,
         Senha: await bcrypt.hash(senha, 10),
-        DataNascimento: data_nascimento
+        DataNascimento: data_nascimento,
+        DataCadastro: new Date()
       });
       
 
