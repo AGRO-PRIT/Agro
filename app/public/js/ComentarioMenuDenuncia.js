@@ -37,12 +37,12 @@ document.addEventListener('click', function(event) {
                         const comentario = isDropdownItem.closest('.tabelaC2');
                         comentario.remove();
                     } else {
-                        alert('Erro ao apagar: ' + data.message);
+                        notify('Erro', 'Erro ao apagar: ' + data.message, 'error', 'right bottom');
                     }
                 })
                 .catch(error => {
                     console.error('Erro:', error);
-                    alert('Erro ao apagar comentário.');
+                    notify('Erro', 'Erro ao apagar comentário.', 'error', 'right bottom');
                 });
             }
         }

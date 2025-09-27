@@ -69,12 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.reload();
         } else {
             const errorData = await response.json();
-            
-            alert(errorData.message || 'Erro ao processar endereço');
+
+            notify("Erro", errorData.message || 'Erro ao processar endereço', "error", "right bottom");
         }
     } catch (error) {
-        
-        alert('Erro ao conectar com o servidor');
+
+        notify("Erro", 'Erro ao conectar com o servidor', "error", "right bottom");
     }
 });
 

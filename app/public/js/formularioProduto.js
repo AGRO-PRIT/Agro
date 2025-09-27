@@ -92,12 +92,17 @@ novoProdutoForm.addEventListener('submit', async (event) => {
             throw new Error(data.message || 'Erro ao cadastrar produto');
         }
 
-        // Recarrega a página para mostrar o novo produto
-        window.location.reload();
-        
+        if (data.success) {
+            notify("Sucesso", data.message || "Produto cadastrado com sucesso!", "success", "right bottom");
+            // Recarrega a página para mostrar o novo produto
+            setTimeout(() => window.location.reload(), 1000);
+        } else {
+            notify("Erro", data.message || "Erro ao cadastrar produto", "error", "right bottom");
+        }
+
     } catch (error) {
         console.error('Erro:', error);
-        alert(error.message || 'Erro ao cadastrar produto');
+        notify("Erro", error.message || 'Erro ao cadastrar produto', "error", "right bottom");
     }
 });
 
@@ -153,14 +158,14 @@ async function deletarProduto(id) {
         const resultado = await response.json();
 
         if (response.ok && resultado.success) {
-            alert("Produto excluído com sucesso!");
-            window.location.reload();
+            notify("Sucesso", "Produto excluído com sucesso!", "success", "right bottom");
+            setTimeout(() => window.location.reload(), 1000);
         } else {
-            alert("Erro ao excluir produto: " + (resultado.message || "Erro desconhecido"));
+            notify("Erro", "Erro ao excluir produto: " + (resultado.message || "Erro desconhecido"), "error", "right bottom");
         }
     } catch (error) {
         console.error("Erro ao excluir produto:", error);
-        alert("Erro ao excluir produto.");
+        notify("Erro", "Erro ao excluir produto.", "error", "right bottom");
     }
 }
 
@@ -232,11 +237,11 @@ async function atualizarProduto(id) {
                     throw new Error(updateResult.message || 'Erro ao atualizar produto');
                 }
 
-                alert("Produto atualizado com sucesso!");
-                window.location.reload();
+                notify("Sucesso", "Produto atualizado com sucesso!", "success", "right bottom");
+                setTimeout(() => window.location.reload(), 1000);
             } catch (error) {
                 console.error("Erro ao atualizar produto:", error);
-                alert("Erro ao atualizar produto: " + error.message);
+                notify("Erro", "Erro ao atualizar produto: " + error.message, "error", "right bottom");
             }
         };
         
@@ -246,7 +251,7 @@ async function atualizarProduto(id) {
 
     } catch (error) {
         console.error("Erro ao buscar produto:", error);
-        alert(error.message || "Erro ao buscar produto.");
+        notify("Erro", error.message || "Erro ao buscar produto.", "error", "right bottom");
     }
 }
 

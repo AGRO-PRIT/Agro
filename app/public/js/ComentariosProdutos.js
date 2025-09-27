@@ -48,14 +48,14 @@ async function adicionarComentario(produtoId) {
         const result = await response.json();
 
         if (result.success) {
-            alert("Avaliação enviada com sucesso!");
+            notify("Sucesso", "Avaliação enviada com sucesso!", "success", "right bottom");
             location.reload(); // Recarrega para mostrar avaliação REAL do banco
         } else {
-            alert("Erro ao enviar avaliação: " + result.message);
+            notify("Erro", "Erro ao enviar avaliação: " + result.message, "error", "right bottom");
         }
     } catch (error) {
         console.error("Erro:", error);
-        alert("Erro ao enviar avaliação.");
+        notify("Erro", "Erro ao enviar avaliação.", "error", "right bottom");
     }
 }
 
@@ -117,19 +117,19 @@ async function apagarComentario(avaliacaoId) {
         const result = await response.json();
 
         if (result.success) {
-            alert('Avaliação apagada com sucesso!');
+            notify('Sucesso', 'Avaliação apagada com sucesso!', 'success', 'right bottom');
             location.reload(); // Recarrega a página para atualizar
         } else {
-            alert('Erro ao apagar avaliação: ' + result.message);
+            notify('Erro', 'Erro ao apagar avaliação: ' + result.message, 'error', 'right bottom');
         }
     } catch (error) {
         console.error('Erro:', error);
-        alert('Erro ao apagar avaliação');
+        notify('Erro', 'Erro ao apagar avaliação', 'error', 'right bottom');
     }
 }
 
 function denunciarComentario(avaliacaoId) {
-    alert("Comentário denunciado!");
+    notify("Sucesso", "Comentário denunciado!", "success", "right bottom");
 }
 
 // INICIALIZAÇÃO (MANTENDO SUAS FUNÇÕES)

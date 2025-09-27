@@ -849,18 +849,22 @@ function setupQuantityInputs() {
         });
     }
 }
-
-function showAddedMessage(productName, productImage) {
+// Função para mostrar mensagem de produto adicionado
+function showAddedMessage(productName, productImage, totalQuantity) {
     const message = document.createElement('section');
+   // Configurações padrão para telas maiores
     message.style.position = 'fixed';
     message.style.bottom = '20px';
-    message.style.left = '65%';
+    message.style.left = '85%';
     message.style.whiteSpace = 'nowrap';
     message.style.transform = 'translateX(-50%)';
     message.style.backgroundColor = '#5AA504';
     message.style.color = 'white';
     message.style.padding = '25px';
-    message.style.width = 'auto';
+    message.style.width = '25%';
+
+    
+
     message.style.borderRadius = '10px';
     message.style.display = 'flex';
     message.style.alignItems = 'center';
@@ -869,37 +873,45 @@ function showAddedMessage(productName, productImage) {
     message.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
     message.style.fontSize = '15px';
 
+    // Ajuste para telas menores
     if (window.innerWidth < 768) {
-        message.style.left = '50%';
+        message.style.left = '50%'; // Centraliza para telas menores
         message.style.width = '90%';
         message.style.padding = '5px';
         message.style.fontSize = '8px';
     }
 
+    // Imagem do produto
     const imgElement = document.createElement('img');
     imgElement.src = productImage;
     imgElement.alt = productName;
-    imgElement.style.width = '15%';
-    imgElement.style.height = 'auto';
+    imgElement.style.width = 'auto';
+    imgElement.style.height = '50px';
     imgElement.style.objectFit = 'cover';
     imgElement.style.marginRight = '10px';
 
-    const textElement = document.createElement('p');
+    // Texto com o nome do produto
+    const textElement = document.createElement('span');
     textElement.textContent = `${productName} Adicionado ao carrinho!`;
 
+    // Ícone de verificação 
     const iconElement = document.createElement('i');
     iconElement.classList.add('fas', 'fa-check-circle');
     iconElement.style.fontSize = '16px';
     iconElement.style.marginLeft = '10px';
     iconElement.style.color = 'white';
 
+    // Adiciona a imagem, o texto e o ícone ao pop-up
     message.appendChild(imgElement);
     message.appendChild(textElement);
     message.appendChild(iconElement);
 
     document.body.appendChild(message);
 
+    // Remove a mensagem após 3 segundos
     setTimeout(() => {
         message.remove();
+        // Remove o listener de redimensionamento quando a mensagem for removida
+        window.removeEventListener('resize', adjustMessageLayout);
     }, 3000);
 }
