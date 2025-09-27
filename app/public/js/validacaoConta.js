@@ -74,9 +74,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
     
-            if (passwordInput && passwordInput.value.length < 6) {
+            if (passwordInput && !validatePassword(passwordInput.value)) {
                 valid = false;
-                showError(senhaError, 'A senha deve ter pelo menos 6 caracteres.');
+                showError(senhaError, 'A senha deve ter pelo menos 8 caracteres, incluindo pelo menos um número e um caractere especial (!@#$%^&*).');
             } else if (senhaError) {
                 hideError(senhaError);
             }
@@ -150,6 +150,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function validateEmail(email) {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return re.test(String(email).toLowerCase());
+    }
+
+    function validatePassword(password) {
+        const regex = /^(?=.*[0-9])(?=.*[!@#$%^&*])/;
+        return password.length >= 8 && regex.test(password);
     }
 
     function validateCNPJ(cnpj) {

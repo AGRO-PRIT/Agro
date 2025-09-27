@@ -390,9 +390,9 @@ router.get('/cadastre-seV', (req, res) => {
 });
 
 
-router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
+router.post('/cadastrarVendedor', vendedoresController.regrasValidacao, vendedoresController.cadastrarVendedor);
 
-router.post('/cadastrar', clientesController.cadastrarCliente);
+router.post('/cadastrar', clientesController.regrasValidacao, clientesController.cadastrarCliente);
 
 
 router.get('/loginV', (req, res) => {
