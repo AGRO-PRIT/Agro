@@ -2,6 +2,7 @@ const AdmModel = require("../models/model-adm");
 const DenunciaModel = require("../models/model-denuncia");
 const ProdutoModel = require("../models/model-produto");
 const AvaliacaoModel = require("../models/model-avaliacao");
+const EventoModel = require("../models/model-evento");
 const pool = require("../../config/pool-conexoes");
 
 const admController = {
@@ -137,6 +138,56 @@ const admController = {
     } catch (error) {
       console.error("Erro ao reabrir denúncia:", error);
       res.status(500).json({ success: false, message: 'Erro interno ao reabrir denúncia.' });
+    }
+  },
+
+  // Listar eventos pendentes para aprovação
+  listarEventosPendentes: async (req, res) => {
+    try {
+      const eventos = await EventoModel.listarPendentes();
+      res.render('pages/admin/eventos', { eventosPendentes: eventos });
+    } catch (error) {
+      console.error("Erro ao listar eventos pendentes:", error);
+      res.status(500).send('Erro interno ao listar eventos pendentes');
+    }
+  },
+
+  // Aprovar evento
+  aprovarEvento: async (req, res) => {
+    try {
+      const eventoId = req.params.id;
+      const sucesso = await EventoModel.aprovar(eventoId);
+      if (sucesso) {
+        req.flash('sucesso', 'Evento aprovado! O vendedor será notificado para pagamento.');
+        res.redirect('/admin/eventos');
+      } else {
+        req.flash('erro', 'Evento não encontrado');
+        res.redirect('/admin/eventos');
+      }
+    } catch (error) {
+      console.error("Erro ao aprovar evento:", error);
+      req.flash('erro', 'Erro ao aprovar evento');
+      res.redirect('/admin/eventos');
+    }
+  },
+
+  // Rejeitar evento
+  rejeitarEvento: async (req, res) => {
+    try {
+      const eventoId = req.params.id;
+      const justificativa = req.body.justificativa || 'Sem justificativa';
+      const sucesso = await EventoModel.rejeitar(eventoId, justificativa);
+      if (sucesso) {
+        req.flash('sucesso', 'Evento rejeitado.');
+        res.redirect('/admin/eventos');
+      } else {
+        req.flash('erro', 'Evento não encontrado');
+        res.redirect('/admin/eventos');
+      }
+    } catch (error) {
+      console.error("Erro ao rejeitar evento:", error);
+      req.flash('erro', 'Erro ao rejeitar evento');
+      res.redirect('/admin/eventos');
     }
   }
 };
