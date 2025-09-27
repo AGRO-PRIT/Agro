@@ -138,8 +138,9 @@
                     <section class="input-group2">
                         <i class="fas far-calendar"></i>
                         <h3>Data de Nascimento</h3>
-                        <input type="date" name="data_nascimento" required>
-                        <p class="error-message" name="data_nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
+                       <input type="date" name="data_nascimento" required 
+                        value="<%= dados && dados.data_nascimento ? dados.data_nascimento : '' %>">
+                        <p class="error-message" name="data-nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
                     </section>
                 </section>
                     <section class="input-group">   
