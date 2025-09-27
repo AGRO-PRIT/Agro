@@ -192,7 +192,7 @@ async function updateQuantity(index, change) {
             cartItems[index].quantity = quantidadeAtual;
             updateCartSummary();
             updateCartCountFrontend();
-            alert('Erro ao atualizar quantidade. Tente novamente.');
+            notify("Erro", "Erro ao atualizar quantidade. Tente novamente.", "error", "right bottom");
         } else if (resultado.novaQuantidade) {
             // Sincroniza com possível ajuste do backend
             cartItems[index].quantity = resultado.novaQuantidade;

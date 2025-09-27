@@ -114,27 +114,27 @@ function validarFormulario() {
     const imagem = imageInput.files[0];
 
     if (!nome) {
-        alert('Por favor, informe o nome do produto');
+        notify("Aviso", "Por favor, informe o nome do produto", "warning", "right bottom");
         return false;
     }
 
      if (!preco || preco === 'R$ 0,00') {
-        alert('Por favor, informe um preço válido');
+        notify("Aviso", "Por favor, informe um preço válido", "warning", "right bottom");
         return false;
     }
 
     if (!quantidade || isNaN(parseInt(quantidade))) {
-        alert('Por favor, informe uma quantidade válida');
+        notify("Aviso", "Por favor, informe uma quantidade válida", "warning", "right bottom");
         return false;
     }
 
     if (!categoria) {
-        alert('Por favor, selecione uma categoria');
+        notify("Aviso", "Por favor, selecione uma categoria", "warning", "right bottom");
         return false;
     }
 
     if (!imagem) {
-        alert('Por favor, selecione uma imagem para o produto');
+        notify("Aviso", "Por favor, selecione uma imagem para o produto", "warning", "right bottom");
         return false;
     }
 

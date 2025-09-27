@@ -86,11 +86,11 @@ window.abrirEdicaoProduto = async (id) => {
                     throw new Error(errorData.message || 'Erro ao atualizar produto');
                 }
 
-                alert('Produto atualizado com sucesso!');
+                notify("Sucesso", "Produto atualizado com sucesso!", "success", "right bottom");
                 window.location.reload();
             } catch (error) {
                 console.error('Erro:', error);
-                alert(error.message);
+                notify("Erro", error.message, "error", "right bottom");
             }
         };
 
