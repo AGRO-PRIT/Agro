@@ -186,6 +186,24 @@ ALTER TABLE `Perfil`
 ADD FOREIGN KEY(`UsuarioId`) REFERENCES `Usuarios`(`id`)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
 
+-- Adicionar campo Ativo à tabela Usuarios
+ALTER TABLE `Usuarios` ADD COLUMN `Ativo` TINYINT(1) DEFAULT 1;
+
+-- Criar tabela Denuncias
+CREATE TABLE `Denuncias` (
+	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
+	`tipo` ENUM('erro_sistema', 'comentario', 'produto', 'evento', 'usuario') NOT NULL,
+	`id_item` INTEGER,
+	`usuario_denunciante` INTEGER NOT NULL,
+	`motivo` TEXT,
+	`status` ENUM('pendente', 'resolvido') DEFAULT 'pendente',
+	`data_denuncia` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY(`id`)
+);
+
+ALTER TABLE `Denuncias`
+ADD FOREIGN KEY(`usuario_denunciante`) REFERENCES `Usuarios`(`id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
 
 
 

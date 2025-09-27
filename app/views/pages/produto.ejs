@@ -223,7 +223,7 @@ for (let i = 1; i <= 5; i++) {
                                     <% if (usuario && avaliacao.ClienteId === usuario.clienteId) { %>
                                     <li onclick="apagarComentario(<%= avaliacao.id %>)">Apagar</li>
                                      <% } %>
-                                    <li onclick="denunciarComentario(<%= avaliacao.id %>)">Denunciar</li>
+                                    <li onclick="denunciarComentario(<%= avaliacao.id %>, <%= produto.id %>)">Denunciar</li>
                                 </ul>
                             </article>
                            

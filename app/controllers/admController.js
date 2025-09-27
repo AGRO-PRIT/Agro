@@ -1,4 +1,8 @@
 const AdmModel = require("../models/model-adm");
+const DenunciaModel = require("../models/model-denuncia");
+const ProdutoModel = require("../models/model-produto");
+const AvaliacaoModel = require("../models/model-avaliacao");
+const pool = require("../../config/pool-conexoes");
 
 const admController = {
   inicio: async (req, res) => {
@@ -29,12 +33,110 @@ const admController = {
       const relatoriosAno = await AdmModel.getRelatorios('ano');
       console.log("Relatórios (Ano):", relatoriosAno);
 
-      // Por enquanto, apenas console.log, sem renderizar view
-      res.send("por enquanto os dados estão aparecendo no terminal/console");
+      // Renderizar view do admin
+      res.render('pages/admin/inicio', {
+        vendedoresStats,
+        clientesStats,
+        produtosStats,
+        relatorios
+      });
 
     } catch (error) {
       console.error("Erro no controller adm inicio:", error);
       res.status(500).send("Erro interno");
+    }
+  },
+
+  // Listar todas as denúncias
+  listarDenuncias: async (req, res) => {
+    try {
+      const denuncias = await DenunciaModel.listarDenuncias();
+      res.render('pages/admin/denuncias', { denuncias });
+    } catch (error) {
+      console.error("Erro ao listar denúncias:", error);
+      res.status(500).send("Erro interno");
+    }
+  },
+
+  // Resolver denúncia com ações
+  resolverDenuncia: async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { acao_excluir_item, acao_desativar_usuario, anotacao } = req.body;
+
+      const denuncia = await DenunciaModel.buscarPorId(id);
+      if (!denuncia) {
+        return res.status(404).json({ success: false, message: 'Denúncia não encontrada.' });
+      }
+
+      // Ações baseadas no tipo
+      if (denuncia.tipo === 'comentario' && acao_excluir_item) {
+        await AvaliacaoModel.apagarAvaliacao(denuncia.id_item);
+      } else if (denuncia.tipo === 'produto' && acao_excluir_item) {
+        await ProdutoModel.deletarProduto(denuncia.id_item);
+      } else if (denuncia.tipo === 'evento' && acao_excluir_item) {
+        // Assumir que há um model para eventos
+        const queryDeleteEvento = "DELETE FROM Eventos WHERE id = ?";
+        await pool.query(queryDeleteEvento, [denuncia.id_item]);
+      }
+
+      // Desativar usuário se aplicável
+      if (acao_desativar_usuario) {
+        let usuarioId = null;
+        if (denuncia.tipo === 'comentario') {
+          // Buscar usuario do cliente que fez o comentário
+          const avaliacao = await AvaliacaoModel.buscarPorId(denuncia.id_item);
+          if (avaliacao) {
+            const cliente = await pool.query("SELECT UsuarioId FROM Cliente WHERE id = ?", [avaliacao.ClienteId]);
+            usuarioId = cliente[0][0].UsuarioId;
+          }
+        } else if (denuncia.tipo === 'produto') {
+          // Buscar usuario do vendedor
+          const produto = await ProdutoModel.buscarPorId(denuncia.id_item);
+          if (produto) {
+            const vendedor = await pool.query("SELECT UsuarioId FROM Vendedores WHERE id = ?", [produto.VendedorId]);
+            usuarioId = vendedor[0][0].UsuarioId;
+          }
+        } else if (denuncia.tipo === 'evento') {
+          // Usuario que criou o evento
+          const evento = await pool.query("SELECT UsuarioId FROM Eventos WHERE id = ?", [denuncia.id_item]);
+          usuarioId = evento[0][0].UsuarioId;
+        } else if (denuncia.tipo === 'usuario') {
+          usuarioId = denuncia.id_item;
+        }
+
+        if (usuarioId) {
+          const queryDesativar = "UPDATE Usuarios SET Ativo = 0 WHERE id = ?";
+          await pool.query(queryDesativar, [usuarioId]);
+        }
+      }
+
+      // Marcar denúncia como resolvida com anotação opcional
+      await DenunciaModel.resolverDenuncia(id, anotacao);
+
+      res.json({ success: true, message: 'Denúncia resolvida com sucesso.' });
+    } catch (error) {
+      console.error("Erro ao resolver denúncia:", error);
+      res.status(500).json({ success: false, message: 'Erro interno ao resolver denúncia.' });
+    }
+  },
+
+  // Reabrir denúncia
+  reabrirDenuncia: async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      const denuncia = await DenunciaModel.buscarPorId(id);
+      if (!denuncia) {
+        return res.status(404).json({ success: false, message: 'Denúncia não encontrada.' });
+      }
+
+      await DenunciaModel.reabrirDenuncia(id);
+
+      res.json({ success: true, message: 'Denúncia reaberta com sucesso.' });
+    } catch (error) {
+      console.error("Erro ao reabrir denúncia:", error);
+      res.status(500).json({ success: false, message: 'Erro interno ao reabrir denúncia.' });
     }
   }
 };

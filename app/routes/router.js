@@ -797,6 +797,18 @@ router.get('/cancelado', verificarCliente, (req, res) => pedidosController.lista
 
 // Admin routes
 router.get('/admin/inicio', admController.inicio);
+router.get('/admin/denuncias', admController.listarDenuncias);
+router.post('/admin/denuncias/:id/resolver', admController.resolverDenuncia);
+router.post('/admin/denuncias/:id/reabrir', admController.reabrirDenuncia);
+
+// Denúncias
+const denunciaController = require('../controllers/denunciaController');
+router.get('/denunciar/:tipo/:id?', denunciaController.exibirFormularioDenuncia);
+router.post('/denunciar/erro', denunciaController.submeterDenunciaErro);
+router.post('/denunciar/comentario/:id', denunciaController.submeterDenunciaComentario);
+router.post('/denunciar/produto/:id', denunciaController.submeterDenunciaProduto);
+router.post('/denunciar/evento/:id', denunciaController.submeterDenunciaEvento);
+router.post('/denunciar/usuario/:id', denunciaController.submeterDenunciaUsuario);
 
 module.exports = router;
 
