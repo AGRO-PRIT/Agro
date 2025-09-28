@@ -17,6 +17,9 @@
     --corlayouts: #f2f2f2;
 }
 
+.LegumesCarroselCarrinho{
+margin-bottom: 80px;
+}
 
 .container {
     width: 90%;
@@ -221,10 +224,11 @@ h1 {
 
 .total-pedido{
     margin-left: auto;
+    font-weight: 500;
 }
 
 .total-pedido2{
-    margin-left: 215px;
+  font-weight: 500;
 }
 
 .resumo .item, .resumo .item-frete {
@@ -255,6 +259,7 @@ h1 {
     margin-left: 5px;
     font-size: 1.8em;
     font-weight: bold;
+    font-weight: 500;
     color: #5AA504;
 }
 

@@ -75,8 +75,8 @@
 
 
 /* seção */
-.frutas-section, .legumes-section, .categoria-section {
-  color: #333333;
+.frutas-section, .legumes-section{
+  color: #333333; 
   border-radius: 15px;
   max-width: 1650px;
   overflow: hidden;
@@ -424,7 +424,7 @@
 .cart-summary {
   position: absolute;
   top: 80px; /* Ajuste a posição vertical conforme necessário */
-  right: 0; /* Ajuste a posição horizontal conforme necessário */
+
   margin-right: 20px;
   background-color: white;
   border-radius: 10px;

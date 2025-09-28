@@ -108,7 +108,7 @@ body {
     transition: transform 0.3s ease; /* Transição suave */
     top: 0;
     right: 0;
-    height: auto;
+    height: 100%;
     z-index: 9999; 
     overflow-y: auto; 
     box-sizing: border-box;
@@ -332,20 +332,7 @@ body {
 }
 
 /* BOTÃO COM LUPA PRETA SEM FUNDO */
-.barradepesquisa .botao-pesquisa {
-    width: 35px;
-    height: 35px;
-    border: none;
-    background: transparent !important; /* Fundo transparente */
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-    padding: 0;
-}
+
 
 .barradepesquisa .botao-pesquisa:hover {
     transform: scale(1.05);
@@ -747,17 +734,21 @@ display: none;
 }
 
 .fixarRodape img {
-    height: 100px;
+    height: 130px;
 }
 
 .logo-footer{
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
 .creditos {
     text-align: center;
     margin-bottom: 20px;
+}
+
+.creditos {
+    font-size: 20px;
 }
 
 

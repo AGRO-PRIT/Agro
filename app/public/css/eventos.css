@@ -10,13 +10,326 @@
   --corlayouts: #f2f2f2;
 }
 
+
+/* <--- Barra de pesquisa eventos ---> */
+
+.BuscaEventos{
+  display: flex;
+  margin: 60px auto 0 auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.barradepesquisaE {
+    align-items: center;
+    margin-right: 50px;
+    text-align: center;
+    display: flex;
+    background: #ffffff;
+    border-radius: 15px;
+    height: 40px;
+    padding: 10px;
+    transition: all 0.3s ease;
+    width: 900px;
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.35);
+}
+
+.barradepesquisaE .botao-pesquisa img {
+    height: 35px;
+    width: 35px;
+    filter: brightness(0) saturate(100%) !important; /* Lupa preta */
+}
+
+.barradepesquisaE .botao-pesquisa:hover {
+    transform: scale(1.05);
+}
+
+.barradepesquisaE:hover {
+       box-shadow: 0 2px 15px rgba(90, 165, 4, 0.2);
+}
+
+.barradepesquisaE .search-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+}
+
+ .barra-texto-pesquisaE {
+    color: var(--marrom);
+    font-size: 17px;
+    font-family: var(--fonteprincipal);
+    font-weight: 300;
+    border-style: none;
+    margin-left: 15px;
+    outline: none;
+    padding: 0px;
+}
+
+.barra-texto-pesquisaE::-moz-focus-inner,
+.barra-texto-pesquisaE::-moz-focus-outer {
+    border: 0;
+}
+
+.barra-texto-pesquisaE:-webkit-autofill,
+.barra-texto-pesquisaE:-webkit-autofill:hover,  
+.barra-texto-pesquisaE:-webkit-autofill:focus,
+.barra-texto-pesquisaE:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset !important; /* coloca fundo branco */
+    -webkit-text-fill-color: var(--marrom) !important; /* cor do texto */
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* <- Criar e acessar meus eventos -> */
+
+.EventsCreate{
+  display: flex;
+  align-items: center;  
+  gap: 30px;
+}
+
+.createEvent, .MyEvents{
+  display: flex;
+  align-items: center;
+}
+
+.createEvent p , .MyEvents p{
+  font-family: var(--fonteprincipal);
+    font-size: 18px;
+    color: var(--marrom);
+    text-align: center;
+    margin-left: 10px;
+    margin-right: 10px;
+    line-height: 45px;
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: pointer;
+}
+    
+.createEvent img, .MyEvents img{
+  height: 35px;
+  width: 35px;
+}
+
+/* <- Criar eventos forms-> */
+
+/* botão “Criar evento” estilizado semelhante ao edit-button2 */
+.texto-clicavel {
+   background-color: var(--corprincipal);
+   color: white;
+   font-size: 1.1em;
+   font-weight: 500;
+   height: 40px;
+   padding: 0 20px;
+   border: none;
+   border-radius: 8px;
+   cursor: pointer;
+   white-space: nowrap;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   text-decoration: none;
+}
+
+.novoEventoForm label{
+  font-size: 23px;
+  color: var(--marrom);
+  font-weight: 550;
+}
+
+.novoEventoForm input{
+  margin-top: 10px;
+}
+
+/* modal de fundo (overlay) */
+.modal-Evento {
+   display: none;
+   position: fixed;
+   z-index: 1000;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(0, 0, 0, 0.5);
+   justify-content: center;
+   align-items: center;
+}
+
+/* conteúdo central do modal */
+.modal-content-Evento {
+   background: white;
+   padding: 30px;
+   border-radius: 10px;
+   width: 78%;
+   height: 75%;
+   text-align: left;
+   position: relative;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ícone de fechar */
+.modal-content-Evento .close {
+  position: absolute;
+   right: 15px;
+   top: 10px;
+   font-size: 60px;
+   cursor: pointer;
+   z-index: 10;
+   color: #aaa;
+}
+
+ .close:hover, .close:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}   
+
+/* inputs de texto e campos do evento */
+#nomeEvento, #valorEvento, #localEvento  {
+   width: 70%;
+   height: 40px;
+   margin-bottom: 10px;
+   border-color: var(--marrom);
+   border-radius: 10px;
+   font-size: 20px;
+   padding-left: 10px;
+   padding-right: 10px;
+}
+
+#dataEvento {
+    width: 21%;
+    height: 40px;
+    margin-bottom: 15px;
+    border-color: var(--marrom);
+    border-radius: 10px;
+    font-size: 20px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+#horaEvento{
+    width: 10%;
+    height: 40px;
+    margin-bottom: 15px;
+    border-color: var(--marrom);
+    border-radius: 10px;
+    font-size: 20px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+#qtdEvento {
+   width: 10%;
+   height: 40px;
+   border-color: var(--marrom);
+  border-radius: 10px;
+   font-size: 20px;
+   text-align: center;
+   margin-bottom: 15px;
+}
+
+#descEvento {
+   width: 80%;
+   height: 170px;
+   border-color: var(--marrom);
+border-radius: 10px;  
+   font-size: 20px;
+   margin-top: 10px;
+   padding-left: 10px;
+   padding-right: 10px;
+   padding-top: 5px;
+   margin-bottom: 15px;
+}
+
+#novoEventoForm {
+   display: flex;
+   width: 100%;
+   color: #333;
+   font-size: 1.5em;
+}
+
+/* divisão do espaço em 60% e 40% */
+.EventoFlex {
+   width: 60%;
+}
+
+.EventoFlex2 {
+   width: 40%;
+}
+
+/* preview de imagem */
+.image-preview img {
+   width: 350px;
+   height: 300px;
+   margin-top: 10px;
+   border-radius: 8px;
+}
+
+/* botões de publicar / rascunho */
+.publicar {
+   background-color: var(--corprincipal);
+   color: white;
+   padding: 10px 15px;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   font-size: 20px;
+   transition: 0.3s;
+}
+
+.publicar:hover {
+   opacity: 0.7;
+}
+
+.rascunho {
+   background-color: white;
+   color: var(--corprincipal);
+   border: 1px solid var(--corprincipal);
+   padding: 10px 15px;
+   font-size: 20px;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: 0.3s;
+}
+
+.rascunho:hover {
+   background-color: #e8f5e9;
+}
+
+/* margens superiores para botões */
+.publicar, .rascunho {
+   justify-content: center;
+   align-items: center;
+   margin-top: 30px;
+}
+
+.SelectImg{
+  margin-left: 5px;
+  border: 2px solid var(--branco);
+  border-radius: 7px;
+  padding: 10px;
+  background-color: var(--corprincipal);
+  color: var(--branco);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.SelectImg:hover{
+ opacity: 0.7;  
+}
+
+
 /* Seção de Eventos em Destaque */
 .container-eventos {
   text-align: center;
   margin-bottom: 60px;
 }
 
-.section-title {
+.section-titleE {
   margin-top: 50px;
   font-weight: 900;
   color: #5aa504;
@@ -549,6 +862,12 @@
     gap: 25px;
 
   }
+
+  .barra-texto-pesquisaE{
+    width: 100%;
+    line-height: 40px;
+}
+
 
 }
 

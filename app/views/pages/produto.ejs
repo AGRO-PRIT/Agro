@@ -251,12 +251,13 @@ for (let i = 1; i <= 5; i++) {
         
 
        <!-- Produtos do mesmo vendedor -->
-<% if (produtosMesmoVendedor && produtosMesmoVendedor.length > 0) { %>
-    <%- include('../partials/carrossel-vendedor', { 
-        produtos: produtosMesmoVendedor, 
-        categoria: 'Do mesmo vendedor'
-    }); %>
-<% } %>
+
+    <% if (produtosMesmoVendedor && produtosMesmoVendedor.length > 0) { %>
+        <%- include('../partials/carrossel-vendedor', { 
+            produtos: produtosMesmoVendedor, 
+            categoria: 'Do mesmo vendedor'
+        }); %>
+    <% } %>
 
     <!-- Rodapé -->
      
@@ -272,8 +273,7 @@ for (let i = 1; i <= 5; i++) {
 <script src="/js/carrosel3.js"> </script>
 <script src="/js/index.js"> </script>
 
-
-
+    
 
 <script src="/js/carroselFrutas.js"> </script>
 <script src="/js/produto.js"> </script>

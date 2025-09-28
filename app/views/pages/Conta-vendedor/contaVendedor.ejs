@@ -73,19 +73,20 @@
                                     
                                     <article class="image-preview">
                                         <% if (perfil && perfil.ImgPathPerfil) { %>
-                                            <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>" id="previewFotoPerfil" alt="Foto de Perfil">
+                                            <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>" id="previewFotoPerfil" alt="Foto de Perfil" style="">
                                         <% } else { %>
                                             <img src="imagens/imagemNaoLoad.png" id="previewFotoPerfil" alt="Foto de Perfil">
                                         <% } %>
+                                        <button type="button" onclick="document.getElementById('fotoPerfilInput').click()" class="SelectImg">
+                                        <%= (perfil && perfil.ImgPathPerfil) ? 'Alterar Foto' : 'Selecionar Foto' %>
+                                        </button>
                                     </article>
                                     
                                     <input type="file" id="fotoPerfilInput" name="fotoPerfil" accept="image/*" style="display: none;">
-                                    <button type="button" onclick="document.getElementById('fotoPerfilInput').click()">
-                                        <%= (perfil && perfil.ImgPathPerfil) ? 'Alterar Foto' : 'Selecionar Foto' %>
-                                    </button>
+                                    
                                     
                                     <% if (perfil && perfil.ImgPathPerfil) { %>
-                                        <button type="button" id="btnRemoverFoto" class="remover-foto">
+                                        <button type="button" id="btnRemoverFoto" class="remover-foto" >
                                             Remover Foto
                                         </button>
                                     <% } %>

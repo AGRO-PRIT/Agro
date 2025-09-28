@@ -48,7 +48,7 @@
         
                         <label for="categoriaProduto">Categoria</label><br>
                         <select id="categoriaProduto" required>
-                        <option value="">Selecione uma categoria</option>
+                        <option value="" class="SLcategoriaProduto">Selecione uma categoria</option>
                         <% categorias.forEach(categorias => { %>
                         <option value="<%= categorias.id %>"><%= categorias.TituloCategoria %></option>
                         <% }); %>
@@ -70,9 +70,9 @@
                     <article class="produtoFlex2">
                         <label for="imageProduto">Imagem do Produto</label>
                         <input type="file" id="imageProdutoInput" name="imageProduto" accept="image/*" style="display: none;">
-                        <button type="button" onclick="document.getElementById('imageProdutoInput').click()">Selecionar Imagem</button>
+                        <button type="button" onclick="document.getElementById('imageProdutoInput').click()" class="SelectProdutoImg">Selecionar Imagem</button>
                         <article class="image-preview">
-                           <img id="imagePreview" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                           <img id="imagePreview" src="imagens/imagemNaoLoad.png">
                         </article>
                         <button type="submit" class="publicar">Publicar</button>
                         <button type="button" class="rascunho">Salvar Rascunho</button>

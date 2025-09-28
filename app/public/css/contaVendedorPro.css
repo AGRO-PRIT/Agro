@@ -16,8 +16,9 @@
 .switch {
   position: relative;
   display: inline-block;
-  width: 60px;
-  height: 34px;
+  width: 53px;
+  border: 3px solid var(--marrom);
+  border-radius: 10px;
 }
 
 .switch input {
@@ -42,8 +43,6 @@
   content: "";
   height: 26px;
   width: 26px;
-  left: 4px;
-  bottom: 4px;
   background-color: white;
   transition: .4s;
 }
@@ -173,7 +172,7 @@ input:checked + .slider:before {
    padding: 30px;
    border-radius: 10px;
    width: 78%;
-   height: 65%;
+   height: 75%;
    text-align: left;
    position: relative;
    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -195,35 +194,47 @@ input:checked + .slider:before {
     cursor: pointer;
 }    
 
+.novoProdutoForm label{
+  font-size: 23px;
+  color: var(--marrom);
+  font-weight: 550;
+}
+
+.novoProdutoForm input{
+  margin-top: 10px;
+}
+
 #nomeProduto, #precoProduto, #nomeProdutoEditar, #precoProdutoEditar{
    width: 70%;
    height: 40px;
    margin-bottom: 15px;
    border-color: var(--marrom);
-   border-radius: 5px;
+   border-radius: 10px;
    font-size: 20px;
-   padding-left: 5px;
+   padding-left: 10px;
+   padding-right: 10px;
 }
-
 
 #quantityProduto, #quantityProdutoEditar{
    width: 10%;
    height: 40px;
    border-color: var(--marrom);
-   border-radius: 5px;
+   border-radius: 10px;
    font-size: 20px;
-   padding-left: 5px;
    text-align: center;
    margin-bottom: 15px;
 }
 
 #descriptionboxProduto, #descriptionboxProdutoEditar{
    width: 80%;
-   height: 60%;
+   height: 160px;
    border-color: var(--marrom);
-   border-radius: 5px;
+   border-radius: 10px;
    font-size: 20px;
-   padding-left: 5px;
+   padding-top: 5px;
+    padding-left: 10px;
+   padding-right: 10px;
+   margin-top: 10px;
 }
 
 
@@ -234,6 +245,59 @@ input:checked + .slider:before {
    font-size: 1.5em;
 }
 
+/* categoria selector */
+
+select {
+   appearance: none;       /* remove estilo padrão (parcial) */
+   -webkit-appearance: none;
+   -moz-appearance: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 20px;
+    color: var(--marrom);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    outline: none;
+    border-color: var(--marrom);
+    transition: all 0.3s ease;
+}
+
+/* Hover no select */
+select:hover {
+   background-color: #006837;
+   color: var(--branco);
+}
+
+/* Opções dentro do select */
+select option {
+    padding: 10px;
+    background: #fff;
+    color: var(--marrom);
+}
+
+/* Primeira opção (desabilitada / seletor padrão) */
+select option[value=""] {
+    color: #999;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.SelectProdutoImg{
+  margin-left: 5px;
+  border: 2px solid var(--branco);
+  border-radius: 7px;
+  padding: 10px;
+  background-color: var(--corprincipal);
+  color: var(--branco);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.SelectProdutoImg:hover{
+ opacity: 0.7;  
+}
+
 .produtoFlex{
    width: 60%;
 }
@@ -242,9 +306,9 @@ input:checked + .slider:before {
    width: 40%;
 }
 
-.image-preview img {
-   width: 85%;
-   height: auto;
+.produtoFlex2 .image-preview img {
+   width: 350px;
+   height: 300px;
    margin-top: 10px;
    border-radius: 8px;
 }

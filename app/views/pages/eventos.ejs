@@ -18,7 +18,85 @@
 
 
     <main class="container-eventos">
-        <h2 class="section-title">EVENTOS EM DESTAQUE</h2>
+    <section class=" BuscaEventos">
+
+        <section class="barradepesquisaE">
+            <form action="/Eventos" method="GET" class="search-form">
+                <article class="search-container">
+                    <input type="text" name="search" class="barra-texto-pesquisaE" 
+                        id="searchInput" autocomplete="off"
+                        placeholder="Buscar eventos" 
+                        value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                    >
+                    <ul id="suggestions" class="suggestions-list"></ul>
+                </article>
+                <a href="#" class="botao-pesquisa" onclick="this.closest('form').submit()"> 
+                    <img src="/imagens/lupa.png" alt="icone de uma lupa"> 
+                </a>
+            </form>
+        </section>
+        
+        <section class="EventsCreate">
+            <article class="createEvent">
+              <img src="imagens/IconAddEventos.png">
+              <p onclick="abrirFormulario()">Criar evento</p>
+
+            <section id="formulario-evento" class="modal-Evento" style="display: none;">
+              <section class="modal-content-Evento">
+
+                <p class="close">&times;</p>
+                <form id="novoEventoForm" class="novoEventoForm">
+
+                <article class="EventoFlex">
+                  <label for="nomeEvento">Nome do Evento</label>  <br>
+                  <input type="text" id="nomeEvento" placeholder="Digite aqui..."> <br>
+
+                  <label>Valor</label> <br>
+                  <input type="text"  id="valorEvento" placeholder="Digite aqui..."> <br>
+
+                  <label>Quantidade disponível</label> 
+                  <input type="number" id="qtdEvento"> <br>
+
+                  <label>Local do evento</label>  <br>
+                  <input type="text" id="localEvento" placeholder="Digite aqui..."> <br>
+
+                  <label>Data do evento</label> 
+                  <input type="date" id="dataEvento">
+                  
+                  <label>Horário</label> 
+                  <input type="time" id="horaEvento" > <br>
+
+                  <label>Insira uma descrição para o seu evento</label> <br>      
+                  <textarea placeholder="Digite aqui..." id="descEvento"></textarea>
+                </article>
+
+                <article class="EventoFlex2">
+                     <label for="imageProduto">Imagem do Evento</label>
+                      <input type="file" id="imageProdutoInput" name="imageProduto" accept="image/*" style="display: none;">
+                      <button type="button" onclick="document.getElementById('imageProdutoInput').click()" class="SelectImg">Selecionar Imagem</button>
+                        <article class="image-preview">
+                           <img id="imagePreview" src="imagens/imagemNaoLoad.png">
+                        </article>
+                      <button type="submit" class="publicar">Publicar</button>
+                      <button type="button" class="rascunho">Salvar Rascunho</button>
+                </article>
+                
+                
+                </form>
+              </section>
+            </section>        
+          </article>
+
+            <article class="MyEvents">
+              <img src="imagens/IconCalendarioEventos.png">
+              <p>Meus eventos</p>
+            </article>
+            
+        </section>
+    </section>
+
+
+        <h2 class="section-titleE">EVENTOS EM DESTAQUE</h2>
         
         <section class="featured-events-boxes">
           
@@ -97,7 +175,7 @@
 </html>
 
         <!-- Script -->
-<script src="#"> </script>
+<script src="js/formularioEvento.js"> </script>
     
 
 

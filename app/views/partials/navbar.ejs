@@ -33,7 +33,7 @@
         <article class="search-container">
             <input type="text" name="search" class="barra-texto-pesquisa" 
                 id="searchInput"
-                placeholder="Busque pela AgroBox" 
+                placeholder="Busque pela AgroBox" autocomplete="off" 
                 value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
             >
             <ul id="suggestions" class="suggestions-list"></ul>

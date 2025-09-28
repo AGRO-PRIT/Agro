@@ -85,6 +85,30 @@
    font-size: 1.5em;
 }
 
+.SelectImg{
+  border: 2px solid var(--branco);
+  border-radius: 7px;
+  padding: 5px;
+  background-color:var(--corNeutra);
+  color: var(--branco);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.SelectImg:hover, .remover-foto:hover{
+ opacity: 0.7;  
+}
+
+.remover-foto{
+  border: 2px solid var(--branco);
+  border-radius: 7px;
+  padding: 5px;
+  background-color: #777;
+  color: var(--branco);
+  font-size: 15px;
+  cursor: pointer;
+}
+
 .perfilFlex{
    width: 60%;
 }
