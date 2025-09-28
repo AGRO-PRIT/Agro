@@ -22,11 +22,34 @@ document.addEventListener('click', function(event) {
 
     // Opções do menu
     if (isDropdownItem) {
-        if (isDropdownItem.textContent === 'Apagar') {
-            const comentario = isDropdownItem.closest('.tabelaC2');
-            comentario.remove();
-        } else if (isDropdownItem.textContent === 'Denunciar') {
-            alert("Comentário denunciado!");
+        if (isDropdownItem.textContent.trim() === 'Apagar') {
+            if (confirm('Tem certeza que deseja apagar este comentário?')) {
+                const comentarioId = isDropdownItem.closest('.tabelaC2').querySelector('li[onclick*="apagarComentario"]').getAttribute('onclick').match(/\((\d+)\)/)[1];
+                fetch(`/avaliacao/apagar/${comentarioId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const comentario = isDropdownItem.closest('.tabelaC2');
+                        comentario.remove();
+                    } else {
+                        notify('Erro', 'Erro ao apagar: ' + data.message, 'error', 'right bottom');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                    notify('Erro', 'Erro ao apagar comentário.', 'error', 'right bottom');
+                });
+            }
         }
     }
 });
+
+// Função para denunciar comentário (redireciona para formulário)
+function denunciarComentario(comentarioId, produtoId) {
+    window.location.href = `/denunciar/comentario/${comentarioId}?produtoId=${produtoId}`;
+}

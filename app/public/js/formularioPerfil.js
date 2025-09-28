@@ -243,19 +243,19 @@ document.addEventListener('DOMContentLoaded', function() {
             const data = await response.json();
             
             if (data.success) {
-                alert('Perfil atualizado com sucesso!');
+                notify("Sucesso", "Perfil atualizado com sucesso!", "success", "right bottom");
                 // Força o recarregamento da imagem adicionando timestamp
                 if (data.ImgPathPerfil) {
-                    document.querySelector('.imagem-perfil img').src = 
+                    document.querySelector('.imagem-perfil img').src =
                         `/imagens/perfil/${data.ImgPathPerfil}?v=${Date.now()}`;
                 }
                 location.reload();
             } else {
-                alert('Erro: ' + (data.message || 'Erro ao atualizar perfil'));
+                notify("Erro", data.message || 'Erro ao atualizar perfil', "error", "right bottom");
             }
         } catch (error) {
             console.error('Erro:', error);
-            alert('Erro ao atualizar perfil');
+            notify("Erro", "Erro ao atualizar perfil", "error", "right bottom");
         }
     });
 });

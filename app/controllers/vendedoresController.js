@@ -15,8 +15,9 @@ module.exports = {
       .isLength({ min: 5, max: 100 })
       .withMessage('Nome deve conter de 5 a 100 caracteres!'),
     body('senha')
-      .isLength({ min: 6 })
-      .withMessage('A senha deve ter pelo menos 6 caracteres!'),
+      .isLength({ min: 8 })
+      .matches(/^(?=.*[0-9])(?=.*[!@#$%^&*])/)
+      .withMessage('A senha deve ter pelo menos 8 caracteres, incluindo pelo menos um número e um caractere especial (!@#$%^&*).'),
     body('cnpj')
       .notEmpty()
       .withMessage('CNPJ é obrigatório para vendedores'), 
@@ -35,15 +36,22 @@ module.exports = {
       const { nome_completo, email, senha, cnpj, data_nascimento  } = req.body;
 
       // Validar os dados de entrada
-      // const errors = validationResult(req);
+      const errors = validationResult(req);
 
-      // if (!errors.isEmpty()) {
-      //   return res.render("pages/cadastre-seV", {
-      //     dados: req.body,
-      //     erros: errors.array(),
-      //     sucesso: null
-      //   });
-      // }
+      if (!errors.isEmpty()) {
+        // Map errors to specific fields
+        const fieldErrors = {};
+        errors.array().forEach(error => {
+          fieldErrors[error.path] = error.msg;
+        });
+
+        return res.render("pages/cadastre-seV", {
+          dados: req.body,
+          erros: errors.array(),
+          fieldErrors: fieldErrors,
+          sucesso: null
+        });
+      }
 
       
       if (!nome_completo || nome_completo.trim().split(' ').length < 2) {
@@ -79,7 +87,8 @@ module.exports = {
         NomeCompleto: nome_completo,
         Email: email,
         Senha: await bcrypt.hash(senha, 10),
-        DataNascimento: data_nascimento
+        DataNascimento: data_nascimento,
+        DataCadastro: new Date()
       });
       
 

@@ -17,8 +17,9 @@ module.exports = {
     body('email').isEmail().withMessage('E-mail inválido!'),
    
     body('senha')
-      .isLength({ min: 6 })
-      .withMessage('A senha deve ter pelo menos 6 caracteres!'),
+      .isLength({ min: 8 })
+      .matches(/^(?=.*[0-9])(?=.*[!@#$%^&*])/)
+      .withMessage('A senha deve ter pelo menos 8 caracteres, incluindo pelo menos um número e um caractere especial (!@#$%^&*).'),
     body('cpf')
       .notEmpty()
       .withMessage('CPF é obrigatório para clientes'),
@@ -35,6 +36,21 @@ module.exports = {
 
       const { nome_completo, email, senha, cpf, data_nascimento  } = req.body;
 
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        // Map errors to specific fields
+        const fieldErrors = {};
+        errors.array().forEach(error => {
+          fieldErrors[error.path] = error.msg;
+        });
+
+        return res.render("pages/cadastre-se", {
+          dados: req.body,
+          erros: errors.array(),
+          fieldErrors: fieldErrors,
+          sucesso: null
+        });
+      }
 
       if (!nome_completo || nome_completo.trim().split(' ').length < 2) {
         return res.render("pages/cadastre-se", {
@@ -70,8 +86,8 @@ module.exports = {
         NomeCompleto: nome_completo,
         Email: email,
         Senha: await bcrypt.hash(senha, 10),
-
-        DataNascimento: data_nascimento
+        DataNascimento: data_nascimento,
+        DataCadastro: new Date()
       });
       
 

@@ -261,6 +261,12 @@ opacity: 0.5;
 }
 
 
+
+.error-message[name="senha-error"] {
+    max-width: 411px;
+}
+
+
 @media (max-width: 767px){
 
     .text-cadastro{

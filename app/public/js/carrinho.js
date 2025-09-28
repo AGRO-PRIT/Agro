@@ -173,10 +173,7 @@ function setupCarrinhoPage() {
             decreaseQuantityButtons[i].addEventListener("click", decreaseQuantity);
         }
 
-        const purchaseButton = document.getElementsByClassName("checkout-button")[0];
-        if (purchaseButton) {
-            purchaseButton.addEventListener("click", verificacaoCompra);
-        }
+
         
         updateTotal();
         updateCartCount();
@@ -464,11 +461,11 @@ async function updateQuantity(index, change) {
             
         } catch (error) {
             console.error('Erro ao atualizar quantidade:', error);
-            
+
             cartItems[index].quantity = quantidadeAtual;
             updateCartSummary();
             updateCartCountFrontend();
-            alert('Erro ao atualizar quantidade. Tente novamente.');
+            notify("Erro", "Erro ao atualizar quantidade. Tente novamente.", "error", "right bottom");
         }
     }
 }
@@ -476,17 +473,17 @@ async function updateQuantity(index, change) {
 
 
 function finalizarCompra() {
-    alert("Obrigado pela sua compra! Sua compra foi bem-sucedida.");
+    notify("Sucesso", "Obrigado pela sua compra! Sua compra foi bem-sucedida.", "success", "right bottom");
     window.location.href = "/pedidos";
 }
 
 function verificacaoCompra() {
     const cartItems = document.getElementsByClassName("cart-item");
     if (cartItems.length === 0) {
-        alert("Seu carrinho está vazio! Adicione produtos antes de finalizar a compra.");
+        notify("Aviso", "Seu carrinho está vazio! Adicione produtos antes de finalizar a compra.", "warning", "right bottom");
         return;
     }
-    window.location.href = "/finalizar-carrinho-endereco"; 
+    window.location.href = "/finalizar-carrinho-endereco";
 }
 
 async function addProductToCart(event) {
@@ -499,7 +496,7 @@ async function addProductToCart(event) {
     }
 
     if (!usuarioEhCliente()) {
-        alert("Apenas clientes podem adicionar produtos ao carrinho");
+        notify("Aviso", "Apenas clientes podem adicionar produtos ao carrinho", "warning", "right bottom");
         return;
     }
 
@@ -548,7 +545,7 @@ async function addProductToCart(event) {
         showAddedMessage(productName, productImage);
         await atualizarContadorCarrinho();
     } else {
-       alert('Erro ao adicionar produto ao carrinho');
+       notify("Erro", "Erro ao adicionar produto ao carrinho", "error", "right bottom");
         
         const index = cartItems.findIndex(item => item.name === productName);
         if (index !== -1) {
@@ -621,11 +618,11 @@ async function increaseQuantity(event) {
             updateCartCount();
             await atualizarContadorCarrinho();
         } else {
-            alert('Erro ao atualizar quantidade');
+            notify("Erro", "Erro ao atualizar quantidade", "error", "right bottom");
         }
     } catch (error) {
         console.error('Erro ao aumentar quantidade:', error);
-        alert('Erro ao aumentar quantidade');
+        notify("Erro", "Erro ao aumentar quantidade", "error", "right bottom");
     }
 }
 
@@ -655,11 +652,11 @@ async function decreaseQuantity(event) {
             updateCartCount();
             await atualizarContadorCarrinho();
         } else {
-            alert('Erro ao atualizar quantidade');
+            notify("Erro", "Erro ao atualizar quantidade", "error", "right bottom");
         }
     } catch (error) {
         console.error('Erro ao diminuir quantidade:', error);
-        alert('Erro ao diminuir quantidade');
+        notify("Erro", "Erro ao diminuir quantidade", "error", "right bottom");
     }
 }
 
@@ -719,11 +716,11 @@ async function removeProduct(event) {
             saveCartToLocalStorage();
             
         } else {
-            alert('Erro ao remover produto do carrinho');
+            notify("Erro", "Erro ao remover produto do carrinho", "error", "right bottom");
         }
     } catch (error) {
         console.error('Erro ao remover produto:', error);
-        alert('Erro ao remover produto do carrinho');
+        notify("Erro", "Erro ao remover produto do carrinho", "error", "right bottom");
     }
 }
 
@@ -836,7 +833,7 @@ function setupQuantityInputs() {
                         updateCartCount();
                         await atualizarContadorCarrinho();
                     } else {
-                        alert('Erro ao atualizar quantidade');
+                        notify("Erro", "Erro ao atualizar quantidade", "error", "right bottom");
                         e.target.value = oldQuantity;
                     }
                 } catch (error) {
@@ -849,18 +846,22 @@ function setupQuantityInputs() {
         });
     }
 }
-
-function showAddedMessage(productName, productImage) {
+// Função para mostrar mensagem de produto adicionado
+function showAddedMessage(productName, productImage, totalQuantity) {
     const message = document.createElement('section');
+   // Configurações padrão para telas maiores
     message.style.position = 'fixed';
     message.style.bottom = '20px';
-    message.style.left = '65%';
+    message.style.left = '85%';
     message.style.whiteSpace = 'nowrap';
     message.style.transform = 'translateX(-50%)';
     message.style.backgroundColor = '#5AA504';
     message.style.color = 'white';
     message.style.padding = '25px';
-    message.style.width = 'auto';
+    message.style.width = '25%';
+
+    
+
     message.style.borderRadius = '10px';
     message.style.display = 'flex';
     message.style.alignItems = 'center';
@@ -869,37 +870,45 @@ function showAddedMessage(productName, productImage) {
     message.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
     message.style.fontSize = '15px';
 
+    // Ajuste para telas menores
     if (window.innerWidth < 768) {
-        message.style.left = '50%';
+        message.style.left = '50%'; // Centraliza para telas menores
         message.style.width = '90%';
         message.style.padding = '5px';
         message.style.fontSize = '8px';
     }
 
+    // Imagem do produto
     const imgElement = document.createElement('img');
     imgElement.src = productImage;
     imgElement.alt = productName;
-    imgElement.style.width = '15%';
-    imgElement.style.height = 'auto';
+    imgElement.style.width = 'auto';
+    imgElement.style.height = '50px';
     imgElement.style.objectFit = 'cover';
     imgElement.style.marginRight = '10px';
 
-    const textElement = document.createElement('p');
+    // Texto com o nome do produto
+    const textElement = document.createElement('span');
     textElement.textContent = `${productName} Adicionado ao carrinho!`;
 
+    // Ícone de verificação 
     const iconElement = document.createElement('i');
     iconElement.classList.add('fas', 'fa-check-circle');
     iconElement.style.fontSize = '16px';
     iconElement.style.marginLeft = '10px';
     iconElement.style.color = 'white';
 
+    // Adiciona a imagem, o texto e o ícone ao pop-up
     message.appendChild(imgElement);
     message.appendChild(textElement);
     message.appendChild(iconElement);
 
     document.body.appendChild(message);
 
+    // Remove a mensagem após 3 segundos
     setTimeout(() => {
         message.remove();
+        // Remove o listener de redimensionamento quando a mensagem for removida
+        window.removeEventListener('resize', adjustMessageLayout);
     }, 3000);
 }

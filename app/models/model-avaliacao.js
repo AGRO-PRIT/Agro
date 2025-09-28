@@ -175,6 +175,29 @@ calcularMediaVendedor: async (vendedorId) => {
       console.error("Erro ao buscar imagens da avaliação:", error);
       return [];
     }
+  },
+
+  buscarPorId: async (id) => {
+    try {
+      const query = "SELECT * FROM Avaliacoes WHERE id = ?";
+      const [rows] = await pool.query(query, [id]);
+      return rows[0];
+    } catch (error) {
+      console.error("Erro ao buscar avaliação por ID:", error);
+      throw error;
+    }
+  },
+
+  apagarAvaliacao: async (id) => {
+    try {
+      // Primeiro, deletar imagens associadas
+      await pool.query("DELETE FROM Avaliacoes_imagens WHERE AvaliacaoId = ?", [id]);
+      // Depois, deletar a avaliação
+      await pool.query("DELETE FROM Avaliacoes WHERE id = ?", [id]);
+    } catch (error) {
+      console.error("Erro ao apagar avaliação:", error);
+      throw error;
+    }
   }
 };
 

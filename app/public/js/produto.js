@@ -192,7 +192,7 @@ async function updateQuantity(index, change) {
             cartItems[index].quantity = quantidadeAtual;
             updateCartSummary();
             updateCartCountFrontend();
-            alert('Erro ao atualizar quantidade. Tente novamente.');
+            notify("Erro", "Erro ao atualizar quantidade. Tente novamente.", "error", "right bottom");
         } else if (resultado.novaQuantidade) {
             // Sincroniza com possível ajuste do backend
             cartItems[index].quantity = resultado.novaQuantidade;
@@ -243,13 +243,12 @@ addToCartButtons.forEach(button => {
     });
 });
 
-
 // Função para mostrar mensagem de produto adicionado
 function showAddedMessage(productName, productImage, totalQuantity) {
     const message = document.createElement('section');
     message.style.position = 'fixed';
     message.style.bottom = '20px';
-    message.style.left = '80%';
+    message.style.left = '85%';
     message.style.transform = 'translateX(-50%)'; // Centraliza horizontalmente
     message.style.backgroundColor = '#5AA504';
     message.style.color = 'white';
@@ -262,18 +261,19 @@ function showAddedMessage(productName, productImage, totalQuantity) {
     message.style.zIndex = '1000';
     message.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)'; // Adiciona uma sombra suave
 
+    
     // Imagem do produto
     const imgElement = document.createElement('img');
     imgElement.src = productImage;
     imgElement.alt = productName;
-    imgElement.style.width = '70px';
-    imgElement.style.height = 'auto';
+  imgElement.style.width = 'auto';
+    imgElement.style.height = '50px';
     imgElement.style.display = 'block';
     imgElement.style.objectFit = 'cover';
     imgElement.style.marginRight = '5px';
 
     // Texto com o nome do produto
-    const textElement = document.createElement('p');
+    const textElement = document.createElement('span');
     textElement.textContent = `${productName} Adicionado ao carrinho! `;
     message.style.fontSize = '20px'; // Ajusta o tamanho da fonte para centralizar melhor
 

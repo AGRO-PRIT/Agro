@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denunciar - AgroBox</title>
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/denuncia.css">
+</head>
+<body>
+    <%- include('../partials/navbar'); %>
+
+    <main class="denuncia-container">
+        <div class="denuncia-form-wrapper">
+            <h1>Denunciar <%= tipo === 'erro' ? 'Erro no Sistema' : tipo === 'comentario' ? 'Comentário' : tipo === 'produto' ? 'Produto' : tipo === 'evento' ? 'Evento' : 'Usuário' %></h1>
+            <p>Por favor, descreva o motivo da denúncia para que possamos analisar o caso.</p>
+
+            <form action="/denunciar/<%= tipo %>/<%= id || '' %>" method="POST">
+                <div class="form-group">
+                    <label for="motivo">Motivo da denúncia:</label>
+                    <textarea id="motivo" name="motivo" required placeholder="Descreva o problema (ex: conteúdo ofensivo, spam, violação de regras, etc.)" rows="5"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-enviar">Enviar Denúncia</button>
+                    <a href="javascript:history.back()" class="btn-cancelar">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <%- include('../partials/footer'); %>
+</body>
+</html>

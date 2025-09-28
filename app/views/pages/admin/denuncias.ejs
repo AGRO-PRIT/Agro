@@ -1,0 +1,58 @@
+<h1>Gerenciar Denúncias</h1>
+    <a href="/admin/inicio">Voltar ao Painel Admin</a>
+
+    <% if (denuncias.length === 0) { %>
+        <p>Nenhuma denúncia encontrada.</p>
+    <% } else { %>
+        <table class="denuncias-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Denunciante</th>
+                    <th>Alvo (Comentário)</th>
+                    <th>Comentário Denunciado</th>
+                    <th>Motivo</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Anotação Admin</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% denuncias.forEach(denuncia => { %>
+                    <tr>
+                        <td><%= denuncia.id %></td>
+                        <td><%= denuncia.tipo %></td>
+                        <td><%= denuncia.nome_denunciante %></td>
+                        <td><%= denuncia.nome_alvo || 'N/A' %></td>
+                        <td><%= denuncia.comentario_alvo || 'N/A' %></td>
+                        <td><%= denuncia.motivo %></td>
+                        <td><%= new Date(denuncia.data_denuncia).toLocaleString('pt-BR') %></td>
+                        <td><%= denuncia.status === 'pendente' ? 'Pendente' : 'Resolvido' %></td>
+                        <td><%= denuncia.anotacao_admin || 'N/A' %></td>
+                        <td>
+                            <% if (denuncia.status === 'pendente') { %>
+                                <form action="/admin/denuncias/<%= denuncia.id %>/resolver" method="POST" style="display: inline;">
+                                    <label>
+                                        <input type="checkbox" name="acao_excluir_item" value="1"> Excluir Item
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" name="acao_desativar_usuario" value="1"> Desativar Usuário
+                                    </label>
+                                    <label>
+                                        <textarea name="anotacao" placeholder="Anotação opcional (aparecerá após resolução)"></textarea>
+                                    </label>
+                                    <button type="submit">Resolver</button>
+                                </form>
+                            <% } else { %>
+                                <form action="/admin/denuncias/<%= denuncia.id %>/reabrir" method="POST" style="display: inline;">
+                                    <button type="submit">Reabrir</button>
+                                </form>
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>

@@ -2,6 +2,7 @@ const enderecosController = require("../controllers/enderecosController");
 var express = require('express');
 var router = express.Router();
 const path = require('path');
+const fs = require('fs');
 const guestMiddleware = require('../middlewares/guestMiddleware');
 const autenticar = require('../models/autenticator-middleware');
 const usuariosController = require("../controllers/usuariosController");
@@ -21,6 +22,8 @@ const AvaliacaoModel = require('../models/model-avaliacao');
 const avaliacoesController = require('../controllers/avaliacoesController');
 const vendasController = require('../controllers/vendasController');
 const perfilVendedorController = require('../controllers/perfilVendedorController');
+const admController = require('../controllers/admController');
+const eventoController = require('../controllers/eventoController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -133,9 +136,7 @@ router.get('/box', function(req, res) {
 
 router.get('/premium', planosController.exibirPaginaPremium);
 
-router.get('/eventos', function(req, res) {
-    res.render('pages/eventos');
-});
+router.get('/eventos', eventoController.listarEventosPublicos);
 
 router.get('/evento1', function(req, res) {
     res.render('pages/evento1');
@@ -389,9 +390,9 @@ router.get('/cadastre-seV', (req, res) => {
 });
 
 
-router.post('/cadastrarVendedor', vendedoresController.cadastrarVendedor);
+router.post('/cadastrarVendedor', vendedoresController.regrasValidacao, vendedoresController.cadastrarVendedor);
 
-router.post('/cadastrar', clientesController.cadastrarCliente);
+router.post('/cadastrar', clientesController.regrasValidacao, clientesController.cadastrarCliente);
 
 
 router.get('/loginV', (req, res) => {
@@ -794,6 +795,60 @@ router.get('/emAndamento', verificarCliente, (req, res) => pedidosController.lis
 router.get('/finalizado', verificarCliente, (req, res) => pedidosController.listarFinalizado(req, res, 'finalizado'));
 router.get('/cancelado', verificarCliente, (req, res) => pedidosController.listarCancelado(req, res, 'cancelado'));
 
+// Middleware para verificar se usuário está logado (para admin)
+function verificarLogado(req, res, next) {
+    if (req.session.usuario) {
+        return next();
+    }
+    res.redirect("/login");
+}
+
+// Admin routes
+router.get('/admin/inicio', verificarLogado, admController.inicio);
+router.get('/admin/denuncias', verificarLogado, admController.listarDenuncias);
+router.post('/admin/denuncias/:id/resolver', verificarLogado, admController.resolverDenuncia);
+router.post('/admin/denuncias/:id/reabrir', verificarLogado, admController.reabrirDenuncia);
+
+// Denúncias
+const denunciaController = require('../controllers/denunciaController');
+router.get('/denunciar/:tipo/:id?', denunciaController.exibirFormularioDenuncia);
+router.post('/denunciar/erro', denunciaController.submeterDenunciaErro);
+router.post('/denunciar/comentario/:id', denunciaController.submeterDenunciaComentario);
+router.post('/denunciar/produto/:id', denunciaController.submeterDenunciaProduto);
+router.post('/denunciar/evento/:id', denunciaController.submeterDenunciaEvento);
+router.post('/denunciar/usuario/:id', denunciaController.submeterDenunciaUsuario);
+
+// Eventos
+router.get('/criar-evento', verificarVendedor, (req, res) => res.render('pages/criar-evento'));
+router.post('/criar-evento', verificarVendedor, eventoController.criarEvento);
+router.get('/contaVendedor/eventos', verificarVendedor, eventoController.listarEventosVendedor);
+router.get('/admin/eventos', admController.listarEventosPendentes); // Assumindo que admController tem essa função, senão usar eventoController
+router.post('/admin/eventos/:id/aprovar', admController.aprovarEvento);
+router.post('/admin/eventos/:id/rejeitar', admController.rejeitarEvento);
+router.get('/evento/pagar/:id', verificarVendedor, (req, res) => res.render('pages/pagar-evento', { eventoId: req.params.id }));
+router.get('/evento/create-preference/:id', verificarVendedor, eventoController.criarPreferenciaPagamentoEvento);
+router.get('/evento/feedback-pagamento/:id', verificarVendedor, eventoController.feedbackPagamentoEvento);
+router.get('/eventos', eventoController.listarEventosPublicos); // Atualizar a rota existente
+router.get('/api/evento/:id', verificarVendedor, eventoController.buscarEventoPorId); // API para buscar detalhes do evento
+
+// Rota para servir imagem do evento
+router.get('/imagem-evento/:filename', (req, res) => {
+  const filename = req.params.filename;
+  const filePath = path.join(__dirname, '../public/imagens/eventos', filename);
+
+  // Verificar se o arquivo existe
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+  } else {
+    // Imagem padrão se não houver imagem
+    const defaultImagePath = path.join(__dirname, '../public/imagens/sem-imagem.jpg');
+    if (fs.existsSync(defaultImagePath)) {
+      res.sendFile(defaultImagePath);
+    } else {
+      res.status(404).send('Imagem não encontrada');
+    }
+  }
+});
 
 module.exports = router;
 

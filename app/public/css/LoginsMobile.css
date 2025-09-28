@@ -181,6 +181,17 @@
 }
 
 
+.error-message{
+    color: var(--vermelho);
+}
+
+
+/* 
+faz assim se quiser fazer de alguma mensagem de erro especifica */
+/* .error-message[name="senha-error"] {
+    max-width: 270px;
+} */
+
 }
 
 
