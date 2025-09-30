@@ -74,7 +74,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
     
-            if (passwordInput && !validatePassword(passwordInput.value)) {
+            // Validação de senha apenas para formulários de cadastro (que têm confirmação de senha)
+            if (confirmPasswordInput && passwordInput && !validatePassword(passwordInput.value)) {
                 valid = false;
                 showError(senhaError, 'A senha deve ter pelo menos 8 caracteres, incluindo pelo menos um número e um caractere especial (!@#$%^&*).');
             } else if (senhaError) {

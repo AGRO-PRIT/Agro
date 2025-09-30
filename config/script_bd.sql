@@ -36,7 +36,7 @@ CREATE TABLE `Eventos` (
 	`DescriçãoEvento` VARCHAR(255) NOT NULL,
 	`LogradouroId` INTEGER,
 	`ImgEvento` BLOB NOT NULL,
-	`LinkEventi` VARCHAR(2048) NOT NULL,
+	`LinkEvento` VARCHAR(2048) NOT NULL,
 	`ValorEvento` DECIMAL NOT NULL,
 	`NomeEvento` VARCHAR(255) NOT NULL,
 	PRIMARY KEY(`id`)

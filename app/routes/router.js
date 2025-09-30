@@ -819,8 +819,8 @@ router.post('/denunciar/evento/:id', denunciaController.submeterDenunciaEvento);
 router.post('/denunciar/usuario/:id', denunciaController.submeterDenunciaUsuario);
 
 // Eventos
-router.get('/criar-evento', verificarVendedor, (req, res) => res.render('pages/criar-evento'));
-router.post('/criar-evento', verificarVendedor, eventoController.criarEvento);
+router.get('/eventos', verificarVendedor, (req, res) => res.render('pages/eventos'));
+router.post('/eventos', verificarVendedor, eventoController.criarEvento);
 router.get('/contaVendedor/eventos', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/admin/eventos', admController.listarEventosPendentes); // Assumindo que admController tem essa função, senão usar eventoController
 router.post('/admin/eventos/:id/aprovar', admController.aprovarEvento);

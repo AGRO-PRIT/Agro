@@ -5,10 +5,9 @@ const EventoModel = {
   buscarPorId: async (id) => {
     try {
       const query = `
-        SELECT e.*, u.NomeCompleto, u.Email, l.Numero, l.CEP, l.Complemento
+        SELECT e.*, u.NomeCompleto, u.Email
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        LEFT JOIN Logradouro l ON e.LogradouroId = l.id
         WHERE e.id = ?
       `;
       const [rows] = await pool.query(query, [id]);
@@ -23,9 +22,8 @@ const EventoModel = {
   buscarPorUsuario: async (usuarioId) => {
     try {
       const query = `
-        SELECT e.*, l.Numero, l.CEP, l.Complemento
+        SELECT e.*
         FROM Eventos e
-        LEFT JOIN Logradouro l ON e.LogradouroId = l.id
         WHERE e.UsuarioId = ?
         ORDER BY e.data_submissao DESC
       `;
@@ -40,23 +38,24 @@ const EventoModel = {
   // Criar evento
   criar: async (eventoData) => {
     try {
-      const { UsuarioId, DescricaoEvento, LogradouroId, LinkEventi, ValorEvento, NomeEvento, duracao, valor_publicidade } = eventoData;
+      const { UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, valor_publicidade, data_evento, hora_evento, local } = eventoData;
 
       const query = `
         INSERT INTO Eventos
-        (UsuarioId, DescricaoEvento, LogradouroId, LinkEventi, ValorEvento, NomeEvento, duracao, valor_publicidade)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        (UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, valor_publicidade, data_evento, hora_evento, local)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const [result] = await pool.query(query, [
         UsuarioId,
         DescricaoEvento,
-        LogradouroId,
-        LinkEventi,
+        LinkEvento,
         ValorEvento,
         NomeEvento,
-        duracao,
-        valor_publicidade
+        valor_publicidade,
+        data_evento,
+        hora_evento,
+        local
       ]);
 
       return result.insertId;
@@ -136,10 +135,9 @@ const EventoModel = {
   listarAprovados: async () => {
     try {
       const query = `
-        SELECT e.*, u.NomeCompleto, l.Numero, l.CEP, l.Complemento
+        SELECT e.*, u.NomeCompleto
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        LEFT JOIN Logradouro l ON e.LogradouroId = l.id
         WHERE e.status = 'aprovado_pago'
         ORDER BY e.data_aprovacao DESC
       `;
@@ -151,14 +149,25 @@ const EventoModel = {
     }
   },
 
+  // Configuração dos planos de publicidade - facilmente modificável
+  PLANOS_PUBLICIDADE: {
+    7: 25.00,   // 7 dias = R$ 25,00
+    14: 40.00,  // 14 dias = R$ 40,00
+    21: 65.00   // 21 dias = R$ 65,00
+  },
+
   // Calcular valor publicidade baseado na duração
-  calcularValorPublicidade: (duracao) => {
-    switch (duracao) {
-      case 7: return 25.00;
-      case 14: return 40.00;
-      case 21: return 65.00;
-      default: throw new Error('Duração inválida');
+  calcularValorPublicidade: function(duracao) {
+    const valor = this.PLANOS_PUBLICIDADE[duracao];
+    if (valor === undefined) {
+      throw new Error('Duração inválida. Valores aceitos: 7, 14 ou 21 dias');
     }
+    return valor;
+  },
+
+  // Obter planos disponíveis para referência
+  getPlanosPublicidade: function() {
+    return this.PLANOS_PUBLICIDADE;
   }
 };
 

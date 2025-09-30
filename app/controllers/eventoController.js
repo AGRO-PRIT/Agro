@@ -58,13 +58,14 @@ exports.criarEvento = [
 
       const eventoData = {
         UsuarioId: usuarioId,
-        DescricaoEvento: req.body['DescriçãoEvento'] || req.body.DescricaoEvento,
-        LogradouroId: req.body.LogradouroId ? parseInt(req.body.LogradouroId) : null,
-        LinkEventi: req.body.LinkEventi,
+        DescricaoEvento: req.body.DescricaoEvento,
+        LinkEvento: req.body.LinkEvento || '',
         ValorEvento: parseFloat(req.body.ValorEvento),
         NomeEvento: req.body.NomeEvento,
-        duracao: duracao,
-        valor_publicidade: valor_publicidade
+        valor_publicidade: valor_publicidade,
+        data_evento: req.body.dataEvento,
+        hora_evento: req.body.horaEvento,
+        local: req.body.localEvento
       };
 
       const eventoId = await EventoModel.criar(eventoData);
@@ -73,8 +74,8 @@ exports.criarEvento = [
       // Salvar path da imagem no evento
       await pool.query('UPDATE Eventos SET ImgPathEvento = ? WHERE id = ?', [req.file.filename, eventoId]);
 
-      res.status(201).json({ 
-        success: true, 
+      res.status(201).json({
+        success: true,
         message: 'Evento criado com sucesso! Aguardando aprovação.',
         data: { ...novoEvento, ImgPath: req.file.filename }
       });
