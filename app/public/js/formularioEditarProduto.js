@@ -5,6 +5,8 @@ const imagePreviewEditar = document.getElementById('imagePreviewEditar');
 const imageInputEditar = document.getElementById('imageProdutoInputEditar');
 const precoInputEditar = document.getElementById('precoProdutoEditar');
 
+let croppedImageBlobEditar = null;
+
 // Formatação do preço (igual ao original)
 precoInputEditar.addEventListener("input", function (e) {
     let valor = e.target.value.replace(/\D/g, "");
@@ -19,13 +21,17 @@ precoInputEditar.addEventListener("input", function (e) {
     precoInputEditar.dataset.valorNumerico = valor;
 });
 
-// Preview da imagem
+// Preview da imagem com cropper
 imageInputEditar.addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (file) {
         const reader = new FileReader();
         reader.onload = function(event) {
-            imagePreviewEditar.src = event.target.result;
+            const cropperImageEditar = document.getElementById('cropperImageEditar');
+            cropperImageEditar.src = event.target.result;
+            CropperUtils.showCropperContainer('cropperContainerEditar');
+            CropperUtils.hideImagePreview('imagePreviewContainerEditar');
+            CropperUtils.initCropper(cropperImageEditar);
         };
         reader.readAsDataURL(file);
     }
@@ -60,9 +66,14 @@ window.abrirEdicaoProduto = async (id) => {
         // Configura o submit para edição
         formEditar.onsubmit = async (e) => {
             e.preventDefault();
-            
+
+            // Get cropped image if cropper is active
+            if (CropperUtils.cropper) {
+                croppedImageBlobEditar = await CropperUtils.getCroppedBlob(CropperUtils.cropper);
+            }
+
             const precoNumerico = (parseInt(precoInputEditar.dataset.valorNumerico || '0') / 100).toFixed(2);
-            
+
             const formData = new FormData();
             formData.append('nomeProduto', document.getElementById('nomeProdutoEditar').value);
             formData.append('precoProduto', precoNumerico);
@@ -71,7 +82,10 @@ window.abrirEdicaoProduto = async (id) => {
             formData.append('categoriaProduto', document.getElementById('categoriaProdutoEditar').value);
             formData.append('ativoProduto', document.getElementById('ativoProdutoEditar').checked ? 'on' : 'off');
 
-            if (imageInputEditar.files[0]) {
+            // Adiciona a imagem se existir
+            if (croppedImageBlobEditar) {
+                formData.append('imageProduto', croppedImageBlobEditar, 'cropped-image.jpg');
+            } else if (imageInputEditar.files[0]) {
                 formData.append('imageProduto', imageInputEditar.files[0]);
             }
 

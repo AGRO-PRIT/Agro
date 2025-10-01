@@ -9,6 +9,7 @@ const precoInput = document.getElementById('precoProduto');
 const ativo = document.getElementById('ativoProduto');
 
 let valorFormatado = "";
+let croppedImageBlob = null;
 
 
 precoInput.addEventListener("input", function (e) {
@@ -34,13 +35,17 @@ precoInput.addEventListener("input", function (e) {
     precoInput.dataset.valorNumerico = valor;
 });
 
-// Configuração do preview da imagem
+// Configuração do preview da imagem com cropper
 imageInput.addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (file) {
         const reader = new FileReader();
         reader.onload = function(event) {
-            imagePreview.src = event.target.result;
+            const cropperImage = document.getElementById('cropperImage');
+            cropperImage.src = event.target.result;
+            CropperUtils.showCropperContainer('cropperContainer');
+            CropperUtils.hideImagePreview('imagePreviewContainer');
+            CropperUtils.initCropper(cropperImage);
         };
         reader.readAsDataURL(file);
     }
@@ -60,6 +65,11 @@ novoProdutoForm.addEventListener('submit', async (event) => {
 
     if (!validarFormulario()) return;
 
+    // Get cropped image if cropper is active
+    if (CropperUtils.cropper) {
+        croppedImageBlob = await CropperUtils.getCroppedBlob(CropperUtils.cropper);
+    }
+
     let precoNumerico = (
     parseInt(precoInput.dataset.valorNumerico || '0') / 100
 ).toFixed(2);
@@ -67,15 +77,17 @@ novoProdutoForm.addEventListener('submit', async (event) => {
 
     const formData = new FormData();
     formData.append('nomeProduto', document.getElementById('nomeProduto').value);
-    formData.append('precoProduto', precoNumerico); 
+    formData.append('precoProduto', precoNumerico);
     // formData.append('precoProduto', document.getElementById('precoProduto').value);
     formData.append('quantityProduto', document.getElementById('quantityProduto').value);
     formData.append('descriptionboxProduto', document.getElementById('descriptionboxProduto').value);
     formData.append('categoriaProduto', document.getElementById('categoriaProduto').value);
     formData.append('ativoProduto', document.getElementById('ativoProduto').checked ? 1 : 0);
-    
+
     // Adiciona a imagem se existir
-    if (imageInput.files[0]) {
+    if (croppedImageBlob) {
+        formData.append('imageProduto', croppedImageBlob, 'cropped-image.jpg');
+    } else if (imageInput.files[0]) {
         formData.append('imageProduto', imageInput.files[0]);
     }
 
