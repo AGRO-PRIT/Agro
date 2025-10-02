@@ -819,15 +819,13 @@ router.post('/denunciar/evento/:id', denunciaController.submeterDenunciaEvento);
 router.post('/denunciar/usuario/:id', denunciaController.submeterDenunciaUsuario);
 
 // Eventos
-router.get('/criar-evento', verificarVendedor, (req, res) => res.render('pages/criar-evento'));
-router.post('/criar-evento', verificarVendedor, eventoController.criarEvento);
+router.get('/eventos', verificarVendedor, (req, res) => res.render('pages/eventos'));
+router.post('/eventos', verificarVendedor, eventoController.criarEvento);
 router.get('/contaVendedor/eventos', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/admin/eventos', admController.listarEventosPendentes); // Assumindo que admController tem essa função, senão usar eventoController
 router.post('/admin/eventos/:id/aprovar', admController.aprovarEvento);
 router.post('/admin/eventos/:id/rejeitar', admController.rejeitarEvento);
-router.get('/evento/pagar/:id', verificarVendedor, (req, res) => res.render('pages/pagar-evento', { eventoId: req.params.id }));
-router.get('/evento/create-preference/:id', verificarVendedor, eventoController.criarPreferenciaPagamentoEvento);
-router.get('/evento/feedback-pagamento/:id', verificarVendedor, eventoController.feedbackPagamentoEvento);
+
 router.get('/eventos', eventoController.listarEventosPublicos); // Atualizar a rota existente
 router.get('/api/evento/:id', verificarVendedor, eventoController.buscarEventoPorId); // API para buscar detalhes do evento
 

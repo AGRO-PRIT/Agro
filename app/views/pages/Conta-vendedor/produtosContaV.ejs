@@ -9,7 +9,9 @@
     <link rel="stylesheet" href="css/conta.css">
     <link rel="stylesheet" href="css/contaVendedorPro.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
     <script src="js/script.js"></script>
 
 
@@ -74,9 +76,12 @@
                         <label for="imageProduto">Imagem do Produto</label>
                         <input type="file" id="imageProdutoInput" name="imageProduto" accept="image/*" style="display: none;">
                         <button type="button" onclick="document.getElementById('imageProdutoInput').click()" class="SelectProdutoImg">Selecionar Imagem</button>
-                        <article class="image-preview">
+                        <article class="image-preview" id="imagePreviewContainer">
                            <img id="imagePreview" src="imagens/imagemNaoLoad.png">
                         </article>
+                        <section id="cropperContainer" style="display: none; width: 300px; height: 300px; margin: 10px 0;">
+                            <img id="cropperImage" style="width: auto; height: auto;">
+                        </section>
                         <button type="submit" class="publicar">Publicar</button>
                         <button type="button" class="rascunho">Salvar Rascunho</button>
                     </article>
@@ -119,10 +124,13 @@
                         <label for="imageProdutoInputEditar">Imagem do Produto</label>
                         <input type="file" id="imageProdutoInputEditar" name="imageProduto" accept="image/*" style="display: none;">
                         <button type="button" onclick="document.getElementById('imageProdutoInputEditar').click()">Selecionar Imagem</button>
-                        <article class="image-preview">
-                           <img id="imagePreviewEditar" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
-                        </article>
-                       <button type="submit" class="atualizar">Atualizar</button>
+                <article class="image-preview" id="imagePreviewContainerEditar">
+                    <img id="imagePreviewEditar" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
+                </article>
+                <div id="cropperContainerEditar" style="display: none; max-width: 100%; margin: 10px 0;">
+                    <img id="cropperImageEditar" style="max-width: 100%;">
+                </div>
+                <button type="submit" class="atualizar">Atualizar</button>
                     </article>
                     </form>
         
@@ -170,9 +178,12 @@
                 <label for="imageProdutoInputEditar">Imagem do Produto</label>
                 <input type="file" id="imageProdutoInputEditar" name="imageProduto" accept="image/*" style="display: none;">
                 <button type="button" onclick="document.getElementById('imageProdutoInputEditar').click()">Selecionar Imagem</button>
-                <article class="image-preview">
+                <article class="image-preview" id="imagePreviewContainerEditar">
                     <img id="imagePreviewEditar" src="imagens/imagemNaoLoad.png" style="max-width: 200px;">
                 </article>
+                <section id="cropperContainerEditar" style="display: none; width: 300px; height: 300px; margin: 10px 0;">
+                    <img id="cropperImageEditar" style="width: auto; height: auto;">
+                </section>
                 <button type="submit" class="atualizar">Atualizar</button>
             </article>
         </form>
@@ -263,6 +274,7 @@
 
         <!-- Script -->
 
+<script src="js/cropperUtils.js"> </script>
 <script src="js/formularioProduto.js"> </script>
 <script src="js/formularioEditarProduto.js"> </script>
 <script src="js/perfil.js"> </script>

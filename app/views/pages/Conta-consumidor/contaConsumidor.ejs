@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/conta.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
     <script src="js/script.js"></script>
     
 </head>
@@ -48,28 +50,38 @@
                                     <textarea id="descriptionboxPerfil" name="descricao" placeholder="Digite aqui..."><%= typeof perfil !== 'undefined' && perfil.Descricao ? perfil.Descricao : '' %></textarea>
                                 </article>
                                 
-                                <article class="perfilFlex2">
+                                  <article class="perfilFlex2">
                                     <label>Imagem Perfil</label>
-                                    
-                                    <article class="image-preview">
+
+                                    <article class="image-preview" id="imagePreviewContainerPerfil">
                                         <% if (perfil && perfil.ImgPathPerfil) { %>
                                             <img src="/imagens/perfil/<%= perfil.ImgPathPerfil %>" id="previewFotoPerfil" alt="Foto de Perfil">
                                         <% } else { %>
                                             <img src="imagens/imagemNaoLoad.png" id="previewFotoPerfil" alt="Foto de Perfil">
                                         <% } %>
                                     </article>
-                                    
-                                    <input type="file" id="fotoPerfilInput" name="fotoPerfil" accept="image/*" style="display: none;">
-                                    <button type="button" onclick="document.getElementById('fotoPerfilInput').click()">
+
+                                     <input type="file" id="fotoPerfilInput" name="fotoPerfil" accept="image/*" style="display: none;">
+
+                                    <section id="cropperContainerPerfil" style="display: none; width: 300px; height: 300px; margin: 10px 0;">
+                                        <img id="cropperImagePerfil" style="width: auto; height: auto;">
+                                    </section>
+
+                                    <section>
+
+                                    <button type="button" onclick="document.getElementById('fotoPerfilInput').click()" class="SelectImg" style="display: block; margin-top: 10px;">
                                         <%= (perfil && perfil.ImgPathPerfil) ? 'Alterar Foto' : 'Selecionar Foto' %>
                                     </button>
-                                    
+
                                     <% if (perfil && perfil.ImgPathPerfil) { %>
-                                        <button type="button" id="btnRemoverFoto" class="remover-foto">
-                                            Remover Foto
-                                        </button>
+                                    <button type="button" id="btnRemoverFoto" class="remover-foto" style="display: block; margin-top: 10px;">
+                                        Remover Foto
+                                    </button> 
                                     <% } %>
-                                    
+
+                                    </section>
+
+                                   
                                     <button type="submit" class="publicar">Salvar Alterações</button>
                                 </article>
     </form>
@@ -203,6 +215,7 @@
         <!-- Script -->
 
 <script src="js/formularioPerfil.js"> </script>
+<script src="js/cropperUtils.js"></script>
 <script src="js/perfil.js" defer></script>
 <script src="js/validacaoConta.js" defer></script>
 <script src="js/darkmode.js" defer> </script>

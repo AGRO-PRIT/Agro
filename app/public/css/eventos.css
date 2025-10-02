@@ -189,7 +189,7 @@
 }   
 
 /* inputs de texto e campos do evento */
-#nomeEvento, #valorEvento, #localEvento  {
+#nomeEvento, #valorEvento, #localEvento, #linkEvento  {
    width: 70%;
    height: 40px;
    margin-bottom: 10px;

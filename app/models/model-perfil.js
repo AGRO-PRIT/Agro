@@ -16,40 +16,38 @@ const PerfilModel = {
 
   criarOuAtualizar: async (perfilData) => {
     try {
-      const { UsuarioId, NomeUsuario, Descricao, ImgPerfil, ImgPathPerfil } = perfilData;
-      
+      const { UsuarioId, NomeUsuario, Descricao, ImgPathPerfil } = perfilData;
+
       const perfilExistente = await PerfilModel.buscarPorUsuarioId(UsuarioId);
-      
+
       if (perfilExistente) {
         // Atualiza
         const query = `
-          UPDATE Perfil 
-          SET NomeUsuario = ?, Descricao = ?, ImgPerfil = ?, ImgPathPerfil = ?
+          UPDATE Perfil
+          SET NomeUsuario = ?, Descricao = ?, ImgPathPerfil = ?
           WHERE UsuarioId = ?
         `;
         await pool.query(query, [
-          NomeUsuario, 
+          NomeUsuario,
           Descricao,
-          ImgPerfil,
           ImgPathPerfil,
           UsuarioId
         ]);
       } else {
         // Cria novo
         const query = `
-          INSERT INTO Perfil 
-          (UsuarioId, NomeUsuario, Descricao, ImgPerfil, ImgPathPerfil)
-          VALUES (?, ?, ?, ?, ?)
+          INSERT INTO Perfil
+          (UsuarioId, NomeUsuario, Descricao, ImgPathPerfil)
+          VALUES (?, ?, ?, ?)
         `;
         await pool.query(query, [
-          UsuarioId, 
-          NomeUsuario || null, 
+          UsuarioId,
+          NomeUsuario || null,
           Descricao || null,
-          ImgPerfil || null,
           ImgPathPerfil || null
         ]);
       }
-      
+
       return true;
     } catch (error) {
       console.error("Erro ao salvar perfil:", error);

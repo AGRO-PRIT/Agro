@@ -169,30 +169,31 @@ document.addEventListener('DOMContentLoaded', function() {
     const previewImg = document.getElementById('previewFotoPerfil');
     const editForm = document.getElementById('editPerfilForm');
     const btnRemoverFoto = document.getElementById('btnRemoverFoto');
-    
-    // Adiciona campo hidden para controle de remoção
-    const inputRemover = document.createElement('input');
-    inputRemover.type = 'hidden';
-    inputRemover.name = 'removerFoto';
-    inputRemover.value = 'false';
-    editForm.appendChild(inputRemover);
+    const inputRemover = document.getElementById('removerFoto');
+    const selectImgBtn = document.querySelector('.SelectImg');
 
     // Abrir modal
     botaoEditar.addEventListener('click', async () => {
         formulario.style.display = 'flex';
-        
+
         try {
             const response = await fetch('/perfil');
             const data = await response.json();
-            
+
             if (data.success) {
                 document.getElementById('nomeUsuario').value = data.data.NomeUsuario || '';
                 document.getElementById('descriptionboxPerfil').value = data.data.Descricao || '';
-                
+
                 if (data.data.ImgPathPerfil) {
                     previewImg.src = `/imagens/perfil/${data.data.ImgPathPerfil}`;
-                    if (btnRemoverFoto) btnRemoverFoto.style.display = 'block';
+                    if (btnRemoverFoto) btnRemoverFoto.style.display = 'inline-block';
+                    if (selectImgBtn) selectImgBtn.textContent = 'Alterar Foto';
+                } else {
+                    previewImg.src = 'imagens/imagemNaoLoad.png';
+                    if (btnRemoverFoto) btnRemoverFoto.style.display = 'none';
+                    if (selectImgBtn) selectImgBtn.textContent = 'Selecionar Foto';
                 }
+                inputRemover.value = 'false'; // Reset removal flag on open
             }
         } catch (error) {
             console.error('Erro ao carregar perfil:', error);
@@ -202,18 +203,45 @@ document.addEventListener('DOMContentLoaded', function() {
     // Fechar modal
     closeBtn.addEventListener('click', () => {
         formulario.style.display = 'none';
+        // Destrói o cropper e reseta a visualização
+        CropperUtils.destroyCropper();
+        CropperUtils.hideCropperContainer('cropperContainerPerfil');
+        document.getElementById('imagePreviewContainerPerfil').style.display = 'block';
+        fotoInput.value = ''; // Limpa o input file
     });
 
-    // Preview da imagem
+    // Preview da imagem com cropper
     fotoInput.addEventListener('change', function(e) {
         if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
             const reader = new FileReader();
             reader.onload = function(event) {
-                previewImg.src = event.target.result;
+                // Esconde o preview e mostra o cropper
+                document.getElementById('imagePreviewContainerPerfil').style.display = 'none';
+                CropperUtils.showCropperContainer('cropperContainerPerfil');
+
+                const cropperImg = document.getElementById('cropperImagePerfil');
+                cropperImg.src = event.target.result;
+
+                // Inicializa o cropper com aspecto quadrado para perfil
+                CropperUtils.initCropper(cropperImg, {
+                    aspectRatio: 1, // quadrado
+                    minCropBoxWidth: 300,
+                    minCropBoxHeight: 300,
+                    maxCropBoxWidth: 300,
+                    maxCropBoxHeight: 300
+                });
+
                 inputRemover.value = 'false'; // Cancela a remoção se selecionar nova imagem
-                if (btnRemoverFoto) btnRemoverFoto.style.display = 'block';
+                if (btnRemoverFoto) btnRemoverFoto.style.display = 'inline-block';
+
+                // Atualiza dinamicamente o texto do botão para "Alterar Foto"
+                if (selectImgBtn) {
+                    selectImgBtn.textContent = 'Alterar Foto';
+                    selectImgBtn.style.display = 'inline-block';
+                }
             };
-            reader.readAsDataURL(e.target.files[0]);
+            reader.readAsDataURL(file);
         }
     });
 
@@ -224,6 +252,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 previewImg.src = 'imagens/imagemNaoLoad.png';
                 inputRemover.value = 'true';
                 this.style.display = 'none';
+                if (selectImgBtn) {
+                    selectImgBtn.textContent = 'Selecionar Foto';
+                }
+                // Reset to preview state
+                CropperUtils.destroyCropper();
+                CropperUtils.hideCropperContainer('cropperContainerPerfil');
+                document.getElementById('imagePreviewContainerPerfil').style.display = 'block';
+                fotoInput.value = '';
             }
         });
     }
@@ -231,17 +267,29 @@ document.addEventListener('DOMContentLoaded', function() {
     // Enviar formulário
     editForm.addEventListener('submit', async function(e) {
         e.preventDefault();
-        
+
         const formData = new FormData(this);
+
+        // Se há um cropper ativo, obtém a imagem cortada
+        if (CropperUtils.cropper) {
+            try {
+                const croppedBlob = await CropperUtils.getCroppedBlob(CropperUtils.cropper);
+                if (croppedBlob) {
+                    formData.set('fotoPerfil', croppedBlob, 'perfil.jpg'); // Substitui o arquivo original pelo cortado
+                }
+            } catch (error) {
+                console.error('Erro ao obter imagem cortada:', error);
+            }
+        }
 
         try {
             const response = await fetch('/perfil', {
                 method: 'POST',
                 body: formData
             });
-            
+
             const data = await response.json();
-            
+
             if (data.success) {
                 notify("Sucesso", "Perfil atualizado com sucesso!", "success", "right bottom");
                 // Força o recarregamento da imagem adicionando timestamp

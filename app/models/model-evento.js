@@ -5,10 +5,9 @@ const EventoModel = {
   buscarPorId: async (id) => {
     try {
       const query = `
-        SELECT e.*, u.NomeCompleto, u.Email, l.Numero, l.CEP, l.Complemento
+        SELECT e.*, u.NomeCompleto, u.Email
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        LEFT JOIN Logradouro l ON e.LogradouroId = l.id
         WHERE e.id = ?
       `;
       const [rows] = await pool.query(query, [id]);
@@ -23,9 +22,8 @@ const EventoModel = {
   buscarPorUsuario: async (usuarioId) => {
     try {
       const query = `
-        SELECT e.*, l.Numero, l.CEP, l.Complemento
+        SELECT e.*
         FROM Eventos e
-        LEFT JOIN Logradouro l ON e.LogradouroId = l.id
         WHERE e.UsuarioId = ?
         ORDER BY e.data_submissao DESC
       `;
@@ -40,23 +38,23 @@ const EventoModel = {
   // Criar evento
   criar: async (eventoData) => {
     try {
-      const { UsuarioId, DescricaoEvento, LogradouroId, LinkEventi, ValorEvento, NomeEvento, duracao, valor_publicidade } = eventoData;
+      const { UsuarioId, DescricaoEvento, LinkEventi, ValorEvento, NomeEvento, data_evento, hora_evento, local } = eventoData;
 
       const query = `
         INSERT INTO Eventos
-        (UsuarioId, DescricaoEvento, LogradouroId, LinkEventi, ValorEvento, NomeEvento, duracao, valor_publicidade)
+        (UsuarioId, DescricaoEvento, LinkEventi, ValorEvento, NomeEvento, data_evento, hora_evento, local)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const [result] = await pool.query(query, [
         UsuarioId,
         DescricaoEvento,
-        LogradouroId,
         LinkEventi,
         ValorEvento,
         NomeEvento,
-        duracao,
-        valor_publicidade
+        data_evento,
+        hora_evento,
+        local
       ]);
 
       return result.insertId;
@@ -84,12 +82,12 @@ const EventoModel = {
     }
   },
 
-  // Aprovar evento (muda para aprovado_pendente_pagamento)
+  // Aprovar evento
   aprovar: async (id) => {
     try {
       const query = `
         UPDATE Eventos
-        SET status = 'aprovado_pendente_pagamento', data_aprovacao = NOW()
+        SET status = 'aprovado', data_aprovacao = NOW()
         WHERE id = ?
       `;
       const [result] = await pool.query(query, [id]);
@@ -116,31 +114,16 @@ const EventoModel = {
     }
   },
 
-  // Confirmar pagamento
-  confirmarPagamento: async (id) => {
-    try {
-      const query = `
-        UPDATE Eventos
-        SET status = 'aprovado_pago', status_pagamento = 'pago'
-        WHERE id = ?
-      `;
-      const [result] = await pool.query(query, [id]);
-      return result.affectedRows > 0;
-    } catch (error) {
-      console.error("Erro ao confirmar pagamento:", error);
-      throw error;
-    }
-  },
 
-  // Listar eventos aprovados e pagos para exibição pública
+
+  // Listar eventos aprovados para exibição pública
   listarAprovados: async () => {
     try {
       const query = `
-        SELECT e.*, u.NomeCompleto, l.Numero, l.CEP, l.Complemento
+        SELECT e.*, u.NomeCompleto
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        LEFT JOIN Logradouro l ON e.LogradouroId = l.id
-        WHERE e.status = 'aprovado_pago'
+        WHERE e.status = 'aprovado'
         ORDER BY e.data_aprovacao DESC
       `;
       const [rows] = await pool.query(query);
@@ -151,15 +134,7 @@ const EventoModel = {
     }
   },
 
-  // Calcular valor publicidade baseado na duração
-  calcularValorPublicidade: (duracao) => {
-    switch (duracao) {
-      case 7: return 25.00;
-      case 14: return 40.00;
-      case 21: return 65.00;
-      default: throw new Error('Duração inválida');
-    }
-  }
+
 };
 
 module.exports = EventoModel;
