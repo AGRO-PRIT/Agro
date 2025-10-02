@@ -47,6 +47,10 @@
     height: 40px !important;
 }
 
+.input-group{
+    display: block;
+}
+
  .bodydoPerfil{
     width: 100%;
 }

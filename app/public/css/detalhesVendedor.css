@@ -35,7 +35,7 @@
     position: relative;
     color: var(--marrom);
     text-align: center;
-    font-size: 30px;
+    font-size: 20px;
     background-color: var(--branco);
     display: flex;
     align-items: center;
@@ -60,7 +60,7 @@
 }
 
 .banner img {
-    width: 85%;
+    width: 75%;
     height: auto;
 }
 
@@ -125,6 +125,7 @@ color: var(--marrom);
 
 .cadastro-form strong{  
     font-weight: 900;
+    color: #493a31;
 }
 
 .cadastro-form .text-cadastro, .text-cadastroMobile{
@@ -143,7 +144,7 @@ color: var(--marrom);
     align-items: center; 
     gap: 8px; 
     padding: 4px 8px;
-    font-size: 22px;
+    font-size: 27px;
     color: var(--laranja);
     text-decoration: none;
     border-radius: 5px;

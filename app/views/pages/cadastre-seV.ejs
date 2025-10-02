@@ -29,7 +29,7 @@
        
         <section class="container">
             <section class="banner">
-                <a href="/contaEscolha" class="voltar"> <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar"></a>
+                <a href="/contaEscolha" class="voltar"> <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar">Voltar</a>
                 <h1>Seja <br> Bem-vindo </h1>
                 <a href="/"><img src="imagens/logo.png" alt="logo da agroBox"></a>
             </section>
@@ -55,7 +55,9 @@
                     <% } %>
 
 
-                <section class="linha-dupla">
+                    <!-- Grupo 1: Dados pessoais -->
+            <section id="grupo-dados">
+                <section class="linha-dupla" id="dados-pessoais">
                     <section class="input-group1">
                         <i class="fas far-enveloper"></i>
                         <h3>Nome Completo</h3>
@@ -79,12 +81,6 @@
                         <p class="error-message" name="cnpj-error">Por favor, insira um CPF válido.</p>
                     </section>
                     
-                    <!-- <section class="input-group">
-                        <i class="fas far-enveloper"></i>
-                        <h3>Seu CPF</h3>
-                        <input type="text" name="cpf" placeholder="Ex: 00000000000">
-                        <p class="error-message" name="cpf-error">Por favor, insira um CPF válido.</p>
-                    </section> -->
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu e-mail</h3>
@@ -92,19 +88,53 @@
                         <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>
 
-
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>
                         <input type="password" name="senha" placeholder="Senha">
                         <p class="error-message" name="senha-error"><%= typeof fieldErrors !== 'undefined' && fieldErrors.senha ? fieldErrors.senha : 'A senha deve ter pelo menos 6 caracteres.' %></p>
                     </section>
+
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Confirmar senha</h3>
                         <input type="password" name="confirm-senha" placeholder="Senha">
                         <p class="error-message" name="confirm-senha-error">As senhas não correspondem.</p>
                     </section>  
+                    
+                        <!-- Botão de avanço aos dados de endereço -->
+
+                    <button type="button" id="btn-proximo" class="seta-proxima">
+                        <strong class="texto">Avance</strong>
+                        <i class="seta" aria-hidden="true">➡</i>
+                    </button>
+            </section>  
+            
+                   <!-- Grupo 2: Endereço (inicialmente escondido) -->
+                    <section id="grupo-endereco" style="display:none;">
+                        <section class="input-group">
+                            <h3>Rua</h3>
+                            <input type="text" name="rua" placeholder="Ex: Av. Paulista">
+                        </section>
+
+                        <section class="input-group">
+                            <h3>Número</h3>
+                            <input type="text" name="numero" placeholder="Ex: 123">
+                        </section>
+
+                        <section class="input-group">
+                            <h3>CEP</h3>
+                            <input type="text" name="cep" placeholder="Ex: 01000-000">
+                        </section>
+
+                        <!-- Botão/seta para voltar -->
+                        <button type="button" id="btn-voltar" class="seta-voltar">
+                            <i class="seta" aria-hidden="true">⬅</i>
+                            <strong class="texto">Voltar</strong>
+                        </button>
+
+                    </section>
+                    
                     <button type="submit" class="entrar">Cadastrar</button>
                     <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro" action="/loginV" method="POST" href="/loginV"> Acesse aqui!</a></p>
                 </form>
@@ -115,6 +145,7 @@
     <main class="bodydoPerfilMobile">  
         <section class="containerMobile">
             <section class="bannerMobile">
+        
                 <a href="/"><img src="imagens/logo.png" alt="logo da agroBox"></a>
             </section>
 
@@ -138,7 +169,9 @@
                         <% } %>
 
 
-                <section class="linha-dupla">
+                <!-- Grupo 1: Dados pessoais -->
+            <section id="grupo-dados-mobile">
+                <section class="linha-dupla" id="dados-pessoais">
                     <section class="input-group1">
                         <i class="fas far-enveloper"></i>
                         <h3>Nome Completo</h3>
@@ -154,48 +187,79 @@
                         <p class="error-message" name="data-nascimento-error">Você precisa ter pelo menos 18 anos para se cadastrar</p>
                     </section>
                 </section>
+
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu CNPJ</h3>
-                        <input type="text" name="cnpj" placeholder="Ex: 00000000000" required value="<%= dados && dados.cnpj ? dados.cnpj : '' %>">
-                        <p class="error-message" name="cnpj-error">CNPJ inválido</p>
-
+                        <input type="text" name="cnpj" placeholder="Ex: 00000000000">
+                        <p class="error-message" name="cnpj-error">Por favor, insira um CPF válido.</p>
                     </section>
-
                     
-                 
-
                     <section class="input-group">
                         <i class="fas far-enveloper"></i>
                         <h3>Seu e-mail</h3>
-                         <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required value="<%= dados && dados.email ? dados.email : '' %>">
+                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required value="<%= dados && dados.email ? dados.email : '' %>">
                         <p class="error-message" name="email-error">Por favor, insira um email válido.</p>
                     </section>
+
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>
                         <input type="password" name="senha" placeholder="Senha">
                         <p class="error-message" name="senha-error"><%= typeof fieldErrors !== 'undefined' && fieldErrors.senha ? fieldErrors.senha : 'A senha deve ter pelo menos 6 caracteres.' %></p>
-
                     </section>
+
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Confirmar senha</h3>
                         <input type="password" name="confirm-senha" placeholder="Senha">
                         <p class="error-message" name="confirm-senha-error">As senhas não correspondem.</p>
                     </section>  
+                    
+                        <!-- Botão de avanço aos dados de endereço -->
+
+                    <button type="button" id="btn-proximo-mobile" class="seta-proxima">
+                        <strong class="texto">Avance</strong>
+                        <i class="seta" aria-hidden="true">➡</i>
+                    </button>
+            </section>  
+            
+                   <!-- Grupo 2: Endereço (inicialmente escondido) -->
+                    <section id="grupo-endereco-mobile" style="display:none;">
+                        <section class="input-group">
+                            <h3>Rua</h3>
+                            <input type="text" name="rua" placeholder="Ex: Av. Paulista">
+                        </section>
+
+                        <section class="input-group">
+                            <h3>Número</h3>
+                            <input type="text" name="numero" placeholder="Ex: 123">
+                        </section>
+
+                        <section class="input-group">
+                            <h3>CEP</h3>
+                            <input type="text" name="cep" placeholder="Ex: 01000-000">
+                        </section>
+
+                        <!-- Botão/seta para voltar -->
+                        <button type="button" id="btn-voltar-mobile" class="seta-voltar">
+                            <i class="seta" aria-hidden="true">⬅</i>
+                            <strong class="texto">Voltar</strong>
+                        </button>
+
+                    </section>
+                    
                     <button type="submit" class="entrar">Cadastrar</button>
                     <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro" action="/loginV" method="POST" href="/loginV"> Acesse aqui!</a></p>
                 </form>
             </section>
-            
         </section>
-         <a href="/contaEscolha" class="voltarMobile">
-             <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar"></a>
-         </a>
+         <a href="/" class="voltarMobile"> 
+            <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar"></a>
     </main>
 
     <script src="js/validacaoConta.js"></script>
+    <script src="js/cadastre-seVlogin2.js"></script>
 </body>
 </html>
 

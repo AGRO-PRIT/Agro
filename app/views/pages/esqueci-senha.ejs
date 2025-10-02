@@ -1,28 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>Recuperar Senha</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha</title>
+    <link rel="icon" href="imagens/logo.png">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/LoginsMobile.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="js/script.js"></script>
 </head>
+
 <body>
-  <h1>Recuperar Senha</h1>
+  <main class="bodydoPerfil">  
+       
+        <section class="container">
+            <section class="banner">
+                <a href="/" class="voltar"> <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar">Voltar</a>
+                <a href="/"><img src="imagens/logo.png" alt="logo da agroBox"></a>
+            </section>
+            <section class="cantinhoLogo">
+                <form class="cadastro-form"  method="POST">
+                    <h1>Recuperar Senha</h1>
 
-  <% if (sucesso) { %>
-    <p style="color: green;"><%= sucesso %></p>
-  <% } %>
+          <!-- Mensagens de erro do servidor -->
+      <% if (sucesso) { %>
+        <p style="color: green;"><%= sucesso %></p>
+      <% } %>
 
-  <% if (erros && erros.length > 0) { %>
-    <ul style="color: red;">
-      <% erros.forEach(function(erro) { %>
-        <li><%= erro.msg %></li>
-      <% }) %>
-    </ul>
-  <% } %>
+      <% if (erros && erros.length > 0) { %>
+        <ul style="color: red;">
+          <% erros.forEach(function(erro) { %>
+            <li><%= erro.msg %></li>
+          <% }) %>
+        </ul>
+      <% } %>
 
-  <form action="/esqueci-senha" method="POST">
-    <label for="email">Digite seu e-mail:</label><br>
-    <input type="email" name="email" required><br><br>
-    <button type="submit">Enviar link de recuperação</button>
-  </form>
+        
+          <form action="/esqueci-senha" method="POST">
+            <section class="input-group">
+                <i class="fas far-enveloper"></i>
+            <label class="Preencher" for="email">Digite seu e-mail:</label><br>
+            <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required><br><br>
+            <button class="RecuperationButton" type="submit">Enviar link de recuperação</button>
+              </section>
+               <p class="texto-entrar">
+                <a href="/login">Voltar para Login</a>
+            </p>
+          </form>
+           
+      </section>
+    </section>
+  </main>
+
+
+  <!-- INSERIR MOBILE  -->
+
+
+
+     <!-- <main class="bodydoPerfilMobile">  
+        <section class="containerMobile">
+            <section class="bannerMobile">
+                <a href="/"><img src="imagens/logo.png" alt="logo da agroBox"></a>
+            </section>
+
+            <section class="cantinhoLogo">
+                <p class="cadastro-form">
+                    <h1>Verifique seu E-mail</h1>
+
+                    <% if (sucesso) { %>
+                        <section class="alert alert-success">
+                            <p><%= sucesso %></p>
+                        </section>
+                    <% } %>
+
+                    <% if (erros && erros.length > 0) { %>
+                        <section class="server-error">
+                            <% erros.forEach(function(erro) { %>
+                                <p><%= erro.msg %></p>
+                            <% }); %>
+                        </section>
+                    <% } %>
+
+                    <p>Enviamos um e-mail para:</p>
+                    <p class="email-destaque"><strong><%= email %></strong></p>
+                    
+                    <p>Clique no link do e-mail para ativar sua conta.</p>
+                    
+                    <form action="/reenviar-verificacao" method="POST">
+                        <input type="hidden" name="email" value="<%= email %>">
+                        <button type="submit" class="entrar">Reenviar E-mail</button>
+                    </form>
+
+                    <p class="texto-entrar">
+                        <a href="/login">Voltar para Login</a>
+                    </p> 
+                </p>
+            </section>
+        </section>
+        <a href="/login" class="voltarMobile">
+            <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar">
+        </a>
+    </main> -->
+
 </body>
 </html>

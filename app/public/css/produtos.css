@@ -83,16 +83,7 @@
     cursor: pointer;
 }   
 
-.filter-option .checkmark,
-.filter-option .radiomark {
-    position: absolute;
-    left: 0; /* Alinha os círculos à esquerda do texto */
-    height: 20px;
-    width: 20px;
-    background-color: var(--branco);
-    border: 1px solid ;
-    
-}
+
 .filter-option .radiomark{
     position: absolute;
     left: 0; /* Alinha os círculos à esquerda do texto */
@@ -129,10 +120,10 @@
 }
 
 .filter-option .radiomark:after {
-    top: 5px;
-    left: 5px;
-    width: 10px;
-    height: 10px;
+    top: 1px;
+    left: 1px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: var(--marrom);
 }

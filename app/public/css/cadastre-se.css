@@ -16,10 +16,10 @@
 .input-group {
     margin-bottom: 5px;
     width: 100%;    
-      flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  min-width: 150px; /* limite mínimo */
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 150px; /* limite mínimo */
 }
 
 .server-error {
@@ -117,7 +117,7 @@ input[type="date"] {
     position: relative;
     color: var(--marrom);
     text-align: center;
-    font-size: 30px;
+    font-size: 20px;
     background-color: var(--branco);
     display: flex;
     align-items: center;
@@ -141,7 +141,7 @@ input[type="date"] {
 }
 
 .banner img{
-    width: 85%;
+    width: 75%;
     height: auto;
 }
 
@@ -155,7 +155,7 @@ input[type="date"] {
 .input-group input { 
     outline: none;  
     text-indent: 10px;
-    font-size: 15px;
+    font-size: 17px;
     height: 40px;
     width: 420px;
     margin-top: 5px;
@@ -248,7 +248,7 @@ input[type="date"] {
     align-items: center; 
     gap: 8px; 
     padding: 4px 8px;
-    font-size: 22px;
+    font-size: 27px;
     color: var(--laranja);
     text-decoration: none;
     border-radius: 5px;
@@ -262,7 +262,7 @@ opacity: 0.5;
 
 
 
-.error-message[name="senha-error"] {
+.error-message[name="senha-error"], .error-message[name="email-error"] , .error-message[name="cpf-error"]  , .error-message[name="confirm-senha-error"]{
     max-width: 411px;
 }
 

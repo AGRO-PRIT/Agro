@@ -23,7 +23,7 @@
 }
 
 .botãolinkPremium{
-    margin-bottom: 10px;
+  margin-bottom: 30px;
     width: 45%;
     padding: 15px;
     background-color: var(--branco);
@@ -64,9 +64,9 @@
 }
 
 .agro-content ul {
- 
   list-style-type: disc; /* Bolinhas antes dos itens */
   padding-left: 50px;
+  margin-bottom: 20px;
 }
 
 .agro-content ul li {

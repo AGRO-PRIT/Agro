@@ -16,6 +16,10 @@
     width: auto;
 }
 
+.SobreAgroBox{
+    width: 100%;
+}
+
 .title-sobre, .tittle-bx{
    color: var(--marrom);
    font-size: 3.3em;
@@ -40,12 +44,11 @@
 }
 
 .imagem-agrobox img{
-    max-width: 500px;
+    max-width: 400px;
     height: 100%;
     object-fit: contain;
     outline: none;
     display: block;
-    object-fit: contain;
 }
 
 .agro-imagemQuemSomos img{
@@ -240,7 +243,7 @@
     
     .content-sobre{
         width: 90%;
-        margin: 0 auto;
+        margin: 0 auto 50px auto;
     }
     
     .imagem-agrobox{
@@ -249,12 +252,9 @@
     }
     
     .imagem-agrobox img{
-        height: 50%;
         margin: 0 auto;
         display: flex;
         justify-content: center;
-        align-items: center;
-        width: 60%;    
     }
     
     .agro-imagemQuemSomos img{
