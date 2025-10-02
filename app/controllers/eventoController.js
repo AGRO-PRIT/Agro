@@ -4,7 +4,6 @@ const pool = require('../../config/pool-conexoes');
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
-const MercadoPagoController = require('./mercadoPagoController'); // Reutilizar para pagamento
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -53,16 +52,12 @@ exports.criarEvento = [
         });
       }
 
-      const duracao = parseInt(req.body.duracao);
-      const valor_publicidade = EventoModel.calcularValorPublicidade(duracao);
-
       const eventoData = {
         UsuarioId: usuarioId,
         DescricaoEvento: req.body.DescricaoEvento,
         LinkEvento: req.body.LinkEvento || '',
         ValorEvento: parseFloat(req.body.ValorEvento),
         NomeEvento: req.body.NomeEvento,
-        valor_publicidade: valor_publicidade,
         data_evento: req.body.dataEvento,
         hora_evento: req.body.horaEvento,
         local: req.body.localEvento
@@ -113,7 +108,7 @@ exports.aprovarEvento = async (req, res) => {
     const sucesso = await EventoModel.aprovar(eventoId);
     if (sucesso) {
       // Notificar vendedor (simplificado, pode usar email)
-      req.flash('sucesso', 'Evento aprovado! O vendedor será notificado para pagamento.');
+      req.flash('sucesso', 'Evento aprovado com sucesso!');
       res.redirect('/admin/eventos');
     } else {
       res.status(404).json({ success: false, message: 'Evento não encontrado' });
@@ -142,7 +137,7 @@ exports.rejeitarEvento = async (req, res) => {
   }
 };
 
-// Listar eventos públicos (aprovados e pagos)
+// Listar eventos públicos (aprovados)
 exports.listarEventosPublicos = async (req, res) => {
   try {
     const eventos = await EventoModel.listarAprovados();
@@ -153,95 +148,7 @@ exports.listarEventosPublicos = async (req, res) => {
   }
 };
 
-// Criar preferência de pagamento para publicidade do evento
-exports.criarPreferenciaPagamentoEvento = async (req, res) => {
-  try {
-    const eventoId = req.params.id;
-    const evento = await EventoModel.buscarPorId(eventoId);
-    if (!evento || evento.status !== 'aprovado_pendente_pagamento') {
-      return res.status(400).json({ error: 'Evento não aprovado ou já processado' });
-    }
 
-    const { MercadoPagoConfig, Preference } = require('mercadopago');
-
-    const client = new MercadoPagoConfig({
-      accessToken: process.env.ACCESS_TOKEN,
-      locale: 'pt-BR',
-    });
-
-    const preferenceClient = new Preference(client);
-
-    const preferenceData = {
-      items: [{
-        id: `evento_${eventoId}`,
-        title: `Publicidade Evento: ${evento.NomeEvento}`,
-        unit_price: Number(evento.valor_publicidade),
-        quantity: 1,
-        currency_id: 'BRL'
-      }],
-      back_urls: {
-        success: `${process.env.BASE_URL || 'http://localhost:3000'}/evento/feedback-pagamento/${eventoId}`,
-        failure: `${process.env.BASE_URL || 'http://localhost:3000'}/evento/feedback-pagamento/${eventoId}`,
-        pending: `${process.env.BASE_URL || 'http://localhost:3000'}/evento/feedback-pagamento/${eventoId}`,
-      },
-      auto_return: 'approved',
-      external_reference: `evento_${eventoId}`,
-      metadata: {
-        platform: 'AgroBox',
-        tipo: 'evento_publicidade',
-        evento_id: eventoId
-      }
-    };
-
-    const response = await preferenceClient.create({ body: preferenceData });
-
-    res.json({
-      success: true,
-      id: response.id,
-      init_point: response.init_point
-    });
-  } catch (error) {
-    console.error("Erro ao criar preferência de pagamento:", error);
-    res.status(500).json({ error: 'Erro ao criar pagamento' });
-  }
-};
-
-// Feedback de pagamento do evento
-exports.feedbackPagamentoEvento = async (req, res) => {
-  try {
-    const eventoId = req.params.id;
-    const { status, payment_id, collection_status } = req.query;
-
-    console.log('✅ Feedback de pagamento do evento:', {
-      eventoId,
-      status,
-      payment_id,
-      collection_status
-    });
-
-    const evento = await EventoModel.buscarPorId(eventoId);
-
-    if (evento && evento.status === 'aprovado_pendente_pagamento') {
-      if (status === 'approved' || collection_status === 'approved') {
-        // Confirmar pagamento e publicar evento
-        await EventoModel.confirmarPagamento(eventoId);
-        req.flash('sucesso', 'Pagamento confirmado! Evento publicado.');
-        console.log('🎉 Evento publicado:', eventoId);
-      } else {
-        req.flash('erro', 'Pagamento não aprovado.');
-        console.log('❌ Pagamento não aprovado para evento:', eventoId);
-      }
-    } else {
-      console.log('⚠️ Evento não encontrado ou status inválido:', eventoId);
-    }
-
-    res.redirect('/contaVendedor/eventos'); // Redirecionar para página do vendedor
-  } catch (error) {
-    console.error("Erro no feedback de pagamento do evento:", error);
-    req.flash('erro', 'Erro ao processar feedback do pagamento.');
-    res.redirect('/contaVendedor/eventos');
-  }
-};
 
 // Buscar evento por ID (API)
 exports.buscarEventoPorId = async (req, res) => {

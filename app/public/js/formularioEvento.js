@@ -1,5 +1,30 @@
 const closeBtnEditar = document.querySelector('#formulario-evento .close');
 const formularioEditar = document.getElementById('formulario-evento');
+const valorEventoInput = document.getElementById('valorEvento');
+
+// Máscara para o campo de valor do evento
+valorEventoInput.addEventListener("input", function (e) {
+    // Remove tudo que não for número
+    let valor = e.target.value.replace(/\D/g, "");
+
+    // Remove zeros à esquerda
+    valor = valor.replace(/^0+/, '');
+
+    // Garante pelo menos 3 dígitos (caso o valor seja pequeno)
+    if (valor.length < 3) {
+        valor = valor.padStart(3, '0');
+    }
+
+    const inteiro = valor.slice(0, -2);
+    const centavos = valor.slice(-2);
+
+    const inteiroComPonto = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    e.target.value = `R$ ${inteiroComPonto},${centavos}`;
+
+    // Salva para envio posterior
+    valorEventoInput.dataset.valorNumerico = valor;
+});
 
 function abrirFormulario() {
   const form = document.getElementById("formulario-evento");
@@ -15,15 +40,18 @@ closeBtnEditar.addEventListener('click', () => {
 document.getElementById('novoEventoForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
+    const valorNumerico = (
+        parseInt(valorEventoInput.dataset.valorNumerico || '0') / 100
+    ).toFixed(2);
+
     const formData = new FormData();
     formData.append('NomeEvento', document.getElementById('nomeEvento').value);
-    formData.append('ValorEvento', document.getElementById('valorEvento').value);
+    formData.append('ValorEvento', valorNumerico);
     formData.append('localEvento', document.getElementById('localEvento').value);
     formData.append('LinkEvento', document.getElementById('linkEvento').value);
     formData.append('dataEvento', document.getElementById('dataEvento').value);
     formData.append('horaEvento', document.getElementById('horaEvento').value);
     formData.append('DescricaoEvento', document.getElementById('descEvento').value);
-    formData.append('duracao', document.getElementById('planoPublicidade').value);
 
     // Adicionar imagem se selecionada
     const imageInput = document.getElementById('imageProdutoInput');
@@ -40,17 +68,17 @@ document.getElementById('novoEventoForm').addEventListener('submit', async funct
         const result = await response.json();
 
         if (result.success) {
-            alert('Evento criado com sucesso! Aguardando aprovação do administrador.');
+            notify('Sucesso', 'Evento criado com sucesso! Aguardando aprovação do administrador.', 'success', 'right bottom');
             // Fechar modal e limpar formulário
             formularioEditar.style.display = 'none';
             document.getElementById('novoEventoForm').reset();
             document.getElementById('imagePreview').src = 'imagens/imagemNaoLoad.png';
         } else {
-            alert('Erro ao criar evento: ' + result.message);
+            notify('Erro', 'Erro ao criar evento: ' + result.message, 'error', 'right bottom');
         }
     } catch (error) {
         console.error('Erro:', error);
-        alert('Erro ao enviar formulário. Tente novamente.');
+        notify('Erro', 'Erro ao enviar formulário. Tente novamente.', 'error', 'right bottom');
     }
 });
 

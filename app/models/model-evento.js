@@ -38,12 +38,12 @@ const EventoModel = {
   // Criar evento
   criar: async (eventoData) => {
     try {
-      const { UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, valor_publicidade, data_evento, hora_evento, local } = eventoData;
+      const { UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, data_evento, hora_evento, local } = eventoData;
 
       const query = `
         INSERT INTO Eventos
-        (UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, valor_publicidade, data_evento, hora_evento, local)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, data_evento, hora_evento, local)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const [result] = await pool.query(query, [
@@ -52,7 +52,6 @@ const EventoModel = {
         LinkEvento,
         ValorEvento,
         NomeEvento,
-        valor_publicidade,
         data_evento,
         hora_evento,
         local
@@ -83,12 +82,12 @@ const EventoModel = {
     }
   },
 
-  // Aprovar evento (muda para aprovado_pendente_pagamento)
+  // Aprovar evento
   aprovar: async (id) => {
     try {
       const query = `
         UPDATE Eventos
-        SET status = 'aprovado_pendente_pagamento', data_aprovacao = NOW()
+        SET status = 'aprovado', data_aprovacao = NOW()
         WHERE id = ?
       `;
       const [result] = await pool.query(query, [id]);
@@ -115,30 +114,16 @@ const EventoModel = {
     }
   },
 
-  // Confirmar pagamento
-  confirmarPagamento: async (id) => {
-    try {
-      const query = `
-        UPDATE Eventos
-        SET status = 'aprovado_pago', status_pagamento = 'pago'
-        WHERE id = ?
-      `;
-      const [result] = await pool.query(query, [id]);
-      return result.affectedRows > 0;
-    } catch (error) {
-      console.error("Erro ao confirmar pagamento:", error);
-      throw error;
-    }
-  },
 
-  // Listar eventos aprovados e pagos para exibição pública
+
+  // Listar eventos aprovados para exibição pública
   listarAprovados: async () => {
     try {
       const query = `
         SELECT e.*, u.NomeCompleto
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        WHERE e.status = 'aprovado_pago'
+        WHERE e.status = 'aprovado'
         ORDER BY e.data_aprovacao DESC
       `;
       const [rows] = await pool.query(query);
@@ -149,26 +134,7 @@ const EventoModel = {
     }
   },
 
-  // Configuração dos planos de publicidade - facilmente modificável
-  PLANOS_PUBLICIDADE: {
-    7: 25.00,   // 7 dias = R$ 25,00
-    14: 40.00,  // 14 dias = R$ 40,00
-    21: 65.00   // 21 dias = R$ 65,00
-  },
 
-  // Calcular valor publicidade baseado na duração
-  calcularValorPublicidade: function(duracao) {
-    const valor = this.PLANOS_PUBLICIDADE[duracao];
-    if (valor === undefined) {
-      throw new Error('Duração inválida. Valores aceitos: 7, 14 ou 21 dias');
-    }
-    return valor;
-  },
-
-  // Obter planos disponíveis para referência
-  getPlanosPublicidade: function() {
-    return this.PLANOS_PUBLICIDADE;
-  }
 };
 
 module.exports = EventoModel;
