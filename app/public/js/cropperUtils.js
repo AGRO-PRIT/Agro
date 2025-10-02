@@ -6,16 +6,16 @@ function initCropper(imgElement, options = {}) {
     // Destroy any existing cropper
     destroyCropper();
 
-    // Default options for fixed crop size
+    // Default options for fixed crop size 300x300
     const defaultOptions = {
-        aspectRatio: 350 / 300, // width / height
+        aspectRatio: 1, // square
         viewMode: 3, // restrict canvas to container, crop box fixed
         autoCropArea: 1, // crop box fills container
         cropBoxResizable: false, // fixed size
         cropBoxMovable: false, // fixed position
-        minCropBoxWidth: 350,
+        minCropBoxWidth: 300,
         minCropBoxHeight: 300,
-        maxCropBoxWidth: 350,
+        maxCropBoxWidth: 300,
         maxCropBoxHeight: 300,
         dragMode: 'move', // allow dragging anywhere to move the image
         zoomable: true, // enable zoom to allow image movement
@@ -32,9 +32,12 @@ function initCropper(imgElement, options = {}) {
         background: false,
         ready: function() {
             // Make the crop box transparent but interactive for direct dragging
-            cropperInstance.cropper.cropBox.style.opacity = '0';
-            cropperInstance.cropper.cropBox.style.pointerEvents = 'auto';
-            cropperInstance.cropper.cropBox.style.cursor = 'move';
+            const cropBox = cropperInstance.cropBox;
+            if (cropBox) {
+                cropBox.style.opacity = '0';
+                cropBox.style.pointerEvents = 'auto';
+                cropBox.style.cursor = 'move';
+            }
         },
         ...options
     };
@@ -51,7 +54,7 @@ function getCroppedBlob(cropper) {
         }
 
         cropper.getCroppedCanvas({
-            width: 350,
+            width: 300,
             height: 300,
             fillColor: '#ffffff', // White background for transparent images
             imageSmoothingEnabled: true,
