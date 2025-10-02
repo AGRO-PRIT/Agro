@@ -67,7 +67,7 @@ novoProdutoForm.addEventListener('submit', async (event) => {
 
     // Get cropped image if cropper is active
     if (CropperUtils.cropper) {
-        croppedImageBlob = await CropperUtils.getCroppedBlob(CropperUtils.cropper);
+        croppedImageBlob = await CropperUtils.getCroppedBlob(CropperUtils.cropper, 350, 300);
     }
 
     let precoNumerico = (

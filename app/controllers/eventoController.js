@@ -55,7 +55,7 @@ exports.criarEvento = [
       const eventoData = {
         UsuarioId: usuarioId,
         DescricaoEvento: req.body.DescricaoEvento,
-        LinkEvento: req.body.LinkEvento || '',
+        LinkEventi: req.body.LinkEvento || '',
         ValorEvento: parseFloat(req.body.ValorEvento),
         NomeEvento: req.body.NomeEvento,
         data_evento: req.body.dataEvento,

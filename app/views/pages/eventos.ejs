@@ -7,6 +7,11 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/eventos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+    <script src="js/script.js"></script>
     
 </head>
 
@@ -74,9 +79,12 @@
                      <label for="imageProduto">Imagem do Evento</label>
                       <input type="file" id="imageProdutoInput" name="imageProduto" accept="image/*" style="display: none;">
                       <button type="button" onclick="document.getElementById('imageProdutoInput').click()" class="SelectImg">Selecionar Imagem</button>
-                        <article class="image-preview">
+                        <article class="image-preview" id="imagePreviewContainer">
                            <img id="imagePreview" src="imagens/imagemNaoLoad.png">
                         </article>
+                        <section id="cropperContainer" style="display: none; width: 350px; height: 300px; margin: 10px 0;">
+                            <img id="cropperImage" style="width: auto; height: auto;">
+                        </section>
                       <button type="submit" class="publicar">Publicar</button>
                       <button type="button" class="rascunho">Salvar Rascunho</button>
                 </article>
@@ -175,6 +183,7 @@
 </html>
 
         <!-- Script -->
+<script src="js/cropperUtils.js"> </script>
 <script src="js/formularioEvento.js"> </script>
     
 

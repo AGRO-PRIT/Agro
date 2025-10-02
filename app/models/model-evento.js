@@ -38,18 +38,18 @@ const EventoModel = {
   // Criar evento
   criar: async (eventoData) => {
     try {
-      const { UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, data_evento, hora_evento, local } = eventoData;
+      const { UsuarioId, DescricaoEvento, LinkEventi, ValorEvento, NomeEvento, data_evento, hora_evento, local } = eventoData;
 
       const query = `
         INSERT INTO Eventos
-        (UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, data_evento, hora_evento, local)
+        (UsuarioId, DescricaoEvento, LinkEventi, ValorEvento, NomeEvento, data_evento, hora_evento, local)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const [result] = await pool.query(query, [
         UsuarioId,
         DescricaoEvento,
-        LinkEvento,
+        LinkEventi,
         ValorEvento,
         NomeEvento,
         data_evento,
