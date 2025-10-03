@@ -57,19 +57,15 @@
   </main>
 
 
-  <!-- INSERIR MOBILE  -->
-
-
-
-     <!-- <main class="bodydoPerfilMobile">  
+    <main class="bodydoPerfilMobile">
         <section class="containerMobile">
             <section class="bannerMobile">
                 <a href="/"><img src="imagens/logo.png" alt="logo da agroBox"></a>
             </section>
 
             <section class="cantinhoLogo">
-                <p class="cadastro-form">
-                    <h1>Verifique seu E-mail</h1>
+                <form class="cadastro-form" action="/esqueci-senha" method="POST">
+                    <h1>Recuperar Senha</h1>
 
                     <% if (sucesso) { %>
                         <section class="alert alert-success">
@@ -85,26 +81,23 @@
                         </section>
                     <% } %>
 
-                    <p>Enviamos um e-mail para:</p>
-                    <p class="email-destaque"><strong><%= email %></strong></p>
-                    
-                    <p>Clique no link do e-mail para ativar sua conta.</p>
-                    
-                    <form action="/reenviar-verificacao" method="POST">
-                        <input type="hidden" name="email" value="<%= email %>">
-                        <button type="submit" class="entrar">Reenviar E-mail</button>
-                    </form>
+                    <section class="input-group">
+                        <i class="fas far-enveloper"></i>
+                        <label class="Preencher" for="email">Digite seu e-mail:</label><br>
+                        <input type="email" name="email" placeholder="Ex: seuemail@gmail.com" required><br><br>
+                        <button class="RecuperationButton" type="submit">Enviar link de recuperação</button>
+                    </section>
 
                     <p class="texto-entrar">
                         <a href="/login">Voltar para Login</a>
-                    </p> 
-                </p>
+                    </p>
+                </form>
             </section>
         </section>
-        <a href="/login" class="voltarMobile">
+        <a href="/" class="voltarMobile">
             <img src="imagens/setaVoltarLogin.png" class="imagemSetaVoltar">
         </a>
-    </main> -->
+    </main>
 
 </body>
 </html>
