@@ -225,42 +225,26 @@
 
             <section class="todos-produtos">
                 <% if (typeof produtos !== 'undefined' && produtos && produtos.length > 0) { %>
-                    <% 
-                    const produtosPorLinha = 4;
-                    let linhaAtual = [];
-                    %>
-                    
-                    <% produtos.forEach(function(produto, index) { %>
-                        <% 
-                        linhaAtual.push(produto);
-                        
-                        if (linhaAtual.length === produtosPorLinha || index === produtos.length - 1) {
-                        %>
-                            <article class="itens-produto">
-                                <% linhaAtual.forEach(function(produtoLinha) { %>
-                                    <article class="box-produto" data-id="<%= produtoLinha.id %>">
-                                        <a class="link-produto" href="/produto/<%= produtoLinha.id %>">
-                                           <img src="<%= produtoLinha.ImgPath ? 'imagens/produtos/' + produtoLinha.ImgPath : 'imagens/produto-placeholder.png' %>" 
-                                                 alt="<%= produtoLinha.NomeProduto %>">
-                                            <p class="nome-produto"><%= produtoLinha.NomeProduto %></p>
-                                            <p class="nome-vendedor">
-                                                <a href="/vendedor/<%= produtoLinha.VendedorId %>">
-                                                    <%= produtoLinha.NomeVendedor || 'Vendedor ' + produtoLinha.VendedorId %>
-                                                </a>
-                                            </p>
-                                            <p class="valor-produto">
-                                                <strong class="current-price">R$ <%= Number(produtoLinha.Valor).toFixed(2).replace('.', ',') %></strong>
-                                            </p>
-                                            <button class="add-to-cart">ADICIONAR</button>
+                    <article class="itens-produto">
+                        <% produtos.forEach(function(produto) { %>
+                            <article class="box-produto" data-id="<%= produto.id %>">
+                                <a class="link-produto" href="/produto/<%= produto.id %>">
+                                   <img src="<%= produto.ImgPath ? 'imagens/produtos/' + produto.ImgPath : 'imagens/produto-placeholder.png' %>"
+                                         alt="<%= produto.NomeProduto %>">
+                                    <p class="nome-produto"><%= produto.NomeProduto %></p>
+                                    <p class="nome-vendedor">
+                                        <a href="/vendedor/<%= produto.VendedorId %>">
+                                            <%= produto.NomeVendedor || 'Vendedor ' + produto.VendedorId %>
                                         </a>
-                                    </article>
-                                <% }); %>
+                                    </p>
+                                    <p class="valor-produto">
+                                        <strong class="current-price">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></strong>
+                                    </p>
+                                    <button class="add-to-cart">ADICIONAR</button>
+                                </a>
                             </article>
-                            <%
-                            linhaAtual = []; 
-                        }
-                        %>
-                    <% }); %>
+                        <% }); %>
+                    </article>
                 <% } else { %>
                     <article class="no-results">
                         <p>Nenhum produto encontrado.</p>

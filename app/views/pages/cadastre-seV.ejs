@@ -108,23 +108,26 @@
                         <strong class="texto">Avance</strong>
                         <i class="seta" aria-hidden="true">➡</i>
                     </button>
-            </section>  
-            
+
+                    <button type="button" id="btn-proximo-alt" class="entrar">Próximo</button>
+            </section>
+
                    <!-- Grupo 2: Endereço (inicialmente escondido) -->
                     <section id="grupo-endereco" style="display:none;">
                         <section class="input-group">
-                            <h3>Rua</h3>
-                            <input type="text" name="rua" placeholder="Ex: Av. Paulista">
+                            <h3>CEP</h3>
+                            <input type="text" name="cep" id="cep" placeholder="Ex: 01000-000" required>
+                            <p class="endereco-info" id="endereco-completo"></p>
                         </section>
 
                         <section class="input-group">
                             <h3>Número</h3>
-                            <input type="text" name="numero" placeholder="Ex: 123">
+                            <input type="text" name="numero" placeholder="Ex: 123" required>
                         </section>
 
                         <section class="input-group">
-                            <h3>CEP</h3>
-                            <input type="text" name="cep" placeholder="Ex: 01000-000">
+                            <h3>Complemento</h3>
+                            <input type="text" name="complemento" placeholder="Ex:Apt 123, Bloco B" required>
                         </section>
 
                         <!-- Botão/seta para voltar -->
@@ -133,9 +136,8 @@
                             <strong class="texto">Voltar</strong>
                         </button>
 
+                        <button type="submit" class="entrar">Cadastrar</button>
                     </section>
-                    
-                    <button type="submit" class="entrar">Cadastrar</button>
                     <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro" action="/loginV" method="POST" href="/loginV"> Acesse aqui!</a></p>
                 </form>
             </section>
@@ -222,23 +224,29 @@
                         <strong class="texto">Avance</strong>
                         <i class="seta" aria-hidden="true">➡</i>
                     </button>
-            </section>  
-            
+
+                    <button type="button" id="btn-proximo-alt-mobile" class="seta-proxima">
+                        <strong class="texto">Próximo</strong>
+                        <i class="seta" aria-hidden="true">➡</i>
+                    </button>
+            </section>
+
                    <!-- Grupo 2: Endereço (inicialmente escondido) -->
                     <section id="grupo-endereco-mobile" style="display:none;">
                         <section class="input-group">
-                            <h3>Rua</h3>
-                            <input type="text" name="rua" placeholder="Ex: Av. Paulista">
+                            <h3>CEP</h3>
+                            <input type="text" name="cep" id="cep-mobile" placeholder="Ex: 01000-000" required>
+                            <p class="endereco-info" id="endereco-completo-mobile"></p>
                         </section>
 
                         <section class="input-group">
                             <h3>Número</h3>
-                            <input type="text" name="numero" placeholder="Ex: 123">
+                            <input type="text" name="numero" placeholder="Ex: 123" required>
                         </section>
 
                         <section class="input-group">
-                            <h3>CEP</h3>
-                            <input type="text" name="cep" placeholder="Ex: 01000-000">
+                            <h3>Complemento</h3>
+                            <input type="text" name="complemento" placeholder="Ex:Apt 123, Bloco B" required>
                         </section>
 
                         <!-- Botão/seta para voltar -->
@@ -247,9 +255,8 @@
                             <strong class="texto">Voltar</strong>
                         </button>
 
+                        <button type="submit" class="entrar">Cadastrar</button>
                     </section>
-                    
-                    <button type="submit" class="entrar">Cadastrar</button>
                     <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro" action="/loginV" method="POST" href="/loginV"> Acesse aqui!</a></p>
                 </form>
             </section>

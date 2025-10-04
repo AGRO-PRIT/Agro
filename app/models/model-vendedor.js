@@ -114,6 +114,18 @@ atualizar: async (usuarioId, vendedorData) => {
       console.error("Erro ao criar vendedor:", error);
       throw error;
     }
+  },
+
+  // Remover vendedor por UsuarioId
+  remover: async (usuarioId) => {
+    try {
+      const query = "DELETE FROM Vendedores WHERE UsuarioId = ?";
+      const [result] = await pool.query(query, [usuarioId]);
+      return result.affectedRows > 0;
+    } catch (error) {
+      console.error("Erro ao remover vendedor:", error);
+      throw error;
+    }
   }
 };
 

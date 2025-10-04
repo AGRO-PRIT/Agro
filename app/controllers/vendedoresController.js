@@ -1,6 +1,7 @@
 
 const UsuarioModel = require('../models/model-usuario');
 const VendedorModel = require('../models/model-vendedor');
+const LogradouroModel = require('../models/model-logradouro');
 const { gerarToken } = require('../utils/jwtUtil');
 const { enviarEmail } = require('../utils/mailer');
 const bcrypt = require('bcryptjs');
@@ -26,14 +27,22 @@ module.exports = {
       .withMessage('Data de nascimento é obrigatória')
       .isDate()
       .withMessage('Data de nascimento inválida'),
-
+    body('cep')
+      .notEmpty()
+      .withMessage('CEP é obrigatório'),
+    body('numero')
+      .notEmpty()
+      .withMessage('Número é obrigatório'),
+    body('complemento')
+      .notEmpty()
+      .withMessage('Complemento é obrigatório'),
   ],
 
   
   cadastrarVendedor: async (req, res) => {
     try {
 
-      const { nome_completo, email, senha, cnpj, data_nascimento  } = req.body;
+      const { nome_completo, email, senha, cnpj, data_nascimento, cep, complemento, numero } = req.body;
 
       // Validar os dados de entrada
       const errors = validationResult(req);
@@ -107,6 +116,18 @@ module.exports = {
             throw error; 
         }
 
+        try {
+          await LogradouroModel.create({
+            UsuarioId: usuarioId,
+            CEP: cep.replace(/\D/g, ''),
+            Complemento: complemento,
+            Numero: numero
+          });
+        } catch (error) {
+          await UsuarioModel.remover(usuarioId);
+          await VendedorModel.remover(usuarioId);
+          throw error;
+        }
         
       try {
         const token = gerarToken({ 
