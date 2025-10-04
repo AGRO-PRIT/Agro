@@ -969,3 +969,19 @@ font-size: 15px;
 }
 
 }
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+
+    .botao-add-box{
+        font-size: 15px;
+        width: auto;
+        margin-right: 0;
+        height: 50px;
+    }
+     .botao-add{
+        width: 150px;
+         font-size: 15px;
+         margin-right: 0;
+          height: 50px;
+     }
+}

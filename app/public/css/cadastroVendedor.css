@@ -12,6 +12,17 @@
 
 }
 
+/* estilização para os inputs (tirar o azul que o navegador impoe) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 40px var(--branco) inset !important; /* fundo igual ao input */
+    -webkit-text-fill-color: var(--marrom) !important; /* cor do texto */
+    font-size: 17px !important; /* força o tamanho da fonte */
+    font-family: "Montserrat", sans-serif !important; /* força a fonte */
+}
+
 .input-group {
     margin-bottom: 5px;
     width: 100%;    

@@ -448,8 +448,6 @@
     margin: 0; /* Remove a margem */
 }
 
-
-
 /* carrinho mais produtos etc */
 
 .section-titleCV {
@@ -459,3 +457,8 @@
   color: #493a31;
 }
 
+@media (min-width: 1025px) and (max-width: 1366px) {
+.cart-summary {
+  top: 60px;
+}
+}
