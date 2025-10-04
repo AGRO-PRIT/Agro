@@ -72,7 +72,16 @@
                   <input type="time" id="horaEvento" > <br>
 
                   <label>Insira uma descrição para o seu evento</label> <br>      
-                  <textarea placeholder="Digite aqui..." id="descEvento"></textarea>
+                  <textarea placeholder="Digite aqui..." id="descEvento"></textarea> <br>
+
+                  <label>Quantos dias de anúncio?</label> <br>
+                  <input type="number" id="diasAnuncio" min="1" max="30" value="1" placeholder="1"> <br>
+                  <small style="color: #666; font-size: 12px;">Valor: R$ 10,00 por dia</small> <br>
+                  <p id="valorTotal" style="font-weight: bold; color: #2E7D32; margin: 5px 0;">Total: R$ 10,00</p>
+
+                  
+
+                  
                 </article>
 
                 <article class="EventoFlex2">
@@ -96,8 +105,10 @@
           </article>
 
             <article class="MyEvents">
-              <img src="imagens/IconCalendarioEventos.png">
-              <p>Meus eventos</p>
+              <a href="/eventosVendedor" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                <img src="imagens/IconCalendarioEventos.png">
+                <p>Meus eventos</p>
+              </a>
             </article>
             
         </section>
@@ -185,6 +196,20 @@
         <!-- Script -->
 <script src="js/cropperUtils.js"> </script>
 <script src="js/formularioEvento.js"> </script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const diasInput = document.getElementById('diasAnuncio');
+    const valorDiv = document.getElementById('valorTotal');
+    
+    if (diasInput && valorDiv) {
+        diasInput.addEventListener('input', function() {
+            const dias = parseInt(this.value) || 1;
+            const total = dias * 10;
+            valorDiv.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+        });
+    }
+});
+</script>
     
 
 

@@ -3,8 +3,17 @@ const formularioEditar = document.getElementById('formulario-evento');
 const valorEventoInput = document.getElementById('valorEvento');
 const imageInput = document.getElementById('imageProdutoInput');
 const selectImgBtn = document.querySelector('.SelectImg');
+const diasAnuncioInput = document.getElementById('diasAnuncio');
+const valorTotalDiv = document.getElementById('valorTotal');
 
 let croppedImageBlob = null;
+
+// Atualizar valor total quando dias de anúncio mudar
+diasAnuncioInput.addEventListener('input', function() {
+    const dias = parseInt(this.value) || 1;
+    const valorTotal = dias * 10;
+    valorTotalDiv.textContent = `Total: R$ ${valorTotal.toFixed(2).replace('.', ',')}`;
+});
 
 // Máscara para o campo de valor do evento
 valorEventoInput.addEventListener("input", function (e) {
@@ -65,6 +74,7 @@ document.getElementById('novoEventoForm').addEventListener('submit', async funct
     formData.append('dataEvento', document.getElementById('dataEvento').value);
     formData.append('horaEvento', document.getElementById('horaEvento').value);
     formData.append('DescricaoEvento', document.getElementById('descEvento').value);
+    formData.append('diasAnuncio', document.getElementById('diasAnuncio').value);
 
     // Get cropped image if cropper is active
     if (CropperUtils.cropper) {
@@ -85,6 +95,17 @@ document.getElementById('novoEventoForm').addEventListener('submit', async funct
             body: formData
         });
 
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+            const text = await response.text();
+            console.error('Resposta não é JSON:', text);
+            throw new Error('Verifique se você está logado como vendedor.');
+        }
+
         const result = await response.json();
 
         if (result.success) {
@@ -93,6 +114,8 @@ document.getElementById('novoEventoForm').addEventListener('submit', async funct
             formularioEditar.style.display = 'none';
             document.getElementById('novoEventoForm').reset();
             document.getElementById('imagePreview').src = 'imagens/imagemNaoLoad.png';
+            // Resetar valor total
+            valorTotalDiv.textContent = 'Total: R$ 10,00';
             // Reseta o texto do botão para "Selecionar Imagem"
             if (selectImgBtn) {
                 selectImgBtn.textContent = 'Selecionar Imagem';

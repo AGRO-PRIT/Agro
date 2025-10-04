@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Eventos - AgroBox</title>
+    <link rel="icon" href="/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/eventos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+
+<body>
+    <%- include('../../partials/navbar'); %>
+
+    <main class="container-eventos">
+        <h1>Meus Eventos</h1>
+        
+        <nav class="eventos-tabs">
+            <button class="tab-btn active" onclick="mostrarTab('todos')">Todos</button>
+            <button class="tab-btn" onclick="mostrarTab('pendentes')">Pendentes</button>
+            <button class="tab-btn" onclick="mostrarTab('aguardando-pagamento')">Aguardando Pagamento</button>
+            <button class="tab-btn" onclick="mostrarTab('publicados')">Publicados</button>
+        </nav>
+
+        <section id="eventos-container">
+            <% if (eventos && eventos.length > 0) { %>
+                <% eventos.forEach(evento => { %>
+                    <article class="evento-card" data-status="<%= evento.status %>" data-pagamento="<%= evento.status_pagamento %>">
+                        <% if (evento.ImgPathEvento) { %>
+                            <figure class="evento-imagem">
+                                <img src="/imagem-evento/<%= evento.ImgPathEvento %>" alt="<%= evento.NomeEvento %>">
+                            </figure>
+                        <% } %>
+                        <section class="evento-info">
+                            <h3><%= evento.NomeEvento %></h3>
+                            <p><strong>Data:</strong> <%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
+                            <p><strong>Local:</strong> <%= evento.local %></p>
+                            <p><strong>Status:</strong> 
+                                <span class="status-badge status-<%= evento.status %>">
+                                    <% if (evento.status === 'pendente') { %>Aguardando Aprovação
+                                    <% } else if (evento.status === 'aprovado_pendente_pagamento') { %>Aprovado - Aguardando Pagamento
+                                    <% } else if (evento.status === 'aprovado_pago') { %>Publicado
+                                    <% } else if (evento.status === 'rejeitado') { %>Rejeitado
+                                    <% } else { %><%= evento.status %><% } %>
+                                </span>
+                            </p>
+                            <% if (evento.status.includes('aprovado')) { %>
+                                <p><strong>Dias de Anúncio:</strong> <%= evento.dias_anuncio %></p>
+                                <p><strong>Valor Publicidade:</strong> R$ <%= parseFloat(evento.valor_publicidade).toFixed(2).replace('.', ',') %></p>
+                            <% } %>
+                            <% if (evento.data_inicio_anuncio && evento.data_fim_anuncio) { %>
+                                <p><strong>Período de Anúncio:</strong> 
+                                    <%= new Date(evento.data_inicio_anuncio).toLocaleDateString('pt-BR') %> até 
+                                    <%= new Date(evento.data_fim_anuncio).toLocaleDateString('pt-BR') %>
+                                </p>
+                            <% } %>
+                        </section>
+                        
+                        <footer class="evento-actions">
+                            <% if (evento.status === 'aprovado_pendente_pagamento') { %>
+                                <button class="btn-pagar" onclick="pagarEvento(<%= evento.id %>)">
+                                    Pagar Publicidade
+                                </button>
+                            <% } %>
+                            <% if (evento.status === 'rejeitado' && evento.justificativa_rejeicao) { %>
+                                <aside class="justificativa">
+                                    <strong>Motivo da rejeição:</strong>
+                                    <p><%= evento.justificativa_rejeicao %></p>
+                                </aside>
+                            <% } %>
+                        </footer>
+                    </article>
+                <% }); %>
+            <% } else { %>
+                <section class="no-eventos">
+                    <p>Você ainda não criou nenhum evento.</p>
+                    <a href="/eventos" class="btn-criar-evento">Criar Primeiro Evento</a>
+                </section>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include('../../partials/footer'); %>
+
+    <script>
+        function mostrarTab(tab) {
+            // Remover classe active de todos os botões
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Adicionar classe active ao botão clicado
+            event.target.classList.add('active');
+            
+            // Mostrar/ocultar eventos baseado no filtro
+            const eventos = document.querySelectorAll('.evento-card');
+            
+            eventos.forEach(evento => {
+                const status = evento.dataset.status;
+                const pagamento = evento.dataset.pagamento;
+                
+                let mostrar = false;
+                
+                switch(tab) {
+                    case 'todos':
+                        mostrar = true;
+                        break;
+                    case 'pendentes':
+                        mostrar = status === 'pendente';
+                        break;
+                    case 'aguardando-pagamento':
+                        mostrar = status === 'aprovado_pendente_pagamento';
+                        break;
+                    case 'publicados':
+                        mostrar = status === 'aprovado_pago';
+                        break;
+                }
+                
+                evento.style.display = mostrar ? 'block' : 'none';
+            });
+        }
+
+        async function pagarEvento(eventoId) {
+            try {
+                const response = await fetch('/evento/criar-preferencia-pagamento', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ eventoId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Redirecionar para o Mercado Pago
+                    window.location.href = result.init_point;
+                } else {
+                    notify('Erro', result.message || 'Erro ao processar pagamento', 'error', 'right bottom');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                notify('Erro', 'Erro ao processar pagamento. Tente novamente.', 'error', 'right bottom');
+            }
+        }
+
+        // Função notify (assumindo que já existe)
+        function notify(title, message, type, position) {
+            new Notify({
+                status: type,
+                title: title,
+                text: message,
+                effect: 'fade',
+                speed: 300,
+                customClass: null,
+                customIcon: null,
+                showIcon: true,
+                showCloseButton: true,
+                autoclose: true,
+                autotimeout: 3000,
+                gap: 20,
+                distance: 20,
+                type: 1,
+                position: position
+            });
+        }
+    </script>
+
+    <style>
+        .container-eventos {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .eventos-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid #2E7D32;
+            background: white;
+            color: #2E7D32;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: #2E7D32;
+            color: white;
+        }
+
+        .evento-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .evento-imagem {
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .evento-imagem img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .evento-info {
+            flex: 1;
+        }
+
+        .evento-info h3 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+
+        .evento-info p {
+            margin: 5px 0;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-pendente {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-aprovado {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .status-rejeitado {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .status-pago {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .btn-pagar {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-pagar:hover {
+            background: #1B5E20;
+        }
+
+        .justificativa {
+            margin-top: 10px;
+            padding: 10px;
+            background: #F8D7DA;
+            border-radius: 5px;
+            border-left: 4px solid #DC3545;
+        }
+
+        .no-eventos {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .btn-criar-evento {
+            display: inline-block;
+            background: #2E7D32;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-criar-evento:hover {
+            background: #1B5E20;
+        }
+
+        .status-aprovado_pendente_pagamento {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-aprovado_pago {
+            background: #D4EDDA;
+            color: #155724;
+        }er {
+            background: #1B5E20;
+        }
+
+        .justificativa {
+            margin-top: 10px;
+            padding: 10px;
+            background: #F8D7DA;
+            border-radius: 5px;
+            border-left: 4px solid #DC3545;
+        }
+
+        .no-eventos {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .btn-criar-evento {
+            display: inline-block;
+            background: #2E7D32;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-criar-evento:hover {
+            background: #1B5E20;
+        }
+    </style>
+</body>
+</html>
