@@ -11,12 +11,12 @@
 
         // Validação básica
         if (!nome || nome.length < 5 || nome.length > 100) {
-            alert('Nome completo deve ter entre 5 e 100 caracteres.');
+            notify('Erro', 'Nome completo deve ter entre 5 e 100 caracteres.', 'error');
             return false;
         }
 
         if (!dataNascimento) {
-            alert('Data de nascimento é obrigatória.');
+            notify('Erro', 'Data de nascimento é obrigatória.', 'error');
             return false;
         }
 
@@ -25,27 +25,27 @@
         const nascimento = new Date(dataNascimento);
         const idade = hoje.getFullYear() - nascimento.getFullYear();
         if (idade < 18) {
-            alert('Você deve ter pelo menos 18 anos para se cadastrar.');
+            notify('Erro', 'Você deve ter pelo menos 18 anos para se cadastrar.', 'error');
             return false;
         }
 
         if (!cnpj || cnpj.length < 14) {
-            alert('CNPJ é obrigatório e deve ter pelo menos 14 caracteres.');
+            notify('Erro', 'CNPJ é obrigatório e deve ter pelo menos 14 caracteres.', 'error');
             return false;
         }
 
         if (!email || !email.includes('@')) {
-            alert('E-mail válido é obrigatório.');
+            notify('Erro', 'E-mail válido é obrigatório.', 'error');
             return false;
         }
 
         if (!senha || senha.length < 8) {
-            alert('Senha deve ter pelo menos 8 caracteres.');
+            notify('Erro', 'Senha deve ter pelo menos 8 caracteres.', 'error');
             return false;
         }
 
         if (senha !== confirmSenha) {
-            alert('As senhas não coincidem.');
+            notify('Erro', 'As senhas não coincidem.', 'error');
             return false;
         }
 
@@ -71,7 +71,7 @@
             const data = await response.json();
 
             if (data.erro) {
-                alert('CEP não encontrado.');
+                notify('Erro', 'CEP não encontrado.', 'error');
                 return;
             }
 
@@ -80,7 +80,7 @@
             document.getElementById('endereco-completo' + prefix).textContent = enderecoCompleto;
         } catch (error) {
             console.error('Erro ao buscar CEP:', error);
-            alert('Erro ao buscar endereço. Tente novamente.');
+            notify('Erro', 'Erro ao buscar endereço. Tente novamente.', 'error');
         }
     }
 
