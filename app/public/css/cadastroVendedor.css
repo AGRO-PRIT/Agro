@@ -240,6 +240,16 @@ input[type="date"] {
     font-weight: bold;
     color: var(--laranja);
 }
+
+
+.endereco-info {
+    margin-top: 5px;
+    color: var(--cortexto);
+    line-height: 1.4;
+    padding: -7px;
+    width: 420px;
+}
+
 .checagem {
     display: flex;
     margin: 3px;
@@ -301,5 +311,10 @@ input[type="date"] {
     }
     .seta-proxima, .seta-voltar{
         color: var(--corprincipal);
+    }
+
+    .endereco-info {
+        color: black;
+        width: 269px;
     }
 }
