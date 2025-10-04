@@ -1947,3 +1947,32 @@ display: none;
 
 }
 
+/* ===== RESPONSIVIDADE NOTEBOOK ===== */
+@media (min-width: 1025px) and (max-width: 1366px) {
+    
+    /* Exemplo: diminuir barra de pesquisa */
+    .barradepesquisa {
+        width: 600px; /* menor que no PC full */
+        height: 40px;
+    }
+
+    /* Ajustar logo */
+    .logo img {
+        height: 70px;
+    }
+
+    /* Ajustar textos da nav */
+    .text-perfil, .text-carrinho, .text-notificacao {
+        font-size: 16px;
+    }
+
+    /* Ajuste do footer */
+    .fixarRodape ul {
+        font-size: 16px;
+    }
+
+    /* Exemplo para carrossel */
+    .carousel-container, .carousel-container2 {
+        max-width: 1240px;
+    }
+}

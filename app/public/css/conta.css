@@ -168,7 +168,7 @@
     display: flex;
 }
 
-.imagem-perfil{
+/* .imagem-perfil{
     border-radius: 10px;
     box-sizing: border-box;
     box-shadow: 0px 12px 5px 0px rgba(0, 0, 0, 0.35);
@@ -178,9 +178,19 @@
     background-color: white;
     justify-content: center;
     align-items: center;
+} */
+
+.imagem-perfil{
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0px 12px 5px 0px rgba(0, 0, 0, 0.35);
+    display: flex;
+    background-color: white;
+    justify-content: center;
+    align-items: center;
 }
 
-.imagem-perfil img{
+/* .imagem-perfil img{
     padding: 10px;
     width: 230px;
     height: 230px;
@@ -188,7 +198,12 @@
     object-fit: cover;
     border-radius: 10px;
 }
-
+ */
+.imagem-perfil img{ 
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+}
 .tudo-perfil{
     display: flex;
 }
@@ -340,20 +355,20 @@
 }
 
 .itens-produto {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin: auto;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr)!important;
+    gap: 15px !important;
+    margin: auto!important;
 }
 
 .box-produto {
-    width: 255px;
-    background-color: var(--corlayouts);    
-    padding: 13px;
-    text-align: center;
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.35);
-    border-radius: 18px;
-    margin-bottom: 20px; /* Espaçamento entre os produtos na vertical */
+    width: 255px !important;
+    background-color: var(--corlayouts) !important;    
+    padding: 13px !important;
+    text-align: center !important;
+    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.35) !important;
+    border-radius: 18px !important;
+    margin-bottom: 20px !important; /* Espaçamento entre os produtos na vertical */
 }
 
 .box-produto img {

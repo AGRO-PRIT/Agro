@@ -113,12 +113,17 @@
                     <p class="resultados-count"><%= produtos.length %> produto(s) encontrado(s)</p>
                 <% } %>
                 
+                
                 <article class="TudoFiltroMobile" onclick="menuFiltro()">
                     <p class="filter-mobile">Filtros</p>
                     <img class="imagem-filtro" src="imagens/icone_filtro.png" alt="Ícone de Filtro">
                 </article>
             </article>
 
+             <% if (typeof produtos !== 'undefined' && produtos && produtos.length > 0) { %>
+                    <p class="resultados-count2"><%= produtos.length %> produto(s) encontrado(s)</p>
+                <% } %>
+                
             <section class="mobile-filter">
                 <h2 class="categorias">Categorias</h2>
                 <article class="mobileFiler-interior">
