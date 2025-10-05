@@ -52,15 +52,20 @@ exports.criarEvento = [
         });
       }
 
+      const diasAnuncio = parseInt(req.body.diasAnuncio) || 1;
+      const valorPublicidade = diasAnuncio * 10; // R$ 10 por dia
+
       const eventoData = {
         UsuarioId: usuarioId,
         DescricaoEvento: req.body.DescricaoEvento,
-        LinkEventi: req.body.LinkEvento || '',
+        LinkEvento: req.body.LinkEvento || '',
         ValorEvento: parseFloat(req.body.ValorEvento),
         NomeEvento: req.body.NomeEvento,
         data_evento: req.body.dataEvento,
         hora_evento: req.body.horaEvento,
-        local: req.body.localEvento
+        local: req.body.localEvento,
+        dias_anuncio: diasAnuncio,
+        valor_publicidade: valorPublicidade
       };
 
       const eventoId = await EventoModel.criar(eventoData);
@@ -71,7 +76,7 @@ exports.criarEvento = [
 
       res.status(201).json({
         success: true,
-        message: 'Evento criado com sucesso! Aguardando aprovação.',
+        message: `Evento criado com sucesso! Aguardando aprovação. Valor da publicidade: R$ ${valorPublicidade.toFixed(2)} (${diasAnuncio} dias).`,
         data: { ...novoEvento, ImgPath: req.file.filename }
       });
     } catch (error) {
@@ -90,12 +95,30 @@ exports.criarEvento = [
 // Listar eventos do vendedor
 exports.listarEventosVendedor = async (req, res) => {
   try {
+    console.log('Acessando listarEventosVendedor');
+    console.log('Usuário da sessão:', req.session.usuario);
+    
+    if (!req.session.usuario) {
+      return res.redirect('/loginV');
+    }
+    
     const usuarioId = req.session.usuario.id;
-    const eventos = await EventoModel.buscarPorUsuario(usuarioId);
-    res.render('pages/Conta-vendedor/eventosVendedor', { eventos, usuario: req.session.usuario });
+    const eventos = await EventoModel.buscarPorUsuario(usuarioId) || [];
+    
+    console.log('Eventos encontrados:', eventos.length);
+    
+    res.render('pages/Conta-vendedor/eventosVendedor', { 
+      eventos, 
+      usuario: req.session.usuario,
+      parseFloat // Disponibilizar parseFloat para o EJS
+    });
   } catch (error) {
     console.error("Erro ao listar eventos do vendedor:", error);
-    res.status(500).render('pages/erro', { mensagem: 'Erro ao listar eventos' });
+    res.render('pages/Conta-vendedor/eventosVendedor', { 
+      eventos: [], 
+      usuario: req.session.usuario || null,
+      parseFloat
+    });
   }
 };
 
@@ -172,6 +195,121 @@ exports.buscarEventoPorId = async (req, res) => {
   } catch (error) {
     console.error("Erro ao buscar evento por ID:", error);
     res.status(500).json({ success: false, message: 'Erro ao buscar evento' });
+  }
+};
+
+// Listar eventos aprovados aguardando pagamento
+exports.listarEventosAguardandoPagamento = async (req, res) => {
+  try {
+    const usuarioId = req.session.usuario.id;
+    const eventos = await EventoModel.listarAprovadosAguardandoPagamento(usuarioId);
+    res.json({ success: true, eventos });
+  } catch (error) {
+    console.error("Erro ao listar eventos aguardando pagamento:", error);
+    res.status(500).json({ success: false, message: 'Erro ao listar eventos' });
+  }
+};
+
+// Criar preferência de pagamento para evento
+exports.criarPreferenciaPagamento = async (req, res) => {
+  try {
+    const { eventoId } = req.body;
+    const usuarioId = req.session.usuario.id;
+    
+    const evento = await EventoModel.buscarPorId(eventoId);
+    
+    if (!evento || evento.UsuarioId !== usuarioId) {
+      return res.status(404).json({ success: false, message: 'Evento não encontrado' });
+    }
+    
+    if (evento.status !== 'aprovado_pendente_pagamento') {
+      return res.status(400).json({ success: false, message: 'Evento não está disponível para pagamento' });
+    }
+
+    const { MercadoPagoConfig, Preference } = require('mercadopago');
+    
+    const client = new MercadoPagoConfig({ 
+      accessToken: process.env.ACCESS_TOKEN,
+      locale: 'pt-BR',
+    });
+    
+    const preferenceClient = new Preference(client);
+    
+    const preferenceData = {
+      items: [{
+        id: evento.id.toString(),
+        title: `Publicidade - ${evento.NomeEvento}`,
+        quantity: 1,
+        unit_price: Number(evento.valor_publicidade),
+        currency_id: 'BRL'
+      }],
+      back_urls: {
+        success: `${process.env.BASE_URL}/evento-pagamento-feedback`,
+        failure: `${process.env.BASE_URL}/evento-pagamento-feedback`,
+        pending: `${process.env.BASE_URL}/evento-pagamento-feedback`
+      },
+      auto_return: 'approved',
+      external_reference: eventoId.toString(),
+      payment_methods: {
+        excluded_payment_types: [
+          { id: 'ticket' },
+          { id: 'atm' }
+        ],
+        installments: 12,
+        default_installments: 1
+      },
+      metadata: {
+        platform: 'AgroBox-Eventos',
+        evento_id: eventoId.toString(),
+        usuario_id: usuarioId.toString()
+      }
+    };
+    
+    const response = await preferenceClient.create({ body: preferenceData });
+    
+    // Salvar preference_id no evento
+    await EventoModel.salvarPreferenceId(eventoId, response.id);
+    
+    res.json({
+      success: true,
+      id: response.id,
+      init_point: response.init_point
+    });
+    
+  } catch (error) {
+    console.error('Erro ao criar preferência de pagamento:', error);
+    res.status(500).json({ success: false, message: 'Erro ao processar pagamento' });
+  }
+};
+
+// Feedback do pagamento do evento
+exports.feedbackPagamentoEvento = async (req, res) => {
+  try {
+    console.log('Feedback recebido:', req.query);
+    const { payment_id, status, external_reference, collection_status } = req.query;
+    
+    if (!external_reference) {
+      console.log('Sem external_reference');
+      return res.redirect('/eventosVendedor');
+    }
+    
+    const eventoId = parseInt(external_reference);
+    console.log('Evento ID:', eventoId, 'Status:', status, 'Payment ID:', payment_id);
+    
+    if (status === 'approved' && payment_id) {
+      console.log('Atualizando status para pago');
+      await EventoModel.atualizarStatusPagamento(eventoId, 'pago', payment_id);
+      req.flash('sucesso', 'Pagamento confirmado! Seu evento já está sendo anunciado.');
+    } else {
+      console.log('Pagamento não aprovado');
+      req.flash('erro', 'Pagamento não foi aprovado. Tente novamente.');
+    }
+    
+    res.redirect('/eventosVendedor');
+    
+  } catch (error) {
+    console.error('Erro no feedback do pagamento:', error);
+    res.redirect('/eventosVendedor');
   }
 };
 

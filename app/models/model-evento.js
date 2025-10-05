@@ -38,23 +38,25 @@ const EventoModel = {
   // Criar evento
   criar: async (eventoData) => {
     try {
-      const { UsuarioId, DescricaoEvento, LinkEventi, ValorEvento, NomeEvento, data_evento, hora_evento, local } = eventoData;
+      const { UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, data_evento, hora_evento, local, dias_anuncio, valor_publicidade } = eventoData;
 
       const query = `
         INSERT INTO Eventos
-        (UsuarioId, DescricaoEvento, LinkEventi, ValorEvento, NomeEvento, data_evento, hora_evento, local)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        (UsuarioId, DescricaoEvento, LinkEvento, ValorEvento, NomeEvento, data_evento, hora_evento, local, dias_anuncio, valor_publicidade)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const [result] = await pool.query(query, [
         UsuarioId,
         DescricaoEvento,
-        LinkEventi,
+        LinkEvento,
         ValorEvento,
         NomeEvento,
         data_evento,
         hora_evento,
-        local
+        local,
+        dias_anuncio,
+        valor_publicidade
       ]);
 
       return result.insertId;
@@ -87,7 +89,7 @@ const EventoModel = {
     try {
       const query = `
         UPDATE Eventos
-        SET status = 'aprovado', data_aprovacao = NOW()
+        SET status = 'aprovado_pendente_pagamento', data_aprovacao = NOW()
         WHERE id = ?
       `;
       const [result] = await pool.query(query, [id]);
@@ -123,13 +125,69 @@ const EventoModel = {
         SELECT e.*, u.NomeCompleto
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        WHERE e.status = 'aprovado'
+        WHERE e.status = 'aprovado_pago' 
+        AND (e.data_fim_anuncio IS NULL OR e.data_fim_anuncio > NOW())
         ORDER BY e.data_aprovacao DESC
       `;
       const [rows] = await pool.query(query);
       return rows;
     } catch (error) {
       console.error("Erro ao listar eventos aprovados:", error);
+      throw error;
+    }
+  },
+
+  // Atualizar status de pagamento do evento
+  atualizarStatusPagamento: async (id, statusPago, paymentId = null) => {
+    try {
+      const dataInicio = new Date();
+      const [eventoRows] = await pool.query('SELECT dias_anuncio FROM Eventos WHERE id = ?', [id]);
+      const evento = eventoRows[0];
+      const dataFim = new Date(dataInicio.getTime() + (evento.dias_anuncio * 24 * 60 * 60 * 1000));
+      
+      const query = `
+        UPDATE Eventos
+        SET status = 'aprovado_pago', payment_id = ?, data_inicio_anuncio = ?, data_fim_anuncio = ?
+        WHERE id = ?
+      `;
+      
+      const [result] = await pool.query(query, [paymentId, dataInicio, dataFim, id]);
+      return result.affectedRows > 0;
+    } catch (error) {
+      console.error("Erro ao atualizar status de pagamento:", error);
+      throw error;
+    }
+  },
+
+  // Salvar preference_id do Mercado Pago
+  salvarPreferenceId: async (id, preferenceId) => {
+    try {
+      const query = `
+        UPDATE Eventos
+        SET preference_id = ?
+        WHERE id = ?
+      `;
+      const [result] = await pool.query(query, [preferenceId, id]);
+      return result.affectedRows > 0;
+    } catch (error) {
+      console.error("Erro ao salvar preference_id:", error);
+      throw error;
+    }
+  },
+
+  // Buscar eventos aprovados aguardando pagamento
+  listarAprovadosAguardandoPagamento: async (usuarioId) => {
+    try {
+      const query = `
+        SELECT e.*
+        FROM Eventos e
+        WHERE e.UsuarioId = ? AND e.status = 'aprovado_pendente_pagamento'
+        ORDER BY e.data_aprovacao DESC
+      `;
+      const [rows] = await pool.query(query, [usuarioId]);
+      return rows;
+    } catch (error) {
+      console.error("Erro ao listar eventos aguardando pagamento:", error);
       throw error;
     }
   },
