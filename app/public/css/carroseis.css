@@ -76,7 +76,6 @@
 
 /* seção */
 .frutas-section, .legumes-section{
-  color: #333333; 
   border-radius: 15px;
   max-width: 1650px;
   overflow: hidden;
@@ -98,13 +97,20 @@
 
 /* containers */
 
-.carousel-container, .carousel-container2 {
+/* .carousel-container, .carousel-container2 {
   border-radius: 15px;
   position: relative;
   max-width: 1550px;
   height: 450px;
   overflow: hidden;
   margin: auto;
+} */
+
+.carousel-container, .carousel-container2 {
+  max-width: 1550px;
+  height: 450px;
+  margin: auto;
+  overflow: hidden;
 }
 
 .carousel, .carousel2 {
@@ -113,9 +119,17 @@
   transition: transform 0.6s ease-in-out;
 }
 
-.carousel-item, .carousel-item2 {
+/* .carousel-item, .carousel-item2 {
   padding: 22px;
   height: 400px;
+  border-radius: 15px;
+  box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.3);
+  background-color: var(--branco);
+  position: relative;
+} */
+
+.carousel-item, .carousel-item2 {
+  padding: 22px;
   border-radius: 15px;
   box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.3);
   background-color: var(--branco);
@@ -134,8 +148,9 @@
   margin-top: 30px;
 }
 
-.product-name,.product-name2 {
-  font-size: 1.1em;
+.product-name, .product-name2 {
+  font-size: 1.7em;
+  color: #333333; 
   margin-bottom: 5px;
 }
 
@@ -205,7 +220,6 @@
 .carousel-control, .carousel-control2 {
   position: absolute;
   top: 50%;
-  transform: translateY(50%);
   background-color: transparent;
   color: var(--marrom);
   border: none;
@@ -220,11 +234,11 @@
 }
 
 .prev, .prev2, .PREV3{
-  left: 2px;
+  left: 0;
 }
 
 .next, .next2,  .NEXT3{
-  right: 10px;
+  right: 0;
 }
 
 .carousel-indicators, .carousel-indicators2 {

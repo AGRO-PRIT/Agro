@@ -233,14 +233,14 @@
     font-weight: 500;   
     text-align: left;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 26px;
    
 }
 
 .nome-vendedor {
     text-align: left;
     color: #777;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .valor-produto {

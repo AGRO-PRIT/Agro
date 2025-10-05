@@ -203,7 +203,7 @@
     color: var(--marrom);
     font-size: 1.8em;
     margin-bottom: 10px;
-    margin-left: 280px;
+    margin-left: 200px;
     text-align: center;
 }
 
@@ -396,13 +396,12 @@
 
 }
 
-/*  Desktops */
-
-@media(min-width: 1024px) { 
 
 
+/* ===== RESPONSIVIDADE NOTEBOOK ===== */
+@media (min-width: 1025px) and (max-width: 1366px) {
+.tittlePremiumBox{
+margin-left: 670px
 }
-
-
-
+}
 

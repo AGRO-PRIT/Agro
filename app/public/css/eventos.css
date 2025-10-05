@@ -145,6 +145,96 @@
   margin-top: 10px;
 }
 
+
+/* botão antes do titulo */
+.title-area {
+  display: flex;
+  flex-direction: column;
+  margin-left: 40px; /* opcional: para alinhar com o resto do layout */
+   margin-top: 50px;
+   margin-bottom: 30px;
+}
+
+.sem-eventos {
+  text-align: center;
+  color: #666;
+  font-size: 1.2em;
+  width: 100%;
+  margin: 40px 0;
+}
+
+#meusEventosContainer {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+
+#btnVoltarEV {
+  display: none;
+  margin-top: 0;   
+  margin-bottom: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--corprincipal);
+  cursor: pointer;
+  align-self: flex-start; 
+}
+
+#btnVoltarEV:hover {
+  text-decoration: underline;
+}
+
+/* BOTAO FAVORITAR OORAÇÃO EVENTOS*/
+.event-box, .event-box1{
+    position: relative;
+    overflow: hidden;
+}
+
+.event-box .save-heart, .event-box1 .save-heart{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    z-index: 10;
+}
+
+
+/* Coração sólido com pseudo-elementos */
+.event-box .save-heart::before, .event-box1 .save-heart::before,
+.event-box .save-heart::after, .event-box1 .save-heart::after {
+content: "";
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background: #dadada;
+    border: #666;
+    border-radius: 12px 12px 0 0;
+    top: 0;
+    left: 7px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.event-box .save-heart::after, .event-box1 .save-heart::after  {
+    left: -10px;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+/* Favoritado */
+.event-box .save-heart.saved::before,
+.event-box .save-heart.saved::after, .event-box1 .save-heart.saved::before,
+.event-box1 .save-heart.saved::after {
+    background: red;
+}
+
 /* modal de fundo (overlay) */
 .modal-Evento {
    display: none;
@@ -330,12 +420,10 @@ border-radius: 10px;
 }
 
 .section-titleE {
-  margin-top: 50px;
   font-weight: 900;
   color: #5aa504;
   line-height: normal;
   font-size: 3em;
-  margin-bottom: 30px;
 }
 
 .featured-events-boxes {
@@ -558,6 +646,8 @@ border-radius: 10px;
   color: var(--cortexto);
   border: 2px solid var(--laranja);
 }
+
+
 
 /*             RESPONSIVIDADE             */
 

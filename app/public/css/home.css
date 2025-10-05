@@ -1566,6 +1566,10 @@ display: none;
 
 /* Carrosel Frutas */
 
+.product-info, .product-info2{
+    margin-top: 0;
+}
+
 .current-price, .current-price2{
     width: 100%;
 }
@@ -1579,7 +1583,7 @@ display: none;
 .carousel-container, .carousel-container2 {
     border-radius: 15px;
     position: relative;
-    max-width: 92%;
+    max-width: 90%;
     height: 210px;
     overflow: hidden;
     margin: auto;
@@ -1592,22 +1596,19 @@ display: none;
 }
 
 .carousel-item, .carousel-item2 {
-
-    padding: 10px;
+    padding: 12px;
     box-sizing: border-box;
     height: 180px;
 }
 
 .carousel-item img, .carousel-item2 img{
     display: block;
-    object-fit: cover;
     height: 65px;
-    width: 87px;
+    width: 85px;
     margin: auto;
 }
 
 .product-name, .product-name2 {
-    font-size: 0.76em;
     margin-bottom: 0;
 }
 
@@ -1618,10 +1619,10 @@ display: none;
 }
 
 .product-price {
-    color: #006837;
-    font-size: 0.78em;
+    line-height: 0 !important;
     font-weight: bold;
-    margin-bottom: 0;
+    margin-bottom: 5px;
+    margin-top:5px
 }
 
 .add-to-cart, .add-to-cart2 {
@@ -1953,7 +1954,11 @@ display: none;
     /* Exemplo: diminuir barra de pesquisa */
     .barradepesquisa {
         width: 600px; /* menor que no PC full */
-        height: 40px;
+        height: 35px;
+    }
+
+    .subnav{
+        height: 7vh;
     }
 
     /* Ajustar logo */

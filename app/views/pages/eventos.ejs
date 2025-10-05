@@ -95,7 +95,7 @@
             </section>        
           </article>
 
-            <article class="MyEvents">
+            <article class="MyEvents" id="btnMeusEventos">
               <img src="imagens/IconCalendarioEventos.png">
               <p>Meus eventos</p>
             </article>
@@ -103,12 +103,15 @@
         </section>
     </section>
 
-
-        <h2 class="section-titleE">EVENTOS EM DESTAQUE</h2>
-        
-        <section class="featured-events-boxes">
+        <article class="title-area">
+          <h2 class="section-titleE" id="tituloEventos">EVENTOS EM DESTAQUE</h2>
+          <p id="btnVoltarEV" style="display:none; cursor:pointer;" aria-hidden="true">← Voltar</p>
+        </article>
+       
+        <section class="featured-events-boxes" id="eventosContainer">
           
           <article class="event-box">
+           <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
             <a href="/evento1">
             <img src="imagens/feiras.png" alt="Imagem do Evento" class="event-image">
             <h3 class="event-titleT">Nome do Evento</h3>
@@ -127,6 +130,7 @@
           </article>
 
           <article class="event-box">
+            <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
             <a href="/evento2">
             <img src="imagens/feiras.png" alt="Imagem do Evento" class="event-image">
             <h3 class="event-titleT">Nome do Evento</h3>
@@ -145,6 +149,7 @@
           </article>
 
           <article class="event-box">
+            <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
             <a href="/evento1">
             <img src="imagens/feiras.png" alt="Imagem do Evento" class="event-image">
             <h3 class="event-titleT">Nome do Evento</h3>
@@ -164,14 +169,14 @@
 
         </section>
        
-        <article class="see-more">
+        <article class="see-more" id="vejaMaisEventos">
           <strong>Veja mais eventos</strong>
           <i class="arrow-down"></i> <!-- Ícone de seta para baixo -->
         </article>
 
 </main>
 
-  <main class="container-eventos2">
+  <main class="container-eventos2" id="vejaMaisEventos">
     <%- include('../partials/eventos'); %>
     <%- include('../partials/eventos'); %>
   </main>
@@ -185,6 +190,7 @@
         <!-- Script -->
 <script src="js/cropperUtils.js"> </script>
 <script src="js/formularioEvento.js"> </script>
+<script src="js/meusEventos.js"> </script>
     
 
 
