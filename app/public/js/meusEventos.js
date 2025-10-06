@@ -114,7 +114,7 @@ btnMeusEventos.addEventListener("click", () => {
     tituloEventos.style.textAlign = "center";
 
     // Restaurar seções originais
-    if (eventosContainer) eventosContainer.style.display = "flex";
+    if (eventosContainer) eventosContainer.style.display = "block";
     if (vejaMaisEventos) vejaMaisEventos.style.display = "block";
     if (containerEventos2) containerEventos2.style.display = "block";
 
