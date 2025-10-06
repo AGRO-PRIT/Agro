@@ -59,8 +59,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // === Função ao clicar em "Meus eventos" ===
-  btnMeusEventos.addEventListener("click", () => {
-    // Mostrar botão voltar e mover para abaixo do título
+btnMeusEventos.addEventListener("click", () => {
+    // New logic based on user login and role
+    if (!usuario || !usuario.id) {
+      meusEventosContainer.innerHTML = `
+        <p class="sem-eventos">faça o login como consumidor para ver seus eventos favoritados</p>
+      `;
+      meusEventosContainer.style.display = "flex";
+
+      btnVoltar.style.display = "block";
+      btnVoltar.setAttribute("aria-hidden", "false");
+      titleArea.appendChild(btnVoltar);
+      tituloEventos.textContent = "MEUS EVENTOS";
+      tituloEventos.style.textAlign = "left";
+
+      if (eventosContainer) eventosContainer.style.display = "none";
+      if (vejaMaisEventos) vejaMaisEventos.style.display = "none";
+      if (containerEventos2) containerEventos2.style.display = "none";
+
+      return;
+    }
+
+    if (usuario.isVendedor) {
+      window.location.href = "/eventosVendedor";
+      return;
+    }
+
+    // If user is client, keep current behavior
     btnVoltar.style.display = "block";
     btnVoltar.setAttribute("aria-hidden", "false");
     titleArea.appendChild(btnVoltar); // coloca logo abaixo do título

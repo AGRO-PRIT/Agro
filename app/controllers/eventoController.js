@@ -164,10 +164,10 @@ exports.rejeitarEvento = async (req, res) => {
 exports.listarEventosPublicos = async (req, res) => {
   try {
     const eventos = await EventoModel.listarAprovados();
-    res.render('pages/eventos', { eventos });
+    res.render('pages/eventos', { eventos, usuario: req.session.usuario });
   } catch (error) {
     console.error("Erro ao listar eventos públicos:", error);
-    res.render('pages/eventos', { eventos: [] });
+    res.render('pages/eventos', { eventos: [], usuario: req.session.usuario });
   }
 };
 
