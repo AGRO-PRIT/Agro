@@ -195,7 +195,6 @@
         <!-- Script -->
 <script src="js/cropperUtils.js"> </script>
 <script src="js/formularioEvento.js"> </script>
-<<<<<<< HEAD
 <script src="js/meusEventos.js"> </script>
     
 <!-- <script>
@@ -204,18 +203,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const valorS = document.getElementById('valorTotal');
     
     if (diasInput && valorS) {
-=======
-<script>
-const usuario = <%- JSON.stringify(usuario) %>;
-</script>
-<script src="js/meusEventos.js"> </script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const diasInput = document.getElementById('diasAnuncio');
-    const valorDiv = document.getElementById('valorTotal');
-
-    if (diasInput && valorDiv) {
->>>>>>> a37507eb14c17327320c7788dde6ee8e7b3c6375
         diasInput.addEventListener('input', function() {
             const dias = parseInt(this.value) || 1;
             const total = dias * 10;
@@ -223,11 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-<<<<<<< HEAD
 </script> -->
-=======
-</script>
->>>>>>> a37507eb14c17327320c7788dde6ee8e7b3c6375
 
 </body>
 </html>
