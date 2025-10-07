@@ -418,8 +418,7 @@ body {
 }
 
 .perfil {
-    align-items: center;
-    display: flex;
+    align-items: center; 
 }
 
 .text-perfil {
@@ -427,7 +426,6 @@ body {
     font-size: 19px;
     color: #ffff;
     text-align: center;
-    margin-right: 10px;
     line-height: 45px;
 }
 
@@ -603,7 +601,6 @@ display: none;
     font-size: 19px;
     color: #ffff;
     text-align: center;
-    margin-right: 10px;
     line-height: 45px;
 }
 
@@ -611,6 +608,106 @@ display: none;
     height: 45px;
     margin: auto;
     margin-right: 7px;
+}
+
+/* MENU NOTIFICAÇÕES */
+
+
+.Notificacao {
+    position: relative;
+    display: inline-block;
+}
+
+/* Link principal */
+.Notificacao .links-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #fff; /* cor do texto na barra verde */
+    cursor: pointer;
+}
+
+/* Container do resumo */
+.resumo-notificacao {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 320px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 20;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Mostra o menu ao passar o mouse */
+.Notificacao:hover .resumo-notificacao {
+    display: block;
+}
+
+/* Cada item de notificação */
+.notificacao-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.notificacao-item:last-child {
+    border-bottom: none;
+}
+
+.notificacao-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: auto;
+    object-fit: cover;
+}
+
+/* Texto da notificação */
+.notificacao-texto p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.notificacao-texto strong {
+    display: block;
+    color: var(--marrom);
+    margin-top: 4px;
+}
+
+/* Link "ver todas" */
+.ver-todas {
+    display: block;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--marrom);
+    text-decoration: none;
+    border-top: 1px solid #eee;
+}
+
+.ver-todas:hover {
+    background-color: #f8f8f8;
+}
+
+/* Animação de entrada suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* <!-- COMEÇO SUBNAV -->  */

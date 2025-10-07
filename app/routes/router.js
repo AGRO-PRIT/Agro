@@ -336,6 +336,11 @@ router.get('/evento', function(req, res) {
     res.render('pages/evento');
 });
 
+/* notificações */
+router.get('/notificacoes', function(req, res) {
+    res.render('pages/notificacoes');
+});
+
 /* Sobre Nós */
 router.get('/sobre', function(req, res) {
     res.render('pages/sobre');

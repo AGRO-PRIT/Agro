@@ -1,0 +1,305 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+                    /* COMEÇO CSS */
+
+            /* CSS FIXO PARA NAV, SUBNAV E FOOTER */
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", sans-serif;
+}
+
+* {
+    outline: none;
+}
+
+
+:root {
+    --backgroundcolor: #FCF2E6;
+    --corprincipal: #5AA504;
+    --cortexto: rgb(255, 255, 255);
+    --fonteprincipal: "Montserrat", sans-serif;
+    --verdeescuro: #006837;
+    --branco: #FFFFFF;
+    --laranja: #f1a532;
+    --marrom: #493A31;
+    --corlayouts: #f2f2f2;
+  }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+body {
+    background-color: var(--backgroundcolor);
+    height: 100vh;
+    width: 100%;
+}
+
+.toggle-status{
+    font-size: 23px;
+    color: var(--marrom);
+    font-family: var(--fonteprincipal);
+    font-weight: 500;
+}
+
+.LateralNotificacoes{
+    padding: 0 60px;
+}
+
+.container-notificacoes {
+    display: flex;
+    gap: 30px;
+    margin: 60px 0;
+    padding: 0 20px;
+}
+
+.personalizadoRadio input[type="date"] {
+  border: 1px solid var(--marrom);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: #5a422f;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.3s ease;
+  cursor: pointer;
+    margin-top: 8px;
+}
+
+/* =================== PERFIL =================== */
+.profileNoti {
+    display: flex;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.menuOperador{
+    align-items: center;
+    justify-content: center;
+}
+
+.profileNoti a{
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+}
+
+.profileNoti img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #fff;
+    padding: 5px;
+}
+
+.menuOperador .usuarioOne {
+    font-weight: 700;
+    color: #4a3728;
+    font-size: 1.2em;
+}
+
+.menuOperador .usuarioTwo {
+    font-size: 1.1rem;
+    color: #6a5a4b;
+}
+
+/* =================== FILTROS =================== */
+.filter-sectionNoti {
+    border-radius: 15px;
+    width: 250px;
+    height: fit-content;
+}
+
+.filter-sectionNoti h2 {
+    font-size: 1.7rem;
+    color: #4a3728;
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
+
+.filter-sectionNoti label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    line-height: 25px;
+}
+
+.personalizadoRadio{
+    flex-direction: column;    
+    align-items:flex-start !important;
+}
+
+.filter-sectionNoti input[type="radio"] {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+}
+
+.apply-button {
+    width: 80%;
+    padding: 10px;
+    background-color: var(--branco);
+    color: var(--verdeescuro);
+    border: 2px solid var(--verdeescuro);
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s 
+    ease;
+}
+
+.apply-button:hover {
+    background-color: #2f704a;
+}
+
+/* =================== SEÇÃO DE NOTIFICAÇÕES =================== */
+.notifications-section {
+    flex: 1;
+    margin-top: 50px;
+}
+
+.notifications-section h1 {
+    color: var(--marrom);
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+}
+
+/* =================== CARD DE NOTIFICAÇÃO =================== */
+.notification-card {
+    margin-top: 5px;
+    background-color: #f1f1f1;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    width: 80%;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.notification-card:hover {
+    transform: scale(1.01);
+}
+
+/* Conteúdo interno da notificação */
+.notification-content {
+    display: flex;
+    align-items: center;
+        justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.notification-content img {
+    width: 90px;
+    height: 90px;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+.notification-text {
+    flex: 1;
+    font-size: 1.5rem;
+    display: flex;
+    color: #4a4a4a;
+    font-weight: 500;
+}
+
+.notification-data {
+    color: #333;
+    font-size: 1.1rem;
+    flex-direction: column;
+    display: flex;
+    margin-left: auto;
+    font-weight: 550;
+}
+
+/* =================== AÇÕES =================== */
+.notification-action {
+    margin-top: 10px;
+}
+
+.notification-action a {
+    color: #c62828;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.notification-action a:hover {
+    color: #a61c1c;
+}
+
+/* =================== VARIAÇÕES DE ESTILO =================== */
+.notification-card.lida {
+  background-color: #eef2f5; /* cinza-azulado */
+}
+
+.notification-card.nao-lida {
+  
+        background-color: #fffad0; /* amarelo claro */
+}
+
+.notification-card .icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* =================== RESPONSIVIDADE =================== */
+@media (max-width: 850px) {
+    .container-notificacoes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filter-sectionNoti {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .notifications-section {
+        width: 100%;
+    }
+
+    .notification-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .notification-content img {
+        margin-bottom: 10px;
+    }
+}
+
+
+/* celulares */
+
+@media(max-width: 767px){
+
+}
+
+
+/* Tablets */
+
+@media (min-width: 768px) and (max-width: 1024px){
+
+
+}
+
+/* ===== RESPONSIVIDADE NOTEBOOK ===== */
+@media (min-width: 1025px) and (max-width: 1366px) {
+
+
+}

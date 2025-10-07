@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBox</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/produto.css">
+    <link rel="stylesheet" href="/css/notificacoes.css">
+    <link rel="stylesheet" href="/css/carroseis.css">
+</head>
+
+<body>  
+     <!-- NavBar -->
+    <%- include('../partials/navbar'); %>
+
+   
+    <!-- Conteúdo -->
+
+<main class="container-notificacoes">
+    <section class="LateralNotificacoes">
+        <article class="profileNoti">
+            <a href="/contaVendedor">
+                <img src="/imagens/icon_user.png" alt="Foto padrão"> 
+                <article class="menuOperador">
+                    <p class="usuarioOne">Usuario123</p>
+                    <p class="usuarioTwo">Vendedor</p>
+                </article>
+                 </a>
+        </article>
+
+        <!-- FILTROS -->
+        <section class="filter-sectionNoti">
+            <h2>Filtrar</h2>
+            <form id="filter-statusNoti">
+                <label>
+                    <input type="radio" name="status" value="lidas"> Lidas
+                </label>
+                <label>
+                    <input type="radio" name="status" value="nao_lidas"> Não lidas
+                </label>
+            </form>
+
+            <h2>Tempo</h2>
+            <form id="filterTimeNoti">
+                <label><input type="radio" name="tempo" value="hoje"> Hoje</label>
+                <label><input type="radio" name="tempo" value="semana"> Última semana</label>
+                <label><input type="radio" name="tempo" value="mes"> Último mês</label>
+                <label><input type="radio" name="tempo" value="ano"> Último ano</label>
+                <label class="personalizadoRadio">Personalizado<input type="date" name="dataPersonalizada"></label>
+            </form>
+
+            <h2>Ordenar</h2>
+            <form id="filter-ordem">
+                <label><input type="radio" name="ordem" value="antigos"> Mais antigos</label>
+                <label><input type="radio" name="ordem" value="recentes"> Mais recentes</label>
+            </form>
+
+            <button type="button" class="apply-button" >Aplicar</button>
+        </section>
+    </section>
+
+    <!-- CONTEÚDO DE NOTIFICAÇÕES -->
+    <section class="notifications-section">
+        <h1>Notificações</h1>
+
+        <!-- NÃO LIDA -->
+         
+        <a href="#" class="toggle-status">Marcar como lida</a>
+        <article class="notification-card nao-lida">
+            
+            <section class="notification-content">
+                <img src="/imagens/produtos/maça.png" alt="Produto Maçã">
+                <section class="notification-text">
+                    <p>Pagamento do produto "Maçã" efetuado.</p>
+                    <article class="notification-data">
+                        <p>25/09/2025</p>
+                        <p>às 17:38</p>
+                    </article>
+                </section>
+            </section>
+        </article>
+
+        <!-- LIDA -->
+         <a href="#" class="toggle-status">Marcar como não lida</a>
+        <article class="notification-card lida">
+            <section class="notification-content">
+                <img src="/imagens/produtos/beterraba.png">
+                <section class="notification-text">
+                    <p>Pagamento do cliente Kawan Barreto efetuado.</p>
+                    <article class="notification-data">
+                        <p>25/09/2025</p>
+                        <p>às 17:38</p>
+                    </article>
+                </section>
+            </section>
+            <section class="notification-action">
+            </section>
+        </article>
+
+        <!-- NÃO LIDA -->
+                 <a href="#" class="toggle-status">Marcar como lida</a>
+        <article class="notification-card nao-lida">
+            <section class="notification-content">
+                <img src="/imagens/produtos/beterraba.png" alt="Beterraba">
+                <section class="notification-text">
+                    <p>Andamento do pedido "Beterraba" #0413 atualizado.</p>
+                    <article class="notification-data">
+                        <p>25/09/2025</p>
+                        <p>às 17:38</p>
+                    </article>
+                </section>
+            </section>
+            <section class="notification-action">
+        
+            </section>
+        </article>
+    </section>
+</main>
+
+    <!-- Rodapé -->
+     
+    <%- include('../partials/footer'); %>
+    
+</body>
+</html>
+
+
+<!-- <script src="/js/produto.js"></script> -->
+<script src="/js/notificacoes.js"></script>
+
+
