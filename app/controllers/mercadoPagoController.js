@@ -1,7 +1,6 @@
 const { MercadoPagoConfig, Preference } = require('mercadopago');
 const CarrinhoModel = require('../models/model-carrinho');
 const PedidoModel = require('../models/model-pedido');
-const TransacaoModel = require('../models/model-transacao');
 const { enviarEmail } = require('../utils/mailer');
 
 

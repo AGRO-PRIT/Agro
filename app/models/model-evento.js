@@ -138,39 +138,23 @@ const EventoModel = {
   },
 
   // Atualizar status de pagamento do evento
-  atualizarStatusPagamento: async (id, statusPago, paymentId = null) => {
+  atualizarStatusPagamento: async (id, statusPago) => {
     try {
       const dataInicio = new Date();
       const [eventoRows] = await pool.query('SELECT dias_anuncio FROM Eventos WHERE id = ?', [id]);
       const evento = eventoRows[0];
       const dataFim = new Date(dataInicio.getTime() + (evento.dias_anuncio * 24 * 60 * 60 * 1000));
-      
+
       const query = `
         UPDATE Eventos
-        SET status = 'aprovado_pago', payment_id = ?, data_inicio_anuncio = ?, data_fim_anuncio = ?
+        SET status = 'aprovado_pago', data_inicio_anuncio = ?, data_fim_anuncio = ?
         WHERE id = ?
       `;
-      
-      const [result] = await pool.query(query, [paymentId, dataInicio, dataFim, id]);
+
+      const [result] = await pool.query(query, [dataInicio, dataFim, id]);
       return result.affectedRows > 0;
     } catch (error) {
       console.error("Erro ao atualizar status de pagamento:", error);
-      throw error;
-    }
-  },
-
-  // Salvar preference_id do Mercado Pago
-  salvarPreferenceId: async (id, preferenceId) => {
-    try {
-      const query = `
-        UPDATE Eventos
-        SET preference_id = ?
-        WHERE id = ?
-      `;
-      const [result] = await pool.query(query, [preferenceId, id]);
-      return result.affectedRows > 0;
-    } catch (error) {
-      console.error("Erro ao salvar preference_id:", error);
       throw error;
     }
   },
