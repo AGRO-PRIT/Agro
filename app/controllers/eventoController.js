@@ -164,10 +164,10 @@ exports.rejeitarEvento = async (req, res) => {
 exports.listarEventosPublicos = async (req, res) => {
   try {
     const eventos = await EventoModel.listarAprovados();
-    res.render('pages/eventos', { eventos });
+    res.render('pages/eventos', { eventos, usuario: req.session.usuario });
   } catch (error) {
     console.error("Erro ao listar eventos públicos:", error);
-    res.render('pages/eventos', { eventos: [] });
+    res.render('pages/eventos', { eventos: [], usuario: req.session.usuario });
   }
 };
 
@@ -266,10 +266,7 @@ exports.criarPreferenciaPagamento = async (req, res) => {
     };
     
     const response = await preferenceClient.create({ body: preferenceData });
-    
-    // Salvar preference_id no evento
-    await EventoModel.salvarPreferenceId(eventoId, response.id);
-    
+
     res.json({
       success: true,
       id: response.id,
@@ -296,9 +293,9 @@ exports.feedbackPagamentoEvento = async (req, res) => {
     const eventoId = parseInt(external_reference);
     console.log('Evento ID:', eventoId, 'Status:', status, 'Payment ID:', payment_id);
     
-    if (status === 'approved' && payment_id) {
+    if (status === 'approved') {
       console.log('Atualizando status para pago');
-      await EventoModel.atualizarStatusPagamento(eventoId, 'pago', payment_id);
+      await EventoModel.atualizarStatusPagamento(eventoId, 'pago');
       req.flash('sucesso', 'Pagamento confirmado! Seu evento já está sendo anunciado.');
     } else {
       console.log('Pagamento não aprovado');
