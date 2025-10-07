@@ -40,6 +40,12 @@ valorEventoInput.addEventListener("input", function (e) {
 });
 
 function abrirFormulario() {
+  // Verificar se o usuário está logado e é um vendedor
+  if (!usuario || !usuario.id || !usuario.isVendedor) {
+    notify('Aviso', 'Faça o login com a conta de vendedor para anunciar evento.', 'warning', 'right bottom');
+    return;
+  }
+  
   const form = document.getElementById("formulario-evento");
   form.style.display = form.style.display === "block" ? "none" : "flex";
 }
