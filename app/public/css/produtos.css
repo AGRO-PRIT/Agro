@@ -283,6 +283,15 @@
     display: none;
 }
 
+.textosProduto{
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+
 /*             RESPONSIVIDADE             */
 
 

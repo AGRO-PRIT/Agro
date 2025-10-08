@@ -203,6 +203,8 @@
     display: block;
     object-fit: cover;
     border-radius: 10px;
+    width: 300px;
+    height: 300px;
 }
 .tudo-perfil{
     display: flex;
@@ -1527,7 +1529,6 @@
 .link-produto {
     position: relative;
     display: block;
-    padding: 10px;
 }
 
 
