@@ -231,6 +231,7 @@ body {
     border-radius: 23px;
     height: 50px;
     padding: 10px;
+    margin: 10px;
     border: 2px solid #e8f5e8;
     transition: all 0.3s ease;
     width: 800px;
@@ -607,7 +608,6 @@ display: none;
 .Notificacao img {
     height: 45px;
     margin: auto;
-    margin-right: 7px;
 }
 
 /* MENU NOTIFICAÇÕES */

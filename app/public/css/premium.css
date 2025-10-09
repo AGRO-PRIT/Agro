@@ -284,6 +284,7 @@
     display: flex; /* Faz com que os elementos internos ocupem toda a largura do container */
 }
 
+
 /*             RESPONSIVIDADE             */
 
 
@@ -398,7 +399,7 @@
 
 
 .button-premium, .button-premium1{
-    margin: auto;
+    margin: 10px auto;
 }
 
 .premium-container{

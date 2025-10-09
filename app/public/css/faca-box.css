@@ -92,10 +92,12 @@
     opacity: 0.6;
     cursor: pointer;
 }
+
+
 /* carrosel Box */
 
 .carousel-containerBox {
-    position: relative;
+    position: relative!important;
     z-index: 5;
 }
 
@@ -112,49 +114,51 @@
 
 .seta {
     margin: auto;
-
     position: relative;
 }
 
 .carousel-container {
-    border-radius: 15px;
-    overflow: hidden;
-    max-width: 960px; 
-    margin: auto;
-    position: relative;
+    border-radius: 15px!important;
+    overflow: hidden!important;
+    max-width: 960px !important; 
+    height: auto !important;
+    margin: auto!important;
+    position: relative !important;
 }
 
 .todos-produtos {
     transition: transform 0.6s ease-in-out;
     height: 560px;
+    margin: 0 auto !important;
 }
 
 .itens-produto {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    box-sizing: border-box;
-    padding: 10px;
-    margin: auto;
-    overflow: hidden;
+    display: flex!important;
+    gap: 20px !important;
+    flex-wrap: wrap!important;
+    box-sizing: border-box!important;
+    padding: 10px!important;
+    margin: auto!important;
+    overflow: hidden!important;
 }
 
 .box-produto {
-    padding: 15px 10px;
-    height: 230px;
-    width: 200px;
-    border-radius: 15px;
-    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.35);
-    background-color: var(--branco);
-    position: relative;
+    padding: 15px 10px!important;
+    height: 230px !important;
+    width: 200px!important;
+    border: none !important;
+    border-radius: 15px!important;
+    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.35)!important;
+    background-color: var(--branco)!important;
+    position: relative!important;
 }
 
 .box-produto img{
-    display: block;
-    object-fit: cover;
-    height: 100px;
-    width: 130px;
-    margin: auto;
+    display: block !important;
+    object-fit: cover !important;
+    height: 100px !important;
+    width: 130px !important;
+    margin: auto !important;
 }
 
 .box-produto:hover {
@@ -162,22 +166,22 @@
 }
 
 .nome-produto {
-    margin-top: 15px;
-    margin-bottom: 3px;
-    font-size: 14px;
+    margin-top: 15px!important;
+    margin-bottom: 3px!important;
+    font-size: 14px!important;
     font-weight: bold;  
 }
 
 .nome-vendedor {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 5px;
+    font-size: 14px!important;
+    color: #666!important;
+    margin-bottom: 5px!important;
 }
 
 .valor-produto {
-    font-size: 20px;
-    color: var(--verdeescuro);
-    margin-bottom: 5px;
+    font-size: 20px!important;
+    color: var(--verdeescuro)!important;
+    margin-bottom: 5px!important;
 }
 
 .botao-adicionar {
@@ -191,7 +195,7 @@
     text-align: center;
     height: 40px;
     padding: 10px;
-    font-size: 16px;
+    font-size: 16px !important;
     cursor: pointer;
     border-radius: 13px;
     box-sizing: border-box;

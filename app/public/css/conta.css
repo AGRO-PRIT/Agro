@@ -221,13 +221,24 @@
 }
 
 .details .p-title{
+     margin-top: 5px;
     color: var(--marrom);
     font-size: 1.7em;
     font-weight: 500;
 }
 
 .details .p-avaliacao{
+    color: #f5a83c;
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 0.9;
+    align-items: center;
+    justify-content: center;
+}
+
+.details .ParagrafosVendedor{
     color: var(--marrom);
+    margin-top: 5px;
     font-size: 1.5em;
     font-weight: 500;
     line-height: 0.9;
@@ -607,8 +618,8 @@
     display: block;
     margin-top: 20px;
     font-size: 20px;
-    font-weight: 450;
-    color: #493a31;
+    font-weight: 550;
+    color: var(--marrom)
 }
 
 .input-wrapper input {
@@ -619,6 +630,12 @@
     border-radius: 8px;
     font-size: 17px;
     box-sizing: border-box;
+    color: var(--marrom);
+}
+
+.AlterarSenha{
+    color: var(--corprincipal);
+    font-size: 18px
 }
 
 .input-wrapper .edit-icon {
@@ -696,6 +713,7 @@
     display: flex;
     margin-top: 30px;
     gap: 80px;
+    height: 40px;
 }
 
 .menu2 li{
@@ -708,6 +726,10 @@
     font-weight: 700;
 }
 
+.sem-pedidos{
+    color: var(--marrom);
+    margin-top: 30px;
+}
 
                             /* Seção Principal */
 

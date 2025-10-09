@@ -368,12 +368,16 @@ input[type="number"] {
  width: 100%;
 }   
 
-
-
 .tabelaC3 a{
     color: var(--corprincipal);
     font-size: 22px;
-        text-align: center;
+    text-align: center;
+}
+
+.tabelaC3 p{
+    color: var(--corprincipal);
+    font-size: 22px;
+    text-align: center;
 }
 
 #containerComentarios{

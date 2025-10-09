@@ -108,8 +108,8 @@ input:checked + .slider:before {
 }
 
 .produto-info{
-   margin-right: 250px;
    margin-left: 20px;
+   width: 15%;
 }
 
 .section-flex{
@@ -135,7 +135,7 @@ input:checked + .slider:before {
 .produto-Units {
    display: flex;
    justify-content: space-between;
-   width: 100%;
+   width: 70%;
    align-items: center;
 }
 
@@ -367,6 +367,23 @@ select option[value=""] {
    border-radius: 8px;
    cursor: pointer;
    white-space: nowrap;
+}
+
+.delete-button{
+   background-color: var(--corNeutra);
+    color: white;
+    font-size: 1.1em;
+    font-weight: 500;
+    height: 40px;
+    width: 150px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.delete-button:hover{
+   opacity: 0.6;
 }
 
 .carousel-containerFiltro {
