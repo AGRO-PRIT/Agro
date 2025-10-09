@@ -121,7 +121,7 @@
             <% eventos.slice(0, 3).forEach(evento => { %>
               <article class="event-box">
                 <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
-                <a href="<%= evento.LinkEvento || '#' %>" target="_blank">
+                <a href="evento/<%= evento.id %>">
                   <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-image">
                   <h3 class="event-titleT"><%= evento.NomeEvento %></h3>
                   <article class="event-infoo">
@@ -171,7 +171,7 @@
 <script src="js/formularioEvento.js"> </script>
 <script src="js/meusEventos.js"> </script>
     
-<!-- <script>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
     const diasInput = document.getElementById('diasAnuncio');
     const valorDiv = document.getElementById('valorTotal');
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-</script> -->
+</script>
 
 </body>
 </html>

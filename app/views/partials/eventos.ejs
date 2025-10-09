@@ -3,16 +3,16 @@
     <% eventos.forEach(evento => { %>
       <section class="event-box1">
         <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
-        <a href="<%= evento.LinkEvento || '#' %>" target="_blank">
+        <a href="/evento2/<%= evento.id %>">
           <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-images">
           <h3 class="event-title"><%= evento.NomeEvento %></h3>
           <article class="event-infoo">
             <article class="event-flex-small">
-              <img src="imagens/icon_callender.png"> 
+              <img src="/imagens/icon_callender.png"> 
               <p><%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
             </article>
             <article class="event-flex-small">
-              <img src="imagens/icon_flag.png">
+              <img src="/imagens/icon_flag.png">
               <p><%= evento.local.split(' - ')[1] || evento.local %></p>  
             </article>
           </article>
