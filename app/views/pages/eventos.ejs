@@ -117,77 +117,51 @@
         </article>
 
         <section class="featured-events-boxes" id="eventosContainer">
-
-          <article class="event-box">
-           <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
-            <a href="/evento1">
-            <img src="imagens/feiras.png" alt="Imagem do Evento" class="event-image">
-            <h3 class="event-titleT">Nome do Evento</h3>
-            <article class="event-infoo">
-              <article class="event-flex">
-                  <img src="imagens/icon_callender.png">
-                  <p>30 de Setembro de 2024</p>
+          <% if (eventos && eventos.length > 0) { %>
+            <% eventos.slice(0, 3).forEach(evento => { %>
+              <article class="event-box">
+                <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
+                <a href="<%= evento.LinkEvento || '#' %>" target="_blank">
+                  <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-image">
+                  <h3 class="event-titleT"><%= evento.NomeEvento %></h3>
+                  <article class="event-infoo">
+                    <article class="event-flex">
+                      <img src="imagens/icon_callender.png">
+                      <p><%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %> às <%= evento.hora_evento %></p>
+                    </article>
+                    <article class="event-flex">
+                      <img src="imagens/icon_flag.png">
+                      <p><%= evento.local %></p>
+                    </article>
+                    <p class="event-details"><%= evento.DescricaoEvento.substring(0, 100) %>...</p>
+                    <% if (evento.ValorEvento > 0) { %>
+                      <p class="event-price">R$ <%= parseFloat(evento.ValorEvento).toFixed(2).replace('.', ',') %></p>
+                    <% } else { %>
+                      <p class="event-price">Gratuito</p>
+                    <% } %>
+                  </article>
+                </a>
               </article>
-              <article class="event-flex">
-                  <img src="imagens/icon_flag.png">
-                  <p>São Paulo - SP</p>
-              </article>
-                  <p class="event-details">Lorem ipsum dolor sit amet, consectetur<br> adipiscing elit. Aenean euismod bibendum<br> laoreet. .</p>
-              </article>
-            </a>
-          </article>
-
-          <article class="event-box">
-            <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
-            <a href="/evento2">
-            <img src="imagens/feiras.png" alt="Imagem do Evento" class="event-image">
-            <h3 class="event-titleT">Nome do Evento</h3>
-            <article class="event-infoo">
-              <article class="event-flex">
-                  <img src="imagens/icon_callender.png">
-                  <p>30 de Setembro de 2024</p>
-              </article>
-              <article class="event-flex">
-                  <img src="imagens/icon_flag.png">
-                  <p>São Paulo - SP</p>
-              </article>
-                  <p class="event-details">Lorem ipsum dolor sit amet, consectetur<br> adipiscing elit. Aenean euismod bibendum<br> laoreet. .</p>
-              </article>
-            </a>
-          </article>
-
-          <article class="event-box">
-            <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
-            <a href="/evento1">
-            <img src="imagens/feiras.png" alt="Imagem do Evento" class="event-image">
-            <h3 class="event-titleT">Nome do Evento</h3>
-            <article class="event-infoo">
-              <article class="event-flex">
-                  <img src="imagens/icon_callender.png">
-                  <p>30 de Setembro de 2024</p>
-              </article>
-              <article class="event-flex">
-                  <img src="imagens/icon_flag.png">
-                  <p>São Paulo - SP</p>
-              </article>
-                  <p class="event-details">Lorem ipsum dolor sit amet, consectetur<br> adipiscing elit. Aenean euismod bibendum<br> laoreet. .</p>
-              </article>
-            </a>
-          </article>
-
+            <% }); %>
+          <% } else { %>
+            <p style="text-align: center; color: #666; margin: 40px 0;">Nenhum evento disponível no momento.</p>
+          <% } %>
         </section>
 
-        <article class="see-more" id="vejaMaisEventos">
-          <strong>Veja mais eventos</strong>
-          <i class="arrow-down"></i> <!-- Ícone de seta para baixo -->
-        </article>
+        <% if (eventos && eventos.length > 3) { %>
+          <article class="see-more" id="vejaMaisEventos">
+            <strong>Veja mais eventos</strong>
+            <i class="arrow-down"></i> <!-- Ícone de seta para baixo -->
+          </article>
+        <% } %>
 
 </main>
 
-  <main class="container-eventos2" id="vejaMaisEventos">
-    <%- include('../partials/eventos'); %>
-    <%- include('../partials/eventos'); %>
-  </main>
+  <% if (eventos && eventos.length > 3) { %>
+    <main class="container-eventos2" id="containerEventos2" style="display: none;">
+      <%- include('../partials/eventos', { eventos: eventos.slice(3) }); %>
+    </main>
+  <% } %>
 
     <!-- Rodapé -->
     <%- include('../partials/footer'); %>
@@ -203,12 +177,29 @@ const usuario = <%- JSON.stringify(usuario) %>;
 document.addEventListener('DOMContentLoaded', function() {
     const diasInput = document.getElementById('diasAnuncio');
     const valorDiv = document.getElementById('valorTotal');
+    const vejaMaisBtn = document.getElementById('vejaMaisEventos');
+    const containerEventos2 = document.getElementById('containerEventos2');
 
     if (diasInput && valorDiv) {
         diasInput.addEventListener('input', function() {
             const dias = parseInt(this.value) || 1;
             const total = dias * 10;
             valorDiv.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+        });
+    }
+
+    // Controlar exibição de mais eventos
+    if (vejaMaisBtn && containerEventos2) {
+        vejaMaisBtn.addEventListener('click', function() {
+            if (containerEventos2.style.display === 'none') {
+                containerEventos2.style.display = 'block';
+                vejaMaisBtn.querySelector('strong').textContent = 'Ver menos eventos';
+                vejaMaisBtn.querySelector('.arrow-down').style.transform = 'rotate(180deg)';
+            } else {
+                containerEventos2.style.display = 'none';
+                vejaMaisBtn.querySelector('strong').textContent = 'Veja mais eventos';
+                vejaMaisBtn.querySelector('.arrow-down').style.transform = 'rotate(0deg)';
+            }
         });
     }
 });
