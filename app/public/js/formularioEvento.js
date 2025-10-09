@@ -4,7 +4,7 @@ const valorEventoInput = document.getElementById('valorEvento');
 const imageInput = document.getElementById('imageProdutoInput');
 const selectImgBtn = document.querySelector('.SelectImg');
 const diasAnuncioInput = document.getElementById('diasAnuncio');
-const valorTotalDiv = document.getElementById('valorTotal');
+const valorTotal = document.getElementById('valorTotal');
 
 let croppedImageBlob = null;
 
@@ -12,7 +12,7 @@ let croppedImageBlob = null;
 diasAnuncioInput.addEventListener('input', function() {
     const dias = parseInt(this.value) || 1;
     const valorTotal = dias * 10;
-    valorTotalDiv.textContent = `Total: R$ ${valorTotal.toFixed(2).replace('.', ',')}`;
+    valorTotal.textContent = `Total: R$ ${valorTotal.toFixed(2).replace('.', ',')}`;
 });
 
 // Máscara para o campo de valor do evento
@@ -121,7 +121,7 @@ document.getElementById('novoEventoForm').addEventListener('submit', async funct
             document.getElementById('novoEventoForm').reset();
             document.getElementById('imagePreview').src = 'imagens/imagemNaoLoad.png';
             // Resetar valor total
-            valorTotalDiv.textContent = 'Total: R$ 10,00';
+            valorTotal.textContent = 'Total: R$ 10,00';
             // Reseta o texto do botão para "Selecionar Imagem"
             if (selectImgBtn) {
                 selectImgBtn.textContent = 'Selecionar Imagem';

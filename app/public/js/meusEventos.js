@@ -86,7 +86,7 @@ btnMeusEventos.addEventListener("click", () => {
     }
 
     // If user is client, keep current behavior
-    btnVoltar.style.display = "block";
+    btnVoltar.style.display = "grid";
     btnVoltar.setAttribute("aria-hidden", "false");
     titleArea.appendChild(btnVoltar); // coloca logo abaixo do título
 
@@ -114,7 +114,7 @@ btnMeusEventos.addEventListener("click", () => {
     tituloEventos.style.textAlign = "center";
 
     // Restaurar seções originais
-    if (eventosContainer) eventosContainer.style.display = "block";
+    if (eventosContainer) eventosContainer.style.display = "grid";
     if (vejaMaisEventos) vejaMaisEventos.style.display = "block";
     if (containerEventos2) containerEventos2.style.display = "block";
 

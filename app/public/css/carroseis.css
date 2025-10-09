@@ -64,7 +64,6 @@
 /* link */
 .link-produto {
   display: block;
-  width: 100%;
   text-decoration: none;
   color: inherit;
 }
@@ -108,7 +107,7 @@
 
 .carousel-container, .carousel-container2 {
   max-width: 1550px;
-  height: 450px;
+  height: 470px;
   margin: auto;
   overflow: hidden;
 }
@@ -134,6 +133,7 @@
   box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.3);
   background-color: var(--branco);
   position: relative;
+  width: 250px;
 }
 
 .carousel-item img, .carousel-item2 img {
@@ -145,13 +145,17 @@
 }
 
 .product-info, .product-info2 {
-  margin-top: 30px;
+   min-height: 206px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .product-name, .product-name2 {
   font-size: 1.7em;
   color: #333333; 
   margin-bottom: 5px;
+  word-wrap: break-word;
 }
 
 .seller-name, .seller-name2 {
