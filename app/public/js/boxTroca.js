@@ -11,11 +11,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function atualizarCarrossel(carrosselElement) {
         if (carrosselElement && carrosselElement.swiper) {
-            carrosselElement.swiper.update(); // Swiper v6+
+            carrosselElement.swiper.update();
         }
     }
 
-    // Função para mostrar produtos (estado inicial)
     function mostrarProdutos() {
         filtroCarrosel.classList.remove('ocultar');
         suaBox.style.display = 'block';
@@ -23,9 +22,12 @@ document.addEventListener('DOMContentLoaded', function () {
         carroselProdutos.style.display = 'block';
         carroselBoxPronto.style.display = 'none';
         atualizarCarrossel(carroselProdutos);
+
+        // Atualiza cores dos títulos
+        btnProdutos.classList.add('ativo');
+        btnBoxProntas.classList.remove('ativo');
     }
 
-    // Função para mostrar boxes prontas
     function mostrarBoxProntas() {
         filtroCarrosel.classList.add('ocultar');
         suaBox.style.display = 'none';
@@ -34,11 +36,17 @@ document.addEventListener('DOMContentLoaded', function () {
         carroselBoxPronto.style.display = 'block';
         inicializarCarrosselBoxProntas();
         atualizarCarrossel(carroselBoxPronto);
+
+        // Atualiza cores dos títulos
+        btnBoxProntas.classList.add('ativo');
+        btnProdutos.classList.remove('ativo');
     }
 
-    // Event listeners
     btnBoxProntas.addEventListener('click', mostrarBoxProntas);
     btnProdutos.addEventListener('click', mostrarProdutos);
+
+    // Inicializa no estado de produtos
+    mostrarProdutos();
 
     function inicializarCarrosselBoxProntas() {
         const pages = document.querySelectorAll('#carroselBoxPronto .pagina');
@@ -47,12 +55,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const indicatorsBox = document.querySelectorAll('#carroselBoxPronto .indicator');
         let currentPageBox = 0;
 
-        // Evita duplicar eventos e repetição de ativação
         if (pages.length === 0 || prevButtonBox.dataset.iniciado) return;
 
         prevButtonBox.dataset.iniciado = "true";
 
-        // Ativa o primeiro slide e indicador logo de cara
         pages.forEach(page => page.classList.remove('active'));
         indicatorsBox.forEach(ind => ind.classList.remove('active'));
         pages[currentPageBox].classList.add('active');
@@ -89,7 +95,4 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
-
-    // Inicializa no estado de produtos
-    mostrarProdutos();
 });

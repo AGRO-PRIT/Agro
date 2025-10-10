@@ -66,6 +66,17 @@
     letter-spacing: 8px;
 }
 
+.titulos-sectionBox,
+.titulos-sectionBox2 {
+    color: gray; /* Cor padrão */
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.ativo {
+    color: var(--corprincipal);
+}
+
 .titulos{
     display: flex;
     align-items: center;
@@ -75,7 +86,6 @@
 .titulos-sectionBox{
     font-size: 1.5em;
     margin-right: 25px;
-    color: var(--corprincipal);
     text-align: center;
     font-weight: 600;
 }
@@ -83,7 +93,6 @@
 .titulos-sectionBox2{
     font-size: 1.5em;
     margin-left: 25px;
-    color: rgba(73, 58, 49, 0.69);
     text-align: center;
     font-weight: 600;
 }

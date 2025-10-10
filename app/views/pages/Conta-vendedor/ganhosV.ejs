@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Painel Financeiro - AgroBox</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/produto.css">
+    <link rel="stylesheet" href="/css/carroseis.css">
+</head>
+
+<body>  
+     <!-- NavBar -->
+
+    <%- include('../partials/navbar'); %>
+
+   
+    <!-- CONTEUDO -->
+
+ <section class="page-container">
+            <section id="ganhos" class="ganhos">
+                <article class="section-flex">
+            <h1>Ganhos</h1>
+
+            <section class="painel-container">
+
+        <!-- Saldo para Resgate -->
+        <section class="saldo-section">
+            <h2>Saldo para Resgate</h2>
+            <p class="saldo-valor">R$1000,00</p>
+            <button class="botao-resgatar">RESGATAR</button>
+        </section>
+
+        <!-- Gráficos -->
+        <section class="graficos-section">
+            <article class="grafico">
+                <h3>Renda Total das Vendas</h3>
+                <div class="grafico-linha renda"></div>
+                <span class="percentual">▲ 200%</span>
+            </article>
+
+            <article class="grafico">
+                <h3>Produtos Vendidos</h3>
+                <div class="grafico-linha produtos"></div>
+                <span class="percentual">▲ 200%</span>
+            </article>
+        </section>
+
+        <!-- Transações -->
+        <section class="transacoes-section">
+            <header class="transacoes-header">
+                <h3>Transações</h3>
+                <div class="filtros">
+                    <button class="filtro ativo" data-filter="todas">Todas</button>
+                    <button class="filtro" data-filter="entradas">Entradas</button>
+                    <button class="filtro" data-filter="saidas">Saídas</button>
+                    <input type="text" id="busca" placeholder="Buscar por código de transação">
+                    <select id="periodo">
+                        <option>Período</option>
+                    </select>
+                    <select id="categorias">
+                        <option>Categorias</option>
+                    </select>
+                </div>
+            </header>
+
+            <table class="tabela-transacoes">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Categoria</th>
+                        <th>Transação</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-transacoes">
+                    <tr class="entrada">
+                        <td>28 DEZ 2025</td>
+                        <td>Venda</td>
+                        <td><span class="icone seta-verde">➜</span> Venda do produto: "Maçã"<br><small>MCA03108972831</small></td>
+                        <td class="valor positivo">+ R$9,99</td>
+                    </tr>
+                    <tr class="saida">
+                        <td>22 NOV 2025</td>
+                        <td>Reembolso</td>
+                        <td><span class="icone seta-vermelha">➜</span> Reembolso produto<br><small>MCA03108972831</small></td>
+                        <td class="valor negativo">− R$9,99</td>
+                    </tr>
+                    <tr class="entrada">
+                        <td>28 DEZ 2025</td>
+                        <td>Venda</td>
+                        <td><span class="icone seta-verde">➜</span> Venda do produto: "Maçã"<br><small>MCA03108972831</small></td>
+                        <td class="valor positivo">+ R$9,99</td>
+                    </tr>
+                    <tr class="saida">
+                        <td>22 NOV 2025</td>
+                        <td>Reembolso</td>
+                        <td><span class="icone seta-vermelha">➜</span> Reembolso produto<br><small>MCA03108972831</small></td>
+                        <td class="valor negativo">− R$9,99</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </section>
+
+    <!-- Rodapé -->
+     
+    <%- include('../partials/footer'); %>
+    
+</body>
+</html>

@@ -326,6 +326,7 @@ router.get('/cartoes', function(req, res) {
 //     res.render('pages/Conta-consumidor/Status-pedidos/finalizado');
 // });
 
+
 /* Produto */
 router.get('/produto', function(req, res) {
     res.render('pages/produto');
@@ -350,6 +351,20 @@ router.get('/sobre', function(req, res) {
 router.get('/vendedor', function(req, res) {
     res.render('pages/vendedor');
 });
+
+// ADM
+
+
+/* Home */
+router.get('/homeADM', function(req, res) {
+    res.render('pages/admin/homeADM');
+});
+
+/* Ganhos */
+router.get('/ganhosV', function(req, res) {
+    res.render('pages/ganhosV');
+});
+
 
 // carrinho
 // router.get('/finalizar-carrinho-endereco', function(req, res) {

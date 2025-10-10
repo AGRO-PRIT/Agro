@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBox Admin</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/homeADM.css">
+</head>
+
+<body>  
+
+
+    <!-- CONTEUDO -->
+
+<!-- Barra Superior -->
+    <nav class="top-bar">
+        <section class="logo">
+            <img src="imagens/logo.png" alt="AgroBox Admin">
+            <strong>AGROBOX <b>ADMIN</b></strong>
+        </section>
+
+        <section class="search-bar">
+            <input type="text" placeholder="Busque pela AgroBox..">
+            <button class="search-btn">🔍</button>
+        </section>
+
+        <section class="top-icons">
+            <strong class="icon">🔔</strong>
+            <strong class="icon">👤 Minha Conta</strong>
+            <strong class="icon">📤 Sair</strong>
+        </section>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <ul>
+            <li><strong class="icon">🏠</strong> Início</li>
+            <li><strong class="icon">📦</strong> Produtos</li>
+            <li><strong class="icon">👥</strong> Usuários</li>
+            <li><strong class="icon">⚠️</strong> Denúncias</li>
+            <li><strong class="icon">📊</strong> Relatórios</li>
+            <li><strong class="icon">🗓️</strong> EVENTOS</li>
+            <li><strong class="icon">⚙️</strong> Configurações</li>
+        </ul>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <h1>Página do Administrador</h1>
+        <h2>Últimos relatos</h2>
+
+        <section class="cards">
+            <!-- Usuários -->
+            <section class="card">
+                <h3>Usuários</h3>
+                <p><b>👨‍🌾 Vendedores</b><br>
+                    Totais: 1.207.3482<br>
+                    Ativos: 6.036.741<br>
+                    Novos hoje: 3.018.370
+                </p>
+                <button>VER TODOS</button>
+
+                <p><b>👩‍🌾 Consumidores</b><br>
+                    Totais: 1.207.3482<br>
+                    Ativos: 6.036.741<br>
+                    Novos hoje: 3.018.370
+                </p>
+                <button>VER TODOS</button>
+            </section>
+
+            <!-- Produtos -->
+            <section class="card">
+                <h3>Produtos</h3>
+                <p>📦 Produtos ativos: 90.413<br>
+                    Mais vendido: Maçãs Fuji<br>
+                    (500 vendas nas últimas horas)<br><br>
+                    Produtos que precisam de aprovação: 50
+                </p>
+                <button>VER PRODUTOS</button>
+                <button>APROVAR NOVOS</button>
+            </section>
+
+            <!-- Relatórios -->
+            <section class="card">
+                <h3>Relatórios</h3>
+                <p><b>Última semana ⏷</b><br>
+                    Faturamento: R$12.340,00<br>
+                    Pedidos realizados: 413<br>
+                    Reembolsos: R$310,00 (50 pedidos)<br>
+                    Taxas pagas à plataforma: R$810,00
+                </p>
+                <button>RELATÓRIOS COMPLETOS</button>
+                <button>VER TRANSAÇÕES</button>
+            </section>
+
+            <!-- Denúncias -->
+            <section class="card denuncias-card" id="denunciaHover">
+                <h3>Denúncias</h3>
+                <p>Denúncias ativas: 12<br>
+                    Produtos denunciados: 6<br>
+                    Denúncias em sistema: 04
+                </p>
+                <button>VER DENÚNCIAS</button>
+
+                <!-- Popup -->
+                <section class="popup" id="popupDenuncia">
+                    <img src="imagens/user.jpg" alt="Usuário">
+                    <p class="nome">Amandaaaa</p>
+                    <section class="barra"></section>
+                </section>
+            </section>
+        </section>
+    </main>
+
+</body>
+</html>
+
+<!-- Script -->
+<script src="/js/ADMhome.js"></script>

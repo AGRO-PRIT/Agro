@@ -7,9 +7,11 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/faca-box.css">
     <link rel="stylesheet" href="css/faca-box4.css">
+    <link rel="stylesheet" href="css/conta.css">
 </head>
 
 <body>  
+
     <!-- NavBar -->
 
    <%- include('../partials/navbar'); %>
@@ -33,7 +35,11 @@
                         <strong class="nome-cartao">Nome no cartão</strong>
                     </article>
                     <article class="acoes-cartao">
-                        <p class="editionTittle">Editar | Excluir</p>
+                         <button class="btn-editar-checkout">
+                        Editar
+                    </button> |
+                    <button class="btn-excluir-checkout">Excluir</button>
+                     <button class="selecaoEnderess">SELECIONAR</button>
                       </article>
                 </article>
             </section>
@@ -48,12 +54,31 @@
                         <strong class="nome-cartao">Nome no cartão</strong>
                     </article>
                     <article class="acoes-cartao">
-                        <p class="editionTittle">Editar | Excluir</p>
+                        <button class="btn-editar-checkout">
+                        Editar
+                    </button> |
+                    <button class="btn-excluir-checkout">Excluir</button>
                         <button class="selecaoEnderess">SELECIONAR</button>
                       </article>
                 </article>
             </section>
-            <button class="AddEnderess">+ Adicionar outro Cartão</button>
+            <button id="adicionarCartao" class="AddEnderess">+ Adicionar outro Cartão</button>
+            
+            <article id="formularioCartao" class="modal-cartao" style="display: none;">
+                <article class="modal-content-cartao">
+                    <h1 class="titulo-formulario">Adicionar Cartão</h1>
+                    <h1 class="titulo-formulario2">Informações Do Cartão</h1>
+                    <p class="close">&times;</p>
+                    <form id="novoCartaoForm">
+                        <input type="text" class="numeroCartao" id="numeroCartao" placeholder="Número do Cartão" required>
+                        <article class="inputs-row">
+                            <input type="month" class="validadeCartao" id="validadeCartao" placeholder="Validade (MM/AA)" required>
+                            <input type="text" class="cvvCartao" id="cvvCartao" placeholder="CVV" required>
+                        </article>  
+                        <input type="text" class="nomeCartao" id="nomeCartao" placeholder="Nome no Cartão" required>
+                        <button type="submit" class="botaoadd-cartao">Enviar</button>
+                    </form>
+                </article>
     </section>
     
     <article class="buttons">
@@ -80,4 +105,6 @@
 
 
 <script src="js/carrinho.js"></script>
+<script src="js/formularioCartao.js"> </script>
+<script src="js/faca-box4.js"> </script>
 

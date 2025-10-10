@@ -7,6 +7,7 @@
     <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="css/faca-box.css">
     <link rel="stylesheet" href="css/faca-box3.css">
+        <link rel="stylesheet" href="css/conta.css">
 </head>
 
 <body>  
@@ -24,27 +25,72 @@
     <section class="EnderecosTotalBox">
         <h2 class="tiitleEnderecosBox">Endereços</h2>
 
-            <section class="InteriorEnderecos">
+            <section class="InteriorEnderecos"  data-endereco-id="1">
                 <article class="tituloprimarioAddress">
                     <h3 class="tittleAddress"> Casa do Usuario1 | (+55) 1100000000</h3>
-                    <p class="editionTittle">Editar | Excluir</p>
-                </article>
+                    <p class="editionTittle">
+              <button class="btn-editar-checkout" 
+                        data-endereco='{"id":1,"NomeDestinatario":"Usuário 1","CelularDestinatario":"1100000000","CEP":"00000-000"}'>
+                        Editar
+                    </button> |
+                    <button class="btn-excluir-checkout" data-endereco-id="1">Excluir</button>
+                </p>
+            </article>
                     <h3 class="tittleAddress">Rua Joaninha, 404 - Bairro do Kiko</h3>
                     <h3 class="tittleAddress">Carpazinha, São Paulo, 00000000</h3>
+                    <button class="selecaoEnderess" data-endereco-id="1">SELECIONAR</button>
             </section>
 
-            <section class="InteriorEnderecos">
+            <section class="InteriorEnderecos" data-endereco-id="2">
                 <article class="tituloprimarioAddress">
                     <h3 class="tittleAddress"> Casa do Usuario2 | (+55) 1100000000</h3>
-                    <p class="editionTittle">Editar | Excluir</p>
-                </article>
-                    <h3 class="tittleAddress">Rua Joaninha, 404 - Bairro do Kiko</h3>
-                    <article class="tituloprimarioAddress">
+                    <p class="editionTittle"> <button class="btn-editar-checkout" 
+                        data-endereco='{"id":2,"NomeDestinatario":"Usuário 2","CelularDestinatario":"1199999999","CEP":"11111-111"}'>
+                        Editar
+                    </button> |
+                    <button class="btn-excluir-checkout" data-endereco-id="2">Excluir</button>
+                </p>
+            </article>
+
                     <h3 class="tittleAddress">Carpazinha, São Paulo, 00000000</h3>
-                    <button class="selecaoEnderess">SELECIONAR</button>
-                </article>
+                    <button class="selecaoEnderess" data-endereco-id="2">SELECIONAR</button>
+                    <section id="formularioEndereco" class="modal-endereco" style="display: none;">
+                        <section class="modal-content-endereco">
+                            <h1 class="titulo-formulario">Adicionar Endereço</h1>
+                            <h1 class="titulo-formulario2">Informações do Endereço</h1>
+                            <form id="novoEnderecoForm">
+                                <p class="close">×</p>
+                                <input type="hidden" id="tipoAcao" value="criar">
+                                <input type="hidden" id="enderecoId">
+                                
+                                <input type="text" class="nomeCompletoEndereco" id="nomeCompletoEndereco" 
+                                    placeholder="Nome Completo" value="<%= usuario.NomeCompleto || '' %>" required> <br>
+                                <section class="inputs-row">
+                                    <input type="text" class="numeroCelularEndereco" id="numeroCelularEndereco" 
+                                        placeholder="Celular" value="<%= usuario.Celular || '' %>" required pattern="\(\d{2}\) \d{4,5}-\d{4}"> <br>
+                                    <input type="text" class="CEPEndereco" id="CEPEndereco" placeholder="CEP" required> <br>
+                                    <p id="cep-mensagem" style="color: red;"></p>
+                                </section>
+                               
+                                <section class="inputs-row">
+                                    <input type="text" class="cidadeEndereco" id="cidadeEndereco" placeholder="Cidade" required><br>
+                                    <input type="text" class="estadoEndereco" id="estadoEndereco" placeholder="Estado" required><br>
+                                    <input type="text" class="complementoEndereco" id="complementoEndereco" placeholder="Complemento"><br>
+                                </section>
+                                <section class="inputs-row">    
+                                    <input type="text" class="RuaEndereco" id="RuaEndereco" placeholder="Rua/Avenida" required><br>
+                                    <input type="text" class="bairroEndereco" id="bairroEndereco" placeholder="Bairro" required><br>
+                                    <input type="text" class="numeroEndereco" id="numeroEndereco" placeholder="Número" required><br>
+                                </section> 
+                                <button type="submit" class="botaoadd-endereco">Enviar</button>
+                            </form>
+                        </section>
+                    </section>   
+
+            
             </section>
-            <button class="AddEnderess">+ Adicionar outro Endereço</button>
+
+                   <button class="AddEnderess" id="adicionarEndereco" >+ Adicionar outro Endereço</button>
     </section>
     
     <article class="buttons">
@@ -66,5 +112,7 @@
 
 <!-- Script -->
  
+<script src="js/faça-box3.js"> </script>
+<script src="js/formularioEndereco.js"></script>
 
 

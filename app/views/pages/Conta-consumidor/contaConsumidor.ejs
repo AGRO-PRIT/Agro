@@ -106,7 +106,8 @@
                  <article class="details">
             <h2><%= typeof perfil !== 'undefined' && perfil.NomeUsuario ? perfil.NomeUsuario : usuario.nome %></h2>
                     <p class="p-title">Perfil AgroBox desde: 18 meses atrás</p>
-                    <p class="p-avaliacao"><strong>★★★★★</strong><p> 4,9 </p>Avaliação geral do Vendedor (14 mil avaliações)</p>
+                   <p class="p-avaliacao"><strong>★★★★★</strong>4,9 </p>
+                   <p class="ParagrafosVendedor">Avaliação geral do Vendedor (14 mil avaliações)</p>
                 </article>
             </article>
         </section>
@@ -120,9 +121,9 @@
 
 <!-- ESTATÍSTICAS DE COMPRAS -->
 <% if (totalCompras.total_produtos > 0) { %>
-    <section style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-        <h3>Estatísticas de Compras</h3>
-        <article style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap;">
+    <section class="EstaticsM">
+        <h3 class="EstaticsMercant">Estatísticas de Compras</h3>
+        <article class="ResumoEstatic">
             <article>
                 <h4><%= totalCompras.total_produtos %></h4>
                 <p>Produtos</p>
@@ -174,7 +175,7 @@
                         <p class="valor-produto">
                             <strong class="current-price">R$ <%= parseFloat(produto.Valor).toFixed(2) %></strong>
                         </p>
-                        <p class="vezes-comprado" style="font-size: 12px; color: #666;">
+                        <p class="vezes-comprado">
                             Comprado <%= produto.vezes_comprado %> vez<%= produto.vezes_comprado > 1 ? 'es' : '' %>
                         </p>
                         

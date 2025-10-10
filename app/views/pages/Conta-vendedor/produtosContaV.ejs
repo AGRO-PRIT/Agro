@@ -90,6 +90,10 @@
                 </section>
             </section>  
         </article>
+            <article class="abas">
+                <button class="aba ativa">Produtos</button>
+                <button class="aba">Boxes</button>
+            </article>
 
 
 
@@ -234,7 +238,7 @@
 
         <article class="tittlesFlex" id="listaProdutos">
             <h2 class="titleDetails">Detalhes</h2> 
-            <h2 class="titleDetails">Vendas</h2> 
+            <h2 class="titleDetails2">Vendas</h2> 
         </article>
          
 <% produtos.forEach(produto => { %>
@@ -253,6 +257,7 @@
 
     <section class="produto-Units">
         <p class="produto-vendas"><%= produto.Quantidade %> unidades</p>
+        
         <button class="edit-button" onclick="abrirEdicaoProduto('<%= produto.id %>')">EDITAR</button>
         <button class="delete-button" onclick="deletarProduto('<%= produto.id %>')">EXCLUIR</button>
     </section>

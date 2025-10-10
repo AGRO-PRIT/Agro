@@ -31,10 +31,11 @@
 .EnderecosTotalBox{
     margin-left: auto;
     margin-right: auto;
-    background-color: var(--corprincipal);
+    background-color: var(--branco);
+    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.35);
     width: 75%;
     margin: 0 auto;
-    border-radius: 16px;
+    border-radius: 20px;
     height: auto;
     padding: 50px;
     min-height: 430px;
@@ -62,7 +63,7 @@
 }
 
 .tittleAddress{
-    color: var(--branco);
+    color: var(--marrom);
     margin: 5px 0;
     flex: 1;
 }
@@ -87,25 +88,22 @@
     margin: 0;
 }
 
-.btn-excluir-checkout {
-    color: #ff4444;
-}
 
 .btn-editar-checkout:hover {
-    color: #004499;
+    opacity: 0.7;
 }
 
 .btn-excluir-checkout:hover {
-    color: #cc0000;
+    opacity: 0.7;
 }
 
 .selecaoEnderess{
     width: 200px;
-    height: 30px;
+    height: 40px;
     border-radius: 10px;
     background-color: var(--branco);
     border: 2px solid var(--corprincipal);
-    font-size: 15px;
+    font-size: 16px;
     color: var(--corprincipal);
     cursor: pointer;
     margin-left: auto;
@@ -113,9 +111,8 @@
 }
 
 .selecaoEnderess.selecionado {
-    background-color: #4CAF50;
+    background-color: var(--corprincipal);
     color: white;
-    border-color: #4CAF50;
 }
 
 .AddEnderess{
@@ -140,9 +137,10 @@
 }
 
 .endereco-selecionado {
-    border: 3px solid #f8fff8;
-    background-color: rgba(90, 165, 4, 0.8);
+    border: 3px solid var(--marrom);
 }
+
+/* formulario endereço */
 
 
 

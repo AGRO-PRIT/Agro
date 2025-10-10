@@ -1,0 +1,224 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+                    /* COMEÇO CSS */
+
+            /* CSS FIXO PARA NAV, SUBNAV E FOOTER */
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", sans-serif;
+}
+
+* {
+    outline: none;
+}
+
+
+:root {
+    --backgroundcolor: #FCF2E6;
+    --corprincipal: #5AA504;
+    --cortexto: rgb(255, 255, 255);
+    --fonteprincipal: "Montserrat", sans-serif;
+    --verdeescuro: #006837;
+    --branco: #FFFFFF;
+    --laranja: #f1a532;
+    --marrom: #493A31;
+    --corlayouts: #f2f2f2;
+  }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+body {
+    background-color: var(--backgroundcolor);
+    height: 100vh;
+    width: 100%;
+}
+
+
+/* ======= Barra Superior ======= */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #7bc144;
+    padding: 10px 20px;
+    color: #fff;
+}
+
+.top-bar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 30px;
+    padding: 5px 10px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 5px;
+}
+
+.search-bar button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.top-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon {
+    cursor: pointer;
+}
+
+/* ======= Menu Lateral ======= */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 200px;
+    height: calc(100% - 60px);
+    background: #fff;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar li:hover {
+    background: #f3f3f3;
+}
+
+/* ======= Conteúdo Principal ======= */
+.main-content {
+    margin-left: 220px;
+    padding: 30px;
+}
+
+.main-content h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+.main-content h2 {
+    color: #555;
+}
+
+/* ======= Cards ======= */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: #3d3d3d;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.card button {
+    background: #7bc144;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 20px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.card button:hover {
+    background: #6aa23a;
+}
+
+/* ======= Popup Denúncias ======= */
+.popup {
+    display: none;
+    position: absolute;
+    background: #222;
+    color: #fff;
+    width: 160px;
+    text-align: center;
+    border-radius: 8px;
+    padding: 10px;
+    right: -180px;
+    top: 40px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.popup img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.popup .nome {
+    margin: 8px 0 4px;
+    font-weight: bold;
+}
+
+.popup .barra {
+    height: 4px;
+    width: 80%;
+    background: #57c75a;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+/* Mostrar popup ao passar o mouse */
+.denuncias-card {
+    position: relative;
+}
+
+.denuncias-card:hover .popup {
+    display: block;
+}

@@ -568,8 +568,6 @@
 }
 
 
-
-
 /* Segunda parte seção MINHA CONTA */
 
 
@@ -910,6 +908,50 @@
     color: var(--marrom);
 }
 
+.mensagemAviso{
+    text-align: center; 
+    padding: 40px;
+}
+
+.mensagemAviso h3{
+    color: var(--marrom);
+}
+
+.mensagemAviso p{
+    color: var();
+}
+
+.mensagemAviso a{
+    color: var(--corprincipal);
+    text-decoration: underline;
+}
+
+
+.btn-editar, 
+.btn-excluir {
+    background: none;
+    border: none;
+    color: var(--marrom);
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: bold;
+    font-size: inherit;
+    padding: 0;
+    margin: 0;
+}
+
+.btn-excluir {
+    color: var(--corprincipal);
+}
+
+.btn-editar:hover {
+    opacity: 0.7;
+}
+
+.btn-excluir:hover {
+    opacity: 0.7;
+}
+
 /* segundo produto do pedido 1 ("são dois produtos em um pedido") */
 
 
@@ -968,18 +1010,25 @@
 
 
 .padron{
-  margin-left: 20px;
-  width: 100px;
-  height: 25px;
-  background-color: var(--corprincipal);
-  color: white;
-  font-size: 16px;
-  text-align: center;
-  border-radius: 6px;
-  transition: 0.2s ease;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+    height: 35px;
+    background-color: var(--corprincipal);
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+    line-height: 10px;
+    transition: 0.2s ease;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.padron.ativo {
+    background-color:var(--verdeescuro);
+    color: white;
+    width: 120px;
+    padding: 0;
 }
 
 .container-cartoes{
@@ -1090,6 +1139,7 @@
   text-align: right;
   padding: 20px;
   margin-left: auto;
+  font-size: 20px;
 }
 
 .edition p{
@@ -1135,22 +1185,16 @@
     background-color: #f8fff8;
 }
 
-.padron.ativo {
-    background-color: #4CAF50;
-    color: white;
-}
+
 
 .btn-excluir {
     background: none;
     border: none;
-    color: #ff4444;
     cursor: pointer;
     text-decoration: underline;
 }
 
-.btn-excluir:hover {
-    color: #cc0000;
-}
+
 
 /* LINK VERDE JAVASCRIPT */
 
@@ -1521,15 +1565,50 @@
     opacity: 0.9;
 }
 
+.vezes-comprado{
+    font-size: 16px;
+    color: #666;
+}
 
+.EstaticsM{
+    background-color: var(--corlayouts);
+
+    padding: 20px; 
+    border-radius: 8px;
+    margin-bottom: 20px;
+    margin-top: 30px;
+}
+
+.EstaticsMercant{
+    font-size: 20px;
+    color: var(--marrom);
+    margin-bottom: 10px;
+}
+
+.ResumoEstatic{
+    display: flex; 
+    justify-content: space-around;
+    text-align: center;
+    flex-wrap: wrap;
+    font-size: 17px;
+    
+}
+
+.ResumoEstatic p{
+color: var(--corprincipal);
+}
+
+.ResumoEstatic h4{
+    color: var(--marrom);
+}
 
 .badge-status {
     position: absolute;
     top: 10px;
     right: 10px;
-    padding: 4px 8px;
+    padding: 8px 8px;
     border-radius: 12px;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: bold;
     text-transform: uppercase;
 }
