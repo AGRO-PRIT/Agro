@@ -171,6 +171,30 @@ exports.listarEventosPublicos = async (req, res) => {
   }
 };
 
+// Exibir detalhes do evento público
+exports.exibirDetalhesEvento = async (req, res) => {
+  try {
+    const eventoId = req.params.id;
+    if (!eventoId) {
+      return res.redirect('/eventos');
+    }
+
+    const evento = await EventoModel.buscarPorId(eventoId);
+    if (!evento || evento.status !== 'aprovado_pago') {
+      return res.redirect('/eventos');
+    }
+
+    // Buscar outros eventos (excluindo o atual)
+    const todosEventos = await EventoModel.listarAprovados();
+    const outrosEventos = todosEventos.filter(e => e.id !== parseInt(eventoId)).slice(0, 12);
+
+    res.render('pages/evento2', { evento, outrosEventos, usuario: req.session.usuario });
+  } catch (error) {
+    console.error("Erro ao exibir detalhes do evento:", error);
+    res.redirect('/eventos');
+  }
+};
+
 
 
 // Buscar evento por ID (API)

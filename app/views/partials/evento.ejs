@@ -4,35 +4,42 @@
     <h2 class="section-title">Outros Eventos</h2>
     <section class="event-box1">
         <article class="carouselEvent">
-
-            <article class="carousel-itemE">
-            <a href="/evento1">
-                <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                <h3 class="event-title">Nome do Evento</h3>
-                <article class="event-infoo">
+          <% if (outrosEventos && outrosEventos.length > 0) { %>
+            <% outrosEventos.forEach(evento => { %>
+              <article class="carousel-itemE">
+                <a href="/evento/<%= evento.id %>">
+                  <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-images">
+                  <h3 class="event-title"><%= evento.NomeEvento %></h3>
+                  <article class="event-infoo">
                     <article class="event-flex-small">
-                        <img src="imagens/icon_callender.png"> 
-                        <p>30 de Setembro de 2024</p>
+                      <img src="/imagens/icon_callender.png"> 
+                      <p><%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
                     </article>
                     <article class="event-flex-small">
-                        <img src="imagens/icon_flag.png">
-                        <p>São Paulo</p>  
+                      <img src="/imagens/icon_flag.png">
+                      <p><%= evento.local.split(' - ')[1] || evento.local %></p>  
                     </article>
-                </article>
-              </a>
+                  </article>
+                </a>
+              </article>
+            <% }); %>
+          <% } else { %>
+            <article class="carousel-itemE">
+              <p style="text-align: center; color: #666;">Nenhum outro evento disponível.</p>
             </article>
-    
+          <% } %>
+
             <article class="carousel-itemE">
                 <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
+                    <img src="/imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
                     <h3 class="event-title">Nome do Evento</h3>
                     <article class="event-infoo">
                         <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
+                            <img src="/imagens/icon_callender.png"> 
                             <p>30 de Setembro de 2024</p>
                         </article>
                         <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
+                            <img src="/imagens/icon_flag.png">
                             <p>São Paulo</p>  
                         </article>
                     </article>
@@ -41,15 +48,15 @@
 
             <article class="carousel-itemE">
                 <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
+                    <img src="/imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
                     <h3 class="event-title">Nome do Evento</h3>
                     <article class="event-infoo">
                         <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
+                            <img src="/imagens/icon_callender.png"> 
                             <p>30 de Setembro de 2024</p>
                         </article>
                         <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
+                            <img src="/imagens/icon_flag.png">
                             <p>São Paulo</p>  
                         </article>
                     </article>
@@ -58,143 +65,7 @@
 
             <article class="carousel-itemE">
                 <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
-                    <h3 class="event-title">Nome do Evento</h3>
-                    <article class="event-infoo">
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_callender.png"> 
-                            <p>30 de Setembro de 2024</p>
-                        </article>
-                        <article class="event-flex-small">
-                            <img src="imagens/icon_flag.png">
-                            <p>São Paulo</p>  
-                        </article>
-                    </article>
-                  </a>
-            </article>
-
-            <article class="carousel-itemE">
-                <a href="/evento1">
-                    <img src="imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
+                    <img src="/imagens/feiras2.jpg" alt="Imagem do Evento" class="event-images">
                     <h3 class="event-title">Nome do Evento</h3>
                     <article class="event-infoo">
                         <article class="event-flex-small">
@@ -212,8 +83,8 @@
         </article>
   </section>
   
-        <button class="carousel-control prev"><img src="imagens/seta-esquerda.png"></button>
-        <button class="carousel-control next"><img src="imagens/seta-direita.png"></button>
+        <button class="carousel-control prev"><img src="/imagens/seta-esquerda.png"></button>
+        <button class="carousel-control next"><img src="/imagens/seta-direita.png"></button>
 
     </article>
     <article class="carousel-indicators">

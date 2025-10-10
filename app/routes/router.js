@@ -142,9 +142,7 @@ router.get('/evento1', function(req, res) {
     res.render('pages/evento1');
 });
 
-router.get('/evento2', function(req, res) {
-    res.render('pages/evento2');
-});
+router.get('/evento2/:id', eventoController.exibirDetalhesEvento);
 
 /* BOX */
 router.get('/faca-box', function(req, res) {
@@ -840,6 +838,7 @@ router.post('/denunciar/usuario/:id', denunciaController.submeterDenunciaUsuario
 
 // Eventos
 router.get('/eventos', eventoController.listarEventosPublicos);
+router.get('/evento/:id', eventoController.exibirDetalhesEvento);
 router.post('/eventos', verificarVendedor, eventoController.criarEvento);
 router.get('/contaVendedor/eventos', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/eventosVendedor', verificarVendedor, eventoController.listarEventosVendedor);

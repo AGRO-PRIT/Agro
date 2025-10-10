@@ -145,13 +145,13 @@ imageInput.addEventListener('change', function(e) {
             cropperImage.src = event.target.result;
             CropperUtils.showCropperContainer('cropperContainer');
             CropperUtils.hideImagePreview('imagePreviewContainer');
-            // Initialize cropper with custom size for events: 350x300
+
             CropperUtils.initCropper(cropperImage, {
-                aspectRatio: 350 / 300, // 1.1667
-                minCropBoxWidth: 350,
-                minCropBoxHeight: 300,
-                maxCropBoxWidth: 350,
-                maxCropBoxHeight: 300
+                aspectRatio: 370 / 250, 
+                minCropBoxWidth: 370,
+                minCropBoxHeight: 250,
+                maxCropBoxWidth: 370,
+                maxCropBoxHeight: 250
             });
 
             // Atualiza o texto do botão para "Alterar Imagem"
