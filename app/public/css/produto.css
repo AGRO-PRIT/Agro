@@ -397,6 +397,7 @@ input[type="number"] {
     line-height: 1.3;
     margin-bottom: 10px;
     font-size: 1.3em;
+    display: flex;
 }
 
 .imagemTabelaC2{

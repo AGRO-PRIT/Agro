@@ -14,22 +14,17 @@ document.addEventListener("DOMContentLoaded", () => {
   meusEventosContainer.style.display = "none";
   titleArea.parentNode.insertBefore(meusEventosContainer, vejaMaisEventos);
 
-  // === Função para obter eventos favoritos do banco ===
-  async function getEventosFavoritos() {
-    try {
-      const response = await fetch('/api/favoritos');
-      const data = await response.json();
-      return data.success ? data.favoritos : [];
-    } catch (error) {
-      console.error('Erro ao buscar favoritos:', error);
-      return [];
-    }
+  // === Função para obter eventos salvos/favoritados do localStorage ===
+  function getEventosFavoritos() {
+    // Exemplo de estrutura: [{nome, data, local, descricao, imagem, link}, ...]
+    const salvos = localStorage.getItem("eventosFavoritos");
+    return salvos ? JSON.parse(salvos) : [];
   }
 
   // === Função para renderizar os eventos salvos ===
-  async function carregarEventosSalvos() {
+  function carregarEventosSalvos() {
     meusEventosContainer.innerHTML = "";
-    const eventosSalvos = await getEventosFavoritos();
+    const eventosSalvos = getEventosFavoritos();
 
     if (eventosSalvos.length === 0) {
       meusEventosContainer.innerHTML = `
@@ -42,24 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const article = document.createElement("article");
       article.classList.add("event-box");
 
-      // Formatar data
-      const dataEvento = new Date(evento.data_evento).toLocaleDateString('pt-BR');
-      const imagemSrc = evento.ImgPathEvento ? `/imagens/eventos/${evento.ImgPathEvento}` : 'imagens/sem-imagem.jpg';
-
       article.innerHTML = `
-        <a href="/evento2/${evento.id}">
-          <img src="${imagemSrc}" alt="Imagem do Evento" class="event-image">
-          <h3 class="event-titleT">${evento.NomeEvento}</h3>
+        <a href="${evento.link}">
+          <img src="${evento.imagem}" alt="Imagem do Evento" class="event-image">
+          <h3 class="event-titleT">${evento.nome}</h3>
           <article class="event-infoo">
             <article class="event-flex">
               <img src="imagens/icon_callender.png"> 
-              <p>${dataEvento}</p>
+              <p>${evento.data}</p>
             </article>
             <article class="event-flex">
               <img src="imagens/icon_flag.png">
               <p>${evento.local}</p>
             </article>
-            <p class="event-details">${evento.DescricaoEvento}</p>
+            <p class="event-details">${evento.descricao}</p>
           </article>
         </a>
       `;
@@ -68,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // === Função ao clicar em "Meus eventos" ===
-btnMeusEventos.addEventListener("click", async () => {
+btnMeusEventos.addEventListener("click", () => {
     // New logic based on user login and role
     if (!usuario || !usuario.id) {
       meusEventosContainer.innerHTML = `
@@ -109,8 +100,8 @@ btnMeusEventos.addEventListener("click", async () => {
     if (containerEventos2) containerEventos2.style.display = "none";
 
     // Mostrar eventos salvos
-    await carregarEventosSalvos();
-    meusEventosContainer.style.display = "grid";
+    carregarEventosSalvos();
+    meusEventosContainer.style.display = "flex";
   });
 
   // === Função ao clicar em "Voltar" ===
@@ -132,4 +123,20 @@ btnMeusEventos.addEventListener("click", async () => {
   });
 });
 
+// Função para salvar/favoritar evento
+function toggleSaveEvent(heartElement) {
+    heartElement.classList.toggle('saved');
 
+    const eventBox = heartElement.closest('.event-box, .event-box1');
+    const eventTitle = eventBox.querySelector('.event-titleT, .event-title').innerText;
+
+    let savedEvents = JSON.parse(localStorage.getItem('savedEvents')) || [];
+
+    if (heartElement.classList.contains('saved')) {
+        if (!savedEvents.includes(eventTitle)) savedEvents.push(eventTitle);
+    } else {
+        savedEvents = savedEvents.filter(title => title !== eventTitle);
+    }
+
+    localStorage.setItem('savedEvents', JSON.stringify(savedEvents));
+}

@@ -7,11 +7,7 @@ async function adicionarComentario(produtoId) {
     // Nota padrão 5 estrelas (como você tinha)
     const nota = document.querySelector('input[name="rating"]:checked')?.value || 5;
 
-    const files = [
-        document.getElementById("imagem1").files[0],
-        document.getElementById("imagem2").files[0],
-        document.getElementById("imagem3").files[0]
-    ].filter(Boolean);
+    const files = Array.from(document.querySelectorAll('input[type="file"]')).map(input => input.files[0]).filter(Boolean);
 
     // SUA VALIDAÇÃO ORIGINAL (MANTIDA)
     if (texto === "" && files.length === 0) return;
@@ -119,13 +115,29 @@ function denunciarComentario(avaliacaoId) {
     notify("Sucesso", "Comentário denunciado!", "success", "right bottom");
 }
 
+// FUNÇÃO PARA ATIVAR VERDE (ADICIONADA)
+function ativarVerde(imagemId, labelId) {
+    const imagem = document.getElementById(imagemId);
+    const label = document.getElementById(labelId);
+
+    if (imagem && label) {
+        imagem.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                label.style.color = 'green';
+            } else {
+                label.style.color = '';
+            }
+        });
+    }
+}
+
 // INICIALIZAÇÃO (MANTENDO SUAS FUNÇÕES)
 document.addEventListener('DOMContentLoaded', function() {
     // SUAS FUNÇÕES ORIGINAIS
     ativarVerde("imagem1", "label1");
     ativarVerde("imagem2", "label2");
     ativarVerde("imagem3", "label3");
-    
+
     // NOVA FUNÇÃO DE PREVIEW
     setupImagePreview();
 });
