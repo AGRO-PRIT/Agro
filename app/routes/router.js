@@ -354,9 +354,7 @@ router.get('/vendedor', function(req, res) {
 
 
 /* Home */
-router.get('/homeADM', function(req, res) {
-    res.render('pages/admin/homeADM');
-});
+router.get('/homeADM', admController.inicio);
 
 /* Ganhos */
 router.get('/ganhosV', function(req, res) {
@@ -826,6 +824,28 @@ router.get('/admin/inicio', verificarLogado, admController.inicio);
 router.get('/admin/denuncias', verificarLogado, admController.listarDenuncias);
 router.post('/admin/denuncias/:id/resolver', verificarLogado, admController.resolverDenuncia);
 router.post('/admin/denuncias/:id/reabrir', verificarLogado, admController.reabrirDenuncia);
+router.get('/api/admin/dashboard', admController.getDashboardData);
+
+// Páginas básicas do admin
+router.get('/admin/usuarios', (req, res) => {
+    res.render('pages/admin/usuarios');
+});
+
+router.get('/admin/produtos', (req, res) => {
+    res.render('pages/admin/usuarios'); // Temporário - usar mesma página
+});
+
+router.get('/admin/relatorios', (req, res) => {
+    res.render('pages/admin/usuarios'); // Temporário - usar mesma página
+});
+
+router.get('/admin/transacoes', (req, res) => {
+    res.render('pages/admin/usuarios'); // Temporário - usar mesma página
+});
+
+router.get('/admin/configuracoes', (req, res) => {
+    res.render('pages/admin/usuarios'); // Temporário - usar mesma página
+});
 
 // Denúncias
 const denunciaController = require('../controllers/denunciaController');

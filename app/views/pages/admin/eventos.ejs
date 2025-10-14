@@ -3,283 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Eventos Pendentes</title>
-    <link rel="icon" href="/imagens/logo.png">
-    <link rel="stylesheet" href="/css/home.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+    <title>Eventos - AgroBox Admin</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/homeADM.css">
 </head>
 
-<body>
-    <main class="admin-container">
-        <h1>Eventos Pendentes de Aprovação</h1>
+<body>  
+    <!-- Barra Superior -->
+    <nav class="top-bar">
+        <section class="logo">
+            <img src="imagens/logo.png" alt="AgroBox Admin">
+            <strong>AGROBOX <b>ADMIN</b></strong>
+        </section>
+
+        <section class="search-bar">
+            <input type="text" placeholder="Busque pela AgroBox..">
+            <button class="search-btn">🔍</button>
+        </section>
+
+        <section class="top-icons">
+            <strong class="icon">🔔</strong>
+            <strong class="icon">👤 Minha Conta</strong>
+            <strong class="icon" onclick="window.location.href='/logout'">📤 Sair</strong>
+        </section>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <ul>
+            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
+            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
+            <li onclick="window.location.href='/admin/usuarios'"><strong class="icon">👥</strong> Usuários</li>
+            <li onclick="window.location.href='/admin/denuncias'"><strong class="icon">⚠️</strong> Denúncias</li>
+            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
+            <li onclick="window.location.href='/admin/eventos'" class="active"><strong class="icon">🗓️</strong> EVENTOS</li>
+            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
+        </ul>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <h1>Gerenciar Eventos</h1>
+        <h2>Eventos Pendentes de Aprovação</h2>
         
-        <section class="eventos-pendentes">
-            <% if (eventos && eventos.length > 0) { %>
-                <% eventos.forEach(evento => { %>
-                    <article class="evento-admin-card">
-                        <header class="evento-header">
-                            <h3><%= evento.NomeEvento %></h3>
-                            <p><strong>Vendedor:</strong> <%= evento.NomeCompleto %> (<%= evento.Email %>)</p>
-                        </header>
+        <div class="eventos-container">
+            <% if (typeof eventos !== 'undefined' && eventos.length > 0) { %>
+                <% eventos.forEach(function(evento) { %>
+                    <div class="evento-card">
+                        <div class="evento-header">
+                            <h3><%= evento.titulo %></h3>
+                            <span class="status-badge pendente">PENDENTE</span>
+                        </div>
                         
-                        <section class="evento-detalhes">
-                            <p><strong>Data do Evento:</strong> <%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
-                            <p><strong>Horário:</strong> <%= evento.hora_evento %></p>
+                        <div class="evento-content">
+                            <p><strong>Descrição:</strong> <%= evento.descricao %></p>
+                            <p><strong>Data:</strong> <%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
                             <p><strong>Local:</strong> <%= evento.local %></p>
-                            <p><strong>Valor do Evento:</strong> R$ <%= parseFloat(evento.ValorEvento).toFixed(2).replace('.', ',') %></p>
-                            <p><strong>Dias de Anúncio:</strong> <%= evento.dias_anuncio %> dias</p>
-                            <p><strong>Valor Publicidade:</strong> R$ <%= parseFloat(evento.valor_publicidade).toFixed(2).replace('.', ',') %></p>
-                            <% if (evento.LinkEvento) { %>
-                                <p><strong>Link:</strong> <a href="<%= evento.LinkEvento %>" target="_blank"><%= evento.LinkEvento %></a></p>
-                            <% } %>
-                            <p><strong>Descrição:</strong> <%= evento.DescricaoEvento %></p>
-                            <p><strong>Data de Submissão:</strong> <%= new Date(evento.data_submissao).toLocaleString('pt-BR') %></p>
-                        </section>
+                            <p><strong>Vendedor:</strong> <%= evento.vendedor_nome || 'N/A' %></p>
+                            <p><strong>Preço:</strong> R$ <%= parseFloat(evento.preco || 0).toFixed(2) %></p>
+                        </div>
                         
-                        <% if (evento.ImgPathEvento) { %>
-                            <section class="evento-imagem">
-                                <img src="/imagens/eventos/<%= evento.ImgPathEvento %>" alt="Imagem do evento" style="max-width: 300px; height: auto; border-radius: 8px;">
-                            </section>
+                        <% if (evento.imagem_path) { %>
+                            <div class="evento-imagem">
+                                <img src="/imagens/eventos/<%= evento.imagem_path %>" alt="<%= evento.titulo %>" style="max-width: 200px; height: auto;">
+                            </div>
                         <% } %>
                         
-                        <footer class="evento-actions">
-                            <button class="btn-aprovar" onclick="aprovarEvento(<%= evento.id %>)">
-                                Aprovar
-                            </button>
-                            <button class="btn-rejeitar" onclick="abrirModalRejeicao(<%= evento.id %>)">
-                                Rejeitar
-                            </button>
-                        </footer>
-                    </article>
+                        <div class="evento-actions">
+                            <button class="btn-aprovar" onclick="aprovarEvento(<%= evento.id %>)">✅ Aprovar</button>
+                            <button class="btn-rejeitar" onclick="rejeitarEvento(<%= evento.id %>)">❌ Rejeitar</button>
+                        </div>
+                    </div>
                 <% }); %>
             <% } else { %>
-                <p class="no-eventos">Não há eventos pendentes de aprovação.</p>
+                <div class="no-eventos">
+                    <p>Nenhum evento pendente de aprovação.</p>
+                </div>
             <% } %>
-        </section>
+        </div>
     </main>
 
-    <!-- Modal de Rejeição -->
-    <section id="modalRejeicao" class="modal" style="display: none;">
-        <article class="modal-content">
-            <header class="modal-header">
-                <h3>Rejeitar Evento</h3>
-                <span class="close" onclick="fecharModal()">&times;</span>
-            </header>
-            <form id="formRejeicao">
-                <input type="hidden" id="eventoIdRejeicao">
-                <label for="justificativa">Justificativa da rejeição:</label>
-                <textarea id="justificativa" rows="4" placeholder="Digite o motivo da rejeição..." required></textarea>
-                <footer class="modal-actions">
-                    <button type="button" onclick="fecharModal()">Cancelar</button>
-                    <button type="submit" class="btn-confirmar-rejeicao">Confirmar Rejeição</button>
-                </footer>
-            </form>
-        </article>
-    </section>
-
-    <script>
-        async function aprovarEvento(eventoId) {
-            if (!confirm('Tem certeza que deseja aprovar este evento?')) return;
-            
-            try {
-                const response = await fetch(`/admin/eventos/${eventoId}/aprovar`, {
-                    method: 'POST'
-                });
-                
-                if (response.ok) {
-                    notify('Sucesso', 'Evento aprovado com sucesso!', 'success', 'right bottom');
-                    location.reload();
-                } else {
-                    notify('Erro', 'Erro ao aprovar evento', 'error', 'right bottom');
-                }
-            } catch (error) {
-                console.error('Erro:', error);
-                notify('Erro', 'Erro ao aprovar evento', 'error', 'right bottom');
-            }
-        }
-
-        function abrirModalRejeicao(eventoId) {
-            document.getElementById('eventoIdRejeicao').value = eventoId;
-            document.getElementById('modalRejeicao').style.display = 'flex';
-        }
-
-        function fecharModal() {
-            document.getElementById('modalRejeicao').style.display = 'none';
-            document.getElementById('justificativa').value = '';
-        }
-
-        document.getElementById('formRejeicao').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const eventoId = document.getElementById('eventoIdRejeicao').value;
-            const justificativa = document.getElementById('justificativa').value;
-            
-            if (!justificativa.trim()) {
-                notify('Erro', 'Justificativa é obrigatória', 'error', 'right bottom');
-                return;
-            }
-            
-            try {
-                const response = await fetch(`/admin/eventos/${eventoId}/rejeitar`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ justificativa })
-                });
-                
-                if (response.ok) {
-                    notify('Sucesso', 'Evento rejeitado com sucesso!', 'success', 'right bottom');
-                    fecharModal();
-                    location.reload();
-                } else {
-                    notify('Erro', 'Erro ao rejeitar evento', 'error', 'right bottom');
-                }
-            } catch (error) {
-                console.error('Erro:', error);
-                notify('Erro', 'Erro ao rejeitar evento', 'error', 'right bottom');
-            }
-        });
-
-        function notify(title, message, type, position) {
-            new Notify({
-                status: type,
-                title: title,
-                text: message,
-                effect: 'fade',
-                speed: 300,
-                showIcon: true,
-                showCloseButton: true,
-                autoclose: true,
-                autotimeout: 3000,
-                gap: 20,
-                distance: 20,
-                type: 1,
-                position: position
-            });
-        }
-    </script>
-
     <style>
-        .admin-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+        .eventos-container {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
         }
-
-        .evento-admin-card {
+        
+        .evento-card {
+            background: white;
             border: 1px solid #ddd;
             border-radius: 8px;
             padding: 20px;
-            margin-bottom: 20px;
-            background: white;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-
-        .evento-header h3 {
-            color: #2E7D32;
-            margin-bottom: 10px;
-        }
-
-        .evento-detalhes p {
-            margin: 8px 0;
-        }
-
-        .evento-imagem {
-            margin: 15px 0;
-            text-align: center;
-        }
-
-        .evento-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .btn-aprovar {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .btn-rejeitar {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 500px;
-        }
-
-        .modal-header {
+        
+        .evento-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
-
-        .close {
-            font-size: 24px;
-            cursor: pointer;
+        
+        .evento-header h3 {
+            margin: 0;
+            color: #333;
         }
-
-        #justificativa {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
+        
+        .status-badge {
+            padding: 4px 8px;
             border-radius: 4px;
-            margin: 10px 0;
-            resize: vertical;
+            font-size: 12px;
+            font-weight: bold;
         }
-
-        .modal-actions {
+        
+        .status-badge.pendente {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .evento-content p {
+            margin: 8px 0;
+            color: #666;
+        }
+        
+        .evento-imagem {
+            margin: 15px 0;
+        }
+        
+        .evento-imagem img {
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        .evento-actions {
+            margin-top: 15px;
             display: flex;
             gap: 10px;
-            justify-content: flex-end;
-            margin-top: 20px;
         }
-
-        .btn-confirmar-rejeicao {
-            background: #dc3545;
-            color: white;
-            border: none;
+        
+        .btn-aprovar, .btn-rejeitar {
             padding: 10px 20px;
-            border-radius: 5px;
+            border: none;
+            border-radius: 4px;
             cursor: pointer;
+            font-weight: bold;
         }
-
+        
+        .btn-aprovar {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-rejeitar {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-aprovar:hover {
+            background: #45a049;
+        }
+        
+        .btn-rejeitar:hover {
+            background: #da190b;
+        }
+        
         .no-eventos {
             text-align: center;
             padding: 40px;
             color: #666;
         }
+        
+        .sidebar li.active {
+            background-color: #4CAF50;
+            color: white;
+        }
     </style>
+
+    <script>
+        async function aprovarEvento(id) {
+            if (confirm('Tem certeza que deseja aprovar este evento?')) {
+                try {
+                    const response = await fetch(`/admin/eventos/${id}/aprovar`, {
+                        method: 'POST'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        alert(result.message);
+                        location.reload();
+                    } else {
+                        alert(result.message || 'Erro ao aprovar evento');
+                    }
+                } catch (error) {
+                    alert('Erro ao aprovar evento');
+                }
+            }
+        }
+        
+        async function rejeitarEvento(id) {
+            const justificativa = prompt('Digite a justificativa para rejeição:');
+            
+            if (justificativa) {
+                try {
+                    const response = await fetch(`/admin/eventos/${id}/rejeitar`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ justificativa })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        alert(result.message);
+                        location.reload();
+                    } else {
+                        alert(result.message || 'Erro ao rejeitar evento');
+                    }
+                } catch (error) {
+                    alert('Erro ao rejeitar evento');
+                }
+            }
+        }
+    </script>
 </body>
 </html>

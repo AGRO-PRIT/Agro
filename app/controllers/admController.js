@@ -35,7 +35,7 @@ const admController = {
       console.log("Relatórios (Ano):", relatoriosAno);
 
       // Renderizar view do admin
-      res.render('pages/admin/inicio', {
+      res.render('pages/admin/homeADM', {
         vendedoresStats,
         clientesStats,
         produtosStats,
@@ -183,6 +183,29 @@ const admController = {
     } catch (error) {
       console.error("Erro ao rejeitar evento:", error);
       res.status(500).json({ success: false, message: 'Erro ao rejeitar evento' });
+    }
+  },
+
+  // API para dados do dashboard
+  getDashboardData: async (req, res) => {
+    try {
+      const periodo = req.query.periodo || 'semana';
+      const vendedoresStats = await AdmModel.getVendedoresStats();
+      const clientesStats = await AdmModel.getClientesStats();
+      const produtosStats = await AdmModel.getProdutosStats();
+      const relatorios = await AdmModel.getRelatorios(periodo);
+      const denunciasStats = await AdmModel.getDenunciasStats();
+
+      res.json({
+        vendedoresStats,
+        clientesStats,
+        produtosStats,
+        relatorios,
+        denunciasStats
+      });
+    } catch (error) {
+      console.error("Erro ao buscar dados do dashboard:", error);
+      res.status(500).json({ error: 'Erro interno' });
     }
   }
 };

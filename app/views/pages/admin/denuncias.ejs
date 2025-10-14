@@ -1,58 +1,252 @@
-<h1>Gerenciar Denúncias</h1>
-    <a href="/admin/inicio">Voltar ao Painel Admin</a>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncias - AgroBox Admin</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/homeADM.css">
+</head>
 
-    <% if (denuncias.length === 0) { %>
-        <p>Nenhuma denúncia encontrada.</p>
-    <% } else { %>
-        <table class="denuncias-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Tipo</th>
-                    <th>Denunciante</th>
-                    <th>Alvo (Comentário)</th>
-                    <th>Comentário Denunciado</th>
-                    <th>Motivo</th>
-                    <th>Data</th>
-                    <th>Status</th>
-                    <th>Anotação Admin</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <% denuncias.forEach(denuncia => { %>
-                    <tr>
-                        <td><%= denuncia.id %></td>
-                        <td><%= denuncia.tipo %></td>
-                        <td><%= denuncia.nome_denunciante %></td>
-                        <td><%= denuncia.nome_alvo || 'N/A' %></td>
-                        <td><%= denuncia.comentario_alvo || 'N/A' %></td>
-                        <td><%= denuncia.motivo %></td>
-                        <td><%= new Date(denuncia.data_denuncia).toLocaleString('pt-BR') %></td>
-                        <td><%= denuncia.status === 'pendente' ? 'Pendente' : 'Resolvido' %></td>
-                        <td><%= denuncia.anotacao_admin || 'N/A' %></td>
-                        <td>
-                            <% if (denuncia.status === 'pendente') { %>
-                                <form action="/admin/denuncias/<%= denuncia.id %>/resolver" method="POST" style="display: inline;">
-                                    <label>
-                                        <input type="checkbox" name="acao_excluir_item" value="1"> Excluir Item
-                                    </label>
-                                    <label>
-                                        <input type="checkbox" name="acao_desativar_usuario" value="1"> Desativar Usuário
-                                    </label>
-                                    <label>
-                                        <textarea name="anotacao" placeholder="Anotação opcional (aparecerá após resolução)"></textarea>
-                                    </label>
-                                    <button type="submit">Resolver</button>
-                                </form>
-                            <% } else { %>
-                                <form action="/admin/denuncias/<%= denuncia.id %>/reabrir" method="POST" style="display: inline;">
-                                    <button type="submit">Reabrir</button>
-                                </form>
+<body>  
+    <!-- Barra Superior -->
+    <nav class="top-bar">
+        <section class="logo">
+            <img src="imagens/logo.png" alt="AgroBox Admin">
+            <strong>AGROBOX <b>ADMIN</b></strong>
+        </section>
+
+        <section class="search-bar">
+            <input type="text" placeholder="Busque pela AgroBox..">
+            <button class="search-btn">🔍</button>
+        </section>
+
+        <section class="top-icons">
+            <strong class="icon">🔔</strong>
+            <strong class="icon">👤 Minha Conta</strong>
+            <strong class="icon" onclick="window.location.href='/logout'">📤 Sair</strong>
+        </section>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <ul>
+            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
+            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
+            <li onclick="window.location.href='/admin/usuarios'"><strong class="icon">👥</strong> Usuários</li>
+            <li onclick="window.location.href='/admin/denuncias'" class="active"><strong class="icon">⚠️</strong> Denúncias</li>
+            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
+            <li onclick="window.location.href='/admin/eventos'"><strong class="icon">🗓️</strong> EVENTOS</li>
+            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
+        </ul>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <h1>Gerenciar Denúncias</h1>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filtrarDenuncias('todas')">Todas</button>
+            <button class="filter-btn" onclick="filtrarDenuncias('pendente')">Pendentes</button>
+            <button class="filter-btn" onclick="filtrarDenuncias('resolvido')">Resolvidas</button>
+        </div>
+
+        <div class="denuncias-container">
+            <% if (typeof denuncias !== 'undefined' && denuncias.length > 0) { %>
+                <% denuncias.forEach(function(denuncia) { %>
+                    <div class="denuncia-card" data-status="<%= denuncia.status %>">
+                        <div class="denuncia-header">
+                            <span class="tipo-badge <%= denuncia.tipo %>"><%= denuncia.tipo.toUpperCase() %></span>
+                            <span class="status-badge <%= denuncia.status %>"><%= denuncia.status.toUpperCase() %></span>
+                            <span class="data"><%= new Date(denuncia.data_denuncia).toLocaleDateString('pt-BR') %></span>
+                        </div>
+                        
+                        <div class="denuncia-content">
+                            <p><strong>Motivo:</strong> <%= denuncia.motivo %></p>
+                            <p><strong>Denunciante:</strong> <%= denuncia.nome_denunciante %></p>
+                            <% if (denuncia.nome_alvo) { %>
+                                <p><strong>Alvo:</strong> <%= denuncia.nome_alvo %></p>
                             <% } %>
-                        </td>
-                    </tr>
+                            <% if (denuncia.comentario_alvo) { %>
+                                <p><strong>Comentário:</strong> "<%= denuncia.comentario_alvo %>"</p>
+                            <% } %>
+                        </div>
+                        
+                        <% if (denuncia.status === 'pendente') { %>
+                            <div class="denuncia-actions">
+                                <button class="btn-resolver" onclick="resolverDenuncia(<%= denuncia.id %>)">Resolver</button>
+                                <button class="btn-detalhes" onclick="verDetalhes(<%= denuncia.id %>)">Ver Detalhes</button>
+                            </div>
+                        <% } else { %>
+                            <div class="denuncia-actions">
+                                <button class="btn-reabrir" onclick="reabrirDenuncia(<%= denuncia.id %>)">Reabrir</button>
+                                <% if (denuncia.anotacao_admin) { %>
+                                    <p class="anotacao"><strong>Anotação:</strong> <%= denuncia.anotacao_admin %></p>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
                 <% }); %>
-            </tbody>
-        </table>
-    <% } %>
+            <% } else { %>
+                <div class="no-denuncias">
+                    <p>Nenhuma denúncia encontrada.</p>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <style>
+        .filters {
+            margin: 20px 0;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .filter-btn.active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .denuncias-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .denuncia-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .denuncia-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .tipo-badge, .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .tipo-badge.produto { background: #ff9800; color: white; }
+        .tipo-badge.comentario { background: #2196f3; color: white; }
+        .tipo-badge.usuario { background: #9c27b0; color: white; }
+        .tipo-badge.evento { background: #4caf50; color: white; }
+        
+        .status-badge.pendente { background: #f44336; color: white; }
+        .status-badge.resolvido { background: #4caf50; color: white; }
+        
+        .denuncia-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-resolver, .btn-reabrir, .btn-detalhes {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-resolver { background: #4caf50; color: white; }
+        .btn-reabrir { background: #ff9800; color: white; }
+        .btn-detalhes { background: #2196f3; color: white; }
+        
+        .no-denuncias {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .anotacao {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .sidebar li.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+
+    <script>
+        function filtrarDenuncias(status) {
+            const cards = document.querySelectorAll('.denuncia-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (status === 'todas' || card.dataset.status === status) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        async function resolverDenuncia(id) {
+            const anotacao = prompt('Adicione uma anotação (opcional):');
+            
+            try {
+                const response = await fetch(`/admin/denuncias/${id}/resolver`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ anotacao })
+                });
+                
+                if (response.ok) {
+                    alert('Denúncia resolvida com sucesso!');
+                    location.reload();
+                } else {
+                    alert('Erro ao resolver denúncia');
+                }
+            } catch (error) {
+                alert('Erro ao resolver denúncia');
+            }
+        }
+        
+        async function reabrirDenuncia(id) {
+            if (confirm('Tem certeza que deseja reabrir esta denúncia?')) {
+                try {
+                    const response = await fetch(`/admin/denuncias/${id}/reabrir`, {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        alert('Denúncia reaberta com sucesso!');
+                        location.reload();
+                    } else {
+                        alert('Erro ao reabrir denúncia');
+                    }
+                } catch (error) {
+                    alert('Erro ao reabrir denúncia');
+                }
+            }
+        }
+        
+        function verDetalhes(id) {
+            // Implementar modal com mais detalhes
+            alert('Funcionalidade de detalhes será implementada');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - AgroBox Admin</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/homeADM.css">
+</head>
+
+<body>  
+    <!-- Barra Superior -->
+    <nav class="top-bar">
+        <section class="logo">
+            <img src="imagens/logo.png" alt="AgroBox Admin">
+            <strong>AGROBOX <b>ADMIN</b></strong>
+        </section>
+
+        <section class="search-bar">
+            <input type="text" placeholder="Busque pela AgroBox..">
+            <button class="search-btn">🔍</button>
+        </section>
+
+        <section class="top-icons">
+            <strong class="icon">🔔</strong>
+            <strong class="icon">👤 Minha Conta</strong>
+            <strong class="icon" onclick="window.location.href='/logout'">📤 Sair</strong>
+        </section>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <ul>
+            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
+            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
+            <li onclick="window.location.href='/admin/usuarios'" class="active"><strong class="icon">👥</strong> Usuários</li>
+            <li onclick="window.location.href='/admin/denuncias'"><strong class="icon">⚠️</strong> Denúncias</li>
+            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
+            <li onclick="window.location.href='/admin/eventos'"><strong class="icon">🗓️</strong> EVENTOS</li>
+            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
+        </ul>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <h1>Gerenciar Usuários</h1>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filtrarUsuarios('todos')">Todos</button>
+            <button class="filter-btn" onclick="filtrarUsuarios('vendedores')">Vendedores</button>
+            <button class="filter-btn" onclick="filtrarUsuarios('clientes')">Clientes</button>
+            <button class="filter-btn" onclick="filtrarUsuarios('ativos')">Ativos</button>
+            <button class="filter-btn" onclick="filtrarUsuarios('inativos')">Inativos</button>
+        </div>
+
+        <div class="usuarios-container">
+            <!-- Dados fictícios para demonstração -->
+            <div class="usuario-card" data-tipo="vendedor" data-status="ativo">
+                <div class="usuario-header">
+                    <span class="tipo-badge vendedor">VENDEDOR</span>
+                    <span class="status-badge ativo">ATIVO</span>
+                </div>
+                
+                <div class="usuario-content">
+                    <h3>João Silva</h3>
+                    <p><strong>Email:</strong> joao.silva@email.com</p>
+                    <p><strong>Telefone:</strong> (11) 99999-9999</p>
+                    <p><strong>Cadastro:</strong> 15/01/2024</p>
+                    <p><strong>Último acesso:</strong> Hoje</p>
+                </div>
+                
+                <div class="usuario-actions">
+                    <button class="btn-editar">Editar</button>
+                    <button class="btn-desativar">Desativar</button>
+                    <button class="btn-detalhes">Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="usuario-card" data-tipo="cliente" data-status="ativo">
+                <div class="usuario-header">
+                    <span class="tipo-badge cliente">CLIENTE</span>
+                    <span class="status-badge ativo">ATIVO</span>
+                </div>
+                
+                <div class="usuario-content">
+                    <h3>Maria Santos</h3>
+                    <p><strong>Email:</strong> maria.santos@email.com</p>
+                    <p><strong>Telefone:</strong> (11) 88888-8888</p>
+                    <p><strong>Cadastro:</strong> 20/01/2024</p>
+                    <p><strong>Último acesso:</strong> Ontem</p>
+                </div>
+                
+                <div class="usuario-actions">
+                    <button class="btn-editar">Editar</button>
+                    <button class="btn-desativar">Desativar</button>
+                    <button class="btn-detalhes">Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="usuario-card" data-tipo="vendedor" data-status="inativo">
+                <div class="usuario-header">
+                    <span class="tipo-badge vendedor">VENDEDOR</span>
+                    <span class="status-badge inativo">INATIVO</span>
+                </div>
+                
+                <div class="usuario-content">
+                    <h3>Pedro Costa</h3>
+                    <p><strong>Email:</strong> pedro.costa@email.com</p>
+                    <p><strong>Telefone:</strong> (11) 77777-7777</p>
+                    <p><strong>Cadastro:</strong> 10/01/2024</p>
+                    <p><strong>Último acesso:</strong> 5 dias atrás</p>
+                </div>
+                
+                <div class="usuario-actions">
+                    <button class="btn-editar">Editar</button>
+                    <button class="btn-ativar">Ativar</button>
+                    <button class="btn-detalhes">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .filters {
+            margin: 20px 0;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .filter-btn.active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .usuarios-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .usuario-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .usuario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .tipo-badge, .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .tipo-badge.vendedor { background: #2196f3; color: white; }
+        .tipo-badge.cliente { background: #9c27b0; color: white; }
+        
+        .status-badge.ativo { background: #4caf50; color: white; }
+        .status-badge.inativo { background: #f44336; color: white; }
+        
+        .usuario-content h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .usuario-content p {
+            margin: 5px 0;
+            color: #666;
+        }
+        
+        .usuario-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-editar, .btn-desativar, .btn-ativar, .btn-detalhes {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-editar { background: #ff9800; color: white; }
+        .btn-desativar { background: #f44336; color: white; }
+        .btn-ativar { background: #4caf50; color: white; }
+        .btn-detalhes { background: #2196f3; color: white; }
+        
+        .sidebar li.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+
+    <script>
+        function filtrarUsuarios(filtro) {
+            const cards = document.querySelectorAll('.usuario-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                let mostrar = false;
+                
+                switch(filtro) {
+                    case 'todos':
+                        mostrar = true;
+                        break;
+                    case 'vendedores':
+                        mostrar = card.dataset.tipo === 'vendedor';
+                        break;
+                    case 'clientes':
+                        mostrar = card.dataset.tipo === 'cliente';
+                        break;
+                    case 'ativos':
+                        mostrar = card.dataset.status === 'ativo';
+                        break;
+                    case 'inativos':
+                        mostrar = card.dataset.status === 'inativo';
+                        break;
+                }
+                
+                card.style.display = mostrar ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -10,7 +10,6 @@
 
 <body>  
 
-
     <!-- CONTEUDO -->
 
 <!-- Barra Superior -->
@@ -28,20 +27,20 @@
         <section class="top-icons">
             <strong class="icon">🔔</strong>
             <strong class="icon">👤 Minha Conta</strong>
-            <strong class="icon">📤 Sair</strong>
+            <strong class="icon" onclick="window.location.href='/logout'">📤 Sair</strong>
         </section>
     </nav>
 
     <!-- Menu Lateral -->
     <aside class="sidebar">
         <ul>
-            <li><strong class="icon">🏠</strong> Início</li>
-            <li><strong class="icon">📦</strong> Produtos</li>
-            <li><strong class="icon">👥</strong> Usuários</li>
-            <li><strong class="icon">⚠️</strong> Denúncias</li>
-            <li><strong class="icon">📊</strong> Relatórios</li>
-            <li><strong class="icon">🗓️</strong> EVENTOS</li>
-            <li><strong class="icon">⚙️</strong> Configurações</li>
+            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
+            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
+            <li onclick="window.location.href='/admin/usuarios'"><strong class="icon">👥</strong> Usuários</li>
+            <li onclick="window.location.href='/admin/denuncias'"><strong class="icon">⚠️</strong> Denúncias</li>
+            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
+            <li onclick="window.location.href='/admin/eventos'"><strong class="icon">🗓️</strong> EVENTOS</li>
+            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
         </ul>
     </aside>
 
@@ -54,67 +53,176 @@
             <!-- Usuários -->
             <section class="card">
                 <h3>Usuários</h3>
-                <p><b>👨‍🌾 Vendedores</b><br>
-                    Totais: 1.207.3482<br>
-                    Ativos: 6.036.741<br>
-                    Novos hoje: 3.018.370
+                <p><b>👨🌾 Vendedores</b><br>
+                    Totais: <span id="vendedores-total">1.247</span><br>
+                    Ativos: <span id="vendedores-ativos">856</span><br>
+                    Novos hoje: <span id="vendedores-novos">23</span>
                 </p>
-                <button>VER TODOS</button>
+                <button onclick="window.location.href='/admin/usuarios?tipo=vendedores'">VER TODOS</button>
 
-                <p><b>👩‍🌾 Consumidores</b><br>
-                    Totais: 1.207.3482<br>
-                    Ativos: 6.036.741<br>
-                    Novos hoje: 3.018.370
+                <p><b>👩🌾 Consumidores</b><br>
+                    Totais: <span id="clientes-total">3.482</span><br>
+                    Ativos: <span id="clientes-ativos">2.741</span><br>
+                    Novos hoje: <span id="clientes-novos">47</span>
                 </p>
-                <button>VER TODOS</button>
+                <button onclick="window.location.href='/admin/usuarios?tipo=clientes'">VER TODOS</button>
             </section>
 
             <!-- Produtos -->
             <section class="card">
                 <h3>Produtos</h3>
-                <p>📦 Produtos ativos: 90.413<br>
-                    Mais vendido: Maçãs Fuji<br>
-                    (500 vendas nas últimas horas)<br><br>
-                    Produtos que precisam de aprovação: 50
+                <p>📦 Produtos ativos: <span id="produtos-ativos">413</span><br>
+                    Mais vendido: <span id="produto-mais-vendido">Maçãs Fuji</span><br>
+                    (<span id="vendas-produto">127</span> vendas nas últimas 24h)<br><br>
                 </p>
-                <button>VER PRODUTOS</button>
-                <button>APROVAR NOVOS</button>
+                <button onclick="window.location.href='/admin/produtos'">VER PRODUTOS</button>
             </section>
 
             <!-- Relatórios -->
             <section class="card">
                 <h3>Relatórios</h3>
-                <p><b>Última semana ⏷</b><br>
-                    Faturamento: R$12.340,00<br>
-                    Pedidos realizados: 413<br>
-                    Reembolsos: R$310,00 (50 pedidos)<br>
-                    Taxas pagas à plataforma: R$810,00
+                <div class="periodo-selector">
+                    <select id="periodo-select" onchange="alterarPeriodo()">
+                        <option value="dia">Hoje</option>
+                        <option value="semana" selected>Última semana</option>
+                        <option value="mes">Último mês</option>
+                        <option value="ano">Último ano</option>
+                    </select>
+                </div>
+                <p>
+                    Faturamento: R$ <span id="faturamento">12.340,00</span><br>
+                    Pedidos realizados: <span id="qtd-pedidos">413</span><br>
+                    Reembolsos: R$ <span id="reembolsos">1.500,00</span> (32 pedidos)<br>
+                    Taxas pagas à plataforma: R$ <span id="taxas">750,00</span>
                 </p>
-                <button>RELATÓRIOS COMPLETOS</button>
-                <button>VER TRANSAÇÕES</button>
+                <button onclick="window.location.href='/admin/relatorios'">RELATÓRIOS COMPLETOS</button>
+                <button onclick="window.location.href='/admin/transacoes'">VER TRANSAÇÕES</button>
             </section>
 
             <!-- Denúncias -->
             <section class="card denuncias-card" id="denunciaHover">
                 <h3>Denúncias</h3>
-                <p>Denúncias ativas: 12<br>
-                    Produtos denunciados: 6<br>
-                    Denúncias em sistema: 04
+                <p>Denúncias ativas: <span id="denuncias-ativas">8</span><br>
+                    Produtos denunciados: <span id="produtos-denunciados">3</span><br>
+                    Denúncias em sistema: <span id="denuncias-sistema">5</span>
                 </p>
-                <button>VER DENÚNCIAS</button>
+                <button onclick="window.location.href='/admin/denuncias'">VER DENÚNCIAS</button>
 
                 <!-- Popup -->
                 <section class="popup" id="popupDenuncia">
                     <img src="imagens/user.jpg" alt="Usuário">
-                    <p class="nome">Amandaaaa</p>
+                    <p class="nome">Última denúncia</p>
                     <section class="barra"></section>
                 </section>
             </section>
         </section>
     </main>
 
+<style>
+.periodo-selector {
+    margin-bottom: 10px;
+}
+
+.periodo-selector select {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.periodo-selector select:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+</style>
+
 </body>
 </html>
 
 <!-- Script -->
 <script src="/js/ADMhome.js"></script>
+<script>
+// Carregar dados do dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    carregarDadosDashboard();
+});
+
+async function carregarDadosDashboard() {
+    try {
+        const response = await fetch('/api/admin/dashboard');
+        if (response.ok) {
+            const dados = await response.json();
+            
+            // Atualizar vendedores
+            if (dados.vendedoresStats) {
+                document.getElementById('vendedores-total').textContent = dados.vendedoresStats.total;
+                document.getElementById('vendedores-ativos').textContent = dados.vendedoresStats.ativos;
+                document.getElementById('vendedores-novos').textContent = dados.vendedoresStats.novosHoje;
+            }
+            
+            // Atualizar clientes
+            if (dados.clientesStats) {
+                document.getElementById('clientes-total').textContent = dados.clientesStats.total;
+                document.getElementById('clientes-ativos').textContent = dados.clientesStats.ativos;
+                document.getElementById('clientes-novos').textContent = dados.clientesStats.novosHoje;
+            }
+            
+            // Atualizar produtos
+            if (dados.produtosStats) {
+                document.getElementById('produtos-ativos').textContent = dados.produtosStats.ativos;
+                if (dados.produtosStats.maisVendido) {
+                    document.getElementById('produto-mais-vendido').textContent = dados.produtosStats.maisVendido.NomeProduto;
+                    document.getElementById('vendas-produto').textContent = dados.produtosStats.maisVendido.quantidadeVendida;
+                }
+            }
+            
+            // Atualizar relatórios
+            if (dados.relatorios) {
+                document.getElementById('faturamento').textContent = formatarMoeda(dados.relatorios.faturamento) || '12.340,00';
+                document.getElementById('qtd-pedidos').textContent = dados.relatorios.qtdPedidos || '413';
+                document.getElementById('reembolsos').textContent = formatarMoeda(dados.relatorios.reembolsos) || '1.500,00';
+                document.getElementById('taxas').textContent = formatarMoeda(dados.relatorios.taxas) || '750,00';
+            }
+            
+            // Atualizar denúncias
+            if (dados.denunciasStats) {
+                document.getElementById('denuncias-ativas').textContent = dados.denunciasStats.ativas;
+                document.getElementById('produtos-denunciados').textContent = dados.denunciasStats.produtos;
+                document.getElementById('denuncias-sistema').textContent = dados.denunciasStats.sistema;
+            }
+            
+        }
+    } catch (error) {
+        console.log('Usando dados fictícios devido ao erro:', error);
+        // Manter valores fictícios já definidos no HTML
+    }
+}
+
+function formatarMoeda(valor) {
+    if (!valor) return '0,00';
+    return parseFloat(valor).toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+async function alterarPeriodo() {
+    const periodo = document.getElementById('periodo-select').value;
+    try {
+        const response = await fetch(`/api/admin/dashboard?periodo=${periodo}`);
+        if (response.ok) {
+            const dados = await response.json();
+            if (dados.relatorios) {
+                document.getElementById('faturamento').textContent = formatarMoeda(dados.relatorios.faturamento) || '0,00';
+                document.getElementById('qtd-pedidos').textContent = dados.relatorios.qtdPedidos || '0';
+                document.getElementById('reembolsos').textContent = formatarMoeda(dados.relatorios.reembolsos) || '0,00';
+                document.getElementById('taxas').textContent = formatarMoeda(dados.relatorios.taxas) || '0,00';
+            }
+        }
+    } catch (error) {
+        console.log('Erro ao alterar período:', error);
+    }
+}
+</script>

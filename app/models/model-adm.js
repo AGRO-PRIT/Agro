@@ -14,6 +14,8 @@ const AdmModel = {
         LEFT JOIN Usuarios u ON v.UsuarioId = u.id
       `;
       const [rows] = await pool.query(query);
+      const result = rows[0];
+      
       return rows[0];
     } catch (error) {
       console.error("Erro ao buscar estatísticas de vendedores:", error);
@@ -33,6 +35,8 @@ const AdmModel = {
         LEFT JOIN Usuarios u ON c.UsuarioId = u.id
       `;
       const [rows] = await pool.query(query);
+      const result = rows[0];
+      
       return rows[0];
     } catch (error) {
       console.error("Erro ao buscar estatísticas de clientes:", error);
@@ -52,14 +56,12 @@ const AdmModel = {
       const queryMaisVendido = `
         SELECT
           p.NomeProduto,
-          v.NomeFantasia as NomeVendedor,
           SUM(pi.quantidade) as quantidadeVendida
         FROM Pedido_itens pi
         JOIN Produtos p ON pi.produto_id = p.id
-        JOIN Vendedores v ON pi.vendedor_id = v.id
         JOIN Pedidos ped ON pi.pedido_id = ped.id
         WHERE ped.data_pedido >= DATE_SUB(NOW(), INTERVAL 24 HOUR)
-        GROUP BY p.id, v.id
+        GROUP BY p.id
         ORDER BY quantidadeVendida DESC
         LIMIT 1
       `;
@@ -116,6 +118,24 @@ const AdmModel = {
       };
     } catch (error) {
       console.error("Erro ao buscar relatórios:", error);
+      throw error;
+    }
+  },
+
+  // Estatísticas de denúncias
+  getDenunciasStats: async () => {
+    try {
+      const query = `
+        SELECT
+          COUNT(CASE WHEN status = 'pendente' THEN 1 END) as ativas,
+          COUNT(CASE WHEN tipo = 'produto' AND status = 'pendente' THEN 1 END) as produtos,
+          COUNT(*) as sistema
+        FROM Denuncias
+      `;
+      const [rows] = await pool.query(query);
+      return rows[0];
+    } catch (error) {
+      console.error("Erro ao buscar estatísticas de denúncias:", error);
       throw error;
     }
   }
