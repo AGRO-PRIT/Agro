@@ -26,12 +26,12 @@
     <section class=" BuscaEventos">
 
         <section class="barradepesquisaE">
-            <form action="/Eventos" method="GET" class="search-form">
+            <form action="/eventos" method="GET" class="search-form">
                 <article class="search-container">
                     <input type="text" name="search" class="barra-texto-pesquisaE"
                         id="searchInput" autocomplete="off"
-                        placeholder="Buscar eventos"
-                        value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                        placeholder="Buscar eventos por nome, local, data ou digite 'gratis' para eventos gratuitos"
+                        value="<%= typeof eventSearchQuery !== 'undefined' ? eventSearchQuery : '' %>"
                     >
                     <ul id="suggestions" class="suggestions-list"></ul>
                 </article>
@@ -50,7 +50,7 @@
               <section class="modal-content-Evento">
 
                 <p class="close">&times;</p>
-                <form id="novoEventoForm" class="novoEventoForm">
+                <form id="novoEventoForm" class="novoEventoForm" action="/eventos/criar" method="POST" enctype="multipart/form-data">
 
                 <article class="EventoFlex">
                   <label for="nomeEvento">Nome do Evento</label>  <br>
@@ -112,7 +112,15 @@
     </section>
 
         <article class="title-area">
-          <h2 class="section-titleE" id="tituloEventos">EVENTOS EM DESTAQUE</h2>
+          <% if (typeof eventSearchQuery !== 'undefined' && eventSearchQuery && eventSearchQuery.trim() !== '') { %>
+            <h2 class="section-titleE" id="tituloEventos">RESULTADOS DA PESQUISA</h2>
+            <p style="color: #666; font-size: 1.1em; margin-top: 10px;">
+              Mostrando resultados para: "<strong><%= eventSearchQuery %></strong>"
+              <a href="/eventos" style="color: var(--corprincipal); text-decoration: underline; margin-left: 15px;">← Ver todos os eventos</a>
+            </p>
+          <% } else { %>
+            <h2 class="section-titleE" id="tituloEventos">EVENTOS EM DESTAQUE</h2>
+          <% } %>
           <p id="btnVoltarEV" style="display:none; cursor:pointer;" aria-hidden="true">← Voltar</p>
         </article>
 
@@ -144,7 +152,15 @@
               </article>
             <% }); %>
           <% } else { %>
-            <p style="text-align: center; color: #666; margin: 40px 0;">Nenhum evento disponível no momento.</p>
+            <% if (typeof eventSearchQuery !== 'undefined' && eventSearchQuery && eventSearchQuery.trim() !== '') { %>
+              <p style="text-align: center; color: #666; margin: 40px 0; font-size: 1.2em;">
+                Nenhum evento encontrado para "<strong><%= eventSearchQuery %></strong>".
+                <br><br>
+                <a href="/eventos" style="color: var(--corprincipal); text-decoration: underline;">Ver todos os eventos</a>
+              </p>
+            <% } else { %>
+              <p style="text-align: center; color: #666; margin: 40px 0;">Nenhum evento disponível no momento.</p>
+            <% } %>
           <% } %>
         </section>
 
@@ -171,6 +187,7 @@
 <script src="js/formularioEvento.js"> </script>
 <script src="js/meusEventos.js"> </script>
 <script src="js/favoritos.js"> </script>
+<script src="js/pesquisaEventos.js"> </script>
     
 <script>
 document.addEventListener('DOMContentLoaded', function() {

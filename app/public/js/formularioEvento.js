@@ -96,7 +96,7 @@ document.getElementById('novoEventoForm').addEventListener('submit', async funct
     }
 
     try {
-        const response = await fetch('/eventos', {
+        const response = await fetch('/eventos/criar', {
             method: 'POST',
             body: formData
         });

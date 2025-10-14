@@ -838,8 +838,9 @@ router.post('/denunciar/usuario/:id', denunciaController.submeterDenunciaUsuario
 
 // Eventos
 router.get('/eventos', eventoController.listarEventosPublicos);
+router.post('/eventos', eventoController.listarEventosPublicos);
 router.get('/evento/:id', eventoController.exibirDetalhesEvento);
-router.post('/eventos', verificarVendedor, eventoController.criarEvento);
+router.post('/eventos/criar', verificarVendedor, eventoController.criarEvento);
 router.get('/contaVendedor/eventos', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/eventosVendedor', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/meus-eventos', verificarVendedor, (req, res) => res.redirect('/eventosVendedor'));

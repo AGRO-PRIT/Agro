@@ -164,11 +164,27 @@ exports.rejeitarEvento = async (req, res) => {
 // Listar eventos públicos (aprovados)
 exports.listarEventosPublicos = async (req, res) => {
   try {
-    const eventos = await EventoModel.listarAprovados();
-    res.render('pages/eventos', { eventos, usuario: req.session.usuario });
+    const termoPesquisa = req.query.search;
+    let eventos;
+    
+    if (termoPesquisa && termoPesquisa.trim() !== '') {
+      eventos = await EventoModel.pesquisar(termoPesquisa.trim());
+    } else {
+      eventos = await EventoModel.listarAprovados();
+    }
+    
+    res.render('pages/eventos', { 
+      eventos, 
+      usuario: req.session.usuario,
+      eventSearchQuery: termoPesquisa || ''
+    });
   } catch (error) {
     console.error("Erro ao listar eventos públicos:", error);
-    res.render('pages/eventos', { eventos: [], usuario: req.session.usuario });
+    res.render('pages/eventos', { 
+      eventos: [], 
+      usuario: req.session.usuario,
+      eventSearchQuery: req.query.search || ''
+    });
   }
 };
 

@@ -176,6 +176,34 @@ const EventoModel = {
     }
   },
 
+  // Pesquisar eventos aprovados
+  pesquisar: async (termoPesquisa) => {
+    try {
+      const termo = `%${termoPesquisa}%`;
+      const query = `
+        SELECT e.*, u.NomeCompleto
+        FROM Eventos e
+        JOIN Usuarios u ON e.UsuarioId = u.id
+        WHERE e.status = 'aprovado_pago' 
+        AND (e.data_fim_anuncio IS NULL OR e.data_fim_anuncio > NOW())
+        AND (
+          LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(e.NomeEvento, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c')) LIKE LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c'))
+          OR LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(e.DescricaoEvento, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c')) LIKE LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c'))
+          OR LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(e.local, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c')) LIKE LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c'))
+          OR DATE_FORMAT(e.data_evento, '%d/%m/%Y') LIKE ?
+          OR (LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c')) = 'gratis' AND e.ValorEvento = 0)
+          OR (LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?, 'ã', 'a'), 'á', 'a'), 'à', 'a'), 'â', 'a'), 'ç', 'c')) = 'gratuito' AND e.ValorEvento = 0)
+        )
+        ORDER BY e.data_aprovacao DESC
+      `;
+      const [rows] = await pool.query(query, [termo, termo, termo, termo, termoPesquisa, termoPesquisa]);
+      return rows;
+    } catch (error) {
+      console.error("Erro ao pesquisar eventos:", error);
+      throw error;
+    }
+  },
+
 
 };
 
