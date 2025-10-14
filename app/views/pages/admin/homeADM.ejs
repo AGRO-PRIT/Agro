@@ -92,7 +92,7 @@
                 <p>
                     Faturamento: R$ <span id="faturamento">12.340,00</span><br>
                     Pedidos realizados: <span id="qtd-pedidos">413</span><br>
-                    Reembolsos: R$ <span id="reembolsos">1.500,00</span> (32 pedidos)<br>
+                    Reembolsos: R$ <span id="reembolsos">0,00</span> (0 pedidos)<br>
                     Taxas pagas à plataforma: R$ <span id="taxas">750,00</span>
                 </p>
                 <button onclick="window.location.href='/admin/relatorios'">RELATÓRIOS COMPLETOS</button>
@@ -182,7 +182,7 @@ async function carregarDadosDashboard() {
             if (dados.relatorios) {
                 document.getElementById('faturamento').textContent = formatarMoeda(dados.relatorios.faturamento) || '12.340,00';
                 document.getElementById('qtd-pedidos').textContent = dados.relatorios.qtdPedidos || '413';
-                document.getElementById('reembolsos').textContent = formatarMoeda(dados.relatorios.reembolsos) || '1.500,00';
+                document.getElementById('reembolsos').textContent = formatarMoeda(dados.relatorios.reembolsos) || '0,00';
                 document.getElementById('taxas').textContent = formatarMoeda(dados.relatorios.taxas) || '750,00';
             }
             

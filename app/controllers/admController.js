@@ -4,6 +4,7 @@ const ProdutoModel = require("../models/model-produto");
 const AvaliacaoModel = require("../models/model-avaliacao");
 const EventoModel = require("../models/model-evento");
 const pool = require("../../config/pool-conexoes");
+const bcrypt = require('bcrypt');
 
 const admController = {
   inicio: async (req, res) => {
@@ -141,6 +142,90 @@ const admController = {
     }
   },
 
+  // Ver detalhes da denúncia
+  verDetalhesDenuncia: async (req, res) => {
+    try {
+      const { id } = req.params;
+      const denuncia = await DenunciaModel.buscarDetalhesCompletos(id);
+      
+      if (!denuncia) {
+        return res.status(404).render('pages/admin/denuncias', {
+          denuncias: [],
+          erro: 'Denúncia não encontrada.'
+        });
+      }
+
+      res.render('pages/admin/detalhes-denuncia', { denuncia });
+    } catch (error) {
+      console.error("Erro ao buscar detalhes da denúncia:", error);
+      res.status(500).send("Erro interno");
+    }
+  },
+
+  // Excluir item denunciado
+  excluirItemDenunciado: async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { tipo, itemId } = req.body;
+
+      if (tipo === 'comentario') {
+        await AvaliacaoModel.apagarAvaliacao(itemId);
+      } else if (tipo === 'produto') {
+        await ProdutoModel.deletarProduto(itemId);
+      } else if (tipo === 'evento') {
+        await pool.query("DELETE FROM Eventos WHERE id = ?", [itemId]);
+      }
+
+      res.json({ success: true, message: `${tipo.charAt(0).toUpperCase() + tipo.slice(1)} excluído com sucesso.` });
+    } catch (error) {
+      console.error("Erro ao excluir item:", error);
+      res.status(500).json({ success: false, message: 'Erro interno ao excluir item.' });
+    }
+  },
+
+  // Desativar usuário relacionado à denúncia
+  desativarUsuarioDenunciado: async (req, res) => {
+    try {
+      const { id } = req.params;
+      const denuncia = await DenunciaModel.buscarPorId(id);
+      
+      if (!denuncia) {
+        return res.status(404).json({ success: false, message: 'Denúncia não encontrada.' });
+      }
+
+      let usuarioId = null;
+      
+      if (denuncia.tipo === 'comentario') {
+        const avaliacao = await AvaliacaoModel.buscarPorId(denuncia.id_item);
+        if (avaliacao) {
+          const cliente = await pool.query("SELECT UsuarioId FROM Cliente WHERE id = ?", [avaliacao.ClienteId]);
+          usuarioId = cliente[0][0].UsuarioId;
+        }
+      } else if (denuncia.tipo === 'produto') {
+        const produto = await ProdutoModel.buscarPorId(denuncia.id_item);
+        if (produto) {
+          const vendedor = await pool.query("SELECT UsuarioId FROM Vendedores WHERE id = ?", [produto.VendedorId]);
+          usuarioId = vendedor[0][0].UsuarioId;
+        }
+      } else if (denuncia.tipo === 'evento') {
+        const evento = await pool.query("SELECT UsuarioId FROM Eventos WHERE id = ?", [denuncia.id_item]);
+        usuarioId = evento[0][0].UsuarioId;
+      } else if (denuncia.tipo === 'usuario') {
+        usuarioId = denuncia.id_item;
+      }
+
+      if (usuarioId) {
+        await pool.query("UPDATE Usuarios SET Ativo = 0 WHERE id = ?", [usuarioId]);
+        res.json({ success: true, message: 'Usuário desativado com sucesso.' });
+      } else {
+        res.status(404).json({ success: false, message: 'Usuário não encontrado.' });
+      }
+    } catch (error) {
+      console.error("Erro ao desativar usuário:", error);
+      res.status(500).json({ success: false, message: 'Erro interno ao desativar usuário.' });
+    }
+  },
+
   // Listar eventos pendentes para aprovação
   listarEventosPendentes: async (req, res) => {
     try {
@@ -206,6 +291,68 @@ const admController = {
     } catch (error) {
       console.error("Erro ao buscar dados do dashboard:", error);
       res.status(500).json({ error: 'Erro interno' });
+    }
+  },
+
+  // Exibir página de login do admin
+  exibirLogin: (req, res) => {
+    res.render('pages/admin/loginADM', {
+      dados: {},
+      erros: [],
+      sucesso: null
+    });
+  },
+
+  // Autenticar admin
+  autenticarAdmin: async (req, res) => {
+    const { email, senha } = req.body;
+    
+    try {
+      const admin = await AdmModel.buscarPorEmail(email);
+      
+      if (!admin) {
+        return res.render('pages/admin/loginADM', {
+          dados: { email },
+          erros: [{ msg: 'Email ou senha inválidos' }],
+          sucesso: null
+        });
+      }
+      
+      const senhaValida = await bcrypt.compare(senha, admin.senha);
+      
+      if (!senhaValida) {
+        return res.render('pages/admin/loginADM', {
+          dados: { email },
+          erros: [{ msg: 'Email ou senha inválidos' }],
+          sucesso: null
+        });
+      }
+      
+      if (!admin.ativo) {
+        return res.render('pages/admin/loginADM', {
+          dados: { email },
+          erros: [{ msg: 'Conta de administrador desativada' }],
+          sucesso: null
+        });
+      }
+      
+      // Criar sessão do admin
+      req.session.admin = {
+        id: admin.id,
+        email: admin.email,
+        nome: admin.nome,
+        isAdmin: true
+      };
+      
+      res.redirect('/homeADM');
+      
+    } catch (error) {
+      console.error('Erro na autenticação do admin:', error);
+      res.render('pages/admin/loginADM', {
+        dados: { email },
+        erros: [{ msg: 'Erro interno do servidor' }],
+        sucesso: null
+      });
     }
   }
 };

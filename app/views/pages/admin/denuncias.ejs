@@ -80,6 +80,7 @@
                         <% } else { %>
                             <div class="denuncia-actions">
                                 <button class="btn-reabrir" onclick="reabrirDenuncia(<%= denuncia.id %>)">Reabrir</button>
+                                <button class="btn-detalhes" onclick="verDetalhes(<%= denuncia.id %>)">Ver Detalhes</button>
                                 <% if (denuncia.anotacao_admin) { %>
                                     <p class="anotacao"><strong>Anotação:</strong> <%= denuncia.anotacao_admin %></p>
                                 <% } %>
@@ -244,8 +245,7 @@
         }
         
         function verDetalhes(id) {
-            // Implementar modal com mais detalhes
-            alert('Funcionalidade de detalhes será implementada');
+            window.location.href = `/admin/denuncias/${id}/detalhes`;
         }
     </script>
 </body>

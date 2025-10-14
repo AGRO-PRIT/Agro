@@ -138,6 +138,18 @@ const AdmModel = {
       console.error("Erro ao buscar estatísticas de denúncias:", error);
       throw error;
     }
+  },
+
+  // Buscar admin por email
+  buscarPorEmail: async (email) => {
+    try {
+      const query = "SELECT * FROM Admin WHERE email = ?";
+      const [rows] = await pool.query(query, [email]);
+      return rows[0];
+    } catch (error) {
+      console.error("Erro ao buscar admin por email:", error);
+      throw error;
+    }
   }
 };
 

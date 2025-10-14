@@ -82,6 +82,63 @@ const DenunciaModel = {
       console.error("Erro ao reabrir denúncia:", error);
       throw error;
     }
+  },
+
+  // Buscar detalhes completos da denúncia
+  buscarDetalhesCompletos: async (id) => {
+    try {
+      const query = `
+        SELECT
+          d.*,
+          u.NomeCompleto as nome_denunciante,
+          u.Email as email_denunciante,
+          u.Celular as celular_denunciante,
+          CASE
+            WHEN d.tipo = 'comentario' THEN (
+              SELECT CONCAT(u2.NomeCompleto, ' (', u2.Email, ')') 
+              FROM avaliacoes av 
+              JOIN cliente c ON av.ClienteId = c.id 
+              JOIN usuarios u2 ON c.UsuarioId = u2.id 
+              WHERE av.id = d.id_item
+            )
+            WHEN d.tipo = 'produto' THEN (
+              SELECT CONCAT(p.NomeProduto, ' - Vendedor: ', u3.NomeCompleto)
+              FROM produtos p 
+              JOIN vendedores v ON p.VendedorId = v.id 
+              JOIN usuarios u3 ON v.UsuarioId = u3.id 
+              WHERE p.id = d.id_item
+            )
+            WHEN d.tipo = 'evento' THEN (
+              SELECT CONCAT(e.NomeEvento, ' - Criador: ', u4.NomeCompleto)
+              FROM eventos e 
+              JOIN usuarios u4 ON e.UsuarioId = u4.id 
+              WHERE e.id = d.id_item
+            )
+            WHEN d.tipo = 'usuario' THEN (
+              SELECT CONCAT(u5.NomeCompleto, ' (', u5.Email, ')')
+              FROM usuarios u5 
+              WHERE u5.id = d.id_item
+            )
+            ELSE 'N/A'
+          END as detalhes_alvo,
+          CASE
+            WHEN d.tipo = 'comentario' THEN (
+              SELECT av.Comentario 
+              FROM avaliacoes av 
+              WHERE av.id = d.id_item
+            )
+            ELSE NULL
+          END as comentario_alvo
+        FROM Denuncias d
+        JOIN Usuarios u ON d.usuario_denunciante = u.id
+        WHERE d.id = ?
+      `;
+      const [rows] = await pool.query(query, [id]);
+      return rows[0];
+    } catch (error) {
+      console.error("Erro ao buscar detalhes completos da denúncia:", error);
+      throw error;
+    }
   }
 };
 

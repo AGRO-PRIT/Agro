@@ -354,7 +354,7 @@ router.get('/vendedor', function(req, res) {
 
 
 /* Home */
-router.get('/homeADM', admController.inicio);
+router.get('/homeADM', verificarAdmin, admController.inicio);
 
 /* Ganhos */
 router.get('/ganhosV', function(req, res) {
@@ -819,31 +819,46 @@ function verificarLogado(req, res, next) {
     res.redirect("/login");
 }
 
+// Middleware para verificar se admin está logado
+function verificarAdmin(req, res, next) {
+    if (req.session.admin && req.session.admin.isAdmin) {
+        return next();
+    }
+    res.redirect("/admin/login");
+}
+
+// Admin login routes
+router.get('/admin/login', admController.exibirLogin);
+router.post('/admin/login', admController.autenticarAdmin);
+
 // Admin routes
-router.get('/admin/inicio', verificarLogado, admController.inicio);
-router.get('/admin/denuncias', verificarLogado, admController.listarDenuncias);
-router.post('/admin/denuncias/:id/resolver', verificarLogado, admController.resolverDenuncia);
-router.post('/admin/denuncias/:id/reabrir', verificarLogado, admController.reabrirDenuncia);
-router.get('/api/admin/dashboard', admController.getDashboardData);
+router.get('/admin/inicio', verificarAdmin, admController.inicio);
+router.get('/admin/denuncias', verificarAdmin, admController.listarDenuncias);
+router.get('/admin/denuncias/:id/detalhes', verificarAdmin, admController.verDetalhesDenuncia);
+router.post('/admin/denuncias/:id/resolver', verificarAdmin, admController.resolverDenuncia);
+router.post('/admin/denuncias/:id/reabrir', verificarAdmin, admController.reabrirDenuncia);
+router.post('/admin/denuncias/:id/excluir-item', verificarAdmin, admController.excluirItemDenunciado);
+router.post('/admin/denuncias/:id/desativar-usuario', verificarAdmin, admController.desativarUsuarioDenunciado);
+router.get('/api/admin/dashboard', verificarAdmin, admController.getDashboardData);
 
 // Páginas básicas do admin
-router.get('/admin/usuarios', (req, res) => {
+router.get('/admin/usuarios', verificarAdmin, (req, res) => {
     res.render('pages/admin/usuarios');
 });
 
-router.get('/admin/produtos', (req, res) => {
+router.get('/admin/produtos', verificarAdmin, (req, res) => {
     res.render('pages/admin/usuarios'); // Temporário - usar mesma página
 });
 
-router.get('/admin/relatorios', (req, res) => {
+router.get('/admin/relatorios', verificarAdmin, (req, res) => {
     res.render('pages/admin/usuarios'); // Temporário - usar mesma página
 });
 
-router.get('/admin/transacoes', (req, res) => {
+router.get('/admin/transacoes', verificarAdmin, (req, res) => {
     res.render('pages/admin/usuarios'); // Temporário - usar mesma página
 });
 
-router.get('/admin/configuracoes', (req, res) => {
+router.get('/admin/configuracoes', verificarAdmin, (req, res) => {
     res.render('pages/admin/usuarios'); // Temporário - usar mesma página
 });
 
