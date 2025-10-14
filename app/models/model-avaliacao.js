@@ -7,7 +7,7 @@ const AvaliacaoModel = {
     const query = `
       SELECT 
         a.id, a.ClienteId, a.ProdutoId, a.Nota, a.Comentario, a.DataAvaliacao,
-        u.NomeCompleto as NomeCliente,
+        p.NomeUsuario as NomeCliente,
         p.ImgPathPerfil as FotoCliente,
         DATE_FORMAT(a.DataAvaliacao, '%d/%m/%Y') as DataFormatada
       FROM Avaliacoes a
@@ -37,7 +37,7 @@ const AvaliacaoModel = {
     const query = `
       SELECT 
         a.id, a.ClienteId, a.ProdutoId, a.Nota, a.Comentario, a.DataAvaliacao,
-        u.NomeCompleto as NomeCliente,
+        p.NomeUsuario as NomeCliente,
         p.ImgPathPerfil as FotoCliente,
         DATE_FORMAT(a.DataAvaliacao, '%d/%m/%Y') as DataFormatada,
         pr.NomeProduto as NomeProduto,

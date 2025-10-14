@@ -55,12 +55,18 @@ const perfilController = {
                     nomeArquivo = req.file.filename;
                 }
 
+                        // Atualizar perfil
                 await PerfilModel.criarOuAtualizar({
                     UsuarioId: usuarioId,
                     NomeUsuario: nomeUsuario,
                     Descricao: descricao,
                     ImgPathPerfil: nomeArquivo
                 });
+
+                // Atualizar a sessão com o novo nome do perfil
+                if (nomeUsuario && nomeUsuario.trim()) {
+                    req.session.usuario.nomeExibicao = nomeUsuario;
+                }
 
                 res.json({ 
                     success: true, 

@@ -101,6 +101,16 @@ module.exports = {
                 UsuarioId: usuarioId,
                 CPF: cpf
             });
+            
+            // Criar perfil com o primeiro nome
+            const PerfilModel = require('../models/model-perfil');
+            const primeiroNome = nome_completo.trim().split(' ')[0];
+            await PerfilModel.criarOuAtualizar({
+                UsuarioId: usuarioId,
+                NomeUsuario: primeiroNome,
+                Descricao: null,
+                ImgPathPerfil: null
+            });
         } catch (error) {
             
             await UsuarioModel.remover(usuarioId);
@@ -310,10 +320,15 @@ if (emailVerificado !== 1) {
       }
 
       
+      // Buscar nome do perfil
+      const PerfilModel = require('../models/model-perfil');
+      const perfil = await PerfilModel.buscarPorUsuarioId(usuario.id);
+      
       req.session.usuario = {
         id: usuario.id,
         email: usuario.Email,
         nome: usuario.NomeCompleto,
+        nomeExibicao: perfil?.NomeUsuario || usuario.NomeCompleto.split(' ')[0],
         isCliente: true,
          isVendedor: false, 
         clienteId: cliente.id
