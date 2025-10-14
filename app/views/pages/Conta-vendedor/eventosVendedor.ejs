@@ -23,6 +23,7 @@
             <button class="tab-btn" onclick="mostrarTab('pendentes')">Pendentes</button>
             <button class="tab-btn" onclick="mostrarTab('aguardando-pagamento')">Aguardando Pagamento</button>
             <button class="tab-btn" onclick="mostrarTab('publicados')">Publicados</button>
+            <button class="tab-btn" onclick="mostrarTab('favoritos')">Favoritos</button>
         </nav>
 
         <section id="eventos-container">
@@ -80,6 +81,13 @@
                 </section>
             <% } %>
         </section>
+
+        <!-- Container para eventos favoritos -->
+        <section id="favoritos-container" style="display: none;">
+            <div class="loading-favoritos" style="text-align: center; padding: 20px;">
+                Carregando favoritos...
+            </div>
+        </section>
     </main>
 
     <%- include('../../partials/footer'); %>
@@ -114,10 +122,27 @@
                     case 'publicados':
                         mostrar = status === 'aprovado_pago';
                         break;
+                    case 'favoritos':
+                        // Esconder todos os eventos próprios e mostrar container de favoritos
+                        mostrar = false;
+                        break;
                 }
                 
                 evento.style.display = mostrar ? 'block' : 'none';
             });
+            
+            // Controlar visibilidade dos containers
+            const eventosContainer = document.getElementById('eventos-container');
+            const favoritosContainer = document.getElementById('favoritos-container');
+            
+            if (tab === 'favoritos') {
+                eventosContainer.style.display = 'none';
+                favoritosContainer.style.display = 'block';
+                carregarFavoritos();
+            } else {
+                eventosContainer.style.display = 'block';
+                favoritosContainer.style.display = 'none';
+            }
         }
 
         async function pagarEvento(eventoId) {
@@ -141,6 +166,49 @@
             } catch (error) {
                 console.error('Erro:', error);
                 notify('Erro', 'Erro ao processar pagamento. Tente novamente.', 'error', 'right bottom');
+            }
+        }
+
+        // Função para carregar eventos favoritos
+        async function carregarFavoritos() {
+            const container = document.getElementById('favoritos-container');
+            
+            try {
+                const response = await fetch('/api/favoritos');
+                const data = await response.json();
+                
+                if (data.success && data.favoritos.length > 0) {
+                    container.innerHTML = data.favoritos.map(evento => `
+                        <article class="evento-card">
+                            <figure class="evento-imagem">
+                                <img src="/imagens/eventos/${evento.ImgPathEvento || 'sem-imagem.jpg'}" alt="${evento.NomeEvento}">
+                            </figure>
+                            <section class="evento-info">
+                                <h3>${evento.NomeEvento}</h3>
+                                <p><strong>Data:</strong> ${new Date(evento.data_evento).toLocaleDateString('pt-BR')}</p>
+                                <p><strong>Local:</strong> ${evento.local}</p>
+                                <p><strong>Descrição:</strong> ${evento.DescricaoEvento}</p>
+                                <p><strong>Valor:</strong> R$ ${parseFloat(evento.ValorEvento || 0).toFixed(2).replace('.', ',')}</p>
+                            </section>
+                            <footer class="evento-actions">
+                                <a href="/evento2/${evento.id}" class="btn-ver-evento">Ver Evento</a>
+                            </footer>
+                        </article>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <section class="no-eventos">
+                            <p>Você ainda não favoritou nenhum evento.</p>
+                        </section>
+                    `;
+                }
+            } catch (error) {
+                console.error('Erro ao carregar favoritos:', error);
+                container.innerHTML = `
+                    <section class="no-eventos">
+                        <p>Erro ao carregar favoritos. Tente novamente.</p>
+                    </section>
+                `;
             }
         }
 
@@ -312,7 +380,20 @@
         .status-aprovado_pago {
             background: #D4EDDA;
             color: #155724;
-        }er {
+        }
+        
+        .btn-ver-evento {
+            display: inline-block;
+            background: #2E7D32;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .btn-ver-evento:hover {
             background: #1B5E20;
         }
 

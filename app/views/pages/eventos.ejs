@@ -119,8 +119,8 @@
         <section class="featured-events-boxes" id="eventosContainer">
           <% if (eventos && eventos.length > 0) { %>
             <% eventos.slice(0, 3).forEach(evento => { %>
-              <article class="event-box">
-                <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
+              <article class="event-box" data-evento-id="<%= evento.id %>">
+                <button class="save-heart heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
                 <a href="evento/<%= evento.id %>">
                   <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-image">
                   <h3 class="event-titleT"><%= evento.NomeEvento %></h3>
@@ -170,6 +170,7 @@
 <script src="js/cropperUtils.js"> </script>
 <script src="js/formularioEvento.js"> </script>
 <script src="js/meusEventos.js"> </script>
+<script src="js/favoritos.js"> </script>
     
 <script>
 document.addEventListener('DOMContentLoaded', function() {

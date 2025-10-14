@@ -1,8 +1,8 @@
 <main class="events-container1">
   <% if (eventos && eventos.length > 0) { %>
     <% eventos.forEach(evento => { %>
-      <section class="event-box1">
-        <button class="save-heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
+      <section class="event-box1" data-evento-id="<%= evento.id %>">
+        <button class="save-heart heart" onclick="toggleSaveEvent(this)" aria-label="Salvar evento"></button>
         <a href="/evento2/<%= evento.id %>">
           <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-images">
           <h3 class="event-title"><%= evento.NomeEvento %></h3>

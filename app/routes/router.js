@@ -854,7 +854,7 @@ router.post('/evento/criar-preferencia-pagamento', verificarVendedor, eventoCont
 router.get('/evento-pagamento-feedback', eventoController.feedbackPagamentoEvento);
 
 // Rota para servir imagem do evento
-router.get('/imagem-evento/:filename', (req, res) => {
+router.get('/imagens/eventos/:filename', (req, res) => {
   const filename = req.params.filename;
   const filePath = path.join(__dirname, '../public/imagens/eventos', filename);
 
@@ -871,6 +871,11 @@ router.get('/imagem-evento/:filename', (req, res) => {
     }
   }
 });
+
+// Rotas para favoritos de eventos
+router.post('/evento/:id/favorito', eventoController.toggleFavorito);
+router.get('/api/favoritos', eventoController.listarFavoritos);
+router.post('/api/favoritos/verificar', eventoController.verificarFavoritos);
 
 module.exports = router;
 

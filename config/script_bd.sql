@@ -219,3 +219,20 @@ INSERT INTO Categorias (TituloCategoria) VALUES
 ('Raízes'),
 ('Bebidas Naturais'),
 ('Produtos Integrais');
+
+-- Criar tabela FavoritosEventos para favoritar eventos por consumidores
+CREATE TABLE `FavoritosEventos` (
+	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
+	`usuarioId` INTEGER NOT NULL,
+	`eventoId` INTEGER NOT NULL,
+	`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY(`id`),
+	UNIQUE KEY `unique_fav` (`usuarioId`, `eventoId`)
+);
+
+ALTER TABLE `FavoritosEventos`
+ADD FOREIGN KEY(`usuarioId`) REFERENCES `Usuarios`(`id`)
+ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE `FavoritosEventos`
+ADD FOREIGN KEY(`eventoId`) REFERENCES `Eventos`(`id`)
+ON UPDATE CASCADE ON DELETE CASCADE;

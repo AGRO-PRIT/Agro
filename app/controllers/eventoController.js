@@ -1,5 +1,6 @@
 const EventoModel = require('../models/model-evento');
 const VendedorModel = require('../models/model-vendedor');
+const FavoritoModel = require('../models/model-favorito');
 const pool = require('../../config/pool-conexoes');
 const path = require('path');
 const fs = require('fs');
@@ -336,3 +337,90 @@ exports.feedbackPagamentoEvento = async (req, res) => {
 
 // Upload middleware para eventos
 exports.uploadMiddleware = upload.single('ImgEvento');
+
+// Favoritar/Desfavoritar evento
+exports.toggleFavorito = async (req, res) => {
+  try {
+    if (!req.session.usuario) {
+      return res.status(401).json({ success: false, message: 'Usuário não logado' });
+    }
+
+    const usuarioId = req.session.usuario.id;
+    const eventoId = req.params.id;
+
+    // Verificar se evento existe e está aprovado
+    const evento = await EventoModel.buscarPorId(eventoId);
+    if (!evento || evento.status !== 'aprovado_pago') {
+      return res.status(404).json({ success: false, message: 'Evento não encontrado' });
+    }
+
+    // Verificar se já está favoritado
+    const jaFavoritado = await FavoritoModel.verificarFavorito(usuarioId, eventoId);
+
+    let sucesso;
+    let acao;
+    if (jaFavoritado) {
+      sucesso = await FavoritoModel.removerFavorito(usuarioId, eventoId);
+      acao = 'removido';
+    } else {
+      sucesso = await FavoritoModel.adicionarFavorito(usuarioId, eventoId);
+      acao = 'adicionado';
+    }
+
+    if (sucesso) {
+      res.json({ 
+        success: true, 
+        favorito: !jaFavoritado,
+        message: `Evento ${acao} dos favoritos` 
+      });
+    } else {
+      res.status(500).json({ success: false, message: 'Erro ao processar favorito' });
+    }
+  } catch (error) {
+    console.error('Erro ao toggle favorito:', error);
+    res.status(500).json({ success: false, message: 'Erro interno do servidor' });
+  }
+};
+
+// Listar eventos favoritos do usuário
+exports.listarFavoritos = async (req, res) => {
+  try {
+    if (!req.session.usuario) {
+      return res.status(401).json({ success: false, message: 'Usuário não logado' });
+    }
+
+    const usuarioId = req.session.usuario.id;
+    const favoritos = await FavoritoModel.listarFavoritos(usuarioId);
+
+    res.json({ success: true, favoritos });
+  } catch (error) {
+    console.error('Erro ao listar favoritos:', error);
+    res.status(500).json({ success: false, message: 'Erro ao listar favoritos' });
+  }
+};
+
+// Verificar status de favorito de múltiplos eventos
+exports.verificarFavoritos = async (req, res) => {
+  try {
+    if (!req.session.usuario) {
+      return res.json({ success: true, favoritos: {} });
+    }
+
+    const usuarioId = req.session.usuario.id;
+    const { eventosIds } = req.body;
+
+    if (!Array.isArray(eventosIds)) {
+      return res.status(400).json({ success: false, message: 'IDs de eventos inválidos' });
+    }
+
+    const favoritos = {};
+    for (const eventoId of eventosIds) {
+      favoritos[eventoId] = await FavoritoModel.verificarFavorito(usuarioId, eventoId);
+    }
+
+    res.json({ success: true, favoritos });
+  } catch (error) {
+    console.error('Erro ao verificar favoritos:', error);
+    res.status(500).json({ success: false, message: 'Erro ao verificar favoritos' });
+  }
+};
