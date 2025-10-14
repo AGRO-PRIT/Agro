@@ -9,33 +9,11 @@ const bcrypt = require('bcrypt');
 const admController = {
   inicio: async (req, res) => {
     try {
-      // Buscar estatísticas de vendedores
       const vendedoresStats = await AdmModel.getVendedoresStats();
-      console.log("Estatísticas de Vendedores:", vendedoresStats);
-
-      // Buscar estatísticas de clientes
       const clientesStats = await AdmModel.getClientesStats();
-      console.log("Estatísticas de Clientes:", clientesStats);
-
-      // Buscar estatísticas de produtos
       const produtosStats = await AdmModel.getProdutosStats();
-      console.log("Estatísticas de Produtos:", produtosStats);
-
-      // Buscar relatórios (padrão: dia)
       const relatorios = await AdmModel.getRelatorios('dia');
-      console.log("Relatórios (Dia):", relatorios);
 
-      // Para teste, buscar com outros filtros
-      const relatoriosSemana = await AdmModel.getRelatorios('semana');
-      console.log("Relatórios (Semana):", relatoriosSemana);
-
-      const relatoriosMes = await AdmModel.getRelatorios('mes');
-      console.log("Relatórios (Mês):", relatoriosMes);
-
-      const relatoriosAno = await AdmModel.getRelatorios('ano');
-      console.log("Relatórios (Ano):", relatoriosAno);
-
-      // Renderizar view do admin
       res.render('pages/admin/homeADM', {
         vendedoresStats,
         clientesStats,
@@ -44,7 +22,7 @@ const admController = {
       });
 
     } catch (error) {
-      console.error("Erro no controller adm inicio:", error);
+      req.flash('error', 'Erro ao carregar dados do painel administrativo');
       res.status(500).send("Erro interno");
     }
   },
@@ -55,7 +33,7 @@ const admController = {
       const denuncias = await DenunciaModel.listarDenuncias();
       res.render('pages/admin/denuncias', { denuncias });
     } catch (error) {
-      console.error("Erro ao listar denúncias:", error);
+      req.flash('error', 'Erro ao carregar denúncias');
       res.status(500).send("Erro interno");
     }
   },
@@ -118,7 +96,7 @@ const admController = {
 
       res.json({ success: true, message: 'Denúncia resolvida com sucesso.' });
     } catch (error) {
-      console.error("Erro ao resolver denúncia:", error);
+      req.flash('error', 'Erro ao resolver denúncia');
       res.status(500).json({ success: false, message: 'Erro interno ao resolver denúncia.' });
     }
   },
@@ -137,7 +115,7 @@ const admController = {
 
       res.json({ success: true, message: 'Denúncia reaberta com sucesso.' });
     } catch (error) {
-      console.error("Erro ao reabrir denúncia:", error);
+      req.flash('error', 'Erro ao reabrir denúncia');
       res.status(500).json({ success: false, message: 'Erro interno ao reabrir denúncia.' });
     }
   },
@@ -157,7 +135,7 @@ const admController = {
 
       res.render('pages/admin/detalhes-denuncia', { denuncia });
     } catch (error) {
-      console.error("Erro ao buscar detalhes da denúncia:", error);
+      req.flash('error', 'Erro ao buscar detalhes da denúncia');
       res.status(500).send("Erro interno");
     }
   },
@@ -178,7 +156,7 @@ const admController = {
 
       res.json({ success: true, message: `${tipo.charAt(0).toUpperCase() + tipo.slice(1)} excluído com sucesso.` });
     } catch (error) {
-      console.error("Erro ao excluir item:", error);
+      req.flash('error', 'Erro ao excluir item');
       res.status(500).json({ success: false, message: 'Erro interno ao excluir item.' });
     }
   },
@@ -221,7 +199,7 @@ const admController = {
         res.status(404).json({ success: false, message: 'Usuário não encontrado.' });
       }
     } catch (error) {
-      console.error("Erro ao desativar usuário:", error);
+      req.flash('error', 'Erro ao desativar usuário');
       res.status(500).json({ success: false, message: 'Erro interno ao desativar usuário.' });
     }
   },
@@ -230,10 +208,9 @@ const admController = {
   listarEventosPendentes: async (req, res) => {
     try {
       const eventos = await EventoModel.listarPendentes() || [];
-      console.log('Eventos pendentes:', eventos);
       res.render('pages/admin/eventos', { eventos });
     } catch (error) {
-      console.error("Erro ao listar eventos pendentes:", error);
+      req.flash('error', 'Erro ao carregar eventos pendentes');
       res.render('pages/admin/eventos', { eventos: [] });
     }
   },
@@ -249,7 +226,7 @@ const admController = {
         res.status(404).json({ success: false, message: 'Evento não encontrado' });
       }
     } catch (error) {
-      console.error("Erro ao aprovar evento:", error);
+      req.flash('error', 'Erro ao aprovar evento');
       res.status(500).json({ success: false, message: 'Erro ao aprovar evento' });
     }
   },
@@ -266,7 +243,7 @@ const admController = {
         res.status(404).json({ success: false, message: 'Evento não encontrado' });
       }
     } catch (error) {
-      console.error("Erro ao rejeitar evento:", error);
+      req.flash('error', 'Erro ao rejeitar evento');
       res.status(500).json({ success: false, message: 'Erro ao rejeitar evento' });
     }
   },
@@ -289,7 +266,7 @@ const admController = {
         denunciasStats
       });
     } catch (error) {
-      console.error("Erro ao buscar dados do dashboard:", error);
+      req.flash('error', 'Erro ao carregar dados do dashboard');
       res.status(500).json({ error: 'Erro interno' });
     }
   },
@@ -347,7 +324,7 @@ const admController = {
       res.redirect('/homeADM');
       
     } catch (error) {
-      console.error('Erro na autenticação do admin:', error);
+      req.flash('error', 'Erro na autenticação');
       res.render('pages/admin/loginADM', {
         dados: { email },
         erros: [{ msg: 'Erro interno do servidor' }],
