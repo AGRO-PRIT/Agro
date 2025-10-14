@@ -1,36 +1,44 @@
-const carousel = document.querySelector('.carouselEvent');
-const indicators = document.querySelectorAll('.indicator');
-const prevBtn = document.querySelector('.prev');
-const nextBtn = document.querySelector('.next');
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.querySelector('.carouselE');
+    const indicators = document.querySelectorAll('.indicator');
+    const prevBtn = document.querySelector('.carousel-control.prev');
+    const nextBtn = document.querySelector('.carousel-control.next');
 
-let currentIndex = 0;
+    if (!carousel || !indicators.length || !prevBtn || !nextBtn) {
+        console.log('Elementos do carrossel não encontrados');
+        return;
+    }
 
-function updateCarousel() {
-    carousel.style.transform = `translateX(-${currentIndex * 1550}px)`;
-    indicators.forEach((indicator, index) => {
-        if (index === currentIndex) {
-            indicator.classList.add('active');
-        } else {
-            indicator.classList.remove('active');
-        }
-    });
-}
+    let currentIndex = 0;
 
-nextBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex + 1) % indicators.length;
-    updateCarousel();
-});
+    function updateCarousel() {
+        const firstItem = carousel.querySelector('.carouselE-item');
+        if (!firstItem) return;
+        
+        const itemWidth = firstItem.offsetWidth;
+        carousel.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+        
+        indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index === currentIndex);
+        });
+    }
 
-prevBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex - 1 + indicators.length) % indicators.length;
-    updateCarousel();
-});
-
-indicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-        currentIndex = index;
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % indicators.length;
         updateCarousel();
     });
-});
 
-updateCarousel();
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + indicators.length) % indicators.length;
+        updateCarousel();
+    });
+
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            currentIndex = index;
+            updateCarousel();
+        });
+    });
+
+    updateCarousel();
+});
