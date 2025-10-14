@@ -99,8 +99,12 @@
     font-weight: 400;
 }
 
-
-
+.TipoBox.selecionada .selectionBox {
+    background-color: var(--corprincipal);
+    cursor: default;
+    border: var(--branco);
+    color: var(--branco);
+}
 
 /* Celulares Menores */
 

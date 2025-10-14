@@ -676,6 +676,15 @@ select option[value=""] {
    margin: 0;
 }
 
+.titleDetails2{
+  font-size: 20px;
+   margin-bottom: 20px;
+   margin-right: 40px;
+   color: rgba(0, 0, 0, 0.35);
+   font-weight: 600;
+   margin-right: auto;
+}
+
 /* part 2 *enviar* */
 
 /* part 3 *em transito* */

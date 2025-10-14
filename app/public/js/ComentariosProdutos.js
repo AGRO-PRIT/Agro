@@ -1,16 +1,3 @@
-// SUA FUNÇÃO ORIGINAL DE ATIVAR VERDE (MANTIDA)
-function ativarVerde(inputId, labelId) {
-    const input = document.getElementById(inputId);
-    const label = document.getElementById(labelId);
-
-    input.addEventListener("change", () => {
-        if (input.files.length > 0) {
-            label.classList.add("verde"); 
-        } else {
-            label.classList.remove("verde"); 
-        }
-    });
-}
 
 // NOVA FUNÇÃO PARA ENVIAR AO BACKEND (mantendo sua lógica)
 async function adicionarComentario(produtoId) {

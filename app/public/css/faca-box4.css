@@ -19,12 +19,13 @@
 .PagamentoTotalBox{
     margin-left: auto;
     margin-right: auto;
-    background-color: var(--corprincipal);
+    background-color: var(--branco);
     width: 75%;
     border-radius: 16px;
     height: auto;
     margin: 0 auto;
     padding: 50px;
+    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.35);
 }
 
 .titleEnderecosBox{
@@ -34,9 +35,9 @@
 }
 
 .card-image img{
-    height: 120px;
-    width: 120px;
-    display: block;
+    height: 120px !important;
+    width: 120px !important;
+    display: block  !important;
 }
 
 .editionTittle{
@@ -47,7 +48,6 @@
 }
 
 .InteriorEnderecos{
-    color: var(--branco);
     font-weight: 400;
     padding: 15px 30px 0px 30px;
     border: 3px solid var(--branco);
@@ -81,12 +81,13 @@
     display: block;
     margin-left: auto;
     width: 200px;
-    height: 30px;
+    height: 40px;
     border-radius: 10px;
     background-color: var(--branco);
     border: 2px solid var(--corprincipal);
-    font-size: 15px;
+    font-size: 16px;
     color: var(--corprincipal);
+    cursor: pointer;
 }
 
 .AddEnderess{
@@ -107,7 +108,46 @@
     cursor: pointer;
 }
 
+.btn-editar-checkout, 
+.btn-excluir-checkout {
+    background: none;
+    border: none;
+    color: var(--marrom);
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: bold;
+    padding: 0;
+    margin: 0;
+    font-size: 1.3em;
+}
 
+.acoes-cartao{
+    text-align: right;
+}
+
+.btn-editar-checkout:hover {
+    opacity: 0.7;
+}
+
+.btn-excluir-checkout:hover {
+    opacity: 0.7;
+}
+
+.card2 strong{
+ color: var(--marrom) !important;
+ font-size: 22px !important;
+}
+
+.InteriorEnderecos.selecionado .selecaoEnderess {
+    background-color: var(--corprincipal);
+    border-radius: 10px;
+    color: var(--branco);
+    transition: 0.3s ease;
+}
+
+.InteriorEnderecos.selecionado {
+    border: 3px solid var(--marrom)
+}
 /*             RESPONSIVIDADE             */
 
 
@@ -177,6 +217,8 @@
 
 }
 
+
+   
 .numero-cartao{
     width: 100%;
 }
@@ -340,10 +382,10 @@
         width: 100%;
         margin: 20px auto;  
     }
-    
+/*     
     .selecaoEnderess{
         width: 70%;
-    }
+    } */
 
     .card-image{
         display: flex;
@@ -369,7 +411,7 @@
     
     .acoes-cartao{
         width: 100%;
-        text-align: center;
+        margin: 10px 0 0 10px;
     }
     
     .editionTittle{
