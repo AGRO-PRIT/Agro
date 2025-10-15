@@ -162,6 +162,10 @@ router.get('/faca-box3', function(req, res) {
 router.get('/faca-box4', function(req, res) {
     res.render('pages/faca-box4');
 });
+router.get('/faca-box5', function(req, res) {
+    res.render('pages/faca-box5');
+});
+
 
 /* menudropDown sub */
 router.get('/legumes', function(req, res) {

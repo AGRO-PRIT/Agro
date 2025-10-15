@@ -1,0 +1,85 @@
+<section class="navbar-tudo">
+    <nav class="navbar">
+
+          <!-- Logo AgroBoxADM -->
+           
+        <section class="logo">
+            <a href="/homeADM">
+            <img src="/imagens/logoADM.png" alt="Logo da AgroBox de ADM, 4 folhas com cores verde e marrom.">
+            </a>
+        </section>
+        
+<article class="todosNavADM">
+    
+    <!-- Botão Notificação-->
+
+        <section class="Notificacao">
+             <a class="links-nav" href="/notificacoes" >
+            <img src="/imagens/IconNotificacao.png" alt="Icone de Notificações">
+            <p class="text-notificacao">Notificações</p>
+            </a>
+      
+        
+        <section class="resumo-notificacao">
+            <a href="" class="notificacao-link">
+            <section class="notificacao-item">
+                <img src="/imagens/produtos/beterraba.png" alt="Beterraba">
+                <section class="notificacao-texto">
+                    <p><strong>Andamento do pedido "Beterraba"</strong><br>#0413 atualizado.</p>
+                    <p>25/09/2025 às 17:38</p>
+                </section>
+        
+            </section>
+            </a>
+
+            <a href="" class="notificacao-link">
+            <section class="notificacao-item">
+                <img src="/imagens/produtos/beterraba.png" alt="Beterraba">
+                <article class="notificacao-texto">
+                    <p><strong>Andamento do pedido "Beterraba"</strong><br>#0413 atualizado.</p>
+                    <p>25/09/2025 às 17:38</p>
+                </article>
+            
+            </section>
+            </a>
+
+            <a href="/notificacoes" class="ver-todas">VER TODAS AS NOTIFICAÇÕES</a>
+        </section>
+    </section>
+
+         <!-- Botão Perfil-->
+
+        <section class="perfil">
+    <a class="links-nav" href="<% if (!usuario || !usuario.id) { %>/contaEscolha<% } else if (usuario.vendedorId) { %>/contaVendedor<% } else if (usuario.clienteId) { %>/contaConsumidor<% } else { %>/contaEscolha<% } %>">
+        <img src="/imagens/icon_conta.png" alt="Icone de usuario">
+        <p class="text-perfil"><%= (usuario && usuario.id) ? 'Minha Conta' : 'Entrar' %></p>
+    </a>
+</section>
+
+            <!-- Botão Saida-->
+
+           <section class="Saida">
+            <img src="/imagens/Icon_saida.png" alt="Icone de Saida">
+            <p class="text-saida">Sair</p>
+
+</article>
+    
+
+                <!-- SUB NAVE-->
+
+        <main class="subnav">
+
+            <ul class="links">
+                <li> <a id="link-home" href="/"> Início </a> </li>
+                <li class="subnav-list"> 
+                <a id="link-produtos" class="produtos" href="/produtos"> Produtos </a> 
+                </li>
+                <li> <a id="link-box" href="/admin/usuarios">Usuários</a> </li>
+                <li> <a id="link-premium" href="/admin/denuncias">Denuncias</a> </li>
+                 <li> <a id="link-eventos" href="/admin/relatorios">Relatórios</a> </li>
+                <li> <a id="link-eventos" href="/admin/eventos">Eventos</a> </li>
+            </ul>
+
+                    
+    </main>
+</section>

@@ -49,6 +49,17 @@
         text-align: center;
         font-size: 60px;
         margin-top: 30px;
+        letter-spacing: 8px;
+}
+
+.titulo-faca-boxM {
+        background-color: rgba(255, 255, 255, 0);
+        box-sizing: border-box;
+        font-family: "Cooper Black", "Cooper", sans-serif;
+        font-weight: 900;
+        color: #006837;
+        text-align: center;
+        font-size: 30px;
         margin-bottom: 40px;
         letter-spacing: 8px;
 }
@@ -467,12 +478,18 @@
     margin-right: 8px;
 }
 
-.tittleResumoBox{
+.tittleResumoBox, .price-ProductR, .quantidade-produtoR{
     margin-left: 20px;
     margin-bottom: 10px;
     font-size: 1.3em;
     font-weight: bold;
     color: var(--marrom);
+}
+
+.price-ProductR, .quantidade-produtoR{
+    justify-content: space-between;
+    display: flex;
+    margin-right: 20px;
 }
 
 .geralResumo, .boxEscolhida{
@@ -515,6 +532,10 @@
 
 .titulo-faca-box{
     font-size: xx-large;
+}
+
+.titulo-faca-boxM{
+    font-size: x-large;
 }
 
 .titulos-sectionBox{

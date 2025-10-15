@@ -809,6 +809,7 @@ border-radius: 10px;
   .event-title{
     width: 100%;
     font-size: 0.8rem;
+    height: 35px;
   }
 
   .event-titleT{
@@ -859,6 +860,53 @@ border-radius: 10px;
     gap: 5px;
   }
 
+  .BuscaEventos{
+    display: block;
+  }
+
+  .barradepesquisaE{
+    width: 90%;
+    margin: 0 auto;
+    text-align: left;
+    border-radius: 7px;
+  }
+
+  .barra-texto-pesquisaE{
+    margin-left: 0;
+    width: 90%;
+  
+  }
+
+  .event-price{
+    margin-bottom: 10px;
+  }
+
+  .barradepesquisaE .botao-pesquisa img{
+    height: 25px;
+    width: 25px;
+  }
+
+  .createEvent img, .MyEvents img{
+    width: 25px;
+    height: 25px;
+  }
+  
+  .createEvent p, .MyEvents p{
+    font-size: 15px;
+    margin-left: 5px;
+  }
+
+  .EventsCreate{
+    justify-content: center;
+  }
+
+  .section-titleE{
+    font-size: 1.6em;
+  }
+
+  .title-area{
+    margin-left: 10px;
+  }
 }
 
 

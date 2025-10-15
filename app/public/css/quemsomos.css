@@ -1,4 +1,4 @@
-:root {
+.title-sobre, .tittle-bx:root {
     --backgroundcolor: #FCF2E6;
     --corprincipal: #5AA504;
     --cortexto: rgb(255, 255, 255);
@@ -108,7 +108,8 @@
 }
 
 .title-sobre, .tittle-bx{
-    margin-left: 5%;
+    margin-left: 20px;
+       white-space: nowrap;
     font-weight: bold;
     margin-top: 40px;
     font-size: 2em;
@@ -117,6 +118,8 @@
 .description{
     font-size: 1.2em;
     margin-top: 20px;
+    width: 90%;
+    margin: 20px auto;
 }
 
 .content-sobre{

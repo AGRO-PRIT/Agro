@@ -220,8 +220,8 @@ INSERT INTO Categorias (TituloCategoria) VALUES
 ('Bebidas Naturais'),
 ('Produtos Integrais');
 
--- Criar tabela FavoritosEventos para favoritar eventos por consumidores
-CREATE TABLE `FavoritosEventos` (
+-- Criar tabela Favoritoseventos para favoritar eventos por consumidores
+CREATE TABLE `Favoritoseventos` (
 	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
 	`usuarioId` INTEGER NOT NULL,
 	`eventoId` INTEGER NOT NULL,
@@ -230,10 +230,10 @@ CREATE TABLE `FavoritosEventos` (
 	UNIQUE KEY `unique_fav` (`usuarioId`, `eventoId`)
 );
 
-ALTER TABLE `FavoritosEventos`
+ALTER TABLE `Favoritoseventos`
 ADD FOREIGN KEY(`usuarioId`) REFERENCES `Usuarios`(`id`)
 ON UPDATE CASCADE ON DELETE CASCADE;
-ALTER TABLE `FavoritosEventos`
+ALTER TABLE `Favoritoseventos`
 ADD FOREIGN KEY(`eventoId`) REFERENCES `Eventos`(`id`)
 ON UPDATE CASCADE ON DELETE CASCADE;
 

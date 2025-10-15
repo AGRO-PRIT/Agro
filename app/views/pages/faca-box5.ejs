@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBox</title>
+    <link rel="icon" href="imagens/logo.png">
+    <link rel="stylesheet" href="css/faca-box.css">
+    <link rel="stylesheet" href="css/faca-box5.css">
+    <link rel="stylesheet" href="css/conta.css">
+</head>
+
+<body>  
+
+    <!-- NavBar -->
+
+   <%- include('../partials/navbar'); %>
+
+    <!-- Corpo/ Conteúdo -->
+
+
+<!-- Faça sua Box Titulo e afins  -->
+<main class="geralBox">
+    <h1 class="titulo-faca-box">FINALIZAÇÃO DA COMPRA</h1>
+    
+    <section class="TotalBoxPedido">
+        <h2 class="titleEnderecosBox">Total</h2>
+            <section class="InteriorEnderecos">
+                <article class="boxPronta">
+                     <img src="imagens/Frutas/façabox.png" alt="Box de Frutas">
+                <article class="checkout-details">
+                    <p><strong>BOX GRÃOS BLABALBLABLA</strong></p>
+                    <p>Tipo de entrega: Mensal</p>
+                    <p>Endereço: Rua Joaninha, 404 - Bairro do Kiko</p>
+                    <p>Cartão: **** **** **** **09</p>
+                    <p>Valor da box: R$00,00</p>
+                    <p>Valor do frete: R$00,00</p>
+                    <p class="total">VALOR TOTAL: R$00,00 por mês</p>
+                </article>
+                </article>
+            </section>
+    </section>
+    
+    <article class="buttons">
+        <a href="/faca-box4">
+            <button class="proximoBoxLeft">VOLTAR</button>
+        </a>
+        <button class="proximoBoxRight" onclick="finalizarCompra()">FINALIZAR</button>
+    </article>
+
+</main>
+</main>
+
+   <!-- Rodapé -->
+    
+   <%- include('../partials/footer'); %>
+   
+</body>
+
+</html>
+
+
+<!-- Script -->
+ 
+
+
+<script src="js/carrinho.js"></script>
+<script src="js/formularioCartao.js"> </script>
+<script src="js/faca-box4.js"> </script>
+

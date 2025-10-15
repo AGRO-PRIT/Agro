@@ -309,6 +309,7 @@
 
 .text-premium .title{
     font-size: xx-large;
+    height: 50px;
 }
 
 .text-premium .title2{
@@ -362,6 +363,14 @@
 .text-premium ul{
     margin-left: 0;
 
+}
+
+.premiumV-Total1{
+    width: 90%;
+}
+
+.text-premium{
+    justify-content: flex-start;
 }
 
 }

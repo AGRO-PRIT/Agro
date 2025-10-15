@@ -231,17 +231,24 @@
                                 <a class="link-produto" href="/produto/<%= produto.id %>">
                                    <img src="<%= produto.ImgPath ? 'imagens/produtos/' + produto.ImgPath : 'imagens/produto-placeholder.png' %>"
                                          alt="<%= produto.NomeProduto %>">
+                                </a>
+                                <article class="product-info">
+                                    <a class="link-produto" href="/produto/<%= produto.id %>">
                                     <p class="nome-produto"><%= produto.NomeProduto %></p>
+                                    </a>
                                     <p class="nome-vendedor">
                                         <a href="/vendedor/<%= produto.VendedorId %>">
                                             <%= produto.NomeVendedor || 'Vendedor ' + produto.VendedorId %>
                                         </a>
+                                    
                                     </p>
+                                </article>
+                                <article>
                                     <p class="valor-produto">
                                         <strong class="current-price">R$ <%= Number(produto.Valor).toFixed(2).replace('.', ',') %></strong>
                                     </p>
                                     <button class="add-to-cart">ADICIONAR</button>
-                                </a>
+                                </article>
                             </article>
                         <% }); %>
                     </article>

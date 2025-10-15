@@ -307,6 +307,7 @@
     flex-direction: column;
     gap: 25px;
     margin-bottom: 60px;
+
 }
 
 .DetailsVendedor {
@@ -377,10 +378,10 @@
 }
 
 .box-produto img {
-    width: 100%;
-    height: 150px;
-    display: block;
-    object-fit: contain; /* Assegura que a imagem seja ajustada sem cortar */
+    width: 100% !important; 
+    height: 150px !important;
+    display: block !important;
+    object-fit: contain! important; /* Assegura que a imagem seja ajustada sem cortar */
 }
 
 .nome-produto {
@@ -916,7 +917,7 @@
 }
 
 .mensagemAviso h3{
-    color: var(--marrom);
+    color: var(--marrom);   
 }
 
 .mensagemAviso p{
@@ -1669,6 +1670,10 @@ color: var(--corprincipal);
     font-size: 1.2em;
 }
 
+.todos-produtos-p{
+    overflow: hidden;
+}
+
 .sobre-perfil h2{
     margin-top: 0px;
     font-size: 1.2em;
@@ -1777,7 +1782,7 @@ color: var(--corprincipal);
 /* FORMS PERFIL CELULAR */
 .modal-content-Perfil{
     width: 85%;
-    height: 60%;
+    height: 65%;
 }
 .perfilFlex{
     font-size: 0.65em;
@@ -1786,6 +1791,7 @@ color: var(--corprincipal);
 #descriptionboxPerfil, #nomeUsuario{
     font-size: 0.65em;
     margin-top: 10px;
+    padding: 5px;
 }
 
 .rascunho{
@@ -1803,9 +1809,14 @@ font-size: 0.65em;
 }
 
 .publicar, .rascunho{
-    font-size: 0.55em;
+    font-size: 0.75em;
     width: 100px;
     height: 30px;
+    padding: 0;
+}
+
+.remover-foto{
+    font-size: 12px;
 }
 
 /*  */
@@ -1820,6 +1831,10 @@ font-size: 0.65em;
 
 .box-produto img{
     height: 90px !important;
+}
+
+.box-produto img{
+    margin: 0;
 }
 
 .itens-produto{
@@ -1854,6 +1869,10 @@ font-size: 0.65em;
 .box-dados-pessoais, .box-dados-acesso{
     width: 100%;
     padding: 10px;
+}
+
+.image-preview img {
+   width: 100%;
 }
 
 .edit-icon{
@@ -1933,6 +1952,15 @@ font-size: 0.65em;
     font-size: 17px;
 }
 
+.detail-produtoP img{
+    height: 40px;
+    width: 40px;
+}
+
+.detail-produtoP h3{
+    font-size: 10px;
+}
+
 
 /* PEDIDOS MOBILE */
 
@@ -1966,7 +1994,7 @@ font-size: 0.65em;
 }
 
 .details-produtos .tittle h1{
-    font-size: 15px;
+    font-size: 13px;
 }
 
 .details-produtos{
@@ -1981,7 +2009,7 @@ font-size: 0.65em;
 
 .details-produtosInterior{
     margin: 0;
-    gap: 0;
+    gap: 8px;
 }
 
 /* ENDEREÇOS MOBILE */
@@ -2019,6 +2047,39 @@ font-size: 0.65em;
 
 .numeroCelularEndereco {
     width: 55%;
+}
+
+
+.information-produto h1{
+    font-size: 16px;
+}
+
+.information-produto p{
+    font-size: 15px;  
+}
+
+.information-produto h3{
+    font-size: 15px;
+}
+
+.resumo-produtos p{
+    font-size: 11px;
+}
+
+.mensagemAviso h3{
+    font-size: 20px;
+}
+
+.mensagemAviso p{
+    font-size: 15px;
+}
+
+.detail-produto h3{
+    font-size: 10px;
+}
+
+.resumo-produtos h3{
+    font-size: 16px;
 }
 
 }
