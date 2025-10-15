@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Eventos Favoritos - AgroBox</title>
+    <link rel="icon" href="imagens/logo.png">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/eventos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
+</head>
+
+<body>
+    <!-- NavBar -->
+    <%- include('../partials/navbar'); %>
+
+    <main class="container-eventos">
+        <article class="title-area">
+            <h2 class="section-titleE">MEUS EVENTOS FAVORITOS</h2>
+            <p><a href="/eventos" style="color: var(--corprincipal); text-decoration: underline;">← Voltar para eventos</a></p>
+        </article>
+
+        <section class="featured-events-boxes">
+            <% if (favoritos && favoritos.length > 0) { %>
+                <% favoritos.forEach(evento => { %>
+                    <article class="event-box" data-evento-id="<%= evento.id %>">
+                        <button class="save-heart heart saved" onclick="toggleSaveEvent(this)" aria-label="Remover dos favoritos"></button>
+                        <a href="/evento/<%= evento.id %>">
+                            <img src="/imagens/eventos/<%= evento.ImgPathEvento || 'sem-imagem.jpg' %>" alt="<%= evento.NomeEvento %>" class="event-image">
+                            <h3 class="event-titleT"><%= evento.NomeEvento %></h3>
+                            <article class="event-infoo">
+                                <article class="event-flex">
+                                    <img src="imagens/icon_callender.png">
+                                    <p><%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %> às <%= evento.hora_evento %></p>
+                                </article>
+                                <article class="event-flex">
+                                    <img src="imagens/icon_flag.png">
+                                    <p><%= evento.local %></p>
+                                </article>
+                                <p class="event-details"><%= evento.DescricaoEvento.substring(0, 100) %>...</p>
+                                <% if (evento.ValorEvento > 0) { %>
+                                    <p class="event-price">R$ <%= parseFloat(evento.ValorEvento).toFixed(2).replace('.', ',') %></p>
+                                <% } else { %>
+                                    <p class="event-price">Gratuito</p>
+                                <% } %>
+                            </article>
+                        </a>
+                    </article>
+                <% }); %>
+            <% } else { %>
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    <h3>Você ainda não favoritou nenhum evento</h3>
+                    <p>Explore nossos eventos e favorite os que mais interessam você!</p>
+                    <a href="/eventos" style="color: var(--corprincipal); text-decoration: underline; font-weight: bold;">Ver todos os eventos</a>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <%- include('../partials/footer'); %>
+
+    <!-- Scripts -->
+    <script src="js/favoritos.js"></script>
+    <script>
+        // Função para remover evento dos favoritos e atualizar a página
+        async function toggleSaveEvent(heartElement) {
+            const eventBox = heartElement.closest('.event-box');
+            const eventoId = eventBox.dataset.eventoId;
+            
+            if (!eventoId) {
+                console.error('ID do evento não encontrado');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/evento/${eventoId}/favorito`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Se foi removido dos favoritos, remove o elemento da página
+                    if (!data.favorito) {
+                        eventBox.remove();
+                        
+                        notify('success', 'Evento removido dos favoritos');
+                        
+                        // Verifica se não há mais eventos favoritos
+                        const remainingEvents = document.querySelectorAll('.event-box').length;
+                        if (remainingEvents === 0) {
+                            document.querySelector('.featured-events-boxes').innerHTML = `
+                                <div style="text-align: center; padding: 40px; color: #666;">
+                                    <h3>Você não tem mais eventos favoritos</h3>
+                                    <p>Explore nossos eventos e favorite os que mais interessam você!</p>
+                                    <a href="/eventos" style="color: var(--corprincipal); text-decoration: underline; font-weight: bold;">Ver todos os eventos</a>
+                                </div>
+                            `;
+                        }
+                    }
+                } else {
+                    notify('error', data.message || 'Erro ao remover favorito');
+                }
+            } catch (error) {
+                notify('error', 'Erro de conexão. Tente novamente.');
+            }
+        }
+    </script>
+</body>
+</html>

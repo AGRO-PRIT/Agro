@@ -1,23 +1,22 @@
-document.querySelectorAll('.toggle-status').forEach((botao) => {
-    botao.addEventListener('click', (e) => {
-        e.preventDefault();
-
-        // Pega o próximo artigo relacionado ao botão
-        const card = botao.nextElementSibling;
-
-        if (!card.classList.contains('notification-card')) return;
-
-        // Alterna entre "lida" e "não lida"
-        if (card.classList.contains('nao-lida')) {
-            card.classList.remove('nao-lida');
-            card.classList.add('lida');
-            botao.textContent = 'Marcar como não lida';
-        } else {
-            card.classList.remove('lida');
-            card.classList.add('nao-lida');
-            botao.textContent = 'Marcar como lida';
+// Função para alterar status da notificação
+function alternarStatus(id, acao) {
+    fetch(`/notificacoes/${id}/status`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ acao })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload(); // Recarrega a página para atualizar o status
         }
+    })
+    .catch(error => {
+        console.error('Erro ao alterar status:', error);
     });
+<<<<<<< HEAD
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -87,3 +86,56 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = '';
     }
 });
+=======
+}
+
+// Função para aplicar filtros
+function aplicarFiltros() {
+    const params = new URLSearchParams();
+    
+    // Status
+    const status = document.querySelector('input[name="status"]:checked');
+    if (status) params.append('status', status.value);
+    
+    // Tempo
+    const tempo = document.querySelector('input[name="tempo"]:checked');
+    if (tempo) params.append('tempo', tempo.value);
+    
+    // Data personalizada
+    const dataPersonalizada = document.querySelector('input[name="dataPersonalizada"]').value;
+    if (dataPersonalizada) params.append('dataPersonalizada', dataPersonalizada);
+    
+    // Ordem
+    const ordem = document.querySelector('input[name="ordem"]:checked');
+    if (ordem) params.append('ordem', ordem.value);
+    
+    // Redireciona com os filtros
+    window.location.href = `/notificacoes?${params.toString()}`;
+}
+
+// Função para limpar filtros
+function limparFiltros() {
+    window.location.href = '/notificacoes';
+}
+
+// Função para contar notificações não lidas (para usar na navbar)
+function contarNotificacoesNaoLidas() {
+    fetch('/api/notificacoes/nao-lidas')
+    .then(response => response.json())
+    .then(data => {
+        const badge = document.querySelector('.notification-badge');
+        if (badge && data.total > 0) {
+            badge.textContent = data.total;
+            badge.style.display = 'block';
+        } else if (badge) {
+            badge.style.display = 'none';
+        }
+    })
+    .catch(error => {
+        console.error('Erro ao contar notificações:', error);
+    });
+}
+
+// Chama a função ao carregar a página
+document.addEventListener('DOMContentLoaded', contarNotificacoesNaoLidas);
+>>>>>>> a2ce912252f8ea28a18501ee3bfc3eb0c5895cd3

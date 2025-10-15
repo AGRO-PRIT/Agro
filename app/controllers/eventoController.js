@@ -96,17 +96,12 @@ exports.criarEvento = [
 // Listar eventos do vendedor
 exports.listarEventosVendedor = async (req, res) => {
   try {
-    console.log('Acessando listarEventosVendedor');
-    console.log('Usuário da sessão:', req.session.usuario);
-    
     if (!req.session.usuario) {
       return res.redirect('/loginV');
     }
     
     const usuarioId = req.session.usuario.id;
     const eventos = await EventoModel.buscarPorUsuario(usuarioId) || [];
-    
-    console.log('Eventos encontrados:', eventos.length);
     
     res.render('pages/Conta-vendedor/eventosVendedor', { 
       eventos, 
@@ -438,5 +433,24 @@ exports.verificarFavoritos = async (req, res) => {
   } catch (error) {
     req.flash('error', 'Erro ao verificar favoritos');
     res.status(500).json({ success: false, message: 'Erro ao verificar favoritos' });
+  }
+};
+
+// Exibir página de eventos favoritos
+exports.exibirEventosFavoritos = async (req, res) => {
+  try {
+    const usuarioId = req.session.usuario.id;
+    const favoritos = await FavoritoModel.listarFavoritos(usuarioId);
+
+    res.render('pages/meus-eventos-favoritos', { 
+      favoritos, 
+      usuario: req.session.usuario
+    });
+  } catch (error) {
+    req.flash('error', 'Erro ao carregar eventos favoritos');
+    res.render('pages/meus-eventos-favoritos', { 
+      favoritos: [], 
+      usuario: req.session.usuario
+    });
   }
 };

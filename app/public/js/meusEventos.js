@@ -14,94 +14,78 @@ document.addEventListener("DOMContentLoaded", () => {
   meusEventosContainer.style.display = "none";
   titleArea.parentNode.insertBefore(meusEventosContainer, vejaMaisEventos);
 
-  // === Função para obter eventos salvos/favoritados do localStorage ===
-  function getEventosFavoritos() {
-    // Exemplo de estrutura: [{nome, data, local, descricao, imagem, link}, ...]
-    const salvos = localStorage.getItem("eventosFavoritos");
-    return salvos ? JSON.parse(salvos) : [];
-  }
+  // === Função para carregar eventos favoritos da API ===
+  async function carregarEventosSalvos() {
+    meusEventosContainer.innerHTML = `<p style="text-align: center; color: #666;">Carregando seus eventos favoritos...</p>`;
+    
+    try {
+      const response = await fetch('/api/favoritos');
+      const data = await response.json();
+      
+      meusEventosContainer.innerHTML = "";
+      
+      if (!data.success || data.favoritos.length === 0) {
+        meusEventosContainer.innerHTML = `
+          <p class="sem-eventos">Você ainda não favoritou nenhum evento.</p>
+        `;
+        return;
+      }
 
-  // === Função para renderizar os eventos salvos ===
-  function carregarEventosSalvos() {
-    meusEventosContainer.innerHTML = "";
-    const eventosSalvos = getEventosFavoritos();
+      data.favoritos.forEach(evento => {
+        const article = document.createElement("article");
+        article.classList.add("event-box");
+        article.setAttribute('data-evento-id', evento.id);
 
-    if (eventosSalvos.length === 0) {
+        const dataEvento = new Date(evento.data_evento).toLocaleDateString('pt-BR');
+        const valorEvento = evento.ValorEvento > 0 
+          ? `R$ ${parseFloat(evento.ValorEvento).toFixed(2).replace('.', ',')}` 
+          : 'Gratuito';
+
+        article.innerHTML = `
+          <button class="save-heart heart saved" onclick="toggleSaveEvent(this)" aria-label="Remover dos favoritos"></button>
+          <a href="evento/${evento.id}">
+            <img src="/imagens/eventos/${evento.ImgPathEvento || 'sem-imagem.jpg'}" alt="${evento.NomeEvento}" class="event-image">
+            <h3 class="event-titleT">${evento.NomeEvento}</h3>
+            <article class="event-infoo">
+              <article class="event-flex">
+                <img src="imagens/icon_callender.png"> 
+                <p>${dataEvento} às ${evento.hora_evento}</p>
+              </article>
+              <article class="event-flex">
+                <img src="imagens/icon_flag.png">
+                <p>${evento.local}</p>
+              </article>
+              <p class="event-details">${evento.DescricaoEvento.substring(0, 100)}...</p>
+              <p class="event-price">${valorEvento}</p>
+            </article>
+          </a>
+        `;
+        meusEventosContainer.appendChild(article);
+      });
+    } catch (error) {
+      console.error('Erro ao carregar favoritos:', error);
       meusEventosContainer.innerHTML = `
-        <p class="sem-eventos">Você ainda não salvou ou favoritou nenhum evento.</p>
+        <p class="sem-eventos">Erro ao carregar seus eventos favoritos. Tente novamente.</p>
       `;
-      return;
     }
-
-    eventosSalvos.forEach(evento => {
-      const article = document.createElement("article");
-      article.classList.add("event-box");
-
-      article.innerHTML = `
-        <a href="${evento.link}">
-          <img src="${evento.imagem}" alt="Imagem do Evento" class="event-image">
-          <h3 class="event-titleT">${evento.nome}</h3>
-          <article class="event-infoo">
-            <article class="event-flex">
-              <img src="imagens/icon_callender.png"> 
-              <p>${evento.data}</p>
-            </article>
-            <article class="event-flex">
-              <img src="imagens/icon_flag.png">
-              <p>${evento.local}</p>
-            </article>
-            <p class="event-details">${evento.descricao}</p>
-          </article>
-        </a>
-      `;
-      meusEventosContainer.appendChild(article);
-    });
   }
 
   // === Função ao clicar em "Meus eventos" ===
 btnMeusEventos.addEventListener("click", () => {
-    // New logic based on user login and role
+    // Verificar se o usuário está logado
     if (!usuario || !usuario.id) {
-      meusEventosContainer.innerHTML = `
-        <p class="sem-eventos">faça o login como consumidor para ver seus eventos favoritados</p>
-      `;
-      meusEventosContainer.style.display = "flex";
-
-      btnVoltar.style.display = "block";
-      btnVoltar.setAttribute("aria-hidden", "false");
-      titleArea.appendChild(btnVoltar);
-      tituloEventos.textContent = "MEUS EVENTOS";
-      tituloEventos.style.textAlign = "left";
-
-      if (eventosContainer) eventosContainer.style.display = "none";
-      if (vejaMaisEventos) vejaMaisEventos.style.display = "none";
-      if (containerEventos2) containerEventos2.style.display = "none";
-
+      alert('Faça login para ver seus eventos!');
       return;
     }
 
+    // Se for vendedor, vai para página de eventos do vendedor
     if (usuario.isVendedor) {
       window.location.href = "/eventosVendedor";
       return;
     }
 
-    // If user is client, keep current behavior
-    btnVoltar.style.display = "grid";
-    btnVoltar.setAttribute("aria-hidden", "false");
-    titleArea.appendChild(btnVoltar); // coloca logo abaixo do título
-
-    // Alterar título
-    tituloEventos.textContent = "MEUS EVENTOS";
-    tituloEventos.style.textAlign = "left";
-
-    // Ocultar conteúdo original
-    if (eventosContainer) eventosContainer.style.display = "none";
-    if (vejaMaisEventos) vejaMaisEventos.style.display = "none";
-    if (containerEventos2) containerEventos2.style.display = "none";
-
-    // Mostrar eventos salvos
-    carregarEventosSalvos();
-    meusEventosContainer.style.display = "flex";
+    // Se for cliente ou qualquer usuário logado, vai para favoritos
+    window.location.href = "/meus-eventos-favoritos";
   });
 
   // === Função ao clicar em "Voltar" ===

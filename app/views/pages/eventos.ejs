@@ -183,6 +183,14 @@
     <%- include('../partials/footer'); %>
 
         <!-- Script -->
+<script>
+// Disponibilizar dados do usuário para o JavaScript
+const usuario = <% if (usuario) { %>{
+    id: <%= usuario.id %>,
+    isVendedor: <%= usuario.isVendedor || false %>,
+    isCliente: <%= usuario.isCliente || false %>
+}<% } else { %>null<% } %>;
+</script>
 <script src="js/cropperUtils.js"> </script>
 <script src="js/formularioEvento.js"> </script>
 <script src="js/meusEventos.js"> </script>

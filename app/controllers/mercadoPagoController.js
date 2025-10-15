@@ -1,6 +1,7 @@
 const { MercadoPagoConfig, Preference } = require('mercadopago');
 const CarrinhoModel = require('../models/model-carrinho');
 const PedidoModel = require('../models/model-pedido');
+const NotificacaoModel = require('../models/model-notificacao');
 const { enviarEmail } = require('../utils/mailer');
 
 
@@ -143,6 +144,39 @@ feedback: async (req, res) => {
                 valor_unitario: item.Valor,
                 valor_total: item.Valor * item.Quantidade
             });
+        }
+
+        // Criar notificações
+        const statusId = status === 'approved' ? 6 : 1;
+        
+        // Notificação para o consumidor
+        await NotificacaoModel.criarNotificacaoConsumidor(
+            req.session.usuario.id,
+            pedidoId,
+            statusId,
+            'produtos'
+        );
+        
+        // Notificações para os vendedores
+        const vendedoresUnicos = [...new Set(itensCarrinho.map(item => item.VendedorId))];
+        for (const vendedorId of vendedoresUnicos) {
+            if (vendedorId) {
+                // Buscar usuário do vendedor
+                const pool = require('../../config/pool-conexoes');
+                const [vendedor] = await pool.query(
+                    'SELECT UsuarioId FROM Vendedores WHERE id = ?',
+                    [vendedorId]
+                );
+                
+                if (vendedor.length > 0) {
+                    await NotificacaoModel.criarNotificacaoVendedor(
+                        vendedor[0].UsuarioId,
+                        pedidoId,
+                        statusId,
+                        req.session.usuario.NomeCompleto
+                    );
+                }
+            }
         }
 
         

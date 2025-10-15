@@ -1,81 +1,73 @@
-
 <section class="tituloAgro">
 <h2 class="user-name"> Agricultores Destaques </h2>
     <section class="container-section">
-
-        
 
         <article class="carousel-conteudo3">
 
             <article class="carousel-container3">
 
-                <article class="carousel-item3">
-                    <img src="imagens/jesus.png" alt="Imagem icone do Agricultor" class="perfil-image3">
+                <% if (typeof topVendedores !== 'undefined' && topVendedores.length > 0) { %>
+                    <% topVendedores.forEach((vendedor, index) => { %>
+                        <article class="carousel-item3">
+                            <% if (vendedor.ImgPathPerfil) { %>
+                                <img src="imagens/perfil/<%= vendedor.ImgPathPerfil %>" alt="Imagem do Agricultor" class="perfil-image3">
+                            <% } else { %>
+                                <img src="imagens/kawan.png" alt="Imagem do Agricultor" class="perfil-image3">
+                            <% } %>
 
-                    <article class="farmer-details">
-
-                            <p class="user-profession-name"> Marcio Silva</p>
-                            <p class="user-profession-emoji"> ★★★★★</p> 
-                            <p class="user-profession"> Marcio se destacou pela otima qualidade dos produtos e velocidade na
-                            <br> entrega. </p>
-                            <a href="/vendedor"><button class="message-button"> Veja perfil </button></a>
-                            
+                            <article class="farmer-details">
+                                <p class="user-profession-name"><%= vendedor.NomeFantasia || vendedor.NomeCompleto %></p>
+                                <p class="user-profession-emoji">
+                                    <% 
+                                        const nota = Math.round(vendedor.MediaAvaliacoes);
+                                        for(let i = 1; i <= 5; i++) {
+                                            if(i <= nota) {
+                                    %>
+                                        ★
+                                    <% } else { %>
+                                        ☆
+                                    <% } } %>
+                                </p> 
+                                <p class="user-profession"> 
+                                    <%= vendedor.NomeFantasia || vendedor.NomeCompleto %> se destacou pela qualidade dos produtos 
+                                    <% if (vendedor.TotalAvaliacoes > 0) { %>
+                                        com nota <%= parseFloat(vendedor.MediaAvaliacoes).toFixed(1) %> (<%= vendedor.TotalAvaliacoes %> avaliações)
+                                    <% } else { %>
+                                        e excelente atendimento
+                                    <% } %>
+                                </p>
+                                <a href="/vendedor/<%= vendedor.id %>"><button class="message-button"> Veja perfil </button></a>
+                            </article>
+                        </article>
+                    <% }); %>
+                <% } else { %>
+                    <!-- Fallback caso não tenha vendedores -->
+                    <article class="carousel-item3">
+                        <img src="imagens/kawan.png" alt="Imagem do Agricultor" class="perfil-image3">
+                        <article class="farmer-details">
+                            <p class="user-profession-name">Nenhum vendedor encontrado</p>
+                            <p class="user-profession-emoji">★★★★★</p> 
+                            <p class="user-profession">Aguarde novos vendedores se cadastrarem na plataforma.</p>
+                            <button class="message-button" disabled> Em breve </button>
                         </article>
                     </article>
-                
-                    <article class="carousel-item3">
-                        <img src="imagens/laura.png" alt="Imagem icone do Agricultor" class="perfil-image3">
-        
-                        <article class="farmer-details">
-        
-                                <p class="user-profession-name"> Laura Menezes </p>
-                                <p class="user-profession-emoji"> ★★★★<strong>★</strong></p>
-                                <p class="user-profession"> Laura se destacou pela otima qualidade dos produtos e velocidade na
-                                <br> entrega. </p>
-                                <a href="/vendedor"><button class="message-button"> Veja perfil </button></a>
-                                
-                            </article>
-                        </article>
-                    
-                        <article class="carousel-item3">
-                            <img src="imagens/kawan.png" alt="Imagem icone do Agricultor" class="perfil-image3">
-            
-                            <article class="farmer-details">
-            
-                                    <p class="user-profession-name"> Kawan Barreto </p>
-                                    <p class="user-profession-emoji">  ★★<strong>★★★</strong></p>
-                                    <p class="user-profession"> Kawan se destacou pela otima qualidade dos produtos e velocidade na
-                                    <br> entrega. </p>
-                                    <a href="/vendedor"><button class="message-button"> Veja perfil </button></a>
-                                    
-                                </article>
-                            </article>
-                
+                <% } %>
 
-                    
-
-                </article>
-              
-            
             </article>
-        
-                <!-- Repetir o bloco "carousel3" para cada produto -->
-                
-        
-        
         </article>
         
-                <article class="carousel-indicators3">
+        <% if (typeof topVendedores !== 'undefined' && topVendedores.length > 1) { %>
+            <article class="carousel-indicators3">
+                <% for(let i = 0; i < Math.min(topVendedores.length, 3); i++) { %>
                     <button class="indicator3"></button>
-                    <button class="indicator3"></button>
-                    <button class="indicator3"></button>
-                </article>
+                <% } %>
+            </article>
+        <% } %>
     </section>
 
-    <button class="carousel-control3 prev3" id="prev3"><img src="imagens/seta-esquerda.png"></button>
-    <button class="carousel-control3 next3" id="next3"><img src="imagens/seta-direita.png"></button>
+    <% if (typeof topVendedores !== 'undefined' && topVendedores.length > 1) { %>
+        <button class="carousel-control3 prev3" id="prev3"><img src="imagens/seta-esquerda.png"></button>
+        <button class="carousel-control3 next3" id="next3"><img src="imagens/seta-direita.png"></button>
+    <% } %>
     
 </section>
-
-
-

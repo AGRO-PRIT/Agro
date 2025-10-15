@@ -24,6 +24,7 @@ const vendasController = require('../controllers/vendasController');
 const perfilVendedorController = require('../controllers/perfilVendedorController');
 const admController = require('../controllers/admController');
 const eventoController = require('../controllers/eventoController');
+const notificacoesController = require('../controllers/notificacoesController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -57,7 +58,7 @@ function verificarUsuario(req, res, next) {
     if (req.session.usuario && (req.session.usuario.isVendedor || req.session.usuario.isCliente)) {
         return next();
     }
-    res.redirect("/escolhaConta");
+    res.redirect("/contaEscolha");
 }
 
 
@@ -341,9 +342,10 @@ router.get('/evento', function(req, res) {
 });
 
 /* notificações */
-router.get('/notificacoes', function(req, res) {
-    res.render('pages/notificacoes');
-});
+router.get('/notificacoes', verificarUsuario, notificacoesController.exibirNotificacoes);
+router.post('/notificacoes/:id/status', verificarUsuario, notificacoesController.alternarStatus);
+router.get('/api/notificacoes/nao-lidas', verificarUsuario, notificacoesController.contarNaoLidas);
+router.get('/api/notificacoes/ultimas', verificarUsuario, notificacoesController.buscarUltimas);
 
 /* Sobre Nós */
 router.get('/sobre', function(req, res) {
@@ -917,6 +919,7 @@ router.get('/imagens/eventos/:filename', (req, res) => {
 router.post('/evento/:id/favorito', eventoController.toggleFavorito);
 router.get('/api/favoritos', eventoController.listarFavoritos);
 router.post('/api/favoritos/verificar', eventoController.verificarFavoritos);
+router.get('/meus-eventos-favoritos', verificarUsuario, eventoController.exibirEventosFavoritos);
 
 module.exports = router;
 

@@ -1,5 +1,6 @@
 // controllers/vendasController.js
 const PedidoModel = require('../models/model-pedido');
+const NotificacaoModel = require('../models/model-notificacao');
 const pool = require('../../config/pool-conexoes');
 
 // MAPEAMENTO DOS NOMES DAS VIEWS - ADICIONE ESTA CONSTANTE
@@ -147,6 +148,35 @@ const vendasController = {
                 'UPDATE Pedidos SET status_id = ? WHERE id = ?',
                 [novoStatusId, pedidoId]
             );
+            
+            // Buscar dados do pedido para notificação
+            const [pedidoInfo] = await pool.query(`
+                SELECT p.*, c.UsuarioId as cliente_usuario_id, u.NomeCompleto as cliente_nome
+                FROM Pedidos p
+                JOIN Cliente cl ON p.cliente_id = cl.id
+                JOIN Usuarios u ON cl.UsuarioId = u.id
+                WHERE p.id = ?
+            `, [pedidoId]);
+            
+            if (pedidoInfo.length > 0) {
+                const pedido = pedidoInfo[0];
+                
+                // Criar notificação para o consumidor
+                await NotificacaoModel.criarNotificacaoConsumidor(
+                    pedido.cliente_usuario_id,
+                    pedidoId,
+                    novoStatusId,
+                    'produto'
+                );
+                
+                // Criar notificação para o vendedor
+                await NotificacaoModel.criarNotificacaoVendedor(
+                    req.session.usuario.id,
+                    pedidoId,
+                    novoStatusId,
+                    pedido.cliente_nome
+                );
+            }
             
             res.json({ 
                 success: true, 
