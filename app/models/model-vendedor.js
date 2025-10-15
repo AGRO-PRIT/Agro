@@ -126,6 +126,36 @@ atualizar: async (usuarioId, vendedorData) => {
       console.error("Erro ao remover vendedor:", error);
       throw error;
     }
+  },
+
+  // Buscar top 3 vendedores com melhores notas
+  buscarTop3Vendedores: async () => {
+    try {
+      const query = `
+        SELECT 
+          v.id,
+          v.NomeFantasia,
+          v.RazaoSocial,
+          u.NomeCompleto,
+          p.ImgPathPerfil,
+          COALESCE(AVG(a.Nota), 5.0) as MediaAvaliacoes,
+          COUNT(a.id) as TotalAvaliacoes
+        FROM Vendedores v
+        JOIN Usuarios u ON v.UsuarioId = u.id
+        LEFT JOIN Perfil p ON u.id = p.UsuarioId
+        LEFT JOIN Avaliacoes a ON v.id = a.VendedorId
+        WHERE u.Ativo = 1
+        GROUP BY v.id, v.NomeFantasia, v.RazaoSocial, u.NomeCompleto, p.ImgPathPerfil
+        ORDER BY TotalAvaliacoes DESC, MediaAvaliacoes DESC
+        LIMIT 3
+      `;
+      
+      const [rows] = await pool.query(query);
+      return rows;
+    } catch (error) {
+      console.error("Erro ao buscar top 3 vendedores:", error);
+      throw error;
+    }
   }
 };
 

@@ -808,6 +808,9 @@ exports.getHome = async (req, res) => {
       LIMIT 10
     `);
 
+    // Top 3 Vendedores com melhores notas
+    const topVendedores = await VendedorModel.buscarTop3Vendedores();
+
     // Produtos por Categoria (buscar categorias dinamicamente)
       const [categorias] = await pool.query(`
       SELECT id, TituloCategoria FROM Categorias
@@ -833,6 +836,7 @@ exports.getHome = async (req, res) => {
     res.render('pages/home', {
       produtosDestaques: destaques,
       produtosRecentes: recentes,
+      topVendedores: topVendedores,
       categorias: categorias,
       produtosPorCategoria: produtosPorCategoria || {},
       usuario: req.session.usuario || null
@@ -843,8 +847,9 @@ exports.getHome = async (req, res) => {
     res.render('pages/home', {
       produtosDestaques: [],
       produtosRecentes: [],
+      topVendedores: [],
       categorias: [],
-      produtosPorCategoria: produtosPorCategoria || {},
+      produtosPorCategoria: {},
       usuario: req.session.usuario || null
     });
   }
