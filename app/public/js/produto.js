@@ -34,7 +34,7 @@ function updateCartSummary() {
             nameElement.style.margin = '0'; 
 
             const priceElement = document.createElement('p');
-            priceElement.textContent = `Preço: R$ ${item.price.toFixed(2)}`;
+            priceElement.textContent = `Preço: R$ ${item.price.toFixed(2).replace('.', ',')}`;
             priceElement.style.margin = '0'; 
 
             infoElement.appendChild(nameElement);
@@ -118,7 +118,7 @@ function updateCartSummary() {
 
         // Exibir o preço total
         const totalPriceElement = document.createElement('p');
-        totalPriceElement.textContent = `Preço Total: R$ ${totalPrice.toFixed(2)}`;
+        totalPriceElement.textContent = `Preço Total: R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
         totalPriceElement.style.fontWeight = 'bold';
         totalPriceElement.style.fontSize = '18px';
         totalPriceElement.style.color = '#493A31';

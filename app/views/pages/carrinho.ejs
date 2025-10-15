@@ -47,7 +47,7 @@
                         </article>
                         
                         <article class="price">
-                            <h3 class="cart-item-price">R$<%= Number(item.Valor).toFixed(2).replace('.', ',') %></h3>
+                            <h3 class="cart-item-price">R$ <%= Number(item.Valor).toFixed(2).replace('.', ',') %></h3>
                         <article class="remove">
                             <img class="removimg" src="imagens/icon_lixeira.png" alt="icone de uma lixeira">  
                             <i class="excluir">Excluir</i> 
@@ -67,7 +67,7 @@
                             Produtos
                             (<p class="cart-countTotal"><%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + item.Quantidade, 0) : 0 %></p>)             
                             
-                            <strong id="total-value" class="total-pedido">R$<%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + (Number(item.Valor) * item.Quantidade), 0).toFixed(2).replace('.', ',') : '0,00' %></strong>
+                            <strong id="total-value" class="total-pedido">R$ <%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + (Number(item.Valor) * item.Quantidade), 0).toFixed(2).replace('.', ',') : '0,00' %></strong>
                         </article>
 
                         <article class="item">
@@ -95,7 +95,7 @@
                         <section class="finalizacao">
                         <article class="total">
                             Total: 
-                            <strong>R$<%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + (Number(item.Valor) * item.Quantidade), 0).toFixed(2).replace('.', ',') : '0,00' %></strong>
+                            <strong>R$ <%= typeof carrinho !== 'undefined' ? carrinho.reduce((total, item) => total + (Number(item.Valor) * item.Quantidade), 0).toFixed(2).replace('.', ',') : '0,00' %></strong>
                         </article>
 
                         
