@@ -637,8 +637,9 @@ const vendedorId = vendedor.id;
 
 router.get('/email-nao-verificado', (req, res) => {
     res.render('pages/email-nao-verificado', {
-        email: req.query.email || '', 
+        email: req.query.email || '',
         erros: [],
+        sucesso: req.query.sucesso || null,
         dadosNotificacao: null
     });
 });
