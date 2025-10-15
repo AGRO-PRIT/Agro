@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroBox</title>
-    <link rel="icon" href="public/imagens/logo.png">
+    <title>Notificações-AgroBox</title>
+    <link rel="icon" href="imagens/logo.png">
     <link rel="stylesheet" href="/css/home.css">
     <link rel="stylesheet" href="/css/produto.css">
     <link rel="stylesheet" href="/css/notificacoes.css">
@@ -29,6 +29,8 @@
                 </article>
                  </a>
         </article>
+
+        
 
         <!-- FILTROS -->
         <section class="filter-sectionNoti">
@@ -63,8 +65,82 @@
 
     <!-- CONTEÚDO DE NOTIFICAÇÕES -->
     <section class="notifications-section">
+        <article class="filtroMobileNot">
         <h1>Notificações</h1>
+            <section class="TudoFiltroMobile" onclick="menuFiltro()">
+                <p class="filter-mobile">Filtros</p>
+                <img class="imagem-filtro" src="imagens/icone_filtro.png" alt="Ícone de Filtro">
+            </section>
+        </article>
 
+    <!-- Painel lateral de filtro -->
+<section class="mobile-filter" id="menuFiltro">
+    <h2 class="categorias">Filtrar</h2>
+    <article class="mobileFiler-interior">
+        <p class="Mobileclose" onclick="menuFiltro()">×</p>
+    </article>
+
+    <!-- Filtro Lidas -->
+    <form id="filter-read">
+        <label class="filter-option">
+            <p>Lidas</p>
+            <input type="radio" name="read" value="lidas">
+            <p class="radiomark"></p>
+        </label>
+        <label class="filter-option">
+            <p>Não lidas</p>
+            <input type="radio" name="read" value="nao_lidas">
+            <p class="radiomark"></p>
+        </label>
+    </form>
+
+    <!-- Filtro Tempo -->
+    <h2 class="categorias">Tempo</h2>
+    <form id="filter-time">
+        <label class="filter-option">
+            <p>Hoje</p>
+            <input type="radio" name="tempo" value="hoje">
+            <p class="radiomark"></p>
+        </label>
+        <label class="filter-option">
+            <p>Última semana</p>
+            <input type="radio" name="tempo" value="semana">
+            <p class="radiomark"></p>
+        </label>
+        <label class="filter-option">
+            <p>Último mês</p>
+            <input type="radio" name="tempo" value="mes">
+            <p class="radiomark"></p>
+        </label>
+        <label class="filter-option">
+            <p>Último ano</p>
+            <input type="radio" name="tempo" value="ano">
+            <p class="radiomark"></p>
+        </label>
+        <label class="filter-option personalizado">
+            <p>Personalizado</p>
+            <input type="radio" name="tempo" value="personalizado">
+            <input type="date" id="data-personalizada">
+        </label>
+    </form>
+
+    <!-- Filtro Ordenar -->
+    <h2 class="categorias">Ordenar</h2>
+    <form id="filter-sort">
+        <label class="filter-option">
+            <p>Mais antigos</p>
+            <input type="radio" name="ordem" value="antigos">
+            <p class="radiomark"></p>
+        </label>
+        <label class="filter-option">
+            <p>Mais recentes</p>
+            <input type="radio" name="ordem" value="recentes">
+            <p class="radiomark"></p>
+        </label>
+    </form>
+
+    <button class="btn-aplicar" onclick="aplicarFiltro()">APLICAR</button>
+</section>
         <!-- NÃO LIDA -->
          
         <a href="#" class="toggle-status">Marcar como lida</a>

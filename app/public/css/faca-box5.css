@@ -1,0 +1,517 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+:root {
+    --backgroundcolor: #FCF2E6;
+    --corprincipal: #5AA504;
+    --cortexto: rgb(255, 255, 255);
+    --fonteprincipal: "Montserrat", sans-serif;
+    --verdeescuro: #006837;
+    --branco: #FFFFFF;
+    --laranja: #E68A00;
+    --marrom: #493A31;
+    --corlayouts: #f2f2f2;
+}
+
+.TotalBoxPedido{
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--branco);
+    width: 75%;
+    border-radius: 16px;
+    height: auto;
+    margin: 0 auto;
+    padding: 50px;
+    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.35);
+}
+
+.titleEnderecosBox{
+    font-size: 2.5em;
+    color: var(--marrom);
+    font-weight: bold;
+}
+
+.card-image img{
+    height: 120px !important;
+    width: 120px !important;
+    display: block  !important;
+}
+
+.editionTittle{
+    margin-left: 750px;
+    font-size: 1.3em;
+    color: var(--marrom);
+    font-weight: bold;
+}
+
+.InteriorEnderecos{
+    font-weight: 400;
+    padding: 15px 30px 0px 30px;
+    border: 3px solid var(--branco);
+    border-radius: 15px;
+    margin: 20px;
+}
+
+.card2{
+    display: flex;
+    flex-direction: column;
+    margin-left: 30px;
+    font-size: 22px;
+}
+
+.numero-cartao{
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.nome-cartao{
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.tituloprimarioAddress{
+    display: flex;
+}
+
+.selecaoEnderess{
+    margin-top: 10px;
+    display: block;
+    margin-left: auto;
+    width: 200px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--branco);
+    border: 2px solid var(--corprincipal);
+    font-size: 16px;
+    color: var(--corprincipal);
+    cursor: pointer;
+}
+
+.AddEnderess{
+    width: 500px;
+    height: 75px;
+    margin-left: 450px;
+    font-size: 30px;
+    padding: 2px 2px 2px 2px;
+    border-radius: 5px;
+    border: 1px solid rgba(252, 242, 230, 0.5);
+    background-color: rgba(30, 152, 215, 0);
+    box-sizing: border-box;
+    font-family: "Montserrat Medium", "Montserrat", "Montserrat", sans-serif;
+    font-weight: 500;
+    color: rgba(252, 242, 230, 0.5);
+    text-align: center;
+    line-height: normal;
+    cursor: pointer;
+}
+
+.btn-editar-checkout, 
+.btn-excluir-checkout {
+    background: none;
+    border: none;
+    color: var(--marrom);
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: bold;
+    padding: 0;
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.acoes-cartao{
+    text-align: right;
+}
+
+.btn-editar-checkout:hover {
+    opacity: 0.7;
+}
+
+.btn-excluir-checkout:hover {
+    opacity: 0.7;
+}
+
+.card2 strong{
+ color: var(--marrom) !important;
+ font-size: 22px !important;
+}
+
+.InteriorEnderecos.selecionado .selecaoEnderess {
+    background-color: var(--corprincipal);
+    border-radius: 10px;
+    color: var(--branco);
+    transition: 0.3s ease;
+}
+
+.InteriorEnderecos.selecionado {
+    border: 3px solid var(--marrom)
+}
+
+
+/* faça box5 de fato */
+
+.boxPronta {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.boxPronta img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 15px;
+}
+
+.checkout-details p {
+    margin: 4px 0;
+    font-size: 20px;
+    color: var(--marrom);
+    font-weight: 600;
+}
+
+.checkout-details .total {
+    margin: 4px 0;
+    font-size: 24px;
+    color: var(--marrom);
+    font-weight: 800;
+}
+
+.checkout-details p strong {
+    font-weight: 800;
+    color: var(--marrom);
+}
+
+.total {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/*             RESPONSIVIDADE             */
+
+
+/* Celulares Menores */
+
+@media(max-width: 375px ) {
+
+}
+
+/* Celulares */
+
+@media(max-width: 767px){
+
+.geralBox{
+    width: 100%;
+    margin: 0 auto;
+}
+
+.titulo-faca-box{
+    width: 100%;
+    margin: 20px auto;  
+    font-size: 20px;  
+}
+
+.selecaoEnderess{
+    width: 70%;
+    height: 20px;
+    margin: 10px auto;
+    font-size: 5px;
+}
+
+.PagamentoTotalBox{
+    width: 85%;
+    height: auto;
+    padding: 20px;
+
+}
+
+.titleEnderecosBox{
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.checkout-details .total{
+     font-size: 20px;
+     margin-top: 10px
+
+}
+
+.TotalBoxPedido{
+    padding: 20px;
+}
+
+.card-image{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.card-image img{
+    height: 75%;
+    width: 75%;
+}
+
+.InteriorEnderecos{
+    width: 100%;
+    margin: 10px auto;
+    padding: 10px;
+}
+
+.card2{
+    width: 100%;
+    font-size: 0.5em;
+    margin: 0 auto;
+
+}
+
+
+   
+.numero-cartao{
+    width: 100%;
+}
+
+.acoes-cartao{
+    width: 100%;
+    text-align: center;
+}
+
+.editionTittle{
+    font-size: 0.5em;
+    margin-left: auto;
+}
+
+.tittleAddress{
+    font-size: 0.6em;
+}
+
+.tituloprimarioAddress{
+    margin-bottom: 5px;
+}
+
+.editionTittle{
+    font-size: 0.5em;
+}
+
+
+.EnderecosTotalBox{
+    padding: 10px;
+    height: auto;
+}
+
+.AddEnderess{
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    font-size: 10px;
+    height: auto;
+    padding: 7px;
+    justify-content: center;
+    align-items: center;
+}
+
+.PagamentoTotalBox{
+    height: 550px;
+}
+
+.boxPronta{
+    flex-direction: column;
+}
+
+.boxPronta img{
+    margin-right: 0;   
+}
+
+.checkout-details p{
+    font-size: 15px;
+}
+
+}
+
+
+/* Tablets */
+
+@media(min-width: 768px) and (max-width: 1024px){
+
+
+    .geralBox{
+        width: 100%;
+        margin: 0 auto;
+    }
+    
+    .titulo-faca-box{
+        width: 100%;
+        margin: 20px auto;  
+        font-size: 20px;  
+    }
+    
+    .selecaoEnderess{
+        width: 70%;
+        height: 20px;
+        margin: 10px auto;
+        font-size: 0.7em;
+    }
+    
+    .PagamentoTotalBox{
+        width: 75%;
+        height: auto;
+        padding: 20px;
+    
+    }
+    
+    .card-image{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    
+    .card-image img{
+        height: 75%;
+        width: 75%;
+    }
+    
+    .InteriorEnderecos{
+        width: 95%;
+        margin: 30px auto;
+        padding: 10px;
+    }
+    
+    .card2{
+        width: 100%;
+
+        margin: 0 auto;
+    
+    }
+    
+    .numero-cartao{
+        width: 100%;
+    }
+    
+    .acoes-cartao{
+        width: 100%;
+        text-align: center;
+    }
+    
+    .editionTittle{
+        margin-left: auto;
+    }
+    
+    .tittleAddress{
+        font-size: 0.6em;
+    }
+    
+    .tituloprimarioAddress{
+        margin-bottom: 5px;
+    }
+    
+    .EnderecosTotalBox{
+        padding: 10px;
+        height: auto;
+    }
+    
+    .AddEnderess{
+        width: 90%;
+        margin: 0 auto;
+        display: flex;
+        height: auto;
+        padding: 7px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .titulo-faca-box{
+          font-size: xx-large;
+    }
+    
+}
+
+
+/*  Desktops */
+
+@media(min-width: 1024px){
+ 
+    
+    .geralBox{
+        width: 100%;
+        margin: 0 auto;
+    }
+    
+    .titulo-faca-box{
+        width: 100%;
+        margin: 20px auto;  
+    }
+/*     
+    .selecaoEnderess{
+        width: 70%;
+    } */
+
+    .card-image{
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    
+    .InteriorEnderecos{
+        width: 95%;
+        margin: 10px auto;
+        padding: 10px;
+    }
+    
+    .card2{
+        width: 100%;
+        margin: 0 auto;
+        margin-left: 20px;
+    }
+    
+    .numero-cartao{
+        width: 100%;
+    }
+    
+    .acoes-cartao{
+        width: 100%;
+        margin: 10px 0 0 10px;
+    }
+    
+    .editionTittle{
+        margin-left: auto;
+    }
+    
+    .tituloprimarioAddress{
+        margin-bottom: 5px;
+    }
+    
+    .EnderecosTotalBox{
+        padding: 10px;
+        height: auto;
+    }
+    
+    .AddEnderess{
+        width: 500px;
+        height: 75px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        padding: 2px 2px 2px 2px;
+        border-radius: 5px;
+        border: 1px solid rgba(252, 242, 230, 0.5);
+        background-color: rgba(30, 152, 215, 0);
+        box-sizing: border-box;
+        font-family: "Montserrat Medium", "Montserrat", "Montserrat", sans-serif;
+        font-weight: 500;
+        color: rgba(252, 242, 230, 0.5);
+        text-align: center;
+        line-height: normal;
+        cursor: pointer;
+    
+    }
+}

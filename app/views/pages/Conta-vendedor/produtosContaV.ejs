@@ -91,8 +91,8 @@
             </section>  
         </article>
             <article class="abas">
-                <button class="aba ativa">Produtos</button>
-                <button class="aba">Boxes</button>
+                <button class="aba ativa" id="abaProdutos">Produtos</button>
+                <button class="aba" id="abaBoxes">Boxes</button>
             </article>
 
 
@@ -237,10 +237,12 @@
 
 
         <article class="tittlesFlex" id="listaProdutos">
-            <h2 class="titleDetails">Detalhes</h2> 
-            <h2 class="titleDetails2">Vendas</h2> 
+            <h2 class="titleDetails" >Detalhes</h2> 
+            <h2 class="titleDetails2"  id="subTitulo">Vendas</h2> 
         </article>
-         
+
+
+<section id="listaProdutos">
 <% produtos.forEach(produto => { %>
 <article class="produto-detalhes">
     <article class="produto-image">
@@ -263,7 +265,15 @@
     </section>
 </article>
 <% }); %>
-        </article>
+</section>
+
+<section id="listaBoxes" style="display: none;">
+    <!-- Aqui vai a lista de boxes -->
+    <h2>Box 1</h2>
+    <h2>Box 2</h2>
+</section>
+
+
     </section>
 </section>
 
@@ -278,7 +288,7 @@
 </html>
 
         <!-- Script -->
-
+<script src="js/produtos_boxes.js"> </script>
 <script src="js/cropperUtils.js"> </script>
 <script src="js/formularioProduto.js"> </script>
 <script src="js/formularioEditarProduto.js"> </script>

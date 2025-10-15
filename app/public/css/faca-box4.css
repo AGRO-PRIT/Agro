@@ -172,11 +172,24 @@
     font-size: 20px;  
 }
 
+.btn-editar-checkout, .btn-excluir-checkout{
+    font-size: 11px;
+}
+
+.card2 strong{
+    font-size: 15px !important;
+}
+
+.PagamentoTotalBox{
+    height: auto !important;
+}
+
 .selecaoEnderess{
-    width: 70%;
+    width: 90%;
     height: 20px;
+    border-radius: 5px;
     margin: 10px auto;
-    font-size: 5px;
+    font-size: 10px;
 }
 
 .PagamentoTotalBox{
@@ -200,8 +213,8 @@
 }
 
 .card-image img{
-    height: 75%;
-    width: 75%;
+    height: 75% !important;
+    width: 75% !important;
 }
 
 .InteriorEnderecos{
@@ -211,9 +224,9 @@
 }
 
 .card2{
-    width: 100%;
-    font-size: 0.5em;
-    margin: 0 auto;
+    width: 100% !important;
+    font-size: 0.5em !important;
+    margin: 0 auto !important;
 
 }
 
@@ -262,9 +275,6 @@
     align-items: center;
 }
 
-.PagamentoTotalBox{
-    height: 550px;
-}
 
 }
 

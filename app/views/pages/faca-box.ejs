@@ -19,26 +19,23 @@
 
 <!-- Faça sua Box Titulo e afins  -->
 <main class="geralBox">
-    <h1 class="titulo-faca-box">FAÇA SUA BOX</h1>
-
+    <h1 class="titulo-faca-box">ESCOLHA SUA BOX</h1>
+    <h1 class="titulo-faca-boxM">ou monte com produtos do mesmo vendedor</h1>
     <section class="titulos">
-    <h2 class="titulos-sectionBox ativo" id="btnProdutos">Produtos</h2>
-    <h2 class="titulos-sectionBox2" id="btnBoxProntas">Box Prontas</h2>
+    <h2 class="titulos-sectionBox ativo" id="btnProdutos">Box prontas</h2>
+    <h2 class="titulos-sectionBox2" id="btnBoxProntas">Montar sua box</h2>
     </section>
 
 <section class="TodosCarrosel" id="secaoProdutos">
     
-     <section>
-    <%- include('../partials/carroselFiltroBox'); %>
-    </section>
     
     <!-- CarroselBoxProdutos -->
     <section id="carroselBoxProdutos" >
-    <%- include('../partials/carroselBox'); %>
+    <%- include('../partials/carroselBox2'); %>
     </section>
 
     <section id="carroselBoxPronto" class="swiper"style="display: none;">
-        <%- include('../partials/carroselBox2'); %>
+        <%- include('../partials/carroselBox'); %>
 
 </section>
 
@@ -48,58 +45,22 @@
     <section class="interiorResumoBox">
 
     <ul class="resumoBox">
-        <h2 class="tittleResumoBox">Sua box (0/10 produtos)</h2>
+        <h2 class="tittleResumoBox">BOX ESCOLHIDA</h2>
         <li class="itemResumo">
             <article class="imagemProductBox">
-                <img src="imagens/Frutas/maça.png">
+                <img src="imagens/Frutas/façabox.png">
             </article>
             <article class="quantityAndPrice">
-            <p class="name-Product">Nome do Produto</p>
-            <article class="FlexzoneBox">
-                <p class="price-Product">R$00,00</p>
-                <p class="quantidade-produto">Qtd: 1</p>
-            </article>
+            <p class="name-Product">Box Grãos</p>
+            <p class="name-productor">José Mesias</p>
             </article>  
         </li>
+          <article class="resumoTotalBox">
+                        <p class="price-ProductR">Preço Total:<Strong>R$00,00</Strong></p>
+                        <p class="quantidade-produtoR">Frete:<Strong>R$00,00</Strong></p>
+                </article>
 
-        <li class="itemResumo">
-            <article class="imagemProductBox">
-                <img src="imagens/Frutas/maça.png">
-            </article>
-            <article class="quantityAndPrice">
-            <p class="name-Product">Nome do Produto</p>
-            <article class="FlexzoneBox">
-                <p class="price-Product">R$00,00</p>
-                <p class="quantidade-produto">Qtd: 1</p>
-            </article>
-            </article>  
-        </li>
 
-        <li class="itemResumo">
-            <article class="imagemProductBox">
-                <img src="imagens/Frutas/maça.png">
-            </article>
-            <article class="quantityAndPrice">
-            <p class="name-Product">Nome do Produto</p>
-            <article class="FlexzoneBox">
-                <p class="price-Product">R$00,00</p>
-                <p class="quantidade-produto">Qtd: 1</p>
-            </article>
-            </article>  
-        </li>
-
-        <li class="itemResumo">
-            <article class="imagemProductBox">
-                <img src="imagens/Frutas/maça.png">
-            </article>
-            <article class="quantityAndPrice">
-            <p class="name-Product">Nome do Produto</p>
-            <article class="FlexzoneBox">
-                <p class="price-Product">R$00,00</p>
-                <p class="quantidade-produto">Qtd: 1</p>
-            </article>
-            </article>  
-        </li>
 
     </ul>
     </section>
@@ -108,25 +69,25 @@
 
 <section class="boxEscolhida" id="boxEscolhida" style="display: none;">
    <section class="interiorResumoBox">
-
-    <ul class="resumoBox">
-        <h2 class="tittleResumoBox">Box Escolhida</h2>
-        <li class="itemResumo">
-            <article class="imagemProductBox">
-                <img src="imagens/Frutas/maça.png">
-            </article>
-            <article class="quantityAndPrice">
-            <p class="name-Product">Nome do Produto</p>
-            <article class="FlexzoneBox">
-                <p class="price-Product">R$00,00</p>
-                <p class="quantidade-produto">Qtd: 1</p>
-            </article>
-            </article>  
-        </li>
-
-     
-
-    </ul>
+        <article class="resumoBox">
+            <h2 class="tittleResumoBox">Sua box (1/8 produtos)</h2>
+                <li class="itemResumo">
+                    <article class="imagemProductBox">
+                        <img src="imagens/Frutas/maça.png">
+                    </article>
+                    <article class="quantityAndPrice">
+                    <p class="name-Product">Nome do Produto</p>
+                    <article class="FlexzoneBox">
+                        <p class="price-Product">R$00,00</p>
+                        <p class="quantidade-produto">Qtd: 1</p>
+                    </article>
+                    </article>  
+                </li>
+                <article class="resumoTotalBox">
+                        <p class="price-ProductR">Preço Total:<Strong>R$00,00</Strong></p>
+                        <p class="quantidade-produtoR">Frete:<Strong>R$00,00</Strong></p>
+                </article>
+        </article>
     </section>
     
     <a href="/faca-box2"> <button class="proximoBox">PRÓXIMO</button></a>

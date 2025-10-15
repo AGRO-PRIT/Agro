@@ -156,7 +156,7 @@ body {
 
 
 .mobile-list .arrow {
-    transform: rotate(90deg); 
+    transform: rotate(270deg); 
 }
 
 
@@ -930,11 +930,13 @@ display: none;
 
 .product-info, .product-info2{
     margin-top: 10px;
+    min-height: 120px;
 }
 
 .botãolinkPremium{
     padding: 5px;
     font-size: 0.9em;
+    border-radius: 5px;
 }
 
 .current-price, .current-price2{
@@ -988,7 +990,7 @@ display: none;
 
 .mobile-menu ul {  
     flex-direction: column;
-    text-align: right;
+    text-align: left;
     margin-right: 15px;
 }
 
@@ -1152,7 +1154,7 @@ display: none;
     border-radius: 15px;
     position: relative;
     max-width: 1550px;
-    height: 210px;
+    height: 240px;
     overflow: hidden;
     margin: auto;
 }
@@ -1168,7 +1170,7 @@ display: none;
 .carousel-item, .carousel-item2 {
     flex: 1;
     padding: 15px;
-    height: 200px;
+    height: 230px;
     border-radius: 15px;
 }
 
@@ -1198,7 +1200,7 @@ display: none;
 
 .product-price {
     color: #006837;
-    font-size: 1.2em;
+    font-size: 2em;
     font-weight: bold;
     margin-bottom: 0;
 }
