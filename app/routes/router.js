@@ -143,6 +143,7 @@ router.get('/evento1', function(req, res) {
 });
 
 router.get('/evento2/:id', eventoController.exibirDetalhesEvento);
+router.get('/evento/:id', eventoController.exibirDetalhesEvento);
 
 /* BOX */
 router.get('/faca-box', function(req, res) {

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const carousel = document.querySelector('.carouselE');
+    const carousel = document.querySelector('.carouselEvent');
     const indicators = document.querySelectorAll('.indicator');
     const prevBtn = document.querySelector('.carousel-control.prev');
     const nextBtn = document.querySelector('.carousel-control.next');
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentIndex = 0;
 
     function updateCarousel() {
-        const firstItem = carousel.querySelector('.carouselE-item');
+        const firstItem = carousel.querySelector('.carousel-itemE');
         if (!firstItem) return;
         
         const itemWidth = firstItem.offsetWidth;
