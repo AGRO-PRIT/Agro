@@ -473,22 +473,33 @@ border-radius: 10px;
 
 .event-title {
   line-height: normal;
-  font-size: clamp(0.8rem, 2vw + 0.5rem, 2rem);
   color: var(--marrom);
+  font-size: 20px;
   font-weight: 700;
   margin-top: 10px;
-  margin-bottom: 15px;
   height: 70px;
 }
 
 
 .event-details {
   text-align: center;
-  margin: 10px auto 40px auto;
+  margin: 10px auto 0 auto;
   font-size: 1em;
   color: var(--marrom);
   font-weight: 500;
-  align-items: flex-start;
+  align-items: center;
+  height: 50px;
+  padding: 4px;
+  word-wrap: break-word;
+}
+
+.event-price{
+  text-align: left;
+  margin-top: 10px;
+  margin-left: 20px;
+  font-size: 1.6em;
+  color: var(--verdeescuro);
+  font-weight: 600;
 }
 
 .event-button {
@@ -567,18 +578,19 @@ border-radius: 10px;
 .event-infoo{
   display: flex;
   flex-direction: column;
-  gap: 10px; /* Espaço entre os itens */
-  align-items: flex-start; /* Alinha os itens no começo */
+  align-items: flex-start; 
 }
 
 .event-flex{
   display: flex;
   align-items: center; 
-  text-align: center;
+  text-align: left;
   font-size: 1.2em;
   color: var(--marrom);
   font-weight: 500;
-  gap: 50px; 
+  gap: 25px;
+  height: 50px;
+  word-wrap: break-word; 
 }
 
 .event-flex img{
@@ -595,6 +607,7 @@ border-radius: 10px;
   color: var(--marrom);
   font-weight: 500;
   gap: 20px; 
+  height: 50px;
 }
 
 .event-flex-small img{
@@ -612,7 +625,7 @@ border-radius: 10px;
 }
 
 .event-images {
-  max-width: 100%;
+  width: 100%;
   height: 200px;
   object-fit: contain;
   display: block;
@@ -932,7 +945,7 @@ border-radius: 10px;
   .featured-events-boxes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    width: 80%;
+    width: 70%;
     margin: auto;
   }
 
@@ -943,15 +956,12 @@ border-radius: 10px;
   }
 
   .event-box{
-    width: 100%;
-    height: auto;
+    width: 400px;
+    height: 650px;
     flex: 1;
     margin: auto;
   }
 
-  .event-image{
-    height: auto;
-  }
 
   .event-box1{
     padding: 10px;
@@ -967,7 +977,6 @@ border-radius: 10px;
 
   .event-images {
     height: auto;
-    width: 100%; 
   }
 
   .container-eventos2 {
@@ -975,10 +984,7 @@ border-radius: 10px;
   }
   
 
-  .event-flex{
-    gap: 25px;
 
-  }
 
   .barra-texto-pesquisaE{
     width: 100%;
@@ -988,3 +994,21 @@ border-radius: 10px;
 
 }
 
+@media (min-width: 1025px) and (max-width: 1366px) {
+  .event-box{
+    width: 300px;
+    height: 580px;
+  }
+
+  .event-titleT{
+    font-size: 1.7em;
+  }
+
+  .event-image{
+    height: 250px;
+  }
+  
+  .barradepesquisaE{
+    width: 60%;
+  }
+}

@@ -190,15 +190,7 @@
     align-items: center;
 }
 
-/* .imagem-perfil img{
-    padding: 10px;
-    width: 230px;
-    height: 230px;
-    display: block;
-    object-fit: cover;
-    border-radius: 10px;
-}
- */
+
 .imagem-perfil img{ 
     display: block;
     object-fit: cover;
@@ -314,7 +306,7 @@
     display: flex;
     flex-direction: column;
     gap: 25px;
-    margin-bottom: 100px;
+    margin-bottom: 60px;
 }
 
 .DetailsVendedor {
@@ -622,7 +614,7 @@
 
 .input-wrapper input {
     width: 100%;
-    padding: 12px 42px 12px 12px; 
+    padding: 12px 12px 12px 12px; 
     margin-top: 10px;
     border: 2px solid #ccc;
     border-radius: 8px;
@@ -685,10 +677,10 @@
     border-radius: 8px;
     background-color: var(--corprincipal);
     color: var(--branco);
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 570;
-    height: 30px;
-    width: 100px;
+    height: 40px;
+    width: 130px;
     cursor: pointer;    
 }
 
@@ -722,6 +714,15 @@
 .menu2 li a{
     color: var(--marrom);
     font-weight: 700;
+}
+
+.menu2 a:hover {
+  color: var(--corprincipal);
+}
+
+.menu2 a.ativo {
+  color: var(--corprincipal);
+  border-bottom: 3px solid var(--corprincipal)
 }
 
 .sem-pedidos{
@@ -911,6 +912,7 @@
 .mensagemAviso{
     text-align: center; 
     padding: 40px;
+    
 }
 
 .mensagemAviso h3{
@@ -918,7 +920,7 @@
 }
 
 .mensagemAviso p{
-    color: var();
+    color: var(--marrom);
 }
 
 .mensagemAviso a{
@@ -1024,15 +1026,15 @@
     transition: background-color 0.3s ease;
 }
 
+.padron:hover {
+    opacity: 0.7;
+}
+
 .padron.ativo {
     background-color:var(--verdeescuro);
     color: white;
     width: 120px;
     padding: 0;
-}
-
-.container-cartoes{
-    display: flex;
 }
 
 .card-image, .card-image2{
@@ -1124,6 +1126,7 @@
 
 .container-enderecos h2{
   font-size: 22px;
+  margin-right: 15px;
   font-weight: 400;
   color: var(--marrom);
   margin-bottom: 5px;
@@ -1590,8 +1593,7 @@
     justify-content: space-around;
     text-align: center;
     flex-wrap: wrap;
-    font-size: 17px;
-    
+    font-size: 25px;
 }
 
 .ResumoEstatic p{
@@ -1624,7 +1626,7 @@ color: var(--corprincipal);
 }
 
 .box-produto {
-    position: relative;
+    position: relative !important;
 }
 
 .link-produto {
@@ -1670,11 +1672,12 @@ color: var(--corprincipal);
 .sobre-perfil h2{
     margin-top: 0px;
     font-size: 1.2em;
+    margin-bottom: 5px;
 }
 
 
 .geral-perfil{
-    width: 90%;
+    width: 100%;
 }
 
 .DetailsVendedor {
@@ -1702,7 +1705,7 @@ color: var(--corprincipal);
     justify-items: center;
     align-items: center;
     width: 100%;
-    height: 70%;
+    height: 100%;
 }
 
 .tudo-perfil{
@@ -1746,7 +1749,7 @@ color: var(--corprincipal);
 }
 
 .sobre-perfil{
-    margin-left: 5%;
+    margin-left: 0;
 }
 
 .sobre-perfil h1{
@@ -1765,7 +1768,7 @@ color: var(--corprincipal);
 }
 
 .box-produto{
-    width: 140px;
+    width: 140px !important;
 }
 .nome-produto{
     font-size: 0.62em;
@@ -1815,14 +1818,12 @@ font-size: 0.65em;
     margin-bottom: 0;
 }
 
-
-
 .box-produto img{
-    height: 90px;
+    height: 90px !important;
 }
 
 .itens-produto{
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr) !important;
 }
 
 /*  */
@@ -1911,7 +1912,117 @@ font-size: 0.65em;
     position: relative;
 }
 
+.details .ParagrafosVendedor{
+    font-size: 1.2em;
+    line-height: 1;
 }
+
+.badge-status.andamento{
+    top: 0px;
+    right: 0;
+    padding: 6px 6px;
+    font-size: 9px;
+}
+
+.vezes-comprado{
+    font-size: 12px;
+}
+
+.ResumoEstatic{
+    justify-content: space-between;
+    font-size: 17px;
+}
+
+
+/* PEDIDOS MOBILE */
+
+.menu2 {
+    display: flex;
+    justify-content: center; 
+    gap: 10px 20px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    flex-wrap: wrap; 
+}
+
+.menu2 li {
+    white-space: nowrap; 
+}
+
+.menu2 li a {
+    text-decoration: none;
+    color: #3a2a1a;
+    font-weight: 600;
+    font-size: 16px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.produto{
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.details-produtos .tittle h1{
+    font-size: 15px;
+}
+
+.details-produtos{
+      border: none; 
+        border-top: 1px solid rgba(121, 121, 121, 0.24); 
+}
+
+.detail-produto img{
+    height: 40px;
+    width: 40px;
+}
+
+.details-produtosInterior{
+    margin: 0;
+    gap: 0;
+}
+
+/* ENDEREÇOS MOBILE */
+
+.Titulos{
+    font-size: x-large;
+}
+
+.btn-cartoes, .btn-endereco{
+    width: 110px;
+    font-size: 12px;
+}
+
+.padron, .padron .ativo{
+    font-size: 0.6em;
+    line-height: 1.2;
+    height: 50px;
+    padding: 5px !important;
+}
+
+.edition{
+    padding: 0;
+    font-size: 1em;
+
+}
+
+.container-enderecos h2{
+    font-size: 1em;
+}
+
+/* forms ajustes */
+.bairroEndereco{
+    width: 45%;
+}
+
+.numeroCelularEndereco {
+    width: 55%;
+}
+
+}
+
 
 
 /* Tablets */

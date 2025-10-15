@@ -4,7 +4,7 @@ const imagens = {
     link3: ["imagens/icon_vendas.png", "imagens/icon_vendas(verde).png"],
     link4: ["imagens/icon_comentario.png", "imagens/icon_comentario(verde).png"],
     link5: ["imagens/icone_consumidor-config.png", "imagens/icone_consumidor-config(verde).png"],
-    link6: ["imagens/icon_cartao.png", "imagens/icon_cartao(verde).png"],
+    link6: ["imagens/icon_porquinho.png", "imagens/icon_porquinho(verde).png"],
     link7: ["imagens/icon_home.png", "imagens/icon_home(verde).png"]
 };
 
