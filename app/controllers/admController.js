@@ -3,6 +3,7 @@ const DenunciaModel = require("../models/model-denuncia");
 const ProdutoModel = require("../models/model-produto");
 const AvaliacaoModel = require("../models/model-avaliacao");
 const EventoModel = require("../models/model-evento");
+const NotificacaoModel = require("../models/model-notificacao");
 const pool = require("../../config/pool-conexoes");
 const bcrypt = require('bcrypt');
 
@@ -219,8 +220,15 @@ const admController = {
   aprovarEvento: async (req, res) => {
     try {
       const eventoId = req.params.id;
+      const evento = await EventoModel.buscarPorId(eventoId);
       const sucesso = await EventoModel.aprovar(eventoId);
-      if (sucesso) {
+      if (sucesso && evento) {
+        await NotificacaoModel.criarNotificacaoEvento(
+          evento.UsuarioId,
+          eventoId,
+          'aprovado',
+          evento.NomeEvento
+        );
         res.json({ success: true, message: 'Evento aprovado! O vendedor será notificado para pagamento.' });
       } else {
         res.status(404).json({ success: false, message: 'Evento não encontrado' });
@@ -236,8 +244,15 @@ const admController = {
     try {
       const eventoId = req.params.id;
       const justificativa = req.body.justificativa || 'Sem justificativa';
+      const evento = await EventoModel.buscarPorId(eventoId);
       const sucesso = await EventoModel.rejeitar(eventoId, justificativa);
-      if (sucesso) {
+      if (sucesso && evento) {
+        await NotificacaoModel.criarNotificacaoEvento(
+          evento.UsuarioId,
+          eventoId,
+          'rejeitado',
+          evento.NomeEvento
+        );
         res.json({ success: true, message: 'Evento rejeitado com sucesso.' });
       } else {
         res.status(404).json({ success: false, message: 'Evento não encontrado' });
