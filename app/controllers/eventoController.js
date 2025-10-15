@@ -81,7 +81,7 @@ exports.criarEvento = [
         data: { ...novoEvento, ImgPath: req.file.filename }
       });
     } catch (error) {
-      console.error("Erro ao criar evento:", error);
+      req.flash('error', 'Erro ao criar evento');
       if (req.file) {
         fs.unlinkSync(req.file.path);
       }
@@ -114,7 +114,7 @@ exports.listarEventosVendedor = async (req, res) => {
       parseFloat // Disponibilizar parseFloat para o EJS
     });
   } catch (error) {
-    console.error("Erro ao listar eventos do vendedor:", error);
+    req.flash('error', 'Erro ao carregar eventos');
     res.render('pages/Conta-vendedor/eventosVendedor', { 
       eventos: [], 
       usuario: req.session.usuario || null,
@@ -138,7 +138,7 @@ exports.aprovarEvento = async (req, res) => {
       res.status(404).json({ success: false, message: 'Evento não encontrado' });
     }
   } catch (error) {
-    console.error("Erro ao aprovar evento:", error);
+    req.flash('error', 'Erro ao aprovar evento');
     res.status(500).json({ success: false, message: 'Erro ao aprovar evento' });
   }
 };
@@ -156,7 +156,7 @@ exports.rejeitarEvento = async (req, res) => {
       res.status(404).json({ success: false, message: 'Evento não encontrado' });
     }
   } catch (error) {
-    console.error("Erro ao rejeitar evento:", error);
+    req.flash('error', 'Erro ao rejeitar evento');
     res.status(500).json({ success: false, message: 'Erro ao rejeitar evento' });
   }
 };
@@ -179,7 +179,7 @@ exports.listarEventosPublicos = async (req, res) => {
       eventSearchQuery: termoPesquisa || ''
     });
   } catch (error) {
-    console.error("Erro ao listar eventos públicos:", error);
+    req.flash('error', 'Erro ao carregar eventos');
     res.render('pages/eventos', { 
       eventos: [], 
       usuario: req.session.usuario,
@@ -207,7 +207,7 @@ exports.exibirDetalhesEvento = async (req, res) => {
 
     res.render('pages/evento2', { evento, outrosEventos, usuario: req.session.usuario });
   } catch (error) {
-    console.error("Erro ao exibir detalhes do evento:", error);
+    req.flash('error', 'Erro ao carregar detalhes do evento');
     res.redirect('/eventos');
   }
 };
@@ -234,7 +234,7 @@ exports.buscarEventoPorId = async (req, res) => {
       data: evento
     });
   } catch (error) {
-    console.error("Erro ao buscar evento por ID:", error);
+    req.flash('error', 'Erro ao buscar evento');
     res.status(500).json({ success: false, message: 'Erro ao buscar evento' });
   }
 };
@@ -246,7 +246,7 @@ exports.listarEventosAguardandoPagamento = async (req, res) => {
     const eventos = await EventoModel.listarAprovadosAguardandoPagamento(usuarioId);
     res.json({ success: true, eventos });
   } catch (error) {
-    console.error("Erro ao listar eventos aguardando pagamento:", error);
+    req.flash('error', 'Erro ao listar eventos aguardando pagamento');
     res.status(500).json({ success: false, message: 'Erro ao listar eventos' });
   }
 };
@@ -315,7 +315,7 @@ exports.criarPreferenciaPagamento = async (req, res) => {
     });
     
   } catch (error) {
-    console.error('Erro ao criar preferência de pagamento:', error);
+    req.flash('error', 'Erro ao processar pagamento');
     res.status(500).json({ success: false, message: 'Erro ao processar pagamento' });
   }
 };
@@ -346,7 +346,7 @@ exports.feedbackPagamentoEvento = async (req, res) => {
     res.redirect('/eventosVendedor');
     
   } catch (error) {
-    console.error('Erro no feedback do pagamento:', error);
+    req.flash('error', 'Erro no processamento do pagamento');
     res.redirect('/eventosVendedor');
   }
 };
@@ -393,7 +393,7 @@ exports.toggleFavorito = async (req, res) => {
       res.status(500).json({ success: false, message: 'Erro ao processar favorito' });
     }
   } catch (error) {
-    console.error('Erro ao toggle favorito:', error);
+    req.flash('error', 'Erro ao processar favorito');
     res.status(500).json({ success: false, message: 'Erro interno do servidor' });
   }
 };
@@ -410,7 +410,7 @@ exports.listarFavoritos = async (req, res) => {
 
     res.json({ success: true, favoritos });
   } catch (error) {
-    console.error('Erro ao listar favoritos:', error);
+    req.flash('error', 'Erro ao listar favoritos');
     res.status(500).json({ success: false, message: 'Erro ao listar favoritos' });
   }
 };
@@ -436,7 +436,7 @@ exports.verificarFavoritos = async (req, res) => {
 
     res.json({ success: true, favoritos });
   } catch (error) {
-    console.error('Erro ao verificar favoritos:', error);
+    req.flash('error', 'Erro ao verificar favoritos');
     res.status(500).json({ success: false, message: 'Erro ao verificar favoritos' });
   }
 };

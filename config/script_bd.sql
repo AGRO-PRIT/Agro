@@ -236,3 +236,18 @@ ON UPDATE CASCADE ON DELETE CASCADE;
 ALTER TABLE `FavoritosEventos`
 ADD FOREIGN KEY(`eventoId`) REFERENCES `Eventos`(`id`)
 ON UPDATE CASCADE ON DELETE CASCADE;
+
+-- Criar tabela Admin
+CREATE TABLE `Admin` (
+	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
+	`email` VARCHAR(255) NOT NULL UNIQUE,
+	`senha` VARCHAR(255) NOT NULL,
+	`nome` VARCHAR(100) NOT NULL,
+	`ativo` TINYINT(1) DEFAULT 1,
+	`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY(`id`)
+);
+
+-- Inserir admin padrão (senha: admin123)
+INSERT INTO Admin (email, senha, nome) VALUES 
+('admin@agrobox.com', '$2b$10$zHDbPlqyrfqVu4Uj7HZpY.9qJJ.LrEwgFf618JtxEFE66tuQGWRhy', 'Administrador');

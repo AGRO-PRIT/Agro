@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Denúncia - AgroBox Admin</title>
+    <link rel="icon" href="public/imagens/logo.png">
+    <link rel="stylesheet" href="/css/homeADM.css">
+</head>
+
+<body>  
+    <!-- Barra Superior -->
+    <nav class="top-bar">
+        <section class="logo">
+            <img src="/imagens/logo.png" alt="AgroBox Admin">
+            <strong>AGROBOX <b>ADMIN</b></strong>
+        </section>
+
+        <section class="search-bar">
+            <input type="text" placeholder="Busque pela AgroBox..">
+            <button class="search-btn">🔍</button>
+        </section>
+
+        <section class="top-icons">
+            <strong class="icon">🔔</strong>
+            <strong class="icon">👤 Minha Conta</strong>
+            <strong class="icon" onclick="window.location.href='/logout'">📤 Sair</strong>
+        </section>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <ul>
+            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
+            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
+            <li onclick="window.location.href='/admin/usuarios'"><strong class="icon">👥</strong> Usuários</li>
+            <li onclick="window.location.href='/admin/denuncias'" class="active"><strong class="icon">⚠️</strong> Denúncias</li>
+            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
+            <li onclick="window.location.href='/admin/eventos'"><strong class="icon">🗓️</strong> EVENTOS</li>
+            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
+        </ul>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="header-actions">
+            <button class="btn-voltar" onclick="window.location.href='/admin/denuncias'">← Voltar</button>
+            <h1>Detalhes da Denúncia #<%= denuncia.id %></h1>
+        </div>
+        
+        <div class="detalhes-container">
+            <div class="info-card">
+                <h2>Informações Gerais</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Tipo:</label>
+                        <span class="tipo-badge <%= denuncia.tipo %>"><%= denuncia.tipo.toUpperCase() %></span>
+                    </div>
+                    <div class="info-item">
+                        <label>Status:</label>
+                        <span class="status-badge <%= denuncia.status %>"><%= denuncia.status.toUpperCase() %></span>
+                    </div>
+                    <div class="info-item">
+                        <label>Data:</label>
+                        <span><%= new Date(denuncia.data_denuncia).toLocaleString('pt-BR') %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Denunciante</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Nome:</label>
+                        <span><%= denuncia.nome_denunciante %></span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span><%= denuncia.email_denunciante %></span>
+                    </div>
+                    <div class="info-item">
+                        <label>Celular:</label>
+                        <span><%= denuncia.celular_denunciante %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Motivo da Denúncia</h2>
+                <div class="motivo-content">
+                    <p><%= denuncia.motivo %></p>
+                </div>
+            </div>
+
+            <% if (denuncia.detalhes_alvo) { %>
+            <div class="info-card">
+                <h2>Item Denunciado</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Detalhes:</label>
+                        <span><%= denuncia.detalhes_alvo %></span>
+                    </div>
+                    <% if (denuncia.comentario_alvo) { %>
+                    <div class="info-item full-width">
+                        <label>Comentário:</label>
+                        <div class="comentario-box">
+                            "<%= denuncia.comentario_alvo %>"
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+            <% } %>
+
+            <% if (denuncia.anotacao_admin) { %>
+            <div class="info-card">
+                <h2>Anotação do Administrador</h2>
+                <div class="anotacao-content">
+                    <p><%= denuncia.anotacao_admin %></p>
+                </div>
+            </div>
+            <% } %>
+
+            <div class="actions-card">
+                <h2>Ações Administrativas</h2>
+                
+                <div class="anotacao-section">
+                    <label for="anotacao">Anotação do Administrador:</label>
+                    <textarea id="anotacao" placeholder="Adicione observações sobre esta denúncia..."><%= denuncia.anotacao_admin || '' %></textarea>
+                </div>
+
+                <% if (denuncia.status === 'pendente') { %>
+                <div class="actions-grid">
+                    <% if (denuncia.tipo !== 'erro_sistema' && denuncia.id_item) { %>
+                    <button class="btn-excluir-item" onclick="excluirItem(<%= denuncia.id %>, '<%= denuncia.tipo %>', <%= denuncia.id_item %>)">
+                        🗑️ Excluir <%= denuncia.tipo === 'produto' ? 'Produto' : denuncia.tipo === 'comentario' ? 'Comentário' : denuncia.tipo === 'evento' ? 'Evento' : 'Item' %>
+                    </button>
+                    <% } %>
+                    
+                    <% if (denuncia.tipo !== 'erro_sistema') { %>
+                    <button class="btn-desativar-usuario" onclick="desativarUsuario(<%= denuncia.id %>)">
+                        🚫 Desativar Usuário
+                    </button>
+                    <% } %>
+                    
+                    <button class="btn-resolver" onclick="resolverDenuncia(<%= denuncia.id %>)">✅ Resolver Denúncia</button>
+                </div>
+                <% } else { %>
+                <div class="actions-grid">
+                    <button class="btn-reabrir" onclick="reabrirDenuncia(<%= denuncia.id %>)">🔄 Reabrir Denúncia</button>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn-voltar {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .detalhes-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .info-card, .actions-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .info-card h2, .actions-card h2 {
+            margin: 0 0 15px 0;
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 5px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .info-item.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .info-item label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .tipo-badge, .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+        }
+        
+        .tipo-badge.produto { background: #ff9800; color: white; }
+        .tipo-badge.comentario { background: #2196f3; color: white; }
+        .tipo-badge.usuario { background: #9c27b0; color: white; }
+        .tipo-badge.evento { background: #4caf50; color: white; }
+        .tipo-badge.erro_sistema { background: #f44336; color: white; }
+        
+        .status-badge.pendente { background: #f44336; color: white; }
+        .status-badge.resolvido { background: #4caf50; color: white; }
+        
+        .motivo-content, .anotacao-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .comentario-box {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid #2196f3;
+            font-style: italic;
+        }
+        
+        .anotacao-section {
+            margin-bottom: 20px;
+        }
+        
+        .anotacao-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .anotacao-section textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .btn-resolver, .btn-reabrir, .btn-excluir-item, .btn-desativar-usuario {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-resolver {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-reabrir {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .btn-excluir-item {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-desativar-usuario {
+            background: #9c27b0;
+            color: white;
+        }
+        
+        .btn-resolver:hover { background: #45a049; }
+        .btn-reabrir:hover { background: #e68900; }
+        .btn-excluir-item:hover { background: #d32f2f; }
+        .btn-desativar-usuario:hover { background: #7b1fa2; }
+        
+        .sidebar li.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+
+    <script>
+        async function resolverDenuncia(id) {
+            const anotacao = document.getElementById('anotacao').value;
+            
+            try {
+                const response = await fetch(`/admin/denuncias/${id}/resolver`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ anotacao })
+                });
+                
+                if (response.ok) {
+                    alert('Denúncia resolvida com sucesso!');
+                    location.reload();
+                } else {
+                    alert('Erro ao resolver denúncia');
+                }
+            } catch (error) {
+                alert('Erro ao resolver denúncia');
+            }
+        }
+        
+        async function excluirItem(denunciaId, tipo, itemId) {
+            if (!confirm(`Tem certeza que deseja excluir este ${tipo}? Esta ação não pode ser desfeita.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/admin/denuncias/${denunciaId}/excluir-item`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ tipo, itemId })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert(result.message);
+                    location.reload();
+                } else {
+                    alert(result.message || 'Erro ao excluir item');
+                }
+            } catch (error) {
+                alert('Erro ao excluir item');
+            }
+        }
+        
+        async function desativarUsuario(denunciaId) {
+            if (!confirm('Tem certeza que deseja desativar a conta do usuário relacionado? Esta ação impedirá o acesso do usuário ao sistema.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/admin/denuncias/${denunciaId}/desativar-usuario`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert(result.message);
+                    location.reload();
+                } else {
+                    alert(result.message || 'Erro ao desativar usuário');
+                }
+            } catch (error) {
+                alert('Erro ao desativar usuário');
+            }
+        }
+        
+        async function reabrirDenuncia(id) {
+            if (confirm('Tem certeza que deseja reabrir esta denúncia?')) {
+                try {
+                    const response = await fetch(`/admin/denuncias/${id}/reabrir`, {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        alert('Denúncia reaberta com sucesso!');
+                        location.reload();
+                    } else {
+                        alert('Erro ao reabrir denúncia');
+                    }
+                } catch (error) {
+                    alert('Erro ao reabrir denúncia');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
