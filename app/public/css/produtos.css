@@ -40,7 +40,6 @@
     padding: 90px;
     transition: all 0.5s ease;
     border-radius: 5px;
-    margin-right: 20px; 
     top: 0;
     align-self: flex-start;
 }
@@ -183,6 +182,8 @@
 .antes-produtos{
     margin-bottom: 60px;
     margin-left: 40px;
+    width: 1300px;
+    overflow: hidden;
 }
 
 .TudoFiltroMobile{
@@ -199,8 +200,6 @@
 .itens-produto {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 35px;
-    margin: auto;
 }
 
 .box-produto {
@@ -600,15 +599,28 @@ a {
     
 }
 
+
+
 /*  Desktops */
 
-@media(min-width: 1024px){
-
+@media (min-width: 1025px) and (max-width: 1366px){
 
 .antes-produtos{
-    overflow: hidden;
+    
 }
 
+.itens-produto{
+        grid-template-columns: repeat(3, 1fr);
+        overflow: hidden;
+}
+
+.box-produto{
+    width: 225px;
+}
+
+.box-produto img{
+    height: 150px;
+}
 
 }
 
@@ -619,7 +631,7 @@ a {
     padding: 40px;
     color: #6c757d;
     grid-column: 1 / -1;
-        font-size: 20px;
+    font-size: 20px;
 }
 
 .no-results a {
