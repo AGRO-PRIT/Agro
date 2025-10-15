@@ -915,6 +915,7 @@ router.get('/imagens/eventos/:filename', (req, res) => {
 router.post('/evento/:id/favorito', eventoController.toggleFavorito);
 router.get('/api/favoritos', eventoController.listarFavoritos);
 router.post('/api/favoritos/verificar', eventoController.verificarFavoritos);
+router.get('/meus-eventos-favoritos', verificarUsuario, eventoController.exibirEventosFavoritos);
 
 module.exports = router;
 

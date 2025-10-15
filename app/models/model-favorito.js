@@ -51,10 +51,12 @@ const FavoritoModel = {
   listarFavoritos: async (usuarioId) => {
     try {
       const query = `
-        SELECT e.*, f.created_at as data_favorito
+        SELECT e.*, f.created_at as data_favorito, u.NomeCompleto
         FROM FavoritosEventos f
         JOIN Eventos e ON f.eventoId = e.id
+        JOIN Usuarios u ON e.UsuarioId = u.id
         WHERE f.usuarioId = ? AND e.status = 'aprovado_pago'
+        AND (e.data_fim_anuncio IS NULL OR e.data_fim_anuncio > NOW())
         ORDER BY f.created_at DESC
       `;
       const [rows] = await pool.query(query, [usuarioId]);
