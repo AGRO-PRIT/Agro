@@ -5,7 +5,7 @@ const FavoritoModel = {
   adicionarFavorito: async (usuarioId, eventoId) => {
     try {
       const query = `
-        INSERT INTO FavoritosEventos (usuarioId, eventoId)
+        INSERT INTO Favoritoseventos (usuarioId, eventoId)
         VALUES (?, ?)
         ON DUPLICATE KEY UPDATE created_at = CURRENT_TIMESTAMP
       `;
@@ -21,7 +21,7 @@ const FavoritoModel = {
   removerFavorito: async (usuarioId, eventoId) => {
     try {
       const query = `
-        DELETE FROM FavoritosEventos
+        DELETE FROM Favoritoseventos
         WHERE usuarioId = ? AND eventoId = ?
       `;
       const [result] = await pool.query(query, [usuarioId, eventoId]);
@@ -36,7 +36,7 @@ const FavoritoModel = {
   verificarFavorito: async (usuarioId, eventoId) => {
     try {
       const query = `
-        SELECT id FROM FavoritosEventos
+        SELECT id FROM Favoritoseventos
         WHERE usuarioId = ? AND eventoId = ?
       `;
       const [rows] = await pool.query(query, [usuarioId, eventoId]);
@@ -52,7 +52,7 @@ const FavoritoModel = {
     try {
       const query = `
         SELECT e.*, f.created_at as data_favorito, u.NomeCompleto
-        FROM FavoritosEventos f
+        FROM Favoritoseventos f
         JOIN Eventos e ON f.eventoId = e.id
         JOIN Usuarios u ON e.UsuarioId = u.id
         WHERE f.usuarioId = ? AND e.status = 'aprovado_pago'
