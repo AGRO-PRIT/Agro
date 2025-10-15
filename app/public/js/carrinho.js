@@ -267,7 +267,7 @@ function updateCartSummary() {
             nameElement.style.margin = '0'; 
 
             const priceElement = document.createElement('p');
-            priceElement.textContent = `Preço: R$ ${price.toFixed(2)}`; 
+            priceElement.textContent = `Preço: R$ ${price.toFixed(2).replace('.', ',')}`; 
             priceElement.style.margin = '0';
 
             infoElement.appendChild(nameElement);
@@ -349,7 +349,7 @@ function updateCartSummary() {
 
         
         const totalPriceElement = document.createElement('p');
-        totalPriceElement.textContent = `Preço Total: R$ ${totalPrice.toFixed(2)}`;
+        totalPriceElement.textContent = `Preço Total: R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
         totalPriceElement.style.fontWeight = 'bold';
         totalPriceElement.style.fontSize = '18px';
         totalPriceElement.style.color = '#493A31';
@@ -789,10 +789,10 @@ function updateTotal() {
     totalAmount = totalAmount.replace(".", ",");
     
     if (document.querySelector(".total strong")) {
-        document.querySelector(".total strong").innerText = "R$" + totalAmount;
+        document.querySelector(".total strong").innerText = "R$ " + totalAmount;
     }
     if (document.querySelector("#total-value")) {
-        document.querySelector("#total-value").innerText = "R$" + totalAmount;
+        document.querySelector("#total-value").innerText = "R$ " + totalAmount;
     }
 }
 

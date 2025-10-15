@@ -33,7 +33,11 @@
                     <img src="/imagens/icon_flag.png" alt="Local">
                     <p><%= evento.local %></p>
                 </article>
-            <h1 class="priceEvent">R$<%= parseFloat(evento.ValorEvento || 0).toFixed(2).replace('.', ',') %><strong>por pessoa</strong></h1>
+            <% if (evento.ValorEvento > 0) { %>
+                <h1 class="priceEvent">R$ <%= parseFloat(evento.ValorEvento).toFixed(2).replace('.', ',') %> <strong>por pessoa</strong></h1>
+            <% } else { %>
+                <h1 class="priceEvent">GRATUITO</h1>
+            <% } %>
             <br>
             <!-- <article class="botao-c">
                 <p class="tt-quantidade">Quantidade:</p>

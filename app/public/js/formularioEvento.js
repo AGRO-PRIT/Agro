@@ -11,8 +11,8 @@ let croppedImageBlob = null;
 // Atualizar valor total quando dias de anúncio mudar
 diasAnuncioInput.addEventListener('input', function() {
     const dias = parseInt(this.value) || 1;
-    const valorTotal = dias * 10;
-    valorTotal.textContent = `Total: R$ ${valorTotal.toFixed(2).replace('.', ',')}`;
+    const valorTotalCalc = dias * 10;
+    valorTotal.textContent = `Total: R$ ${valorTotalCalc.toFixed(2).replace('.', ',')}`;
 });
 
 // Máscara para o campo de valor do evento
