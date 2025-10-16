@@ -74,7 +74,6 @@
             </section>
         </article>
 
-<<<<<<< HEAD
     <!-- Painel lateral de filtro -->
 <section class="mobile-filter" id="menuFiltro">
     <h2 class="categorias">Filtrar</h2>
@@ -194,31 +193,6 @@
         
             </section>
         </article>
-=======
-        <% if (notificacoes && notificacoes.length > 0) { %>
-            <% notificacoes.forEach(function(notificacao) { %>
-                <a href="#" class="toggle-status" onclick="alternarStatus(<%= notificacao.id %>, '<%= notificacao.lida ? 'marcar_nao_lida' : 'marcar_lida' %>')">
-                    <%= notificacao.lida ? 'Marcar como não lida' : 'Marcar como lida' %>
-                </a>
-                <article class="notification-card <%= notificacao.lida ? 'lida' : 'nao-lida' %>">
-                    <section class="notification-content">
-                        <img src="/imagens/IconNotificacao.png" alt="Notificação">
-                        <section class="notification-text">
-                            <p><%= notificacao.mensagem %></p>
-                            <article class="notification-data">
-                                <p><%= notificacao.data_formatada %></p>
-                                <p>às <%= notificacao.hora_formatada %></p>
-                            </article>
-                        </section>
-                    </section>
-                </article>
-            <% }); %>
-        <% } else { %>
-            <div class="no-notifications">
-                <p>Nenhuma notificação encontrada.</p>
-            </div>
-        <% } %>
->>>>>>> a2ce912252f8ea28a18501ee3bfc3eb0c5895cd3
     </section>
 </main>
 

@@ -45,23 +45,23 @@
     <main class="main-content">
         <h1>Gerenciar Denúncias</h1>
         
-        <div class="filters">
+        <section class="filters">
             <button class="filter-btn active" onclick="filtrarDenuncias('todas')">Todas</button>
             <button class="filter-btn" onclick="filtrarDenuncias('pendente')">Pendentes</button>
             <button class="filter-btn" onclick="filtrarDenuncias('resolvido')">Resolvidas</button>
-        </div>
+        </section>
 
-        <div class="denuncias-container">
+        <section class="denuncias-container">
             <% if (typeof denuncias !== 'undefined' && denuncias.length > 0) { %>
                 <% denuncias.forEach(function(denuncia) { %>
-                    <div class="denuncia-card" data-status="<%= denuncia.status %>">
-                        <div class="denuncia-header">
+                    <section class="denuncia-card" data-status="<%= denuncia.status %>">
+                        <section class="denuncia-header">
                             <span class="tipo-badge <%= denuncia.tipo %>"><%= denuncia.tipo.toUpperCase() %></span>
                             <span class="status-badge <%= denuncia.status %>"><%= denuncia.status.toUpperCase() %></span>
                             <span class="data"><%= new Date(denuncia.data_denuncia).toLocaleDateString('pt-BR') %></span>
-                        </div>
+                        </section>
                         
-                        <div class="denuncia-content">
+                        <section class="denuncia-content">
                             <p><strong>Motivo:</strong> <%= denuncia.motivo %></p>
                             <p><strong>Denunciante:</strong> <%= denuncia.nome_denunciante %></p>
                             <% if (denuncia.nome_alvo) { %>
@@ -70,30 +70,30 @@
                             <% if (denuncia.comentario_alvo) { %>
                                 <p><strong>Comentário:</strong> "<%= denuncia.comentario_alvo %>"</p>
                             <% } %>
-                        </div>
+                        </section>
                         
                         <% if (denuncia.status === 'pendente') { %>
-                            <div class="denuncia-actions">
+                            <section class="denuncia-actions">
                                 <button class="btn-resolver" onclick="resolverDenuncia(<%= denuncia.id %>)">Resolver</button>
                                 <button class="btn-detalhes" onclick="verDetalhes(<%= denuncia.id %>)">Ver Detalhes</button>
-                            </div>
+                            </section>
                         <% } else { %>
-                            <div class="denuncia-actions">
+                            <section class="denuncia-actions">
                                 <button class="btn-reabrir" onclick="reabrirDenuncia(<%= denuncia.id %>)">Reabrir</button>
                                 <button class="btn-detalhes" onclick="verDetalhes(<%= denuncia.id %>)">Ver Detalhes</button>
                                 <% if (denuncia.anotacao_admin) { %>
                                     <p class="anotacao"><strong>Anotação:</strong> <%= denuncia.anotacao_admin %></p>
                                 <% } %>
-                            </div>
+                            </section>
                         <% } %>
-                    </div>
+                    </section>
                 <% }); %>
             <% } else { %>
-                <div class="no-denuncias">
+                <section class="no-denuncias">
                     <p>Nenhuma denúncia encontrada.</p>
-                </div>
+                </section>
             <% } %>
-        </div>
+        </section>
     </main>
 
     <style>

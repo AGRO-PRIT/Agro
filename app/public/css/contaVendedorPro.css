@@ -171,14 +171,14 @@ input:checked + .slider:before {
    background: white;
    padding: 30px;
    border-radius: 10px;
-   width: 78%;
-   height: 75%;
+   width: 85%;
+   height: 85%;
    text-align: left;
    position: relative;
    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.close {
+.close, .close2 {
    position: absolute;
    right: 15px;
    top: 10px;
@@ -188,7 +188,7 @@ input:checked + .slider:before {
    color: #aaa;
 }
 
- .close:hover, .close:focus {
+ .close:hover, .close:focus, .close2:hover, .close2:focus  {
     color: #333;
     text-decoration: none;
     cursor: pointer;
@@ -215,7 +215,7 @@ input:checked + .slider:before {
    padding-right: 10px;
 }
 
-#quantityProduto, #quantityProdutoEditar{
+#quantityProduto, #quantityProdutoEditar, #pesoProduto{
    width: 10%;
    height: 40px;
    border-color: var(--marrom);
@@ -224,6 +224,17 @@ input:checked + .slider:before {
    text-align: center;
    margin-bottom: 15px;
 }
+
+ #pesoProduto{
+   width: 10%;
+   height: 40px;
+   border-color: var(--marrom);
+   border-radius: 10px;
+   font-size: 20px;
+   text-align: center;
+   margin-bottom: 10px;
+   margin-top: 0px;
+ }
 
 #descriptionboxProduto, #descriptionboxProdutoEditar{
    width: 80%;
@@ -238,7 +249,7 @@ input:checked + .slider:before {
 }
 
 
-#novoProdutoForm, #editarProdutoForm {
+#novoProdutoForm, #novaBoxForm, #editarProdutoForm {
    display: flex;
    width: 100%;
    color: #333; 
@@ -268,6 +279,41 @@ select:hover {
    background-color: #006837;
    color: var(--branco);
 }
+/* * ======== ABAS PRODUTOS / BOXES ======== */ 
+
+.abas {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  margin: 10px 10px;
+}
+
+.aba {
+  border: none;
+  background-color: transparent;
+  font-weight: 600;
+  cursor: pointer;
+   font-size: 22px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.aba:hover {
+  transform: scale(1.05);
+}
+
+/* Aba ativa (verde) */
+.aba.ativa {
+  color: var(--corprincipal);
+  background-color: none;
+  transform: scale(1.08);
+}
+
+/* Aba inativa volta ao marrom */
+.aba:not(.ativa) {
+  color: var(--marrom);
+   background-color: none;
+}
+
 
 /* Opções dentro do select */
 select option {
@@ -302,6 +348,10 @@ select option[value=""] {
    width: 60%;
 }
 
+.novoProdutoForm label{
+  font-size: 0.45em;
+}
+
 .produtoFlex2{
    width: 40%;
 }
@@ -311,6 +361,29 @@ select option[value=""] {
    height: 300px;
    margin-top: 10px;
    border-radius: 8px;
+}
+
+#nomeProduto, #precoProduto, #nomeProdutoEditar, #precoProdutoEditar, #quantityProduto, #categoriaProduto, #descriptionboxProduto, #descriptionboxProdutoEditar {
+      height: 30px;
+      margin-top: 10px;
+      font-size: 12px;
+      margin: 0;
+      width: 120px;
+}
+
+ #quantityProduto, #quantityProdutoEditar, #pesoProduto{
+ height: 30px;
+      margin-top: 10px;
+      font-size: 12px;
+      margin: 0;
+      width: 60px;
+}
+
+.SelectProdutoImg{
+    background-color: var(--marrom);
+    height: 40px;
+    font-size: 10px;
+    padding: 0;
 }
 
 .publicar {
@@ -686,13 +759,7 @@ select option[value=""] {
    margin-right: auto;
 }
 
-.abas{
-   font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 15px;
-    margin-left: 20px;
-    color: var(--corprincipal);
-}
+
 
 /* Celulares */
 
@@ -753,6 +820,16 @@ select option[value=""] {
    font-size: 15px;
    color: var(--branco);
 }
+
+.produtoFlex2 .image-preview img{
+   width: 100%;   
+   height: auto;
+}
+
+#novoProdutoForm, #novaBoxForm, #editarProdutoForm{
+   font-size: 0.65;   
+}
+
 }
 /* part 2 *enviar* */
 

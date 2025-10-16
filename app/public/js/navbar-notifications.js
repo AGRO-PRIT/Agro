@@ -28,7 +28,7 @@ function carregarUltimasNotificacoes() {
 
             if (data.notificacoes && data.notificacoes.length > 0) {
                 data.notificacoes.forEach(notificacao => {
-                    const notificationItem = document.createElement('div');
+                    const notificationItem = document.createElement('section');
                     notificationItem.className = 'notificacao-item';
                     
                     notificationItem.innerHTML = `

@@ -46,41 +46,41 @@
         <h1>Gerenciar Eventos</h1>
         <h2>Eventos Pendentes de Aprovação</h2>
         
-        <div class="eventos-container">
+        <section class="eventos-container">
             <% if (typeof eventos !== 'undefined' && eventos.length > 0) { %>
                 <% eventos.forEach(function(evento) { %>
-                    <div class="evento-card">
-                        <div class="evento-header">
+                    <section class="evento-card">
+                        <section class="evento-header">
                             <h3><%= evento.titulo %></h3>
                             <span class="status-badge pendente">PENDENTE</span>
-                        </div>
+                        </section>
                         
-                        <div class="evento-content">
+                        <section class="evento-content">
                             <p><strong>Descrição:</strong> <%= evento.descricao %></p>
                             <p><strong>Data:</strong> <%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
                             <p><strong>Local:</strong> <%= evento.local %></p>
                             <p><strong>Vendedor:</strong> <%= evento.vendedor_nome || 'N/A' %></p>
                             <p><strong>Preço:</strong> R$ <%= parseFloat(evento.preco || 0).toFixed(2) %></p>
-                        </div>
+                        </section>
                         
                         <% if (evento.imagem_path) { %>
-                            <div class="evento-imagem">
+                            <section class="evento-imagem">
                                 <img src="/imagens/eventos/<%= evento.imagem_path %>" alt="<%= evento.titulo %>" style="max-width: 200px; height: auto;">
-                            </div>
+                            </section>
                         <% } %>
                         
-                        <div class="evento-actions">
+                        <section class="evento-actions">
                             <button class="btn-aprovar" onclick="aprovarEvento(<%= evento.id %>)">✅ Aprovar</button>
                             <button class="btn-rejeitar" onclick="rejeitarEvento(<%= evento.id %>)">❌ Rejeitar</button>
-                        </div>
-                    </div>
+                        </section>
+                    </section>
                 <% }); %>
             <% } else { %>
-                <div class="no-eventos">
+                <section class="no-eventos">
                     <p>Nenhum evento pendente de aprovação.</p>
-                </div>
+                </section>
             <% } %>
-        </div>
+        </section>
     </main>
 
     <style>

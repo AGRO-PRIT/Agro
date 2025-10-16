@@ -49,11 +49,11 @@
                     </article>
                 <% }); %>
             <% } else { %>
-                <div style="text-align: center; padding: 40px; color: #666;">
+                <section style="text-align: center; padding: 40px; color: #666;">
                     <h3>Você ainda não favoritou nenhum evento</h3>
                     <p>Explore nossos eventos e favorite os que mais interessam você!</p>
                     <a href="/eventos" style="color: var(--corprincipal); text-decoration: underline; font-weight: bold;">Ver todos os eventos</a>
-                </div>
+                </section>
             <% } %>
         </section>
     </main>
@@ -95,11 +95,11 @@
                         const remainingEvents = document.querySelectorAll('.event-box').length;
                         if (remainingEvents === 0) {
                             document.querySelector('.featured-events-boxes').innerHTML = `
-                                <div style="text-align: center; padding: 40px; color: #666;">
+                                <section style="text-align: center; padding: 40px; color: #666;">
                                     <h3>Você não tem mais eventos favoritos</h3>
                                     <p>Explore nossos eventos e favorite os que mais interessam você!</p>
                                     <a href="/eventos" style="color: var(--corprincipal); text-decoration: underline; font-weight: bold;">Ver todos os eventos</a>
-                                </div>
+                                </section>
                             `;
                         }
                     }

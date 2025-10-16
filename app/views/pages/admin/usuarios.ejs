@@ -45,79 +45,79 @@
     <main class="main-content">
         <h1>Gerenciar Usuários</h1>
         
-        <div class="filters">
+        <section class="filters">
             <button class="filter-btn active" onclick="filtrarUsuarios('todos')">Todos</button>
             <button class="filter-btn" onclick="filtrarUsuarios('vendedores')">Vendedores</button>
             <button class="filter-btn" onclick="filtrarUsuarios('clientes')">Clientes</button>
             <button class="filter-btn" onclick="filtrarUsuarios('ativos')">Ativos</button>
             <button class="filter-btn" onclick="filtrarUsuarios('inativos')">Inativos</button>
-        </div>
+        </section>
 
-        <div class="usuarios-container">
+        <section class="usuarios-container">
             <!-- Dados fictícios para demonstração -->
-            <div class="usuario-card" data-tipo="vendedor" data-status="ativo">
-                <div class="usuario-header">
+            <section class="usuario-card" data-tipo="vendedor" data-status="ativo">
+                <section class="usuario-header">
                     <span class="tipo-badge vendedor">VENDEDOR</span>
                     <span class="status-badge ativo">ATIVO</span>
-                </div>
+                </section>
                 
-                <div class="usuario-content">
+                <section class="usuario-content">
                     <h3>João Silva</h3>
                     <p><strong>Email:</strong> joao.silva@email.com</p>
                     <p><strong>Telefone:</strong> (11) 99999-9999</p>
                     <p><strong>Cadastro:</strong> 15/01/2024</p>
                     <p><strong>Último acesso:</strong> Hoje</p>
-                </div>
+                </section>
                 
-                <div class="usuario-actions">
+                <section class="usuario-actions">
                     <button class="btn-editar">Editar</button>
                     <button class="btn-desativar">Desativar</button>
                     <button class="btn-detalhes">Ver Detalhes</button>
-                </div>
-            </div>
+                </section>
+            </section>
 
-            <div class="usuario-card" data-tipo="cliente" data-status="ativo">
-                <div class="usuario-header">
+            <section class="usuario-card" data-tipo="cliente" data-status="ativo">
+                <section class="usuario-header">
                     <span class="tipo-badge cliente">CLIENTE</span>
                     <span class="status-badge ativo">ATIVO</span>
-                </div>
+                </section>
                 
-                <div class="usuario-content">
+                <section class="usuario-content">
                     <h3>Maria Santos</h3>
                     <p><strong>Email:</strong> maria.santos@email.com</p>
                     <p><strong>Telefone:</strong> (11) 88888-8888</p>
                     <p><strong>Cadastro:</strong> 20/01/2024</p>
                     <p><strong>Último acesso:</strong> Ontem</p>
-                </div>
+                </section>
                 
-                <div class="usuario-actions">
+                <section class="usuario-actions">
                     <button class="btn-editar">Editar</button>
                     <button class="btn-desativar">Desativar</button>
                     <button class="btn-detalhes">Ver Detalhes</button>
-                </div>
-            </div>
+                </section>
+            </section>
 
-            <div class="usuario-card" data-tipo="vendedor" data-status="inativo">
-                <div class="usuario-header">
+            <section class="usuario-card" data-tipo="vendedor" data-status="inativo">
+                <section class="usuario-header">
                     <span class="tipo-badge vendedor">VENDEDOR</span>
                     <span class="status-badge inativo">INATIVO</span>
-                </div>
+                </section>
                 
-                <div class="usuario-content">
+                <section class="usuario-content">
                     <h3>Pedro Costa</h3>
                     <p><strong>Email:</strong> pedro.costa@email.com</p>
                     <p><strong>Telefone:</strong> (11) 77777-7777</p>
                     <p><strong>Cadastro:</strong> 10/01/2024</p>
                     <p><strong>Último acesso:</strong> 5 dias atrás</p>
-                </div>
+                </section>
                 
-                <div class="usuario-actions">
+                <section class="usuario-actions">
                     <button class="btn-editar">Editar</button>
                     <button class="btn-ativar">Ativar</button>
                     <button class="btn-detalhes">Ver Detalhes</button>
-                </div>
-            </div>
-        </div>
+                </section>
+            </section>
+        </section>
     </main>
 
     <style>

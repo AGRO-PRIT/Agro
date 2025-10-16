@@ -849,6 +849,10 @@ display: none;
 }
 
 
+.no-notifications{
+    text-align: center;
+    color: var(--marrom);
+}
 
 /*             RESPONSIVIDADE             */
 
@@ -1253,7 +1257,6 @@ display: none;
 .container-section h2{
     font-size: 25px;
 }
-
 
 
 /* Agro-Assinatura */

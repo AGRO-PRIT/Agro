@@ -1,43 +1,70 @@
-const abaProdutos = document.getElementById('abaProdutos');
-const abaBoxes = document.getElementById('abaBoxes');
+document.addEventListener("DOMContentLoaded", () => {
+  const abaProdutos = document.getElementById("abaProdutos");
+  const abaBoxes = document.getElementById("abaBoxes");
 
-const tituloPrincipal = document.querySelector('.product-header');
-const botaoAdicionar = document.getElementById('adicionarProduto');
+  const listaProdutos = document.getElementById("listaProdutos");
+  const listaBoxes = document.getElementById("listaBoxes");
 
-// Labels do formulário
-const labelNome = document.querySelector('label[for="nomeProduto"]');
-const labelPreco = document.querySelector('label[for="precoProduto"]');
-const labelQuantidade = document.querySelector('label[for="quantityProduto"]');
-const labelDescricao = document.querySelector('label[for="descriptionboxProduto"]');
+  const btnAdicionarProduto = document.getElementById("btnAdicionarProduto");
+  const btnAdicionarBox = document.getElementById("btnAdicionarBox");
 
-abaBoxes.addEventListener('click', () => {
-    // Ativar aba
-    abaBoxes.classList.add('ativa');
-    abaProdutos.classList.remove('ativa');
+  const formProduto = document.getElementById("formularioProduto");
+  const formBox = document.getElementById("formularioBox");
 
-    // Alterar títulos e botão
-    tituloPrincipal.textContent = 'Minhas Boxes';
-    botaoAdicionar.textContent = 'ADICIONAR BOX';
+  const titleDetails2 = document.getElementById("subTitulo"); // Subtítulo a ser alterado
 
-    // Alterar labels
-    labelNome.textContent = 'Nome da Box';
-    labelPreco.textContent = 'Preço da Box';
-    labelQuantidade.textContent = 'Quantidade disponível';
-    labelDescricao.textContent = 'Insira uma descrição da sua Box';
-});
+  function ativarAba(tipo) {
+    if (tipo === "produtos") {
+      abaProdutos.classList.add("ativa");
+      abaBoxes.classList.remove("ativa");
 
-abaProdutos.addEventListener('click', () => {
-    // Ativar aba
-    abaProdutos.classList.add('ativa');
-    abaBoxes.classList.remove('ativa');
+      listaProdutos.style.display = "block";
+      listaBoxes.style.display = "none";
 
-    // Restaurar títulos e botão
-    tituloPrincipal.textContent = 'Meus Produtos';
-    botaoAdicionar.textContent = 'ADICIONAR PRODUTO';
+      btnAdicionarProduto.style.display = "inline-block";
+      btnAdicionarBox.style.display = "none";
 
-    // Restaurar labels
-    labelNome.textContent = 'Nome do Produto';
-    labelPreco.textContent = 'Preço';
-    labelQuantidade.textContent = 'Quantidade disponível';
-    labelDescricao.textContent = 'Insira uma descrição do seu produto';
+      formProduto.style.display = "none";
+      formBox.style.display = "none";
+
+      // Atualiza o subtítulo
+      titleDetails2.textContent = "Vendas";
+    } else {
+      abaBoxes.classList.add("ativa");
+      abaProdutos.classList.remove("ativa");
+
+      listaBoxes.style.display = "block";
+      listaProdutos.style.display = "none";
+
+      btnAdicionarProduto.style.display = "none";
+      btnAdicionarBox.style.display = "inline-block";
+
+      formProduto.style.display = "none";
+      formBox.style.display = "none";
+
+      // Atualiza o subtítulo
+      titleDetails2.textContent = "Box assinadas";
+    }
+  }
+
+  // Clique nas abas
+  abaProdutos.addEventListener("click", () => ativarAba("produtos"));
+  abaBoxes.addEventListener("click", () => ativarAba("boxes"));
+
+  // Clique nos botões de adicionar
+  btnAdicionarProduto.addEventListener("click", () => {
+    formProduto.style.display = "flex";
+    formBox.style.display = "none";
+  });
+
+  btnAdicionarBox.addEventListener("click", () => {
+    formBox.style.display = "flex";
+    formProduto.style.display = "none";
+  });
+
+  // Fecha formulário de Box ao clicar no "X"
+  const fecharBox = document.querySelector('#formularioBox .close2');
+  fecharBox.addEventListener('click', () => {
+    formBox.style.display = 'none';
+  });
 });

@@ -28,109 +28,97 @@
         </section>
     </nav>
 
-    <!-- Menu Lateral -->
-    <aside class="sidebar">
-        <ul>
-            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
-            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
-            <li onclick="window.location.href='/admin/usuarios'"><strong class="icon">👥</strong> Usuários</li>
-            <li onclick="window.location.href='/admin/denuncias'" class="active"><strong class="icon">⚠️</strong> Denúncias</li>
-            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
-            <li onclick="window.location.href='/admin/eventos'"><strong class="icon">🗓️</strong> EVENTOS</li>
-            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
-        </ul>
-    </aside>
 
     <!-- Conteúdo Principal -->
     <main class="main-content">
-        <div class="header-actions">
+        <section class="header-actions">
             <button class="btn-voltar" onclick="window.location.href='/admin/denuncias'">← Voltar</button>
             <h1>Detalhes da Denúncia #<%= denuncia.id %></h1>
-        </div>
+        </section>
         
-        <div class="detalhes-container">
-            <div class="info-card">
+        <section class="detalhes-container">
+            <section class="info-card">
                 <h2>Informações Gerais</h2>
-                <div class="info-grid">
-                    <div class="info-item">
+                <section class="info-grid">
+                    <section class="info-item">
                         <label>Tipo:</label>
                         <span class="tipo-badge <%= denuncia.tipo %>"><%= denuncia.tipo.toUpperCase() %></span>
-                    </div>
-                    <div class="info-item">
+                    </section>
+                    <section class="info-item">
                         <label>Status:</label>
                         <span class="status-badge <%= denuncia.status %>"><%= denuncia.status.toUpperCase() %></span>
-                    </div>
-                    <div class="info-item">
+                    </section>
+                    <section class="info-item">
                         <label>Data:</label>
                         <span><%= new Date(denuncia.data_denuncia).toLocaleString('pt-BR') %></span>
-                    </div>
-                </div>
-            </div>
+                    </section>
+                </section>
+            </section>
 
-            <div class="info-card">
+            <section class="info-card">
                 <h2>Denunciante</h2>
-                <div class="info-grid">
-                    <div class="info-item">
+                <section class="info-grid">
+                    <section class="info-item">
                         <label>Nome:</label>
                         <span><%= denuncia.nome_denunciante %></span>
-                    </div>
-                    <div class="info-item">
+                    </section>
+                    <section class="info-item">
                         <label>Email:</label>
                         <span><%= denuncia.email_denunciante %></span>
-                    </div>
-                    <div class="info-item">
+                    </section>
+                    <section class="info-item">
                         <label>Celular:</label>
                         <span><%= denuncia.celular_denunciante %></span>
-                    </div>
-                </div>
-            </div>
+                    </section>
+                </section>
+            </section>
 
-            <div class="info-card">
+            <section class="info-card">
                 <h2>Motivo da Denúncia</h2>
-                <div class="motivo-content">
+                <section class="motivo-content">
                     <p><%= denuncia.motivo %></p>
-                </div>
-            </div>
+                </section>
+            </section>
 
             <% if (denuncia.detalhes_alvo) { %>
-            <div class="info-card">
+            <section class="info-card">
                 <h2>Item Denunciado</h2>
-                <div class="info-grid">
-                    <div class="info-item">
+                <section class="info-grid">
+                    <section class="info-item">
                         <label>Detalhes:</label>
                         <span><%= denuncia.detalhes_alvo %></span>
-                    </div>
+                    </section>
                     <% if (denuncia.comentario_alvo) { %>
-                    <div class="info-item full-width">
+                    <section class="info-item full-width">
                         <label>Comentário:</label>
-                        <div class="comentario-box">
+                        <section class="comentario-box">
                             "<%= denuncia.comentario_alvo %>"
-                        </div>
-                    </div>
+                        </section>
+                    </section>
                     <% } %>
-                </div>
-            </div>
+                </section>
+            </section>
             <% } %>
 
             <% if (denuncia.anotacao_admin) { %>
-            <div class="info-card">
+            <section class="info-card">
                 <h2>Anotação do Administrador</h2>
-                <div class="anotacao-content">
+                <section class="anotacao-content">
                     <p><%= denuncia.anotacao_admin %></p>
-                </div>
-            </div>
+                </section>
+            </section>
             <% } %>
 
-            <div class="actions-card">
+            <section class="actions-card">
                 <h2>Ações Administrativas</h2>
                 
-                <div class="anotacao-section">
+                <section class="anotacao-section">
                     <label for="anotacao">Anotação do Administrador:</label>
                     <textarea id="anotacao" placeholder="Adicione observações sobre esta denúncia..."><%= denuncia.anotacao_admin || '' %></textarea>
-                </div>
+                </section>
 
                 <% if (denuncia.status === 'pendente') { %>
-                <div class="actions-grid">
+                <section class="actions-grid">
                     <% if (denuncia.tipo !== 'erro_sistema' && denuncia.id_item) { %>
                     <button class="btn-excluir-item" onclick="excluirItem(<%= denuncia.id %>, '<%= denuncia.tipo %>', <%= denuncia.id_item %>)">
                         🗑️ Excluir <%= denuncia.tipo === 'produto' ? 'Produto' : denuncia.tipo === 'comentario' ? 'Comentário' : denuncia.tipo === 'evento' ? 'Evento' : 'Item' %>
@@ -144,14 +132,14 @@
                     <% } %>
                     
                     <button class="btn-resolver" onclick="resolverDenuncia(<%= denuncia.id %>)">✅ Resolver Denúncia</button>
-                </div>
+                </section>
                 <% } else { %>
-                <div class="actions-grid">
+                <section class="actions-grid">
                     <button class="btn-reabrir" onclick="reabrirDenuncia(<%= denuncia.id %>)">🔄 Reabrir Denúncia</button>
-                </div>
+                </section>
                 <% } %>
-            </div>
-        </div>
+            </section>
+        </section>
     </main>
 
     <style>

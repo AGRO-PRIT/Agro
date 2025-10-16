@@ -1,41 +1,57 @@
+const todosProdutos = document.querySelector(".todos-produtos");
+const produtos = document.querySelectorAll(".box-produto");
+const btnPrev = document.querySelector(".carousel-control.prev");
+const btnNext = document.querySelector(".carousel-control.next");
 
-// Carrossel Box JS
-const pages = document.querySelectorAll('.pagina');
-const prevButtonBox = document.querySelector('.carousel-control.prev');
-const nextButtonBox = document.querySelector('.carousel-control.next');
-const indicatorsBox = document.querySelectorAll('.indicator');
-let currentPageBox = 0;
+let currentPage = 0;
+const itemsPerPage = 5;
+const totalItems = produtos.length;
+const totalPages = Math.ceil(totalItems / itemsPerPage);
 
-pages[currentPageBox].classList.add('active');
-indicatorsBox[currentPageBox].classList.add('active');
+// Ajusta a largura do container de todos os produtos
+todosProdutos.style.display = "flex";
+todosProdutos.style.gap = "17px";
+todosProdutos.style.transition = "transform 0.6s ease-in-out";
 
-function showPageBox(indexBox) {
-    pages[currentPageBox].classList.remove('active');
-    indicatorsBox[currentPageBox].classList.remove('active');
-    pages[currentPageBox].classList.add('prev');
+// Ajusta cada produto para ocupar 1/5 da largura visível do carrossel
+produtos.forEach(produto => {
+  produto.style.flex = `0 0 calc(${10 / itemsPerPage}% - ${17 * (itemsPerPage - 1) / itemsPerPage}px)`;
+});
 
-    currentPageBox = indexBox;
+// Função para atualizar a posição do carrossel
+function atualizarCarrossel() {
+  // Calcula quantos itens restam na última página
+  const itensNaPagina = (currentPage === totalPages - 1) 
+    ? totalItems - (itemsPerPage * (totalPages - 1)) 
+    : itemsPerPage;
 
-    pages[currentPageBox].classList.add('active');
-    indicatorsBox[currentPageBox].classList.add('active');
+  // Calcula deslocamento proporcional à quantidade de itens
+  const deslocamento = currentPage === totalPages - 1 
+    ? -((totalItems - itensNaPagina) / totalItems * 100) 
+    : -(currentPage * 100);
 
-    setTimeout(() => {
-        pages.forEach(page => page.classList.remove('prev'));
-    }, 600);
+  todosProdutos.style.transform = `translateX(${deslocamento}%)`;
 }
 
-prevButtonBox.addEventListener('click', () => {
-    const prevPageBox = (currentPageBox - 1 + pages.length) % pages.length;
-    showPageBox(prevPageBox);
+// Avança para a próxima página
+btnNext.addEventListener("click", () => {
+  if (currentPage < totalPages - 1) {
+    currentPage++;
+  } else {
+    currentPage = 0; // volta para o início
+  }
+  atualizarCarrossel();
 });
 
-nextButtonBox.addEventListener('click', () => {
-    const nextPageBox = (currentPageBox + 1) % pages.length;
-    showPageBox(nextPageBox);
+// Volta para a página anterior
+btnPrev.addEventListener("click", () => {
+  if (currentPage > 0) {
+    currentPage--;
+  } else {
+    currentPage = totalPages - 1; // volta para o fim
+  }
+  atualizarCarrossel();
 });
 
-indicatorsBox.forEach((indicator, indexBox) => {
-    indicator.addEventListener('click', () => {
-        showPageBox(indexBox);
-    });
-});
+// Inicializa o carrossel
+atualizarCarrossel();
