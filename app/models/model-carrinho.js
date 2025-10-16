@@ -44,11 +44,26 @@ class CarrinhoModel {
     }
 
     static async limparCarrinho(clienteId) {
-    await pool.query(
-        'DELETE FROM Carrinhos WHERE ClienteId = ?',
-        [clienteId]
-    );
-}
+        try {
+            const [result] = await pool.query(
+                'DELETE FROM Carrinhos WHERE ClienteId = ?',
+                [clienteId]
+            );
+            console.log(`Carrinho limpo para cliente ${clienteId}. Linhas afetadas: ${result.affectedRows}`);
+            return result.affectedRows;
+        } catch (error) {
+            console.error('Erro ao limpar carrinho:', error);
+            throw error;
+        }
+    }
+    
+    static async verificarCarrinhoVazio(clienteId) {
+        const [rows] = await pool.query(
+            'SELECT COUNT(*) as total FROM Carrinhos WHERE ClienteId = ?',
+            [clienteId]
+        );
+        return rows[0].total === 0;
+    }
 }
 
 module.exports = CarrinhoModel;

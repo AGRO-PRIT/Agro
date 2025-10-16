@@ -62,7 +62,7 @@ CREATE TABLE `Categorias` (
 );
 
 
-CREATE TABLE `Avaliacaoes` (
+CREATE TABLE `Avaliacoes` (
 	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
 	`ClienteId` INTEGER NOT NULL,
 	`ProdutoId` INTEGER NOT NULL,
@@ -155,7 +155,7 @@ ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE `Carrinhos`
 ADD FOREIGN KEY(`Produtosid`) REFERENCES `Produtos`(`id`)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
-ALTER TABLE `Avaliacaoes`
+ALTER TABLE `Avaliacoes`
 ADD FOREIGN KEY(`ProdutoId`) REFERENCES `Produtos`(`id`)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE `Transacoes`
@@ -179,7 +179,7 @@ ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE `Vendedores`
 ADD FOREIGN KEY(`RedeSociaisId`) REFERENCES `RedesSociais`(`id`)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
-ALTER TABLE `Avaliacaoes`
+ALTER TABLE `Avaliacoes`
 ADD FOREIGN KEY(`ClienteId`) REFERENCES `Cliente`(`id`)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE `Perfil`
@@ -220,8 +220,8 @@ INSERT INTO Categorias (TituloCategoria) VALUES
 ('Bebidas Naturais'),
 ('Produtos Integrais');
 
--- Criar tabela FavoritosEventos para favoritar eventos por consumidores
-CREATE TABLE `FavoritosEventos` (
+-- Criar tabela Favoritoseventos para favoritar eventos por consumidores
+CREATE TABLE `Favoritoseventos` (
 	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
 	`usuarioId` INTEGER NOT NULL,
 	`eventoId` INTEGER NOT NULL,
@@ -230,12 +230,53 @@ CREATE TABLE `FavoritosEventos` (
 	UNIQUE KEY `unique_fav` (`usuarioId`, `eventoId`)
 );
 
-ALTER TABLE `FavoritosEventos`
+ALTER TABLE `Favoritoseventos`
 ADD FOREIGN KEY(`usuarioId`) REFERENCES `Usuarios`(`id`)
 ON UPDATE CASCADE ON DELETE CASCADE;
-ALTER TABLE `FavoritosEventos`
+ALTER TABLE `Favoritoseventos`
 ADD FOREIGN KEY(`eventoId`) REFERENCES `Eventos`(`id`)
 ON UPDATE CASCADE ON DELETE CASCADE;
+
+-- Criar tabela Planosvendedores se não existir
+CREATE TABLE IF NOT EXISTS `Planosvendedores` (
+	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
+	`VendedorId` INTEGER NOT NULL,
+	`TipoPlano` ENUM('Essencial', 'Equilíbrio', 'Vitalidade') NOT NULL,
+	`DataInicio` DATE NOT NULL,
+	`DataExpiracao` DATE NOT NULL,
+	`Ativo` TINYINT(1) DEFAULT 1,
+	`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY(`id`)
+);
+
+ALTER TABLE `Planosvendedores`
+ADD FOREIGN KEY(`VendedorId`) REFERENCES `Vendedores`(`id`)
+ON UPDATE CASCADE ON DELETE CASCADE;
+
+-- Criar tabela ProdutosDestaque se não existir
+CREATE TABLE IF NOT EXISTS `ProdutosDestaque` (
+	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
+	`ProdutoId` INTEGER NOT NULL,
+	`VendedorId` INTEGER NOT NULL,
+	`DataInicio` DATE NOT NULL,
+	`DataExpiracao` DATE NOT NULL,
+	`ValorPago` DECIMAL(10,2) NOT NULL,
+	`Ativo` TINYINT(1) DEFAULT 1,
+	`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY(`id`)
+);
+
+ALTER TABLE `ProdutosDestaque`
+ADD FOREIGN KEY(`ProdutoId`) REFERENCES `Produtos`(`id`)
+ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE `ProdutosDestaque`
+ADD FOREIGN KEY(`VendedorId`) REFERENCES `Vendedores`(`id`)
+ON UPDATE CASCADE ON DELETE CASCADE;
+
+-- Adicionar campos de destaque aos produtos se não existirem
+ALTER TABLE `Produtos` 
+ADD COLUMN IF NOT EXISTS `DestaqueManual` TINYINT(1) DEFAULT 0,
+ADD COLUMN IF NOT EXISTS `DestaquePlano` TINYINT(1) DEFAULT 0;
 
 -- Criar tabela Admin
 CREATE TABLE `Admin` (
@@ -251,3 +292,21 @@ CREATE TABLE `Admin` (
 -- Inserir admin padrão (senha: admin123)
 INSERT INTO Admin (email, senha, nome) VALUES 
 ('admin@agrobox.com', '$2b$10$zHDbPlqyrfqVu4Uj7HZpY.9qJJ.LrEwgFf618JtxEFE66tuQGWRhy', 'Administrador');
+
+-- Criar tabela PagamentosPlanos para registrar pagamentos de planos
+CREATE TABLE `PagamentosPlanos` (
+	`id` INTEGER NOT NULL AUTO_INCREMENT UNIQUE,
+	`VendedorId` INTEGER NOT NULL,
+	`PlanoId` INTEGER,
+	`PaymentId` VARCHAR(255),
+	`Valor` DECIMAL(10,2) NOT NULL,
+	`Status` ENUM('pendente', 'aprovado', 'rejeitado') DEFAULT 'pendente',
+	`TipoPlano` VARCHAR(50) NOT NULL,
+	`MesesDuracao` INTEGER NOT NULL,
+	`DataPagamento` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY(`id`)
+);
+
+ALTER TABLE `PagamentosPlanos`
+ADD FOREIGN KEY(`VendedorId`) REFERENCES `Vendedores`(`id`)
+ON UPDATE CASCADE ON DELETE CASCADE;

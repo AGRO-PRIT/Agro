@@ -23,7 +23,7 @@ async function toggleSaveEvent(heartElement) {
         } else {
             console.error('Erro ao favoritar:', data.message);
             if (response.status === 401) {
-                alert('Faça login para favoritar eventos');
+                notify('Aviso', 'Faça login para favoritar eventos', 'warning', 'right bottom');
             }
         }
     } catch (error) {

@@ -8,7 +8,7 @@ const multer = require('multer');
 exports.verificarPlanoAtivo = async (vendedorId) => {
   try {
     const [plano] = await pool.query(`
-      SELECT * FROM PlanosVendedores 
+      SELECT * FROM Planosvendedores 
       WHERE VendedorId = ? 
       AND Ativo = 1 
       AND DataExpiracao >= CURDATE()
@@ -26,27 +26,21 @@ exports.verificarPlanoAtivo = async (vendedorId) => {
 
 exports.obterPlanoAtual = async (req) => {
     try {
-        let planoAtual = 'basico';
-        
+        let planoAtual = null;
+
         // Verifique se o usuário está logado e é vendedor
         if (req.session.usuario && req.session.usuario.isVendedor && req.session.usuario.vendedorId) {
             const planoAtivo = await exports.verificarPlanoAtivo(req.session.usuario.vendedorId);
-            
+
             if (planoAtivo) {
-                // Mapear os tipos do banco para os IDs da página
-                const mapeamentoPlanos = {
-                    'basico': 'basico',
-                    'premium': 'premium',
-                    'enterprise': 'premium'
-                };
-                planoAtual = mapeamentoPlanos[planoAtivo.TipoPlano] || 'basico';
+                planoAtual = planoAtivo.TipoPlano;
             }
         }
-        
+
         return planoAtual;
     } catch (error) {
         console.error("Erro ao obter plano atual:", error);
-        return 'basico';
+        return null;
     }
 };
 
@@ -59,13 +53,13 @@ exports.criarPlano = async (vendedorId, tipoPlano, mesesDuracao) => {
     dataExpiracao.setMonth(dataExpiracao.getMonth() + mesesDuracao);
     
     const [result] = await pool.query(`
-      INSERT INTO PlanosVendedores 
+      INSERT INTO Planosvendedores 
       (VendedorId, TipoPlano, DataInicio, DataExpiracao, Ativo)
       VALUES (?, ?, ?, ?, 1)
     `, [vendedorId, tipoPlano, dataInicio.toISOString().split('T')[0], dataExpiracao.toISOString().split('T')[0]]);
     
     // Atualizar destaques baseados no plano
-    await this.atualizarDestaquesPorPlano(vendedorId);
+    await exports.atualizarDestaquesPorPlano(vendedorId);
     
     return result.insertId;
   } catch (error) {
@@ -105,7 +99,7 @@ exports.adicionarDestaqueIndividual = async (produtoId, vendedorId, diasDuracao,
 // Verificar se vendedor pode adicionar mais destaques
 exports.podeAdicionarDestaque = async (vendedorId, produtoId = null) => {
   try {
-    const plano = await this.verificarPlanoAtivo(vendedorId);
+    const plano = await exports.verificarPlanoAtivo(vendedorId);
     
     if (!plano) {
       // Vendedor sem plano - pode comprar destaque individual
@@ -123,15 +117,15 @@ exports.podeAdicionarDestaque = async (vendedorId, produtoId = null) => {
     
     const totalDestaques = destaques[0].total;
     
-    if (plano.TipoPlano === 'premium' && totalDestaques >= 15) {
+    if (plano.TipoPlano === 'Equilíbrio' && totalDestaques >= 15) {
       return { pode: false, tipo: 'plano', limite: 15, atual: totalDestaques };
     }
-    
-    if (plano.TipoPlano === 'enterprise') {
-      return { pode: true, tipo: 'enterprise', limite: null };
+
+    if (plano.TipoPlano === 'Vitalidade') {
+      return { pode: true, tipo: 'Vitalidade', limite: null };
     }
-    
-    return { pode: true, tipo: plano.TipoPlano, limite: plano.TipoPlano === 'premium' ? 15 : null };
+
+    return { pode: true, tipo: plano.TipoPlano, limite: plano.TipoPlano === 'Equilíbrio' ? 15 : null };
   } catch (error) {
     console.error("Erro ao verificar destaque:", error);
     return { pode: false, tipo: 'erro', limite: null };
@@ -141,7 +135,7 @@ exports.podeAdicionarDestaque = async (vendedorId, produtoId = null) => {
 // Atualizar destaques baseados no plano
 exports.atualizarDestaquesPorPlano = async (vendedorId) => {
   try {
-    const plano = await this.verificarPlanoAtivo(vendedorId);
+    const plano = await exports.verificarPlanoAtivo(vendedorId);
     
     // Primeiro resetar todos os destaques de plano
     await pool.query(`
@@ -151,16 +145,16 @@ exports.atualizarDestaquesPorPlano = async (vendedorId) => {
       AND Ativo = 1
     `, [vendedorId]);
     
-    if (plano && plano.TipoPlano !== 'basico') {
-      const limite = plano.TipoPlano === 'premium' ? 15 : 1000; // 1000 = praticamente ilimitado
-      
+    if (plano && plano.TipoPlano !== 'Essencial') {
+      const limite = plano.TipoPlano === 'Equilíbrio' ? 15 : 1000; // 1000 = praticamente ilimitado
+
       // Adicionar destaques para os produtos mais relevantes
       await pool.query(`
-        UPDATE Produtos 
-        SET DestaquePlano = 1 
-        WHERE VendedorId = ? 
-        AND Ativo = 1 
-        ORDER BY Valor DESC, DataCadastro DESC 
+        UPDATE Produtos
+        SET DestaquePlano = 1
+        WHERE VendedorId = ?
+        AND Ativo = 1
+        ORDER BY Valor DESC, DataCadastro DESC
         LIMIT ?
       `, [vendedorId, limite]);
     }
@@ -207,15 +201,9 @@ exports.exibirPlanos = async (req, res) => {
         const vendedorId = req.session.usuario.vendedorId;
         const planoAtivo = await exports.verificarPlanoAtivo(vendedorId);
         
-        let planoAtual = 'basico';
+        let planoAtual = null;
         if (planoAtivo) {
-            // Mapear os tipos do banco para os IDs da página
-            const mapeamentoPlanos = {
-                'basico': 'basico',
-                'premium': 'premium',
-                'enterprise': 'premium' // ou ajuste conforme necessário
-            };
-            planoAtual = mapeamentoPlanos[planoAtivo.TipoPlano] || 'basico';
+            planoAtual = planoAtivo.TipoPlano;
         }
         
         res.render('sua_pagina_de_planos', {
@@ -225,7 +213,7 @@ exports.exibirPlanos = async (req, res) => {
     } catch (error) {
         console.error("Erro ao carregar planos:", error);
         res.render('sua_pagina_de_planos', {
-            planoAtual: 'basico',
+            planoAtual: null,
             // outros dados com erro...
         });
     }
@@ -234,24 +222,7 @@ exports.exibirPlanos = async (req, res) => {
 exports.exibirPaginaPremium = async (req, res) => {
     try {
         const planoAtual = await exports.obterPlanoAtual(req);
-        
-        res.render('pages/premium', {
-            planoAtual: planoAtual,
-            usuario: req.session.usuario || null
-        });
-    } catch (error) {
-        console.error("Erro ao carregar página premium:", error);
-        res.render('pages/premium', {
-            planoAtual: 'basico',
-            usuario: req.session.usuario || null
-        });
-    }
-};
 
-exports.exibirPaginaPremium = async (req, res) => {
-    try {
-        const planoAtual = await exports.obterPlanoAtual(req);
-        
         res.render('pages/premium', {
             planoAtual: planoAtual,
             usuario: req.session.usuario || null
@@ -259,7 +230,7 @@ exports.exibirPaginaPremium = async (req, res) => {
     } catch (error) {
         console.error("Erro ao carregar página premium:", error);
         res.render('pages/premium', {
-            planoAtual: 'basico',
+            planoAtual: null,
             usuario: req.session.usuario || null
         });
     }

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/simple-notify@0.5.5/dist/simple-notify.min.js"></script>
 <script src="js/script.js"></script>
+<script src="js/login.js"></script>
 </head>
 <body>
 
@@ -63,7 +64,10 @@
                     <section class="input-group">   
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>
-                        <input type="password" name="senha" placeholder="Senha">
+                        <section class="olinhosenha">
+                            <input type="password" name="senha" placeholder="Senha" id="senha">
+                            <button type="button" id="toggleSenha" class="toggle-senha-btn1" aria-label="Mostrar senha"><img src="imagens/aberto.png" width="20"></button>
+                        </section>
                         <p class="error-message" name="senha-error">A senha deve ter pelo menos 6 caracteres.</p>
                     </section>
                     <section class="img-login">

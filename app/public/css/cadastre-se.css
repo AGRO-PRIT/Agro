@@ -285,3 +285,39 @@ opacity: 0.5;
         margin-left: 0;
     }
 }
+.olinhosenha{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.olinhosenha2{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+#senha{
+ z-index: 1;
+}
+#toggleSenha{
+    position: absolute; 
+    width: 20px; 
+    height: 15px; 
+    background: none; 
+    border: none;
+    z-index: 2;
+    margin-right: 10px;
+}
+#repsenha{
+ z-index: 1;
+}
+#ctoggleSenha{
+    position: absolute; 
+    width: 20px; 
+    height: 15px; 
+    background: none; 
+    border: none;
+    z-index: 2;
+    margin-right: 10px;
+}

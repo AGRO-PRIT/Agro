@@ -2,7 +2,7 @@ const pool = require('../../config/pool-conexoes');
 
 const NotificacaoModel = {
     // Criar notificação
-    criar: async (dados) => {
+    criar: async function(dados) {
         try {
             const query = `
                 INSERT INTO Notificacoes (usuario_id, tipo, titulo, mensagem, referencia_id, referencia_tipo, lida)
@@ -106,7 +106,7 @@ const NotificacaoModel = {
     },
 
     // Criar notificação para consumidor sobre pedido
-    criarNotificacaoConsumidor: async (clienteId, pedidoId, status, produtoNome) => {
+    criarNotificacaoConsumidor: async function(clienteId, pedidoId, status, produtoNome) {
         const mensagens = {
             1: `Seu pedido #${pedidoId} foi realizado com sucesso!`,
             2: `Pagamento do pedido #${pedidoId} confirmado.`,
@@ -128,7 +128,7 @@ const NotificacaoModel = {
     },
 
     // Criar notificação para vendedor sobre venda
-    criarNotificacaoVendedor: async (vendedorId, pedidoId, status, clienteNome) => {
+    criarNotificacaoVendedor: async function(vendedorId, pedidoId, status, clienteNome) {
         const mensagens = {
             1: `Novo pedido #${pedidoId} recebido!`,
             2: `Pagamento do pedido #${pedidoId} confirmado.`,
@@ -150,7 +150,7 @@ const NotificacaoModel = {
     },
 
     // Criar notificação para vendedor sobre evento
-    criarNotificacaoEvento: async (vendedorId, eventoId, status, nomeEvento) => {
+    criarNotificacaoEvento: async function(vendedorId, eventoId, status, nomeEvento) {
         const mensagens = {
             'pendente': `Seu evento "${nomeEvento}" está aguardando aprovação.`,
             'aprovado': `Seu evento "${nomeEvento}" foi aprovado!`,

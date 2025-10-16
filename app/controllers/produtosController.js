@@ -179,7 +179,7 @@ exports.listarCategorias = async (req, res) => {
 //         p.DestaqueManual as DestaqueIndividual,
 //         p.DestaquePlano as DestaquePorPlano,
 //         -- Verificar se tem plano ativo
-//         (SELECT TipoPlano FROM PlanosVendedores 
+//         (SELECT TipoPlano FROM Planosvendedores 
 //          WHERE VendedorId = v.id 
 //          AND Ativo = 1 
 //          AND DataExpiracao >= CURDATE() 
@@ -269,7 +269,7 @@ exports.pesquisarProdutos = async (req, res) => {
         p.DestaqueManual as DestaqueIndividual,
         p.DestaquePlano as DestaquePorPlano,
         -- Verificar se tem plano ativo
-        (SELECT TipoPlano FROM PlanosVendedores 
+        (SELECT TipoPlano FROM Planosvendedores 
          WHERE VendedorId = v.id 
          AND Ativo = 1 
          AND DataExpiracao >= CURDATE() 

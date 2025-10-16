@@ -33,9 +33,9 @@ const DenunciaModel = {
           END as comentario_alvo
         FROM Denuncias d
         JOIN Usuarios u ON d.usuario_denunciante = u.id
-        LEFT JOIN avaliacoes av ON d.id_item = av.id AND d.tipo = 'comentario'
-        LEFT JOIN cliente c ON av.ClienteId = c.id
-        LEFT JOIN usuarios u2 ON c.UsuarioId = u2.id
+        LEFT JOIN Avaliacoes av ON d.id_item = av.id AND d.tipo = 'comentario'
+        LEFT JOIN Cliente c ON av.ClienteId = c.id
+        LEFT JOIN Usuarios u2 ON c.UsuarioId = u2.id
         ORDER BY d.data_denuncia DESC
       `;
       const [rows] = await pool.query(query);
@@ -96,27 +96,27 @@ const DenunciaModel = {
           CASE
             WHEN d.tipo = 'comentario' THEN (
               SELECT CONCAT(u2.NomeCompleto, ' (', u2.Email, ')') 
-              FROM avaliacoes av 
-              JOIN cliente c ON av.ClienteId = c.id 
-              JOIN usuarios u2 ON c.UsuarioId = u2.id 
+              FROM Avaliacoes av 
+              JOIN Cliente c ON av.ClienteId = c.id 
+              JOIN Usuarios u2 ON c.UsuarioId = u2.id 
               WHERE av.id = d.id_item
             )
             WHEN d.tipo = 'produto' THEN (
               SELECT CONCAT(p.NomeProduto, ' - Vendedor: ', u3.NomeCompleto)
-              FROM produtos p 
-              JOIN vendedores v ON p.VendedorId = v.id 
-              JOIN usuarios u3 ON v.UsuarioId = u3.id 
+              FROM Produtos p 
+              JOIN Vendedores v ON p.VendedorId = v.id 
+              JOIN Usuarios u3 ON v.UsuarioId = u3.id 
               WHERE p.id = d.id_item
             )
             WHEN d.tipo = 'evento' THEN (
               SELECT CONCAT(e.NomeEvento, ' - Criador: ', u4.NomeCompleto)
-              FROM eventos e 
-              JOIN usuarios u4 ON e.UsuarioId = u4.id 
+              FROM Eventos e 
+              JOIN Usuarios u4 ON e.UsuarioId = u4.id 
               WHERE e.id = d.id_item
             )
             WHEN d.tipo = 'usuario' THEN (
               SELECT CONCAT(u5.NomeCompleto, ' (', u5.Email, ')')
-              FROM usuarios u5 
+              FROM Usuarios u5 
               WHERE u5.id = d.id_item
             )
             ELSE 'N/A'
@@ -124,7 +124,7 @@ const DenunciaModel = {
           CASE
             WHEN d.tipo = 'comentario' THEN (
               SELECT av.Comentario 
-              FROM avaliacoes av 
+              FROM Avaliacoes av 
               WHERE av.id = d.id_item
             )
             ELSE NULL

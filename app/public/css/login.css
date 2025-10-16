@@ -281,3 +281,21 @@ opacity: 0.5;
     font-size: 16px;
 }
 
+.olinhosenha{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+#senha{
+ z-index: 1;
+}
+#toggleSenha{
+    position: absolute; 
+    width: 20px; 
+    height: 15px; 
+    background: none; 
+    border: none;
+    z-index: 2;
+    margin-right: 10px;
+}

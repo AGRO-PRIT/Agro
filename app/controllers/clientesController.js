@@ -1,6 +1,7 @@
 
 const UsuarioModel = require('../models/model-usuario');
 const ClienteModel = require('../models/model-cliente');
+const VendedorModel = require('../models/model-vendedor');
 const { gerarToken } = require('../utils/jwtUtil');
 const { enviarEmail } = require('../utils/mailer');
 const bcrypt = require('bcryptjs');
@@ -131,13 +132,13 @@ module.exports = {
         });
 
         req.flash('sucesso', 'Cadastro realizado! Verifique seu e-mail para ativar sua conta.');
-        return res.redirect("/login");
+        return res.redirect(`/email-nao-verificado?email=${encodeURIComponent(email)}&sucesso=Cadastro realizado! Verifique seu e-mail para ativar sua conta.`);
 
       } catch (emailError) {
         console.error('Erro ao enviar e-mail de verificação:', emailError);
        
         req.flash('sucesso', 'Cadastro realizado! Mas houve um erro ao enviar o e-mail de verificação.');
-        return res.redirect("/login");
+        return res.redirect(`/email-nao-verificado?email=${encodeURIComponent(email)}&sucesso=Cadastro realizado! Mas houve um erro ao enviar o e-mail de verificação.`);
       }
 
     } catch (error) {
@@ -261,7 +262,7 @@ exibirConfiguracoes: async (req, res) => {
       
       
       const usuario = await UsuarioModel.buscarPorEmail(email);
-      
+
       if (!usuario) {
         return res.render("pages/login", {
           dados: req.body,
@@ -270,14 +271,24 @@ exibirConfiguracoes: async (req, res) => {
         });
       }
 
+      // Verificar se o usuário é um vendedor (não pode logar como cliente)
+      const vendedor = await VendedorModel.buscarPorUsuarioId(usuario.id);
+      if (vendedor) {
+        return res.render("pages/login", {
+          dados: req.body,
+          erros: [{ msg: "Esta conta está cadastrada como vendedor. Use a página de login de vendedor." }],
+          sucesso: null
+        });
+      }
+
 
 const emailVerificado = parseInt(usuario.EmailVerificado);
 if (emailVerificado !== 1) {
- 
-    const token = gerarToken({ 
-        id: usuario.id, 
+
+    const token = gerarToken({
+        id: usuario.id,
         email: usuario.Email,
-        purpose: 'email_verification' 
+        purpose: 'email_verification'
     });
 
     await enviarEmail({
@@ -290,7 +301,7 @@ if (emailVerificado !== 1) {
         email: usuario.Email,
         erros: [],
         sucesso: 'E-mail de verificação enviado! Verifique sua caixa de entrada.',
-        dadosNotificacao: { 
+        dadosNotificacao: {
             titulo: "E-mail não verificado",
             mensagem: "Enviamos um novo link de verificação para seu e-mail.",
             tipo: "warning"

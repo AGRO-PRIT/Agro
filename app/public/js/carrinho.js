@@ -117,10 +117,18 @@ function updateCartCountFrontend() {
 
 function ready() {
     // 1. SEMPRE atualiza o contador (em qualquer página)
-     loadCartFromServer();
-     loadCartFromLocalStorage();
+    loadCartFromServer();
+    loadCartFromLocalStorage();
     atualizarContadorCarrinho();
     setupCartHover();
+    
+    // Verificar se houve sucesso no pagamento
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('sucesso') === '1') {
+        notify("Sucesso", "Pagamento aprovado! Seu pedido foi processado com sucesso.", "success", "right bottom");
+        // Limpar parâmetros da URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
     
     // 2. Só inicializa os event listeners se os elementos existirem
     const addToCartButtons = document.getElementsByClassName("add-to-cart");
@@ -267,7 +275,7 @@ function updateCartSummary() {
             nameElement.style.margin = '0'; 
 
             const priceElement = document.createElement('p');
-            priceElement.textContent = `Preço: R$ ${price.toFixed(2)}`; 
+            priceElement.textContent = `Preço: R$ ${price.toFixed(2).replace('.', ',')}`; 
             priceElement.style.margin = '0';
 
             infoElement.appendChild(nameElement);
@@ -349,7 +357,7 @@ function updateCartSummary() {
 
         
         const totalPriceElement = document.createElement('p');
-        totalPriceElement.textContent = `Preço Total: R$ ${totalPrice.toFixed(2)}`;
+        totalPriceElement.textContent = `Preço Total: R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
         totalPriceElement.style.fontWeight = 'bold';
         totalPriceElement.style.fontSize = '18px';
         totalPriceElement.style.color = '#493A31';
@@ -472,18 +480,60 @@ async function updateQuantity(index, change) {
 
 
 
-function finalizarCompra() {
-    notify("Sucesso", "Obrigado pela sua compra! Sua compra foi bem-sucedida.", "success", "right bottom");
-    window.location.href = "/pedidos";
+async function finalizarCompra() {
+    try {
+        // Verificar se há endereço selecionado
+        const enderecoSelecionado = document.querySelector('input[name="endereco"]:checked');
+        if (!enderecoSelecionado) {
+            notify("Aviso", "Selecione um endereço para entrega", "warning", "right bottom");
+            return;
+        }
+
+        const enderecoId = enderecoSelecionado.value;
+        
+        // Criar preferência de pagamento no MercadoPago
+        const response = await fetch('/checkout/create-preference', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                enderecoId: enderecoId
+            })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+            // Redirecionar para o MercadoPago
+            window.location.href = data.init_point;
+        } else {
+            notify("Erro", "Erro ao processar pagamento. Tente novamente.", "error", "right bottom");
+        }
+        
+    } catch (error) {
+        console.error('Erro ao finalizar compra:', error);
+        notify("Erro", "Erro ao processar pagamento. Tente novamente.", "error", "right bottom");
+    }
 }
 
-function verificacaoCompra() {
-    const cartItems = document.getElementsByClassName("cart-item");
-    if (cartItems.length === 0) {
-        notify("Aviso", "Seu carrinho está vazio! Adicione produtos antes de finalizar a compra.", "warning", "right bottom");
-        return;
+async function verificacaoCompra() {
+    try {
+        // Verificar se há itens no carrinho via API
+        const response = await fetch('/get-carrinho-itens');
+        const itens = await response.json();
+        
+        if (!itens || itens.length === 0) {
+            notify("Aviso", "Seu carrinho está vazio! Adicione produtos antes de finalizar a compra.", "warning", "right bottom");
+            return;
+        }
+        
+        window.location.href = "/finalizar-carrinho-endereco";
+        
+    } catch (error) {
+        console.error('Erro ao verificar carrinho:', error);
+        notify("Erro", "Erro ao verificar carrinho. Tente novamente.", "error", "right bottom");
     }
-    window.location.href = "/finalizar-carrinho-endereco";
 }
 
 async function addProductToCart(event) {
@@ -789,10 +839,10 @@ function updateTotal() {
     totalAmount = totalAmount.replace(".", ",");
     
     if (document.querySelector(".total strong")) {
-        document.querySelector(".total strong").innerText = "R$" + totalAmount;
+        document.querySelector(".total strong").innerText = "R$ " + totalAmount;
     }
     if (document.querySelector("#total-value")) {
-        document.querySelector("#total-value").innerText = "R$" + totalAmount;
+        document.querySelector("#total-value").innerText = "R$ " + totalAmount;
     }
 }
 
