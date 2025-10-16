@@ -92,41 +92,40 @@
     <!-- Script para selecionar automaticamente o plano do usuário -->
    <script>
     // Dados do plano atual do usuário (passado do controller)
-    const planoUsuario = '<%= typeof planoAtual !== 'undefined' ? planoAtual : 'basico' %>';
+    const planoUsuario = '<%= planoAtual || "" %>';
     const usuarioLogado = <%= typeof usuario !== 'undefined' && usuario ? true : false %>;
-    
+
     // Função para selecionar automaticamente o plano
     function selecionarPlanoAutomaticamente() {
-        // Se não estiver logado, seleciona o básico
-        if (!usuarioLogado) {
-            const button = document.querySelector('#section-basic button');
-            if (button) {
-                selecionarPlano('section-basic', button);
-            }
+        // Se não estiver logado ou não tiver plano, não seleciona nenhum
+        if (!usuarioLogado || !planoUsuario) {
             return;
         }
-        
+
         let sectionId, button;
-        
-        switch(planoUsuario.toLowerCase()) {
-            case 'premium':
+
+        switch(planoUsuario) {
+            case 'Equilíbrio':
                 sectionId = 'section-premium';
                 button = document.querySelector('#section-premium button');
                 break;
-            case 'agroplus':
+            case 'Vitalidade':
                 sectionId = 'section-agroplus';
                 button = document.querySelector('#section-agroplus button');
                 break;
-            default:
+            case 'Essencial':
                 sectionId = 'section-basic';
                 button = document.querySelector('#section-basic button');
+                break;
+            default:
+                return; // Não seleciona nenhum se plano não reconhecido
         }
-        
+
         if (button) {
             selecionarPlano(sectionId, button);
         }
     }
-    
+
     // Executar quando a página carregar
     document.addEventListener('DOMContentLoaded', selecionarPlanoAutomaticamente);
 </script>
