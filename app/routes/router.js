@@ -25,6 +25,7 @@ const perfilVendedorController = require('../controllers/perfilVendedorControlle
 const admController = require('../controllers/admController');
 const eventoController = require('../controllers/eventoController');
 const notificacoesController = require('../controllers/notificacoesController');
+const pagamentoPlanoController = require('../controllers/pagamentoPlanoController');
 
 // Middleware para verificar se o usuário está autenticado
 // function verificarAutenticacao(req, res, next) {
@@ -804,6 +805,11 @@ router.get('/checkout/create-preference', MercadoPagoController.criarPreferencia
 router.post('/checkout/create-preference', MercadoPagoController.criarPreferencia);
 
 router.get('/feedback', MercadoPagoController.feedback);
+
+// Rotas para pagamento de planos
+router.post('/plano/create-preference', verificarVendedor, pagamentoPlanoController.criarPreferenciaPlano);
+router.get('/plano-feedback', pagamentoPlanoController.feedbackPlano);
+router.get('/api/plano/status', verificarVendedor, pagamentoPlanoController.verificarStatusPlano);
 
 
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);

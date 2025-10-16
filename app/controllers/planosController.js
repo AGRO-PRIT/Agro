@@ -59,7 +59,7 @@ exports.criarPlano = async (vendedorId, tipoPlano, mesesDuracao) => {
     `, [vendedorId, tipoPlano, dataInicio.toISOString().split('T')[0], dataExpiracao.toISOString().split('T')[0]]);
     
     // Atualizar destaques baseados no plano
-    await this.atualizarDestaquesPorPlano(vendedorId);
+    await exports.atualizarDestaquesPorPlano(vendedorId);
     
     return result.insertId;
   } catch (error) {
@@ -99,7 +99,7 @@ exports.adicionarDestaqueIndividual = async (produtoId, vendedorId, diasDuracao,
 // Verificar se vendedor pode adicionar mais destaques
 exports.podeAdicionarDestaque = async (vendedorId, produtoId = null) => {
   try {
-    const plano = await this.verificarPlanoAtivo(vendedorId);
+    const plano = await exports.verificarPlanoAtivo(vendedorId);
     
     if (!plano) {
       // Vendedor sem plano - pode comprar destaque individual
@@ -135,7 +135,7 @@ exports.podeAdicionarDestaque = async (vendedorId, produtoId = null) => {
 // Atualizar destaques baseados no plano
 exports.atualizarDestaquesPorPlano = async (vendedorId) => {
   try {
-    const plano = await this.verificarPlanoAtivo(vendedorId);
+    const plano = await exports.verificarPlanoAtivo(vendedorId);
     
     // Primeiro resetar todos os destaques de plano
     await pool.query(`

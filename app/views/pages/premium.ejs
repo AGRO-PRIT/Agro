@@ -32,7 +32,7 @@
                             <li>Box com até 8 produtos.</li>
                             <li>Box durante 1 semana no mês.</li>
                         </ul>
-                        <button class="button-premium" onclick="selecionarPlano('section-basic', this)">ASSINAR</button>
+                        <button class="button-premium" onclick="assinarPlano('Essencial', 1, this)">ASSINAR</button>
                     </article>
                 </section>
             </section>
@@ -54,7 +54,7 @@
                             <li>Ofertas exclusivas de parceiros.</li>
                             <li>Frete grátis.</li>
                         </ul>
-                        <button class="button-premium" onclick="selecionarPlano('section-premium', this)">ASSINAR</button>
+                        <button class="button-premium" onclick="assinarPlano('Equilíbrio', 1, this)">ASSINAR</button>
                     </article>
                 </section>
             </section>
@@ -76,7 +76,7 @@
                             <li>Ofertas exclusivas de parceiros.</li>
                             <li>Desconto no frete.</li>
                         </ul>
-                        <button class="button-premium" onclick="selecionarPlano('section-agroplus', this)">ASSINAR</button>
+                        <button class="button-premium" onclick="assinarPlano('Vitalidade', 1, this)">ASSINAR</button>
                     </article>
                 </section>
             </section>
@@ -128,6 +128,76 @@
 
     // Executar quando a página carregar
     document.addEventListener('DOMContentLoaded', selecionarPlanoAutomaticamente);
+
+    // Função para assinar plano
+    async function assinarPlano(tipoPlano, mesesDuracao, button) {
+        // Verificar se usuário está logado como vendedor
+        if (!usuarioLogado) {
+            alert('Você precisa estar logado como vendedor para assinar um plano.');
+            window.location.href = '/loginV';
+            return;
+        }
+
+        // Desabilitar botão durante processamento
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Processando...';
+
+        try {
+            const response = await fetch('/plano/create-preference', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    tipoPlano: tipoPlano,
+                    mesesDuracao: mesesDuracao
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Redirecionar para o Mercado Pago
+                window.location.href = data.init_point;
+            } else {
+                alert('Erro ao processar pagamento: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Erro:', error);
+            alert('Erro ao processar solicitação. Tente novamente.');
+        } finally {
+            // Reabilitar botão
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    }
+
+    // Verificar mensagens de feedback na URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('sucesso') === 'plano_ativado') {
+        alert('Plano ativado com sucesso!');
+        // Limpar parâmetros da URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (urlParams.get('erro')) {
+        const erro = urlParams.get('erro');
+        let mensagem = 'Erro ao processar pagamento.';
+        
+        switch(erro) {
+            case 'pagamento_rejeitado':
+                mensagem = 'Pagamento rejeitado. Tente novamente.';
+                break;
+            case 'processamento':
+                mensagem = 'Erro no processamento. Tente novamente.';
+                break;
+            case 'referencia':
+                mensagem = 'Erro na referência do pagamento.';
+                break;
+        }
+        
+        alert(mensagem);
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
 </script>
 </body>
 </html>
