@@ -12,7 +12,10 @@ buscarPorId: async (id) => {
                 c.TituloCategoria,
                 v.NomeFantasia,
                 v.RazaoSocial,
-                -- Adicione outros campos do vendedor que precisar
+                CASE 
+                  WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+                  ELSE p.NomeProduto
+                END as NomeProdutoComPeso,
                 (SELECT COUNT(*) FROM Avaliacoes WHERE VendedorId = p.VendedorId) as TotalAvaliacoes,
                 (SELECT AVG(Nota) FROM Avaliacoes WHERE VendedorId = p.VendedorId) as NotaMedia
             FROM Produtos p 
@@ -36,7 +39,11 @@ buscarPorVendedor: async (vendedorId) => {
         p.*, 
         c.TituloCategoria,
         v.NomeFantasia,
-        CAST(p.Valor AS DECIMAL(10,2)) as Valor
+        CAST(p.Valor AS DECIMAL(10,2)) as Valor,
+        CASE 
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso
       FROM Produtos p 
       JOIN Categorias c ON p.CategoriaId = c.id 
       JOIN Vendedores v ON p.VendedorId = v.id
@@ -55,12 +62,12 @@ buscarPorVendedor: async (vendedorId) => {
 
   criar: async (produtoData) => {
   try {
-    const { VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, CategoriaId, ImgProduto, ImgPath, Ativo } = produtoData;
+    const { VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, Peso, CategoriaId, ImgProduto, ImgPath, Ativo } = produtoData;
 
     const query = `
       INSERT INTO Produtos 
-      (VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, CategoriaId, ImgProduto, ImgPath, Ativo) 
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      (VendedorId, DescricaoProduto, NomeProduto, Valor, Quantidade, Peso, CategoriaId, ImgProduto, ImgPath, Ativo) 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
     
     const [result] = await pool.query(query, [
@@ -69,6 +76,7 @@ buscarPorVendedor: async (vendedorId) => {
       NomeProduto, 
       Valor,
       Quantidade,
+      Peso,
       CategoriaId, 
       ImgProduto,
       ImgPath,
@@ -85,24 +93,24 @@ buscarPorVendedor: async (vendedorId) => {
   // Atualizar produto
   atualizar: async (id, produtoData) => {
     try {
-      const { DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath, Ativo } = produtoData;
+      const { DescricaoProduto, NomeProduto, Valor, Quantidade, Peso, CategoriaId, ImgProduto, ImgPath, Ativo } = produtoData;
 
       let query, params;
       
       if (ImgPath) {
         query = `
           UPDATE Produtos 
-          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ?, ImgProduto = ?, ImgPath = ?, Ativo = ?
+          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, Quantidade = ?, Peso = ?, CategoriaId = ?, ImgProduto = ?, ImgPath = ?, Ativo = ?
           WHERE id = ?
         `;
-        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, ImgProduto, ImgPath, Ativo, id];
+        params = [DescricaoProduto, NomeProduto, Valor, Quantidade, Peso, CategoriaId, ImgProduto, ImgPath, Ativo, id];
       } else {
         query = `
           UPDATE Produtos 
-          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, CategoriaId = ? 
+          SET DescricaoProduto = ?, NomeProduto = ?, Valor = ?, Quantidade = ?, Peso = ?, CategoriaId = ?, Ativo = ?
           WHERE id = ?
         `;
-        params = [DescricaoProduto, NomeProduto, Valor, CategoriaId, Ativo, id];
+        params = [DescricaoProduto, NomeProduto, Valor, Quantidade, Peso, CategoriaId, Ativo, id];
       }
 
       const [result] = await pool.query(query, params);

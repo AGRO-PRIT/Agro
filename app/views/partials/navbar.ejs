@@ -202,7 +202,9 @@
                     </ul>
                 </li>
                 <li class="mobile-list"> <a href="/box"     class="mobile-link"> Box</a> </li>
-                <li class="mobile-list"> <a href="/premium" class="mobile-link">Premium</a> </li>
+                <% if (!usuario || !usuario.isVendedor) { %>
+                    <li class="mobile-list"> <a href="/premium" class="mobile-link">Premium</a> </li>
+                <% } %>
                 <li class="mobile-list"> <a href="/eventos" class="mobile-link">Eventos</a> </li>
             </ul>
 
@@ -226,9 +228,11 @@
 </section>
 
 
-            <section class="barraPremiumMobile">
-                <a href="/premium"><p class="TextPremiumBarraMobile">ASSINE O PREMIUM</p></a>
-            </section>
+            <% if (!usuario || !usuario.isVendedor) { %>
+                <section class="barraPremiumMobile">
+                    <a href="/premium"><p class="TextPremiumBarraMobile">ASSINE O PREMIUM</p></a>
+                </section>
+            <% } %>
 
                 <!-- SUB NAVE-->
 
@@ -251,7 +255,9 @@
                 </li>
                 
                 <li> <a id="link-box" href="/box">Box</a> </li>
-                <li> <a id="link-premium" href="/premium">Premium</a> </li>
+                <% if (!usuario || !usuario.isVendedor) { %>
+                    <li> <a id="link-premium" href="/premium">Premium</a> </li>
+                <% } %>
                 <li> <a id="link-eventos" href="/eventos">Eventos</a> </li>
             </ul>
 

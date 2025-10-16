@@ -52,7 +52,7 @@
                         <input type="number" id="quantityProduto" max-value="50"><br>
 
                         <label for="pesoProduto">Peso</label>
-                        <input type="number" id="pesoProduto" max-value="50"><br>
+                        <input type="text" id="pesoProduto" placeholder="Ex: 200g, 1kg, 500ml"><br>
         
                         <label for="categoriaProduto">Categoria</label><br>
                         <select id="categoriaProduto" required>
@@ -306,7 +306,7 @@
     </article>
 
     <section class="produto-info">
-        <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
+        <h2 class="produto-nome"><%= produto.NomeProdutoComPeso || produto.NomeProduto %></h2>
         <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
         <p class="produto-status" style="color: <%= produto.Ativo ? 'green' : 'red' %>;">
             <%= produto.Ativo ? 'Ativo' : 'Inativo' %>
@@ -335,7 +335,7 @@
             </article>
 
             <section class="produto-info">
-            <h2 class="produto-nome"><%= produto.NomeProduto %></h2>
+            <h2 class="produto-nome"><%= produto.NomeProdutoComPeso || produto.NomeProduto %></h2>
             <p class="produto-preco">R$ <%= (parseFloat(produto.Valor) || 0).toFixed(2).replace('.', ',') %></p>
             <p class="produto-status" style="color: <%= produto.Ativo ? 'green' : 'red' %>;">
                 <%= produto.Ativo ? 'Ativo' : 'Inativo' %>

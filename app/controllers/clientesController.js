@@ -276,7 +276,7 @@ exibirConfiguracoes: async (req, res) => {
       if (vendedor) {
         return res.render("pages/login", {
           dados: req.body,
-          erros: [{ msg: "Esta conta está cadastrada como vendedor. Use a página de login de vendedor." }],
+          erros: [{ msg: "Esta conta está cadastrada como vendedor." }],
           sucesso: null
         });
       }

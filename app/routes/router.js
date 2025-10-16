@@ -772,8 +772,7 @@ router.get('/produtos/:id',
 router.get('/pesquisar', produtosController.pesquisarProdutos);
 
 
-router.get('/destaque/verificar/:produtoId', produtosController.verificarDestaque);
-router.post('/destaque/adicionar', produtosController.adicionarDestaque);
+// Rotas de destaque removidas - funcionalidade descontinuada
 
 
 
@@ -807,10 +806,10 @@ router.post('/checkout/create-preference', MercadoPagoController.criarPreferenci
 
 router.get('/feedback', MercadoPagoController.feedback);
 
-// Rotas para pagamento de planos
-router.post('/plano/create-preference', verificarVendedor, pagamentoPlanoController.criarPreferenciaPlano);
+// Rotas para pagamento de planos (agora para clientes)
+router.post('/plano/create-preference', verificarCliente, pagamentoPlanoController.criarPreferenciaPlano);
 router.get('/plano-feedback', pagamentoPlanoController.feedbackPlano);
-router.get('/api/plano/status', verificarVendedor, pagamentoPlanoController.verificarStatusPlano);
+router.get('/api/plano/status', verificarCliente, pagamentoPlanoController.verificarStatusPlano);
 
 
 router.get('/vendedor/:vendedorId/produtos', produtosController.buscarProdutosPorVendedor);

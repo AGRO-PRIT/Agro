@@ -15,12 +15,13 @@ const PagamentoPlanoController = {
     criarPreferenciaPlano: async (req, res) => {
         try {
             const { tipoPlano, mesesDuracao } = req.body;
-            const vendedorId = req.session.usuario.vendedorId;
+            const usuarioId = req.session.usuario.id;
             
-            if (!vendedorId) {
+            // Verificar se é cliente
+            if (!usuarioId || !req.session.usuario.isCliente) {
                 return res.status(400).json({ 
                     success: false, 
-                    error: 'Vendedor não identificado' 
+                    error: 'Você precisa estar logado como cliente para assinar um plano' 
                 });
             }
 
@@ -61,7 +62,7 @@ const PagamentoPlanoController = {
                 items: items,
                 back_urls: backUrls,
                 auto_return: 'approved',
-                external_reference: `${vendedorId}_${tipoPlano}_${mesesDuracao}`,
+                external_reference: `${usuarioId}_${tipoPlano}_${mesesDuracao}`,
                 
                 payment_methods: {
                     excluded_payment_types: [
@@ -78,7 +79,7 @@ const PagamentoPlanoController = {
                 
                 metadata: {
                     platform: 'AgroBox',
-                    vendedor_id: vendedorId.toString(),
+                    usuario_id: usuarioId.toString(),
                     tipo_plano: tipoPlano,
                     meses_duracao: mesesDuracao.toString()
                 }
@@ -113,13 +114,13 @@ const PagamentoPlanoController = {
                 return res.redirect('/premium?erro=referencia');
             }
 
-            // Decodificar external_reference: vendedorId_tipoPlano_mesesDuracao
-            const [vendedorId, tipoPlano, mesesDuracao] = external_reference.split('_');
+            // Decodificar external_reference: usuarioId_tipoPlano_mesesDuracao
+            const [usuarioId, tipoPlano, mesesDuracao] = external_reference.split('_');
             
             console.log('📋 Dados do pagamento do plano:', {
                 payment_id,
                 status, 
-                vendedorId,
+                usuarioId,
                 tipoPlano,
                 mesesDuracao,
                 collection_status
@@ -128,32 +129,19 @@ const PagamentoPlanoController = {
             if (status === 'approved') {
                 // Desativar planos anteriores
                 await pool.query(`
-                    UPDATE Planosvendedores 
+                    UPDATE Planosconsumidores 
                     SET Ativo = 0 
-                    WHERE VendedorId = ? AND Ativo = 1
-                `, [vendedorId]);
+                    WHERE UsuarioId = ? AND Ativo = 1
+                `, [usuarioId]);
 
                 // Criar novo plano
                 const planoId = await planosController.criarPlano(
-                    parseInt(vendedorId), 
+                    parseInt(usuarioId), 
                     tipoPlano, 
                     parseInt(mesesDuracao)
                 );
 
-                // Registrar pagamento
-                await pool.query(`
-                    INSERT INTO PagamentosPlanos 
-                    (VendedorId, PlanoId, PaymentId, Valor, Status, TipoPlano, MesesDuracao)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                `, [
-                    vendedorId, 
-                    planoId, 
-                    payment_id, 
-                    tipoPlano === 'Equilíbrio' ? (mesesDuracao == 12 ? 299.90 : 29.90) : (mesesDuracao == 12 ? 599.90 : 59.90),
-                    'aprovado',
-                    tipoPlano,
-                    mesesDuracao
-                ]);
+                // Pagamento já é tratado pelo sistema existente
 
                 console.log('✅ Plano ativado com sucesso');
                 res.redirect('/premium?sucesso=plano_ativado');
@@ -172,16 +160,16 @@ const PagamentoPlanoController = {
     // Verificar status do plano atual
     verificarStatusPlano: async (req, res) => {
         try {
-            const vendedorId = req.session.usuario.vendedorId;
+            const usuarioId = req.session.usuario.id;
             
-            if (!vendedorId) {
+            if (!usuarioId || !req.session.usuario.isCliente) {
                 return res.status(400).json({ 
                     success: false, 
-                    error: 'Vendedor não identificado' 
+                    error: 'Você precisa estar logado como cliente para verificar planos' 
                 });
             }
 
-            const planoAtivo = await planosController.verificarPlanoAtivo(vendedorId);
+            const planoAtivo = await planosController.verificarPlanoAtivo(usuarioId);
             
             res.json({
                 success: true,

@@ -4,7 +4,7 @@ const pool = require('../../config/pool-conexoes');
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
-const { verificarPlanoAtivo, podeAdicionarDestaque } = require('../controllers/planosController');
+// Funcionalidades de destaque removidas
 
 
 const storage = multer.diskStorage({
@@ -260,20 +260,11 @@ exports.pesquisarProdutos = async (req, res) => {
         c.TituloCategoria, 
         v.NomeFantasia as NomeVendedor,
         CAST(p.Valor AS DECIMAL(10,2)) as Valor,
-        -- Sistema de scoring para ordenação
         CASE 
-          WHEN (p.DestaqueManual = 1 OR p.DestaquePlano = 1) THEN 100
-          ELSE 0
-        END AS score_prioridade,
-        -- Informações de destaque
-        p.DestaqueManual as DestaqueIndividual,
-        p.DestaquePlano as DestaquePorPlano,
-        -- Verificar se tem plano ativo
-        (SELECT TipoPlano FROM Planosvendedores 
-         WHERE VendedorId = v.id 
-         AND Ativo = 1 
-         AND DataExpiracao >= CURDATE() 
-         LIMIT 1) as PlanoVendedor
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso,
+        0 AS score_prioridade
       FROM Produtos p 
       JOIN Categorias c ON p.CategoriaId = c.id 
       JOIN Vendedores v ON p.VendedorId = v.id
@@ -301,7 +292,7 @@ exports.pesquisarProdutos = async (req, res) => {
     }
     
     // Ordenação
-    let orderBy = 'score_prioridade DESC, p.DataCadastro DESC';
+    let orderBy = 'p.DataCadastro DESC';
     if (sort) {
       switch(sort) {
         case 'menor_preco':
@@ -311,12 +302,11 @@ exports.pesquisarProdutos = async (req, res) => {
           orderBy = 'p.Valor DESC';
           break;
         case 'mais_vendidos':
-          // Você precisará adicionar um campo de vendas na tabela produtos
-          orderBy = 'score_prioridade DESC, p.DataCadastro DESC'; // Temporário
+          orderBy = 'p.DataCadastro DESC'; // Temporário
           break;
         case 'relevancia':
         default:
-          orderBy = 'score_prioridade DESC, p.DataCadastro DESC';
+          orderBy = 'p.DataCadastro DESC';
           break;
       }
     }
@@ -355,127 +345,7 @@ exports.pesquisarProdutos = async (req, res) => {
 };
 
 
-// Nova função para adicionar destaque
-exports.adicionarDestaque = async (req, res) => {
-  try {
-    const { produtoId, tipo, dias } = req.body;
-    const usuarioId = req.session.usuario?.id;
-    
-    if (!usuarioId) {
-      return res.status(401).json({ error: 'Usuário não autenticado' });
-    }
-    
-    // Verificar se usuário é vendedor e dono do produto
-    const [vendedor] = await pool.query(`
-      SELECT v.id as VendedorId 
-      FROM Vendedores v
-      JOIN Produtos p ON v.id = p.VendedorId
-      WHERE v.UsuarioId = ? AND p.id = ?
-    `, [usuarioId, produtoId]);
-    
-    if (!vendedor.length) {
-      return res.status(403).json({ error: 'Acesso negado' });
-    }
-    
-    const vendedorId = vendedor[0].VendedorId;
-    const verificacao = await podeAdicionarDestaque(vendedorId, produtoId);
-    
-    if (!verificacao.pode) {
-      return res.status(400).json({ 
-        error: 'Limite de destaques atingido',
-        limite: verificacao.limite,
-        atual: verificacao.atual
-      });
-    }
-    
-    // Lógica de pagamento (simulada por enquanto)
-    const valor = tipo === 'individual' ? 9.90 : 0;
-    
-    if (tipo === 'individual') {
-      // Destaque individual pago
-      const destaqueId = await adicionarDestaqueIndividual(produtoId, vendedorId, dias || 30, valor);
-      return res.json({ 
-        success: true, 
-        message: 'Destaque individual adicionado',
-        destaqueId,
-        valor
-      });
-    } else {
-      // Destaque via plano (atualizar lista)
-      await atualizarDestaquesPorPlano(vendedorId);
-      return res.json({ 
-        success: true, 
-        message: 'Destaque via plano atualizado'
-      });
-    }
-    
-  } catch (error) {
-    console.error("Erro ao adicionar destaque:", error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
-  }
-};
-
-
-// controllers/produtoController.js - Adicione esta função
-exports.verificarDestaque = async (req, res) => {
-  try {
-    const { produtoId } = req.params;
-    const usuarioId = req.session.usuario?.id;
-
-    if (!usuarioId) {
-      return res.status(401).json({ error: 'Usuário não autenticado' });
-    }
-
-    // Verificar se usuário é vendedor e dono do produto
-    const [vendedorProduto] = await pool.query(`
-      SELECT v.id as VendedorId, p.* 
-      FROM Vendedores v
-      JOIN Produtos p ON v.id = p.VendedorId
-      WHERE v.UsuarioId = ? AND p.id = ?
-    `, [usuarioId, produtoId]);
-
-    if (!vendedorProduto.length) {
-      return res.status(403).json({ error: 'Acesso negado ou produto não encontrado' });
-    }
-
-    const vendedorId = vendedorProduto[0].VendedorId;
-    const produto = vendedorProduto[0];
-
-    // Verificar plano ativo
-    const plano = await verificarPlanoAtivo(vendedorId);
-    
-    // Verificar se pode adicionar mais destaques
-    const verificacao = await podeAdicionarDestaque(vendedorId, produtoId);
-
-    // Verificar destaque individual ativo
-    const [destaqueIndividual] = await pool.query(`
-      SELECT * FROM ProdutosDestaque 
-      WHERE ProdutoId = ? 
-      AND VendedorId = ?
-      AND Ativo = 1 
-      AND DataExpiracao >= CURDATE()
-    `, [produtoId, vendedorId]);
-
-    const temDestaqueIndividual = destaqueIndividual.length > 0;
-
-    res.json({
-      produto: {
-        id: produto.id,
-        nome: produto.NomeProduto,
-        temDestaqueManual: produto.DestaqueManual === 1,
-        temDestaquePlano: produto.DestaquePlano === 1,
-        temDestaqueIndividual,
-        planoAtivo: plano ? plano.TipoPlano : null
-      },
-      verificacao,
-      destaqueIndividual: temDestaqueIndividual ? destaqueIndividual[0] : null
-    });
-
-  } catch (error) {
-    console.error("Erro ao verificar destaque:", error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
-  }
-};
+// Funcionalidades de destaque de produtos foram removidas
 
 
 
@@ -505,6 +375,7 @@ exports.criarProduto = [
         NomeProduto: req.body.nomeProduto,
         Valor: parseFloat(req.body.precoProduto),
         Quantidade: parseInt(req.body.quantityProduto) || 0,
+        Peso: req.body.pesoProduto || '',
         CategoriaId: parseInt(req.body.categoriaProduto),
         ImgProduto: null,
         ImgPath: req.file.filename,
@@ -646,6 +517,7 @@ exports.atualizarProduto = [
         Valor: parseFloat(req.body.precoProduto),
         CategoriaId: parseInt(req.body.categoriaProduto),
         Quantidade: parseInt(req.body.quantityProduto) || 0,
+        Peso: req.body.pesoProduto || '',
         Ativo: req.body.ativoProduto === 'on' ? 1 : 0,
         ImgProduto: null
       };
@@ -747,17 +619,19 @@ exports.buscarProdutosPorVendedor = async (req, res) => {
     const produtoAtualId = req.query.excluir; // ID do produto atual para excluir da lista
     
     let query = `
-      
       SELECT 
-  p.*, 
-  c.TituloCategoria,
-  v.NomeFantasia,
-  CAST(p.Valor AS DECIMAL(10,2)) as Valor
-FROM Produtos p 
-JOIN Categorias c ON p.CategoriaId = c.id 
-JOIN Vendedores v ON p.VendedorId = v.id
-WHERE p.VendedorId = ? AND p.Ativo = 1
-
+        p.*, 
+        c.TituloCategoria,
+        v.NomeFantasia,
+        CAST(p.Valor AS DECIMAL(10,2)) as Valor,
+        CASE 
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso
+      FROM Produtos p 
+      JOIN Categorias c ON p.CategoriaId = c.id 
+      JOIN Vendedores v ON p.VendedorId = v.id
+      WHERE p.VendedorId = ? AND p.Ativo = 1
     `;
     
     let params = [vendedorId];
@@ -787,20 +661,27 @@ WHERE p.VendedorId = ? AND p.Ativo = 1
 
 exports.getHome = async (req, res) => {
   try {
-    // Destaques Premium
+    // Produtos em destaque (baseado em valor)
     const [destaques] = await pool.query(`
-      SELECT p.*, v.NomeFantasia 
+      SELECT p.*, v.NomeFantasia,
+      CASE 
+        WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+        ELSE p.NomeProduto
+      END as NomeProdutoComPeso
       FROM Produtos p 
       JOIN Vendedores v ON p.VendedorId = v.id
-      WHERE (p.DestaqueManual = 1 OR p.DestaquePlano = 1)
-      AND p.Ativo = 1 
+      WHERE p.Ativo = 1 
       ORDER BY p.Valor DESC 
       LIMIT 10
     `);
 
     // Produtos Recentes
     const [recentes] = await pool.query(`
-      SELECT p.*, v.NomeFantasia 
+      SELECT p.*, v.NomeFantasia,
+      CASE 
+        WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+        ELSE p.NomeProduto
+      END as NomeProdutoComPeso
       FROM Produtos p 
       JOIN Vendedores v ON p.VendedorId = v.id
       WHERE p.Ativo = 1 
@@ -821,7 +702,11 @@ exports.getHome = async (req, res) => {
     
     for (const categoria of categorias) {
       const [produtos] = await pool.query(`
-        SELECT p.*, v.NomeFantasia 
+        SELECT p.*, v.NomeFantasia,
+        CASE 
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso
         FROM Produtos p 
         JOIN Vendedores v ON p.VendedorId = v.id
         WHERE p.CategoriaId = ? 
