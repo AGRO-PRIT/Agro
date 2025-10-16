@@ -23,12 +23,12 @@
     
     <section class="campo">
       <label>Nova Senha (mínimo 6 caracteres):</label>
-      <input type="password" name="senha" required minlength="6">
+      <input type="password" name="senha" required minlength="6" onpaste="return false;">
     </section>
 
     <section class="campo">
       <label>Confirme a Senha:</label>
-      <input type="password" name="confirmarSenha" required>
+      <input type="password" name="confirmarSenha" required onpaste="return false;">
     </section>
 
     <button type="submit">Atualizar Senha</button>

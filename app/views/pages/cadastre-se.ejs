@@ -86,8 +86,8 @@
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>
-                         <section class="olinhosenha">
-                            <input type="password" name="senha" placeholder="Senha" id="senha">
+                        <section class="olinhosenha">
+                            <input type="password" name="senha" placeholder="Senha" id="senha" onpaste="return false;">
                             <button type="button" id="toggleSenha" class="toggle-senha-btn1" aria-label="Mostrar senha"><img src="imagens/aberto.png" width="20"></button>
                         </section>
                         <p class="error-message" name="senha-error"><%= typeof fieldErrors !== 'undefined' && fieldErrors.senha ? fieldErrors.senha : 'A senha deve ter pelo menos 6 caracteres.' %></p>
@@ -96,7 +96,7 @@
                         <i class="fas far-lock"></i>
                         <h3>Confirmar senha</h3>
                         <section class="olinhosenha2">
-                            <input type="password" name="senha" placeholder="Senha" id="repsenha">
+                            <input type="password" name="senha" placeholder="Senha" id="repsenha" onpaste="return false;">
                             <button type="button" id="ctoggleSenha" class="toggle-senha-btn1" aria-label="Mostrar senha"><img src="imagens/aberto.png" width="20"></button>
                         </section>
                         <p class="error-message" name="confirm-senha-error">As senhas não correspondem.</p>
@@ -168,16 +168,16 @@
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Sua senha</h3>
-                       <input type="password" name="senha" placeholder="Senha">
+                       <input type="password" name="senha" placeholder="Senha" onpaste="return false;">
                         <p class="error-message" name="senha-error"><%= typeof fieldErrors !== 'undefined' && fieldErrors.senha ? fieldErrors.senha : 'A senha deve ter pelo menos 6 caracteres.' %></p>
                     </section>
 
                     <section class="input-group">
                         <i class="fas far-lock"></i>
                         <h3>Confirmar senha</h3>
-                        <input type="password" name="confirm-senha" placeholder="Senha">
+                        <input type="password" name="confirm-senha" placeholder="Senha" onpaste="return false;">
                         <p class="error-message" name="confirm-senha-error">As senhas não correspondem.</p>
-                    </section>  
+                    </section>
                     <button type="submit" class="entrar">Cadastrar</button>
                     <p class="texto-entrar">Já tem conta no AgroBox?<a class="text-cadastro"  action="/login" method="POST" href="/login"> Acesse aqui!</a></p>
                 </form>
