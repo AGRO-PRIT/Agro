@@ -777,7 +777,7 @@
     height: 130px;
     width: 180px;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
     margin-bottom: 10px;
 }
 

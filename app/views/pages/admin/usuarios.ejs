@@ -9,38 +9,13 @@
 </head>
 
 <body>  
-    <!-- Barra Superior -->
-    <nav class="top-bar">
-        <section class="logo">
-            <img src="imagens/logo.png" alt="AgroBox Admin">
-            <strong>AGROBOX <b>ADMIN</b></strong>
-        </section>
 
-        <section class="search-bar">
-            <input type="text" placeholder="Busque pela AgroBox..">
-            <button class="search-btn">🔍</button>
-        </section>
+    <!-- NavBar -->
 
-        <section class="top-icons">
-            <strong class="icon">🔔</strong>
-            <strong class="icon">👤 Minha Conta</strong>
-            <strong class="icon" onclick="window.location.href='/logout'">📤 Sair</strong>
-        </section>
-    </nav>
+   <%- include('../../partials/navbar_adm'); %>
 
-    <!-- Menu Lateral -->
-    <aside class="sidebar">
-        <ul>
-            <li onclick="window.location.href='/homeADM'"><strong class="icon">🏠</strong> Início</li>
-            <li onclick="window.location.href='/admin/produtos'"><strong class="icon">📦</strong> Produtos</li>
-            <li onclick="window.location.href='/admin/usuarios'" class="active"><strong class="icon">👥</strong> Usuários</li>
-            <li onclick="window.location.href='/admin/denuncias'"><strong class="icon">⚠️</strong> Denúncias</li>
-            <li onclick="window.location.href='/admin/relatorios'"><strong class="icon">📊</strong> Relatórios</li>
-            <li onclick="window.location.href='/admin/eventos'"><strong class="icon">🗓️</strong> EVENTOS</li>
-            <li onclick="window.location.href='/admin/configuracoes'"><strong class="icon">⚙️</strong> Configurações</li>
-        </ul>
-    </aside>
-
+   
+    <!-- Corpo/ Conteúdo -->
     <!-- Conteúdo Principal -->
     <main class="main-content">
         <h1>Gerenciar Usuários</h1>

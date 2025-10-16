@@ -164,7 +164,7 @@ body {
 }
 
 .card button {
-    background: #7bc144;
+    background: var(--corprincipal);
     color: white;
     border: none;
     border-radius: 20px;
@@ -175,7 +175,7 @@ body {
 }
 
 .card button:hover {
-    background: #6aa23a;
+    background: var(--corprincipal);
 }
 
 /* ======= Popup Denúncias ======= */
@@ -207,7 +207,7 @@ body {
 .popup .barra {
     height: 4px;
     width: 80%;
-    background: #57c75a;
+    background: var(--corprincipal);
     margin: 0 auto;
     border-radius: 10px;
 }
