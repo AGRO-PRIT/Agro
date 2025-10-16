@@ -346,6 +346,12 @@ const admController = {
         sucesso: null
       });
     }
+  },
+
+  // Logout do admin
+  logoutAdmin: (req, res) => {
+    req.session.admin = null;
+    res.redirect('/admin/login');
   }
 };
 

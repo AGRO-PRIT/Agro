@@ -5,6 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const guestMiddleware = require('../middlewares/guestMiddleware');
 const autenticar = require('../models/autenticator-middleware');
+const { verificarAdmin, bloquearUsuarioComum } = require('../middlewares/adminMiddleware');
 const usuariosController = require("../controllers/usuariosController");
 const vendedoresController = require("../controllers/vendedoresController")
 const clientesController = require("../controllers/clientesController")
@@ -833,19 +834,13 @@ function verificarLogado(req, res, next) {
     res.redirect("/login");
 }
 
-// Middleware para verificar se admin está logado
-function verificarAdmin(req, res, next) {
-    if (req.session.admin && req.session.admin.isAdmin) {
-        return next();
-    }
-    res.redirect("/admin/login");
-}
-
-// Admin login routes
-router.get('/admin/login', admController.exibirLogin);
+// Admin login routes (sem proteção)
+router.get('/admin/login', bloquearUsuarioComum, admController.exibirLogin);
 router.post('/admin/login', admController.autenticarAdmin);
+router.get('/admin/logout', admController.logoutAdmin);
 
-// Admin routes
+// Admin routes (todas protegidas)
+router.get('/homeADM', verificarAdmin, admController.inicio);
 router.get('/admin/inicio', verificarAdmin, admController.inicio);
 router.get('/admin/denuncias', verificarAdmin, admController.listarDenuncias);
 router.get('/admin/denuncias/:id/detalhes', verificarAdmin, admController.verDetalhesDenuncia);
@@ -855,7 +850,7 @@ router.post('/admin/denuncias/:id/excluir-item', verificarAdmin, admController.e
 router.post('/admin/denuncias/:id/desativar-usuario', verificarAdmin, admController.desativarUsuarioDenunciado);
 router.get('/api/admin/dashboard', verificarAdmin, admController.getDashboardData);
 
-// Páginas básicas do admin
+// Páginas básicas do admin (todas protegidas)
 router.get('/admin/usuarios', verificarAdmin, (req, res) => {
     res.render('pages/admin/usuarios');
 });
@@ -893,9 +888,9 @@ router.post('/eventos/criar', verificarVendedor, eventoController.criarEvento);
 router.get('/contaVendedor/eventos', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/eventosVendedor', verificarVendedor, eventoController.listarEventosVendedor);
 router.get('/meus-eventos', verificarVendedor, (req, res) => res.redirect('/eventosVendedor'));
-router.get('/admin/eventos', admController.listarEventosPendentes);
-router.post('/admin/eventos/:id/aprovar', admController.aprovarEvento);
-router.post('/admin/eventos/:id/rejeitar', admController.rejeitarEvento);
+router.get('/admin/eventos', verificarAdmin, admController.listarEventosPendentes);
+router.post('/admin/eventos/:id/aprovar', verificarAdmin, admController.aprovarEvento);
+router.post('/admin/eventos/:id/rejeitar', verificarAdmin, admController.rejeitarEvento);
 router.get('/api/evento/:id', verificarVendedor, eventoController.buscarEventoPorId);
 
 // Pagamento de eventos
