@@ -37,7 +37,7 @@
                             <img src="<%= item.ImgPath ? '/imagens/produtos/' + item.ImgPath : 'imagens/produto-placeholder.png' %>" alt="<%= item.NomeProduto %>">
                         </article>
                         <article class="details">
-                            <h3 class="cart-product-title"><%= item.NomeProduto %></h3>
+                            <h3 class="cart-product-title"><%= item.NomeProdutoComPeso || item.NomeProduto %></h3>
                             <p class="vendor">Nome Do Vendedor</p>
                             <article class="quantity">
                                 <button class="menos">-</button>

@@ -506,6 +506,7 @@ CREATE TABLE `Produtos` (
   `ImgProduto` blob,
   `ImgPath` varchar(255) DEFAULT NULL,
   `Quantidade` int NOT NULL DEFAULT '0',
+  `Peso` VARCHAR(50) DEFAULT NULL,
   `DataCadastro` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `Ativo` tinyint(1) DEFAULT '1',
   `DestaqueManual` tinyint(1) DEFAULT '0',

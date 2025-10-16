@@ -15,7 +15,7 @@
                              alt="<%= produto.NomeProduto %>" class="product-image">
                         <article class="product-info">
                             <article>
-                            <h3 class="product-name"><%= produto.NomeProduto %></h3>
+                            <h3 class="product-name"><%= produto.NomeProdutoComPeso || produto.NomeProduto %></h3>
                             <p class="seller-name">
                                 <a href="/vendedor/<%= produto.VendedorId %>">
                                     <%= produto.NomeFantasia || 'Vendedor ' + produto.VendedorId %>

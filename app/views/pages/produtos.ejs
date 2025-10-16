@@ -234,7 +234,7 @@
                                 </a>
                                 <article class="product-info">
                                     <a class="link-produto" href="/produto/<%= produto.id %>">
-                                    <p class="nome-produto"><%= produto.NomeProduto %></p>
+                                    <p class="nome-produto"><%= produto.NomeProdutoComPeso || produto.NomeProduto %></p>
                                     </a>
                                     <p class="nome-vendedor">
                                         <a href="/vendedor/<%= produto.VendedorId %>">

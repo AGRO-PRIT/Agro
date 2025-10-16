@@ -260,7 +260,10 @@ exports.pesquisarProdutos = async (req, res) => {
         c.TituloCategoria, 
         v.NomeFantasia as NomeVendedor,
         CAST(p.Valor AS DECIMAL(10,2)) as Valor,
-        -- Sistema simplificado sem destaques
+        CASE 
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso,
         0 AS score_prioridade
       FROM Produtos p 
       JOIN Categorias c ON p.CategoriaId = c.id 
@@ -372,6 +375,7 @@ exports.criarProduto = [
         NomeProduto: req.body.nomeProduto,
         Valor: parseFloat(req.body.precoProduto),
         Quantidade: parseInt(req.body.quantityProduto) || 0,
+        Peso: req.body.pesoProduto || '',
         CategoriaId: parseInt(req.body.categoriaProduto),
         ImgProduto: null,
         ImgPath: req.file.filename,
@@ -513,6 +517,7 @@ exports.atualizarProduto = [
         Valor: parseFloat(req.body.precoProduto),
         CategoriaId: parseInt(req.body.categoriaProduto),
         Quantidade: parseInt(req.body.quantityProduto) || 0,
+        Peso: req.body.pesoProduto || '',
         Ativo: req.body.ativoProduto === 'on' ? 1 : 0,
         ImgProduto: null
       };
@@ -614,17 +619,19 @@ exports.buscarProdutosPorVendedor = async (req, res) => {
     const produtoAtualId = req.query.excluir; // ID do produto atual para excluir da lista
     
     let query = `
-      
       SELECT 
-  p.*, 
-  c.TituloCategoria,
-  v.NomeFantasia,
-  CAST(p.Valor AS DECIMAL(10,2)) as Valor
-FROM Produtos p 
-JOIN Categorias c ON p.CategoriaId = c.id 
-JOIN Vendedores v ON p.VendedorId = v.id
-WHERE p.VendedorId = ? AND p.Ativo = 1
-
+        p.*, 
+        c.TituloCategoria,
+        v.NomeFantasia,
+        CAST(p.Valor AS DECIMAL(10,2)) as Valor,
+        CASE 
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso
+      FROM Produtos p 
+      JOIN Categorias c ON p.CategoriaId = c.id 
+      JOIN Vendedores v ON p.VendedorId = v.id
+      WHERE p.VendedorId = ? AND p.Ativo = 1
     `;
     
     let params = [vendedorId];
@@ -656,7 +663,11 @@ exports.getHome = async (req, res) => {
   try {
     // Produtos em destaque (baseado em valor)
     const [destaques] = await pool.query(`
-      SELECT p.*, v.NomeFantasia 
+      SELECT p.*, v.NomeFantasia,
+      CASE 
+        WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+        ELSE p.NomeProduto
+      END as NomeProdutoComPeso
       FROM Produtos p 
       JOIN Vendedores v ON p.VendedorId = v.id
       WHERE p.Ativo = 1 
@@ -666,7 +677,11 @@ exports.getHome = async (req, res) => {
 
     // Produtos Recentes
     const [recentes] = await pool.query(`
-      SELECT p.*, v.NomeFantasia 
+      SELECT p.*, v.NomeFantasia,
+      CASE 
+        WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+        ELSE p.NomeProduto
+      END as NomeProdutoComPeso
       FROM Produtos p 
       JOIN Vendedores v ON p.VendedorId = v.id
       WHERE p.Ativo = 1 
@@ -687,7 +702,11 @@ exports.getHome = async (req, res) => {
     
     for (const categoria of categorias) {
       const [produtos] = await pool.query(`
-        SELECT p.*, v.NomeFantasia 
+        SELECT p.*, v.NomeFantasia,
+        CASE 
+          WHEN p.Peso IS NOT NULL AND p.Peso != '' THEN CONCAT(p.NomeProduto, ' (', p.Peso, ')')
+          ELSE p.NomeProduto
+        END as NomeProdutoComPeso
         FROM Produtos p 
         JOIN Vendedores v ON p.VendedorId = v.id
         WHERE p.CategoriaId = ? 
