@@ -181,16 +181,18 @@ feedback: async (req, res) => {
 
         
         if (status === 'approved') {
-            await CarrinhoModel.limparCarrinho(clienteId);
-            console.log('🛒 Carrinho limpo');
+            const linhasAfetadas = await CarrinhoModel.limparCarrinho(clienteId);
+            console.log(`🛒 Carrinho limpo para cliente ${clienteId}. Linhas removidas: ${linhasAfetadas}`);
             
+            // Verificar se o carrinho foi realmente limpo
+            const carrinhoVazio = await CarrinhoModel.verificarCarrinhoVazio(clienteId);
+            console.log(`🔍 Verificação: Carrinho vazio = ${carrinhoVazio}`);
             
-            res.redirect('/contaConsumidor');
+            res.redirect('/pedidos?sucesso=1');
             
         } else {
-
-            res.redirect('/contaConsumido');
-            
+            console.log(`⚠️ Pagamento não aprovado. Status: ${status}`);
+            res.redirect('/carrinho?erro=pagamento');
         }
 
     } catch (error) {

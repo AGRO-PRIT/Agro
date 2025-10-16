@@ -51,21 +51,22 @@
                 <% eventos.forEach(function(evento) { %>
                     <div class="evento-card">
                         <div class="evento-header">
-                            <h3><%= evento.titulo %></h3>
+                            <h3><%= evento.NomeEvento %></h3>
                             <span class="status-badge pendente">PENDENTE</span>
                         </div>
                         
                         <div class="evento-content">
-                            <p><strong>Descrição:</strong> <%= evento.descricao %></p>
-                            <p><strong>Data:</strong> <%= new Date(evento.data_evento).toLocaleDateString('pt-BR') %></p>
-                            <p><strong>Local:</strong> <%= evento.local %></p>
-                            <p><strong>Vendedor:</strong> <%= evento.vendedor_nome || 'N/A' %></p>
-                            <p><strong>Preço:</strong> R$ <%= parseFloat(evento.preco || 0).toFixed(2) %></p>
+                            <p><strong>Descrição:</strong> <%= evento.DescricaoEvento %></p>
+                            <p><strong>Data:</strong> <%= evento.data_evento ? new Date(evento.data_evento).toLocaleDateString('pt-BR') : 'N/A' %></p>
+                            <p><strong>Local:</strong> <%= evento.local || 'N/A' %></p>
+                            <p><strong>Vendedor:</strong> <%= evento.NomeCompleto || 'N/A' %></p>
+                            <p><strong>Preço:</strong> R$ <%= parseFloat(evento.ValorEvento || 0).toFixed(2) %></p>
+                            <p><strong>Link:</strong> <a href="<%= evento.LinkEvento %>" target="_blank"><%= evento.LinkEvento %></a></p>
                         </div>
                         
-                        <% if (evento.imagem_path) { %>
+                        <% if (evento.ImgPathEvento) { %>
                             <div class="evento-imagem">
-                                <img src="/imagens/eventos/<%= evento.imagem_path %>" alt="<%= evento.titulo %>" style="max-width: 200px; height: auto;">
+                                <img src="/imagens/eventos/<%= evento.ImgPathEvento %>" alt="<%= evento.NomeEvento %>" style="max-width: 200px; height: auto;">
                             </div>
                         <% } %>
                         
