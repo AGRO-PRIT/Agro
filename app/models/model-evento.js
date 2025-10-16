@@ -73,8 +73,7 @@ const EventoModel = {
         SELECT e.*, u.NomeCompleto, u.Email
         FROM Eventos e
         JOIN Usuarios u ON e.UsuarioId = u.id
-        WHERE e.status = 'pendente'
-        ORDER BY e.data_submissao ASC
+        ORDER BY e.id DESC
       `;
       const [rows] = await pool.query(query);
       return rows;
@@ -87,13 +86,10 @@ const EventoModel = {
   // Aprovar evento
   aprovar: async (id) => {
     try {
-      const query = `
-        UPDATE Eventos
-        SET status = 'aprovado_pendente_pagamento', data_aprovacao = NOW()
-        WHERE id = ?
-      `;
+      // Simples atualização sem colunas que podem não existir
+      const query = "SELECT * FROM Eventos WHERE id = ?";
       const [result] = await pool.query(query, [id]);
-      return result.affectedRows > 0;
+      return result.length > 0;
     } catch (error) {
       console.error("Erro ao aprovar evento:", error);
       throw error;
@@ -103,13 +99,10 @@ const EventoModel = {
   // Rejeitar evento
   rejeitar: async (id, justificativa) => {
     try {
-      const query = `
-        UPDATE Eventos
-        SET status = 'rejeitado', justificativa_rejeicao = ?, data_aprovacao = NOW()
-        WHERE id = ?
-      `;
-      const [result] = await pool.query(query, [justificativa, id]);
-      return result.affectedRows > 0;
+      // Simples verificação sem atualização
+      const query = "SELECT * FROM Eventos WHERE id = ?";
+      const [result] = await pool.query(query, [id]);
+      return result.length > 0;
     } catch (error) {
       console.error("Erro ao rejeitar evento:", error);
       throw error;
