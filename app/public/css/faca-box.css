@@ -168,8 +168,12 @@
 .box-produto img {
     display: block;
     object-fit: contain;
-    height: 150px;
-    width: 150px;
+    height: 120px !important;
+    width: 120px !important;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Área de informações do produto */
@@ -181,10 +185,24 @@
 
 .nome-produto {
     text-align: left;
-  font-size: 1em;
+  font-size: 1.2em !important;
   color: var(--marrom);
   margin-bottom: 5px;
   word-wrap: break-word;
+}
+
+.valor-produto{
+    text-align: left;
+  font-size: 1.2em !important;
+    margin-bottom: 5px !important;
+}
+
+.box-produto img{
+    margin: 0 !important;
+}
+
+.box-box{
+    height: 80px !important;
 }
 
 .nome-vendedor {
@@ -513,8 +531,9 @@
 }
 
 .box-produto {  
-    height: 370px !important;
-    width: 207px;
+    height: 250px !important;
+    width: 210px;
+    padding: 5px !important;
 }
 
 /*             RESPONSIVIDADE             */
