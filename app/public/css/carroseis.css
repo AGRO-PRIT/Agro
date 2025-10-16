@@ -12,6 +12,8 @@
   --corlayouts: #f2f2f2;
 }
 
+
+
  /*inicio css slider*/
 
  /*passagem dos sliders HOME*/
@@ -27,6 +29,7 @@
  .mobileFoto {
   display: none; /* Exibe imagens móveis somente mobile */
 }
+
 
 .slider {
   list-style-type: none; 

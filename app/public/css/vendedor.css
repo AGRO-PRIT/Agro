@@ -153,6 +153,13 @@
     display: none;
 }
 
+ .itens-produto {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 auto !important;
+    gap: 20px !important;
+}
+
 /*             RESPONSIVIDADE             */
 
 

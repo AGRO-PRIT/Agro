@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
+
 <body>
+
     <!-- NavBar -->
     <%- include('../partials/navbar'); %>
 
@@ -61,7 +63,8 @@
         <article class="todos-produtos-p">
             <% if (produtos && produtos.length > 0) { %>
                 <% for (let i = 0; i < produtos.length; i += 4) { %>
-                    <article class="itens-produto">
+                    <article class="itens-produto" style=" margin: 0 auto !important;
+    gap: 20px !important;">
                         <% for (let j = i; j < Math.min(i + 4, produtos.length); j++) { %>
                             <% let produto = produtos[j]; %>
                             <% if (produto && produto.id) { %>
