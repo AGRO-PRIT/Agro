@@ -471,7 +471,7 @@ INSERT INTO `Perfil` VALUES (1,NULL,14,'          aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 UNLOCK TABLES;
 
 --
--- Table structure for table `planosvendedores`
+-- Table structure for table `Planosconsumidores`
 --
 
 DROP TABLE IF EXISTS `Planosconsumidores`;
@@ -1167,13 +1167,13 @@ INSERT INTO `Perfil` VALUES (1,NULL,14,'          aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 UNLOCK TABLES;
 
 --
--- Table structure for table `planosvendedores`
+-- Table structure for table `Planosconsumidores`
 --
 
-DROP TABLE IF EXISTS `Planosvendedores`;
+DROP TABLE IF EXISTS `Planosconsumidores`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Planosvendedores` (
+CREATE TABLE `Planosconsumidores` (
   `id` int NOT NULL AUTO_INCREMENT,
   `VendedorId` int DEFAULT NULL,
   `TipoPlano` enum('Essencial','Equilíbrio','Vitalidade') DEFAULT 'null',
@@ -1184,7 +1184,7 @@ CREATE TABLE `Planosvendedores` (
   `DataAtualizacao` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `VendedorId` (`VendedorId`),
-  CONSTRAINT `planosvendedores_ibfk_1` FOREIGN KEY (`VendedorId`) REFERENCES `Vendedores` (`id`) ON DELETE CASCADE
+  CONSTRAINT `Planosconsumidores_ibfk_1` FOREIGN KEY (`VendedorId`) REFERENCES `Vendedores` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

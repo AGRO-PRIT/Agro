@@ -10,7 +10,7 @@ cron.schedule('0 0 * * *', async () => {
     
     // Desativar planos expirados
     const [planosExpirados] = await pool.query(`
-      UPDATE Planosvendedores 
+      UPDATE Planosconsumidores 
       SET Ativo = 0 
       WHERE DataExpiracao < CURDATE() 
       AND Ativo = 1
@@ -25,7 +25,7 @@ cron.schedule('0 0 * * *', async () => {
     // Atualizar destaques para vendedores com planos ativos
     const [vendedoresComPlano] = await pool.query(`
       SELECT DISTINCT VendedorId 
-      FROM Planosvendedores 
+      FROM Planosconsumidores 
       WHERE Ativo = 1 
       AND DataExpiracao >= CURDATE()
     `);
@@ -46,7 +46,7 @@ cron.schedule('0 9 * * *', async () => {
   try {
     const [planosExpirando] = await pool.query(`
       SELECT p.*, v.NomeFantasia, u.Email 
-      FROM Planosvendedores p
+      FROM Planosconsumidores p
       JOIN Vendedores v ON p.VendedorId = v.id
       JOIN Usuarios u ON v.UsuarioId = u.id
       WHERE p.DataExpiracao = DATE_ADD(CURDATE(), INTERVAL 3 DAY)

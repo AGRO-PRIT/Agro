@@ -10,7 +10,7 @@ const AdmModel = {
           SUM(CASE WHEN pv.Ativo = 1 THEN 1 ELSE 0 END) as ativos,
           SUM(CASE WHEN DATE(u.DataCadastro) = CURDATE() THEN 1 ELSE 0 END) as novosHoje
         FROM Vendedores v
-        LEFT JOIN Planosvendedores pv ON v.id = pv.VendedorId
+        LEFT JOIN Planosconsumidores pv ON v.UsuarioId = pv.UsuarioId
         LEFT JOIN Usuarios u ON v.UsuarioId = u.id
       `;
       const [rows] = await pool.query(query);
