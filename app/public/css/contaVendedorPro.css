@@ -348,9 +348,6 @@ select option[value=""] {
    width: 60%;
 }
 
-.novoProdutoForm label{
-  font-size: 0.45em;
-}
 
 .produtoFlex2{
    width: 40%;
@@ -363,28 +360,6 @@ select option[value=""] {
    border-radius: 8px;
 }
 
-#nomeProduto, #precoProduto, #nomeProdutoEditar, #precoProdutoEditar, #quantityProduto, #categoriaProduto, #descriptionboxProduto, #descriptionboxProdutoEditar {
-      height: 30px;
-      margin-top: 10px;
-      font-size: 12px;
-      margin: 0;
-      width: 120px;
-}
-
- #quantityProduto, #quantityProdutoEditar, #pesoProduto{
- height: 30px;
-      margin-top: 10px;
-      font-size: 12px;
-      margin: 0;
-      width: 60px;
-}
-
-.SelectProdutoImg{
-    background-color: var(--marrom);
-    height: 40px;
-    font-size: 10px;
-    padding: 0;
-}
 
 .publicar {
    background-color: var(--corprincipal);
@@ -427,6 +402,21 @@ select option[value=""] {
    font-size: 1.3em;
    color: #666;
 }
+
+/* Botão de impulsionar */
+.impulsionar-button {
+   background-color: var(--verdeescuro);
+   color: white;
+   font-size: 1.1em;
+   font-weight: 500;
+   height: 40px;
+   width: 150px;
+   border: none;
+   border-radius: 8px;
+   cursor: pointer;
+   white-space: nowrap;
+}
+
 
 /* Botão de edição */
 .edit-button {
@@ -783,6 +773,13 @@ select option[value=""] {
         font-size: 0.7em;
 }
 
+.SelectProdutoImg{
+    background-color: var(--marrom);
+    height: 40px;
+    font-size: 10px;
+    padding: 0;
+}
+
 .produto-detalhes{
    flex-direction: column;
            align-items: flex-start;
@@ -828,6 +825,26 @@ select option[value=""] {
 
 #novoProdutoForm, #novaBoxForm, #editarProdutoForm{
    font-size: 0.65;   
+}
+
+#nomeProduto, #precoProduto, #nomeProdutoEditar, #precoProdutoEditar, #quantityProduto, #categoriaProduto, #descriptionboxProduto, #descriptionboxProdutoEditar {
+      height: 30px;
+      margin-top: 10px;
+      font-size: 12px;
+      margin: 0;
+      width: 120px;
+}
+
+ #quantityProduto, #quantityProdutoEditar, #pesoProduto{
+ height: 30px;
+      margin-top: 10px;
+      font-size: 12px;
+      margin: 0;
+      width: 60px;
+}
+
+.novoProdutoForm label{
+  font-size: 0.45em;
 }
 
 }
