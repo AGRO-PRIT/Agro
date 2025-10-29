@@ -1712,6 +1712,7 @@ display: none;
 
 .product-name, .product-name2 {
     margin-bottom: 0;
+    font-size: 1.2em;
 }
 
 .seller-name, .seller-name2 {
