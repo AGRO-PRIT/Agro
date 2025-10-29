@@ -532,7 +532,7 @@
 
 .box-produto {  
     height: 250px !important;
-    width: 210px;
+    width: 210px !important;
     padding: 5px !important;
 }
 
